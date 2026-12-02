@@ -83,6 +83,50 @@
   .plan.light{background:var(--cream);color:var(--ink);border:1px solid var(--line)}
   .plan.light h3{color:var(--ink)}
   @media (max-width:900px){.plans{grid-template-columns:1fr}}
+  /* ---- Ovals ---- */
+  body{position:relative;overflow-x:hidden}
+  header,main,footer{position:relative;z-index:1}
+  .bg-ovals{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+  .bg-ovals .o{position:absolute;border:2px solid var(--orange);border-radius:50%;opacity:.12;animation:drift 26s ease-in-out infinite alternate}
+  .bg-ovals .o1{width:520px;height:340px;top:-120px;left:-180px}
+  .bg-ovals .o2{width:300px;height:196px;top:720px;right:-90px;animation-duration:32s;border-width:3px}
+  .bg-ovals .o3{width:160px;height:104px;top:1500px;left:6%;background:var(--orange);opacity:.06;border:0;animation-duration:22s}
+  .bg-ovals .o4{width:640px;height:420px;top:2300px;right:-260px;animation-duration:38s}
+  .bg-ovals .o5{width:220px;height:144px;top:3200px;left:-60px;border-style:dashed;animation-duration:28s}
+  @keyframes drift{0%{transform:translate(0,0) rotate(-8deg)}100%{transform:translate(40px,-30px) rotate(10deg)}}
+  .mark-wrap{justify-self:center;width:100%;max-width:420px;animation:float 7s ease-in-out infinite}
+  .mark-wrap .mark{max-width:none}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+  .mark .ripple{fill:none;stroke:#E8651A;stroke-width:2;transform-origin:100px 70px;transform-box:view-box;animation:ripple 4.5s ease-out infinite;opacity:0}
+  .mark .ripple.r2{animation-delay:1.5s}.mark .ripple.r3{animation-delay:3s}
+  @keyframes ripple{0%{transform:scale(1);opacity:.7}100%{transform:scale(3.6);opacity:0}}
+  .mark .core{transform-origin:100px 70px;transform-box:view-box;animation:pulse 4.5s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+  .mark .ring{transform-origin:100px 70px;transform-box:view-box;animation:breathe 9s ease-in-out infinite}
+  .mark .ring.b{animation-delay:-3s}.mark .ring.c{animation-delay:-6s}
+  @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+  .oval-divider{display:flex;justify-content:center;align-items:center;gap:14px;padding:6px 0}
+  .oval-divider span{display:block;width:18px;height:12px;border-radius:50%;border:2px solid var(--orange);opacity:.5;animation:wave 2.4s ease-in-out infinite}
+  .oval-divider span:nth-child(3){width:34px;height:22px;background:var(--orange);opacity:.9}
+  .oval-divider span:nth-child(2),.oval-divider span:nth-child(4){width:24px;height:16px;opacity:.7}
+  .oval-divider span:nth-child(2){animation-delay:.15s}.oval-divider span:nth-child(3){animation-delay:.3s}.oval-divider span:nth-child(4){animation-delay:.45s}.oval-divider span:nth-child(5){animation-delay:.6s}
+  @keyframes wave{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .kicker{display:inline-flex;align-items:center;gap:10px}
+  .kicker::before{content:"";width:16px;height:10px;border-radius:50%;background:var(--orange);flex:none}
+  .card{position:relative;overflow:hidden;transition:transform .25s ease,border-color .25s ease}
+  .card::after{content:"";position:absolute;width:180px;height:118px;right:-70px;bottom:-60px;border-radius:50%;border:2px solid var(--orange);opacity:0;transform:scale(.4);transition:opacity .35s ease,transform .5s ease}
+  .card:hover{transform:translateY(-4px);border-color:var(--orange)}
+  .card:hover::after{opacity:.35;transform:scale(1)}
+  .card .ico{transition:transform .4s ease}
+  .card:hover .ico{transform:rotate(-12deg) scale(1.15)}
+  .btn{transition:background .2s ease,transform .2s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .plan{position:relative;overflow:hidden}
+  .plan::before{content:"";position:absolute;width:260px;height:170px;top:-80px;right:-90px;border-radius:50%;border:2px solid var(--orange);opacity:.25}
+  .plan::after{content:"";position:absolute;width:160px;height:104px;top:-40px;right:-40px;border-radius:50%;border:2px solid var(--orange);opacity:.35}
+  .plan > *{position:relative;z-index:1}
+  @media (max-width:900px){.mark-wrap{max-width:300px}.bg-ovals .o1{width:360px;height:236px}.bg-ovals .o4{width:400px;height:262px}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.mark .ripple{display:none}}
 </style>
 </head>
 <body>
@@ -101,6 +145,9 @@
   </div>
 </header>
 
+<div class="bg-ovals" aria-hidden="true">
+  <span class="o o1"></span><span class="o o2"></span><span class="o o3"></span><span class="o o4"></span><span class="o o5"></span>
+</div>
 <main id="top">
   <div class="wrap hero">
     <div>
@@ -113,14 +160,22 @@
       </div>
       <div class="badge"><svg width="18" height="12" viewBox="0 0 30 20" aria-hidden="true"><ellipse cx="15" cy="10" rx="13" ry="8" fill="none" stroke="#E8651A" stroke-width="2"/><ellipse cx="15" cy="10" rx="5" ry="3.2" fill="#E8651A"/></svg>Powered by AI</div>
     </div>
+    <div class="mark-wrap">
     <svg class="mark" viewBox="0 0 200 140" role="img" aria-label="Ovelani mark: an orange oval with rings expanding outward">
-      <ellipse cx="100" cy="70" rx="96" ry="64" fill="none" stroke="#E8651A" stroke-width="1.6" opacity="0.28"/>
-      <ellipse cx="100" cy="70" rx="74" ry="49" fill="none" stroke="#E8651A" stroke-width="2.2" opacity="0.5"/>
-      <ellipse cx="100" cy="70" rx="52" ry="34.5" fill="none" stroke="#E8651A" stroke-width="3" opacity="0.8"/>
-      <ellipse cx="100" cy="70" rx="28" ry="18.5" fill="#E8651A"/>
-      <circle cx="165" cy="23" r="4.5" fill="#E8651A"/>
+      <g class="ripples" aria-hidden="true">
+        <ellipse class="ripple" cx="100" cy="70" rx="28" ry="18.5"/>
+        <ellipse class="ripple r2" cx="100" cy="70" rx="28" ry="18.5"/>
+        <ellipse class="ripple r3" cx="100" cy="70" rx="28" ry="18.5"/>
+      </g>
+      <ellipse class="ring a" cx="100" cy="70" rx="96" ry="64" fill="none" stroke="#E8651A" stroke-width="1.6" opacity="0.28"/>
+      <ellipse class="ring b" cx="100" cy="70" rx="74" ry="49" fill="none" stroke="#E8651A" stroke-width="2.2" opacity="0.5"/>
+      <ellipse class="ring c" cx="100" cy="70" rx="52" ry="34.5" fill="none" stroke="#E8651A" stroke-width="3" opacity="0.8"/>
+      <ellipse class="core" cx="100" cy="70" rx="28" ry="18.5" fill="#E8651A"/>
+      <path id="orbit" d="M4,70 a96,64 0 1,0 192,0 a96,64 0 1,0 -192,0" fill="none"/>
+      <circle class="sat" r="4.5" fill="#E8651A"><animateMotion dur="14s" repeatCount="indefinite"><mpath href="#orbit"/></animateMotion></circle>
       <circle cx="31" cy="112" r="3" fill="#E8651A" opacity="0.6"/>
     </svg>
+    </div>
   </div>
 
   <section class="alt" id="services">
@@ -140,6 +195,8 @@
       </div>
     </div>
   </section>
+
+  <div class="oval-divider" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
 
   <section id="how">
     <div class="wrap">
@@ -207,6 +264,8 @@
       </div>
     </div>
   </section>
+
+  <div class="oval-divider" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
 
   <section id="who">
     <div class="wrap">
