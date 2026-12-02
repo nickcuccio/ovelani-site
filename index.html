@@ -94,7 +94,7 @@
   .plans .plan ul{flex:1}
   .plan.light{background:var(--cream);color:var(--ink);border:1px solid var(--line)}
   .plan.light h3{color:var(--ink)}
-  @media (max-width:900px){.plans{grid-template-columns:1fr}}
+  @media (max-width:900px){.plans{grid-template-columns:1fr}#calculator-promo .plan{grid-template-columns:1fr!important}}
   /* ---- Ovals ---- */
   body{position:relative;overflow-x:hidden}
   header,main,footer{position:relative;z-index:1}
@@ -166,6 +166,7 @@
       <a href="#how">How It Works</a>
       <a href="/industries.html">Industries</a>
       <a href="#pricing">Pricing</a>
+      <a href="/calculator.html">Calculator</a>
       <a href="/guides/">Guides</a>
       <a href="/about.html">About</a>
       <a class="btn" href="#contact">Get Started</a>
@@ -307,6 +308,19 @@
     </div>
   </section>
 
+  <section id="calculator-promo">
+    <div class="wrap">
+      <div class="plan" style="display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:24px;align-items:center">
+        <div>
+          <div class="kicker" style="color:#F7A06A">Free Tool</div>
+          <h2 style="font-size:clamp(26px,3.6vw,38px);margin:10px 0 8px;color:var(--cream)">What Are Missed Calls Costing You?</h2>
+          <p style="margin:0;opacity:.85">Move a few sliders and see a rough yearly number in 30 seconds.</p>
+        </div>
+        <a class="btn orange" href="/calculator.html">Try the AI Savings Calculator</a>
+      </div>
+    </div>
+  </section>
+
   <section id="faq">
     <div class="wrap">
       <div class="sec-head">
@@ -362,7 +376,7 @@
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Ovelani LLC · <a href="/about.html">About</a> · <a href="/industries.html">Industries</a> · <a href="/guides/">Guides</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="https://www.instagram.com/ovelani.ai/">Instagram</a> · <a href="https://x.com/ovelani_ai">X</a> · <a href="https://www.linkedin.com/company/ovelani/">LinkedIn</a> · <a href="https://www.youtube.com/@ovelaniai">YouTube</a></span>
+    <span>© 2026 Ovelani LLC · <a href="/about.html">About</a> · <a href="/industries.html">Industries</a> · <a href="/guides/">Guides</a> · <a href="/calculator.html">Calculator</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="https://www.instagram.com/ovelani.ai/">Instagram</a> · <a href="https://x.com/ovelani_ai">X</a> · <a href="https://www.linkedin.com/company/ovelani/">LinkedIn</a> · <a href="https://www.youtube.com/@ovelaniai">YouTube</a></span>
     <span><a href="mailto:hello@ovelani.com">hello@ovelani.com</a> · AI Consulting · Powered by AI</span>
   </div>
 </footer>
