@@ -96,14 +96,14 @@
   @keyframes drift{0%{transform:translate(0,0) rotate(-8deg)}100%{transform:translate(40px,-30px) rotate(10deg)}}
   .mark-wrap{justify-self:center;width:100%;max-width:420px;animation:float 7s ease-in-out infinite}
   .mark-wrap .mark{max-width:none}
-  @keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
-  .mark .ripple{fill:none;stroke:#E8651A;stroke-width:2;transform-origin:100px 70px;transform-box:view-box;animation:ripple 4.5s ease-out infinite;opacity:0}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  .mark .ripple{fill:none;stroke:#E8651A;stroke-width:2;vector-effect:non-scaling-stroke;transform-origin:100px 70px;transform-box:view-box;animation:ripple 4.5s ease-out infinite;opacity:0}
   .mark .ripple.r2{animation-delay:1.5s}.mark .ripple.r3{animation-delay:3s}
-  @keyframes ripple{0%{transform:scale(1);opacity:.7}100%{transform:scale(3.6);opacity:0}}
+  @keyframes ripple{0%{transform:scale(1);opacity:.7}100%{transform:scale(3.4);opacity:0}}
   .mark .core{transform-origin:100px 70px;transform-box:view-box;animation:pulse 4.5s ease-in-out infinite}
   @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
-  .mark .ring{transform-origin:100px 70px;transform-box:view-box;animation:breathe 9s ease-in-out infinite}
-  .mark .ring.b{animation-delay:-3s}.mark .ring.c{animation-delay:-6s}
+  .mark .ring.b,.mark .ring.c{transform-origin:100px 70px;transform-box:view-box;animation:breathe 9s ease-in-out infinite}
+  .mark .ring.c{animation-delay:-4.5s}
   @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
   .oval-divider{display:flex;justify-content:center;align-items:center;gap:14px;padding:6px 0}
   .oval-divider span{display:block;width:18px;height:12px;border-radius:50%;border:2px solid var(--orange);opacity:.5;animation:wave 2.4s ease-in-out infinite}
@@ -173,7 +173,6 @@
       <ellipse class="core" cx="100" cy="70" rx="28" ry="18.5" fill="#E8651A"/>
       <path id="orbit" d="M4,70 a96,64 0 1,0 192,0 a96,64 0 1,0 -192,0" fill="none"/>
       <circle class="sat" r="4.5" fill="#E8651A"><animateMotion dur="14s" repeatCount="indefinite"><mpath href="#orbit"/></animateMotion></circle>
-      <circle cx="31" cy="112" r="3" fill="#E8651A" opacity="0.6"/>
     </svg>
     </div>
   </div>
