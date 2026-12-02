@@ -11,7 +11,11 @@
 <meta property="og:url" content="https://ovelani.com/">
 <meta property="og:title" content="Ovelani | AI Consulting. Your Business, Expanded.">
 <meta property="og:description" content="Ovelani shows small businesses where AI saves time, cuts costs and brings in more customers, then sets it up. All online.">
-<meta name="twitter:card" content="summary">
+<meta property="og:site_name" content="Ovelani">
+<meta property="og:image" content="https://ovelani.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@ovelani_ai">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Ovelani","legalName":"Ovelani LLC","url":"https://ovelani.com/","email":"hello@ovelani.com","slogan":"Your Business, Expanded.","description":"AI consulting for small businesses, delivered online: AI business plans, AI setup services and ongoing AI consulting.","areaServed":"US","sameAs":["https://www.instagram.com/ovelani.ai/","https://x.com/ovelani_ai","https://www.linkedin.com/company/ovelani/","https://www.youtube.com/@ovelaniai"],"makesOffer":[{"@type":"Offer","name":"AI Business Plan","price":"149","priceCurrency":"USD"},{"@type":"Offer","name":"AI Setup","price":"299","priceCurrency":"USD"},{"@type":"Offer","name":"AI Partner","price":"199","priceCurrency":"USD"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -136,7 +140,19 @@
   @media (max-width:900px){.mark-wrap{max-width:300px}.bg-ovals .o1{width:360px;height:236px}.bg-ovals .o4{width:400px;height:262px}}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.mark .ripple{display:none}}
   .sample-link{display:block;text-align:center;margin-top:12px;font-weight:600;font-size:15px}
+  .faqs{display:grid;gap:12px;max-width:820px}
+  .faq{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:0 22px}
+  .faq summary{cursor:pointer;list-style:none;padding:18px 0;font-family:Sora,Inter,sans-serif;font-weight:600;font-size:17px;display:flex;justify-content:space-between;gap:16px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";color:var(--orange);font-size:24px;line-height:1}
+  .faq[open] summary::after{content:"–"}
+  .faq[open]{border-color:var(--orange)}
+  .faq p{margin:0 0 18px;color:var(--body)}
+  .faq-more{margin-top:22px;color:var(--body)}
+  .who a{padding:10px 16px;border-radius:999px;background:var(--cream2);font-weight:500;color:var(--ink);text-decoration:none}
+  .who a:hover{background:var(--orange)}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need any tech experience?", "acceptedAnswer": {"@type": "Answer", "text": "No. We explain everything in plain English, do the setup for you and give you simple guides for the day-to-day."}}, {"@type": "Question", "name": "Do we ever have to meet?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything happens online by form and email, on your schedule. If you'd like to talk something through, just ask."}}, {"@type": "Question", "name": "What's in the free AI Snapshot?", "acceptedAnswer": {"@type": "Answer", "text": "Three specific ways AI could save your business time or bring in more customers, based on what you tell us. It's free, with no obligation, and you'll hear back within one business day."}}, {"@type": "Question", "name": "Will AI tools cost extra?", "acceptedAnswer": {"@type": "Answer", "text": "Some do. Many businesses can start with tools they already pay for or with free versions. Every recommendation in your plan includes the expected monthly cost, so there are no surprises."}}, {"@type": "Question", "name": "Will AI replace my staff?", "acceptedAnswer": {"@type": "Answer", "text": "That's not the goal. AI takes over the repetitive tasks, like answering the same questions and sending reminders, so you and your team can focus on customers and the work you're good at."}}, {"@type": "Question", "name": "What about my data?", "acceptedAnswer": {"@type": "Answer", "text": "We only use what you share to do the work you ask for, and we recommend tools with solid privacy and security practices. See our privacy policy."}}, {"@type": "Question", "name": "Can I cancel?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. There are no contracts. The AI Partner plan can be canceled anytime. See our terms for refund details."}}]}</script>
 </head>
 <body>
 <header>
@@ -148,7 +164,9 @@
     <nav class="links" aria-label="Main">
       <a href="#services">Services</a>
       <a href="#how">How It Works</a>
+      <a href="/industries.html">Industries</a>
       <a href="#pricing">Pricing</a>
+      <a href="/guides/">Guides</a>
       <a href="/about.html">About</a>
       <a class="btn" href="#contact">Get Started</a>
     </nav>
@@ -228,7 +246,7 @@
       <div class="sec-head">
         <div class="kicker">Pricing</div>
         <h2>Simple Pricing. No Contracts.</h2>
-        <p>Start with a plan, add setups when you're ready. Cancel anytime. Payments are processed securely by Stripe. See our <a href="/terms.html">refund policy</a>.</p>
+        <p>Start with a plan, add setups when you're ready. Cancel anytime. See our <a href="/terms.html">refund policy</a>.</p>
       </div>
       <div class="plans">
         <div class="plan light">
@@ -284,8 +302,27 @@
         <h2>Small Businesses Ready to Grow.</h2>
       </div>
       <div class="who">
-        <span>Salons &amp; Barbershops</span><span>Contractors &amp; Home Services</span><span>Dental &amp; Medical</span><span>Law &amp; Accounting</span><span>Real Estate</span><span>Restaurants</span><span>Online Stores</span><span>Agencies &amp; Freelancers</span>
+        <a href="/industries.html#salons">Salons &amp; Barbershops</a><a href="/industries.html#contractors">Contractors &amp; Home Services</a><a href="/industries.html#dental">Dental &amp; Medical</a><a href="/industries.html#professional">Law &amp; Accounting</a><a href="/industries.html#real-estate">Real Estate</a><a href="/industries.html#restaurants">Restaurants</a><a href="/industries.html#ecommerce">Online Stores</a><a href="/industries.html#agencies">Agencies &amp; Freelancers</a>
       </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">FAQ</div>
+        <h2>Questions, Answered.</h2>
+      </div>
+      <div class="faqs">
+        <details class="faq"><summary>Do I need any tech experience?</summary><p>No. We explain everything in plain English, do the setup for you and give you simple guides for the day-to-day.</p></details>
+        <details class="faq"><summary>Do we ever have to meet?</summary><p>No. Everything happens online by form and email, on your schedule. If you'd like to talk something through, just ask.</p></details>
+        <details class="faq"><summary>What's in the free AI Snapshot?</summary><p>Three specific ways AI could save your business time or bring in more customers, based on what you tell us. It's free, with no obligation, and you'll hear back within one business day.</p></details>
+        <details class="faq"><summary>Will AI tools cost extra?</summary><p>Some do. Many businesses can start with tools they already pay for or with free versions. Every recommendation in your plan includes the expected monthly cost, so there are no surprises.</p></details>
+        <details class="faq"><summary>Will AI replace my staff?</summary><p>That's not the goal. AI takes over the repetitive tasks, like answering the same questions and sending reminders, so you and your team can focus on customers and the work you're good at.</p></details>
+        <details class="faq"><summary>What about my data?</summary><p>We only use what you share to do the work you ask for, and we recommend tools with solid privacy and security practices. See our <a href="/privacy.html">privacy policy</a>.</p></details>
+        <details class="faq"><summary>Can I cancel?</summary><p>Yes. There are no contracts. The AI Partner plan can be canceled anytime. See our <a href="/terms.html">terms</a> for refund details.</p></details>
+      </div>
+      <p class="faq-more">More questions? Email <a href="mailto:hello@ovelani.com">hello@ovelani.com</a> or read our <a href="/guides/">guides</a>.</p>
     </div>
   </section>
 
@@ -325,7 +362,7 @@
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Ovelani LLC · <a href="/about.html">About</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="https://www.instagram.com/ovelani.ai/">Instagram</a> · <a href="https://x.com/ovelani_ai">X</a> · <a href="https://www.linkedin.com/company/ovelani/">LinkedIn</a> · <a href="https://www.youtube.com/@ovelaniai">YouTube</a></span>
+    <span>© 2026 Ovelani LLC · <a href="/about.html">About</a> · <a href="/industries.html">Industries</a> · <a href="/guides/">Guides</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="https://www.instagram.com/ovelani.ai/">Instagram</a> · <a href="https://x.com/ovelani_ai">X</a> · <a href="https://www.linkedin.com/company/ovelani/">LinkedIn</a> · <a href="https://www.youtube.com/@ovelaniai">YouTube</a></span>
     <span><a href="mailto:hello@ovelani.com">hello@ovelani.com</a> · AI Consulting · Powered by AI</span>
   </div>
 </footer>
