@@ -296,11 +296,12 @@
         <p>Tell us about your business and we'll email you three ways AI can save you time or make you money, free. You'll hear back within one business day.</p>
         <p style="margin-top:18px">Or email us at <a href="mailto:hello@ovelani.com">hello@ovelani.com</a></p>
       </div>
-      <form action="https://formsubmit.co/hello@ovelani.com" method="POST">
-        <input type="hidden" name="_subject" value="New Ovelani AI Snapshot request">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <form action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="83f2fdb6-37b2-49b2-8d1e-ed6f833524c8">
+        <input type="hidden" name="subject" value="New Ovelani AI Snapshot request">
+        <input type="hidden" name="from_name" value="Ovelani Website">
+        <input type="hidden" name="redirect" value="https://ovelani.com/thanks.html">
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="two">
           <label>Your name<input name="name" required autocomplete="name"></label>
           <label>Business name<input name="business" required autocomplete="organization"></label>
