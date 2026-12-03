@@ -35,6 +35,7 @@
     ".ovc-btn{position:fixed;right:18px;bottom:18px;z-index:9990;display:flex;align-items:center;gap:8px;border:0;cursor:pointer;background:#E8651A;color:#1F1A17;font:600 15px/1 Inter,system-ui,sans-serif;padding:12px 20px 12px 12px;border-radius:50%/50%;min-height:52px;box-shadow:0 8px 24px rgba(31,26,23,.22)}" +
     ".ovc-btn:hover{background:#F07A33}.ovc-btn .ovc-face{width:34px;height:26px;display:block}" +
     "body.ovc-tabs .ovc-btn{bottom:84px}" +
+    "@media (max-width:560px){.ovc-btn{padding:8px;min-height:0;width:56px;height:44px;justify-content:center;right:12px;bottom:12px;opacity:.95}.ovc-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}body.ovc-tabs .ovc-btn{bottom:78px}}" +
     ".ovc-panel{position:fixed;right:18px;bottom:18px;z-index:9991;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 36px));background:#FFFDF9;border:1px solid #E0D2BA;border-radius:22px;box-shadow:0 16px 48px rgba(31,26,23,.28);display:none;flex-direction:column;overflow:hidden;font:15px/1.5 Inter,system-ui,sans-serif;color:#1F1A17}" +
     ".ovc-panel.on{display:flex}" +
     ".ovc-head{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#F6EFE3;border-bottom:1px solid #E0D2BA}" +
@@ -65,7 +66,7 @@
     return '<svg class="ovc-face" viewBox="0 0 60 44" aria-hidden="true"><ellipse cx="30" cy="22" rx="28" ry="20" fill="#FFFDF9" opacity=".35"/><ellipse cx="30" cy="22" rx="20" ry="14" fill="#FFFDF9"/><ellipse cx="23" cy="20" rx="2.6" ry="3.4" fill="#1F1A17"/><ellipse cx="37" cy="20" rx="2.6" ry="3.4" fill="#1F1A17"/><path d="M24 27q6 5 12 0" stroke="#1F1A17" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
   }
   var btn = document.createElement("button");
-  btn.type = "button"; btn.className = "ovc-btn"; btn.setAttribute("aria-haspopup", "dialog");
+  btn.type = "button"; btn.className = "ovc-btn"; btn.setAttribute("aria-label", T.btn); btn.title = T.btn; btn.setAttribute("aria-haspopup", "dialog");
   btn.innerHTML = face() + "<span>" + T.btn + "</span>";
   var panel = document.createElement("div");
   panel.className = "ovc-panel"; panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", T.btn);
