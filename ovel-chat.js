@@ -11,7 +11,9 @@
     snap: "Pide tu Snapshot gratis", snapHref: "/es/#contact",
     err: "Ahora no puedo responder. Pide tu Snapshot gratis o escribe a hello@ovelani.com.",
     limit: "Llegaste al límite de mensajes de hoy. Pide tu Snapshot gratis y te respondemos por correo.",
-    close: "Cerrar chat", note: "Ovel es una IA y puede equivocarse."
+    close: "Cerrar chat", note: "Ovel es una IA y puede equivocarse.",
+    lead: "¿Quieres que te contactemos? Deja tu correo y te escribimos con ideas para tu negocio.", name: "Tu nombre", email: "Tu correo", leadBtn: "Que Me Contacten", later: "Ahora no",
+    thanks: "¡Listo! Te escribiremos pronto a ", leadErr: "No se pudo enviar. Escríbenos a hello@ovelani.com.", emailMe: "Que me contacten"
   } : {
     btn: "Ask Ovel", title: "Ovel", sub: "Ovelani's AI", ph: "Ask a question…", send: "Send",
     hi: "Hi! I'm Ovel, Ovelani's AI. What would you like AI to help your business with?",
@@ -19,7 +21,9 @@
     snap: "Get My Free Snapshot", snapHref: "/#contact",
     err: "I can't answer right now. Get your free Snapshot or email hello@ovelani.com.",
     limit: "You've hit today's message limit. Get your free Snapshot and we'll reply by email.",
-    close: "Close chat", note: "Ovel is an AI and can make mistakes."
+    close: "Close chat", note: "Ovel is an AI and can make mistakes.",
+    lead: "Want us to follow up? Leave your email and we'll send ideas for your business.", name: "Your name", email: "Your email", leadBtn: "Email Me", later: "Not now",
+    thanks: "Got it! We'll email you soon at ", leadErr: "Couldn't send that. Email hello@ovelani.com instead.", emailMe: "Email me"
   };
   var KEY = ES ? "ovel_chat_es" : "ovel_chat";
   var msgs = [];
@@ -49,6 +53,11 @@
     ".ovc-foot a{color:#B8470C;font-weight:600;text-decoration:none}" +
     ".ovc-dots span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#E8651A;animation:ovcb 1s infinite}.ovc-dots span:nth-child(2){animation-delay:.15s}.ovc-dots span:nth-child(3){animation-delay:.3s}" +
     "@keyframes ovcb{0%,80%,100%{opacity:.3}40%{opacity:1}}" +
+    ".ovc-lead{align-self:stretch;background:#FFF6EE;border:1.5px solid #E8651A;border-radius:16px;padding:12px;display:grid;gap:8px}" +
+    ".ovc-lead p{margin:0}.ovc-lead input{border:1px solid #E0D2BA;background:#FFFDF9;border-radius:12px;padding:9px 12px;font:15px Inter,sans-serif;color:#1F1A17;min-width:0}" +
+    ".ovc-lead input:focus{outline:2px solid #E8651A;border-color:transparent}.ovc-lead .r{display:flex;gap:8px;flex-wrap:wrap}" +
+    ".ovc-lead button{border:0;border-radius:999px;padding:9px 16px;font:600 14px Inter,sans-serif;cursor:pointer;min-height:40px}.ovc-lead .go{background:#E8651A;color:#1F1A17}.ovc-lead .no{background:transparent;color:#6B5F55}" +
+    ".ovc-foot .ovc-em{border:0;background:none;padding:0;color:#B8470C;font:600 12px Inter,sans-serif;cursor:pointer}" +
     "@media print{.ovc-btn,.ovc-panel{display:none!important}}";
   document.head.appendChild(css);
 
@@ -64,7 +73,7 @@
     '<div class="ovc-head"><span data-ovel="happy" data-size="44"></span><span><b>' + T.title + '</b><small>' + T.sub + '</small></span><button type="button" class="ovc-x" aria-label="' + T.close + '">×</button></div>' +
     '<div class="ovc-log" aria-live="polite"></div><div class="ovc-chips"></div>' +
     '<form class="ovc-form"><input type="text" maxlength="1200" placeholder="' + T.ph + '" aria-label="' + T.ph + '"><button type="submit">' + T.send + '</button></form>' +
-    '<div class="ovc-foot"><span>' + T.note + '</span><a href="' + T.snapHref + '">' + T.snap + ' →</a></div>';
+    '<div class="ovc-foot"><span>' + T.note + '</span><span><button type="button" class="ovc-em">' + T.emailMe + '</button> · <a href="' + T.snapHref + '">' + T.snap + ' →</a></span></div>';
   document.body.appendChild(btn); document.body.appendChild(panel);
   if (document.querySelector("nav.tabs")) document.body.classList.add("ovc-tabs");
   var log = panel.querySelector(".ovc-log"), chips = panel.querySelector(".ovc-chips"), form = panel.querySelector("form"), input = form.querySelector("input");
@@ -81,11 +90,38 @@
     d.innerHTML = role === "user" ? esc(text) : linkify(text); log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
   }
   function draw() {
-    log.innerHTML = ""; bubble("assistant", T.hi);
+    log.innerHTML = ""; leadShown = false; bubble("assistant", T.hi);
     msgs.forEach(function (m) { bubble(m.role, m.content); });
     chips.innerHTML = msgs.length ? "" : T.chips.map(function (c) { return '<button type="button" class="ovc-chip">' + esc(c) + "</button>"; }).join("");
     [].forEach.call(chips.querySelectorAll(".ovc-chip"), function (c) { c.addEventListener("click", function () { ask(c.textContent); }); });
   }
+  var LK = KEY + "_lead", leadDone = false, leadShown = false;
+  try { leadDone = sessionStorage.getItem(LK) === "1"; } catch (e) {}
+  function leadCard() {
+    if (leadDone || leadShown) return; leadShown = true;
+    var c = document.createElement("form"); c.className = "ovc-lead";
+    c.innerHTML = "<p>" + esc(T.lead) + '</p><input name="name" autocomplete="name" placeholder="' + T.name + '" aria-label="' + T.name + '"><input name="email" type="email" required autocomplete="email" placeholder="' + T.email + '" aria-label="' + T.email + '"><input name="botcheck" type="checkbox" style="display:none" tabindex="-1" aria-hidden="true"><div class="r"><button class="go" type="submit">' + T.leadBtn + '</button><button class="no" type="button">' + T.later + "</button></div>";
+    log.appendChild(c); log.scrollTop = log.scrollHeight;
+    c.querySelector(".no").addEventListener("click", function () { c.remove(); });
+    c.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var em = c.email.value.trim(); if (!em || c.botcheck.checked) return;
+      var go = c.querySelector(".go"); go.disabled = true;
+      var convo = msgs.map(function (m) { return (m.role === "user" ? "Visitor: " : "Ovel: ") + m.content; }).join("\n\n");
+      fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ access_key: "83f2fdb6-37b2-49b2-8d1e-ed6f833524c8", subject: "New Ovelani chat lead", from_name: ES ? "Ovelani Website (Chat, Español)" : "Ovelani Website (Chat)",
+          name: c.name.value.trim(), email: em, language: ES ? "Spanish" : "English", page: location.pathname, conversation: convo || "(no messages)" }) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (!j.success) throw 0;
+          leadDone = true; try { sessionStorage.setItem(LK, "1"); } catch (e2) {}
+          c.remove(); bubble("assistant", T.thanks + em + ".");
+        })
+        .catch(function () { go.disabled = false; bubble("assistant", T.leadErr); });
+    });
+    setTimeout(function () { var i = c.querySelector("input"); if (i) i.focus(); }, 30);
+  }
+  panel.querySelector(".ovc-em").addEventListener("click", function () { leadShown = false; leadCard(); });
   var busy = false;
   function ask(q) {
     q = (q || "").trim(); if (!q || busy) return;
@@ -94,7 +130,11 @@
     fetch(RELAY, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ task: "chat", messages: msgs }) })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
-        if (res.ok && res.j.text) { msgs.push({ role: "assistant", content: res.j.text }); store(); wait.innerHTML = linkify(res.j.text); }
+        if (res.ok && res.j.text) {
+          msgs.push({ role: "assistant", content: res.j.text }); store(); wait.innerHTML = linkify(res.j.text);
+          var nu = msgs.filter(function (m) { return m.role === "user"; }).length;
+          if (nu >= 2 || /@|email|correo|contact|price|cost|precio|cuesta|start|empez|sign up|hire|contratar/i.test(q)) leadCard();
+        }
         else { msgs.pop(); store(); wait.innerHTML = linkify(res.j && res.j.error === "limit_user" ? T.limit : T.err); }
       })
       .catch(function () { msgs.pop(); store(); wait.innerHTML = linkify(T.err); })
