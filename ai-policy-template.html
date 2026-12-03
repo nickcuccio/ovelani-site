@@ -203,10 +203,27 @@
 </script>
 </main>
 
-<footer class="site-foot">
+<footer class="site-foot ofoot">
+<style>
+  .ofoot{border-top:1px solid var(--line,#E0D2BA);padding:44px 0 28px;font-size:14px;color:var(--muted,#6B5F55);background:var(--cream,#F6EFE3)}
+  .ofoot .wrap{display:block!important}
+  .ofoot .fcols{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:28px}
+  .ofoot h4{font:600 13px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink,#1F1A17);margin:0 0 12px}
+  .ofoot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .ofoot a{color:var(--muted,#6B5F55);text-decoration:none}.ofoot a:hover{color:var(--ink,#1F1A17);text-decoration:underline}
+  .ofoot .fbrand{font:600 20px Sora,Inter,sans-serif;letter-spacing:-.03em;color:var(--ink,#1F1A17);display:block;margin:0 0 6px}
+  .ofoot .fbrand:hover{text-decoration:none}
+  .ofoot p{margin:0 0 10px;max-width:260px}
+  .ofoot .fbottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line,#E0D2BA);margin-top:32px;padding-top:18px;font-size:13px}
+  .ofoot .fbottom span a{margin-left:14px}
+  @media (max-width:760px){.ofoot .fcols{grid-template-columns:1fr 1fr}.ofoot .fcols>div:first-child{grid-column:1/-1}}
+</style>
   <div class="wrap">
-    <span>© 2026 Ovelani LLC · <a href="/about.html">About</a> · <a href="/industries.html">Industries</a> · <a href="/consultants.html">For Consultants</a> · <a href="/guides/">Guides</a> · <a href="/calculator.html">Calculator</a> · <a href="/app/">App</a> · <a href="/workspace/">Workspace</a> · <a href="/tools/">Free AI Tools</a> · <a href="/examples.html">Examples</a> · <a href="/ai-policy-template.html">AI Policy Template</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></span>
-    <span><a href="https://www.instagram.com/ovelani.ai/">Instagram</a> · <a href="https://x.com/ovelani_ai">X</a> · <a href="https://www.linkedin.com/company/ovelani/">LinkedIn</a> · <a href="https://www.youtube.com/@ovelaniai">YouTube</a> · <a href="mailto:hello@ovelani.com">hello@ovelani.com</a></span>
+    <div class="fcols">
+      <div><a class="fbrand" href="/">ovelani</a><p>AI that works for your business. Full-service AI consulting for companies of every size.</p><p><a href="mailto:hello@ovelani.com">hello@ovelani.com</a></p></div>
+      <div><h4>Free Tools</h4><ul><li><a href="/tools/">All Free Tools</a></li><li><a href="/workspace/">Ovel Workspace</a></li><li><a href="/app/">Ovelani App</a></li><li><a href="/calculator.html">Savings Calculator</a></li><li><a href="/examples.html">See Ovel in Action</a></li><li><a href="/embed/">Tools for Your Website</a></li></ul></div><div><h4>Company</h4><ul><li><a href="/#services">Services</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/about.html">About</a></li><li><a href="/industries.html">Industries</a></li><li><a href="/consultants.html">For Consultants</a></li><li><a href="/consultants.html#partners">Partner Program</a></li></ul></div><div><h4>Resources</h4><ul><li><a href="/guides/">AI Guides</a></li><li><a href="/picks.html">Ovel's AI Picks</a></li><li><a href="/ai-policy-template.html">AI Policy Template</a></li><li><a href="/consultant-toolkit.html">Consultant Toolkit</a></li><li><a href="/es/">Español</a></li></ul></div>
+    </div>
+    <div class="fbottom"><span>© 2026 Ovelani LLC · <a href="/privacy.html" style="margin:0">Privacy</a> · <a href="/terms.html" style="margin:0">Terms</a></span><span><a href="https://www.linkedin.com/company/ovelani/">LinkedIn</a><a href="https://www.instagram.com/ovelani.ai/">Instagram</a><a href="https://www.youtube.com/@ovelaniai">YouTube</a><a href="https://x.com/ovelani_ai">X</a></span></div>
   </div>
 </footer>
 <script src="/ovel-chat.js" defer></script>
