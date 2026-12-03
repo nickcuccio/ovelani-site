@@ -4,9 +4,12 @@
   "use strict";
   if (window.OvelVoice) return;
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  // iPhones/iPads: website voice is unreliable there, and the keyboard mic already works everywhere, so skip our button.
+  var IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (IOS) SR = null;
   var ES = (document.documentElement.lang || "").slice(0, 2) === "es";
-  var T = ES ? { start: "Hablar con Ovel", stop: "Dejar de escuchar", listening: "Escuchando… toca para parar", denied: "Permite el micrófono para hablar con Ovel." }
-             : { start: "Talk to Ovel", stop: "Stop listening", listening: "Listening… tap to stop", denied: "Allow the microphone to talk to Ovel." };
+  var T = ES ? { start: "Hablar con Ovel", stop: "Dejar de escuchar", listening: "Escuchando… toca para parar", denied: "No se puede usar el micrófono aquí. Toca el micrófono de tu teclado." }
+             : { start: "Talk to Ovel", stop: "Stop listening", listening: "Listening… tap to stop", denied: "Can't use the mic here. Tap the mic on your keyboard instead." };
   var css = document.createElement("style");
   css.textContent =
     ".ovv-wrap{position:relative;display:block}" +
@@ -35,7 +38,7 @@
       var w = document.createElement("span"); w.className = "ovv-wrap";
       field.parentNode.insertBefore(w, field); w.appendChild(field); w.appendChild(b);
     }
-    var rec = null, base = "";
+    var rec = null, base = "", blocked = false;
     function label(on) {
       b.classList.toggle("on", on);
       var txt = on ? (opts.inline ? T.stop : T.listening) : T.start;
@@ -57,7 +60,11 @@
         field.dispatchEvent(new Event("input", { bubbles: true }));
         field.scrollTop = field.scrollHeight;
       };
-      rec.onerror = function (e) { if (e.error === "not-allowed" || e.error === "service-not-allowed") { b.querySelector("span").textContent = T.denied; } };
+      rec.onerror = function (e) {
+        if (e.error === "not-allowed" || e.error === "service-not-allowed" || e.error === "audio-capture") {
+          blocked = true; field.setAttribute("placeholder", T.denied); b.style.display = "none"; field.focus();
+        }
+      };
       rec.onend = function () { rec = null; active = null; label(false); field.focus(); if (opts.onend) opts.onend(field.value); };
       try { rec.start(); active = stop; label(true); } catch (e) { rec = null; }
     });
