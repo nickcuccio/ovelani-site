@@ -1,0 +1,115 @@
+/* Ask Ovel: site chat. Talks to the Ovel relay; falls back to the Snapshot form if it's down. */
+(function () {
+  "use strict";
+  if (window.__ovelChat) return; window.__ovelChat = 1;
+  var RELAY = "https://ovel.cuccio-nicholas.workers.dev";
+  var ES = (document.documentElement.lang || "").slice(0, 2) === "es";
+  var T = ES ? {
+    btn: "Pregúntale a Ovel", title: "Ovel", sub: "La IA de Ovelani", ph: "Escribe tu pregunta…", send: "Enviar",
+    hi: "¡Hola! Soy Ovel, la IA de Ovelani. ¿En qué te puedo ayudar con la IA para tu negocio?",
+    chips: ["¿Qué hace Ovelani?", "¿Cuánto cuesta?", "¿Cómo me ayuda la IA?"],
+    snap: "Pide tu Snapshot gratis", snapHref: "/es/#contact",
+    err: "Ahora no puedo responder. Pide tu Snapshot gratis o escribe a hello@ovelani.com.",
+    limit: "Llegaste al límite de mensajes de hoy. Pide tu Snapshot gratis y te respondemos por correo.",
+    close: "Cerrar chat", note: "Ovel es una IA y puede equivocarse."
+  } : {
+    btn: "Ask Ovel", title: "Ovel", sub: "Ovelani's AI", ph: "Ask a question…", send: "Send",
+    hi: "Hi! I'm Ovel, Ovelani's AI. What would you like AI to help your business with?",
+    chips: ["What does Ovelani do?", "How much does it cost?", "How can AI help my business?"],
+    snap: "Get My Free Snapshot", snapHref: "/#contact",
+    err: "I can't answer right now. Get your free Snapshot or email hello@ovelani.com.",
+    limit: "You've hit today's message limit. Get your free Snapshot and we'll reply by email.",
+    close: "Close chat", note: "Ovel is an AI and can make mistakes."
+  };
+  var KEY = ES ? "ovel_chat_es" : "ovel_chat";
+  var msgs = [];
+  try { msgs = JSON.parse(sessionStorage.getItem(KEY)) || []; } catch (e) {}
+  function store() { try { sessionStorage.setItem(KEY, JSON.stringify(msgs.slice(-20))); } catch (e) {} }
+
+  var css = document.createElement("style");
+  css.textContent =
+    ".ovc-btn{position:fixed;right:18px;bottom:18px;z-index:9990;display:flex;align-items:center;gap:8px;border:0;cursor:pointer;background:#E8651A;color:#1F1A17;font:600 15px/1 Inter,system-ui,sans-serif;padding:12px 20px 12px 12px;border-radius:50%/50%;min-height:52px;box-shadow:0 8px 24px rgba(31,26,23,.22)}" +
+    ".ovc-btn:hover{background:#F07A33}.ovc-btn .ovc-face{width:34px;height:26px;display:block}" +
+    "body.ovc-tabs .ovc-btn{bottom:84px}" +
+    ".ovc-panel{position:fixed;right:18px;bottom:18px;z-index:9991;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 36px));background:#FFFDF9;border:1px solid #E0D2BA;border-radius:22px;box-shadow:0 16px 48px rgba(31,26,23,.28);display:none;flex-direction:column;overflow:hidden;font:15px/1.5 Inter,system-ui,sans-serif;color:#1F1A17}" +
+    ".ovc-panel.on{display:flex}" +
+    ".ovc-head{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#F6EFE3;border-bottom:1px solid #E0D2BA}" +
+    ".ovc-head b{font-family:Sora,Inter,sans-serif;font-size:17px;display:block}.ovc-head small{color:#6B5F55}" +
+    ".ovc-x{margin-left:auto;border:0;background:transparent;font-size:22px;cursor:pointer;color:#6B5F55;width:40px;height:40px;border-radius:12px}.ovc-x:hover{background:#EADFCB}" +
+    ".ovc-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}" +
+    ".ovc-m{max-width:85%;padding:10px 13px;border-radius:16px;white-space:pre-wrap;word-wrap:break-word}" +
+    ".ovc-m.a{background:#F6EFE3;align-self:flex-start;border-bottom-left-radius:6px}.ovc-m.u{background:#E8651A;color:#1F1A17;align-self:flex-end;border-bottom-right-radius:6px}" +
+    ".ovc-m a{color:#B8470C;font-weight:600}" +
+    ".ovc-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 8px}.ovc-chip{border:1.5px solid #E8651A;background:#FDEBDD;border-radius:999px;padding:6px 12px;font:500 13px Inter,sans-serif;cursor:pointer;color:#1F1A17}" +
+    ".ovc-form{display:flex;gap:8px;padding:10px;border-top:1px solid #E0D2BA}" +
+    ".ovc-form input{flex:1;min-width:0;border:1px solid #E0D2BA;background:#F6EFE3;border-radius:999px;padding:10px 14px;font:15px Inter,sans-serif;color:#1F1A17}" +
+    ".ovc-form input:focus{outline:2px solid #E8651A;border-color:transparent}" +
+    ".ovc-form button{border:0;background:#1F1A17;color:#F6EFE3;border-radius:999px;padding:0 16px;font:600 14px Inter,sans-serif;cursor:pointer;min-height:42px}" +
+    ".ovc-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 12px 10px;font-size:12px;color:#6B5F55}" +
+    ".ovc-foot a{color:#B8470C;font-weight:600;text-decoration:none}" +
+    ".ovc-dots span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#E8651A;animation:ovcb 1s infinite}.ovc-dots span:nth-child(2){animation-delay:.15s}.ovc-dots span:nth-child(3){animation-delay:.3s}" +
+    "@keyframes ovcb{0%,80%,100%{opacity:.3}40%{opacity:1}}" +
+    "@media print{.ovc-btn,.ovc-panel{display:none!important}}";
+  document.head.appendChild(css);
+
+  function face() {
+    return '<svg class="ovc-face" viewBox="0 0 60 44" aria-hidden="true"><ellipse cx="30" cy="22" rx="28" ry="20" fill="#FFFDF9" opacity=".35"/><ellipse cx="30" cy="22" rx="20" ry="14" fill="#FFFDF9"/><ellipse cx="23" cy="20" rx="2.6" ry="3.4" fill="#1F1A17"/><ellipse cx="37" cy="20" rx="2.6" ry="3.4" fill="#1F1A17"/><path d="M24 27q6 5 12 0" stroke="#1F1A17" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
+  }
+  var btn = document.createElement("button");
+  btn.type = "button"; btn.className = "ovc-btn"; btn.setAttribute("aria-haspopup", "dialog");
+  btn.innerHTML = face() + "<span>" + T.btn + "</span>";
+  var panel = document.createElement("div");
+  panel.className = "ovc-panel"; panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", T.btn);
+  panel.innerHTML =
+    '<div class="ovc-head"><span data-ovel="happy" data-size="44"></span><span><b>' + T.title + '</b><small>' + T.sub + '</small></span><button type="button" class="ovc-x" aria-label="' + T.close + '">×</button></div>' +
+    '<div class="ovc-log" aria-live="polite"></div><div class="ovc-chips"></div>' +
+    '<form class="ovc-form"><input type="text" maxlength="1200" placeholder="' + T.ph + '" aria-label="' + T.ph + '"><button type="submit">' + T.send + '</button></form>' +
+    '<div class="ovc-foot"><span>' + T.note + '</span><a href="' + T.snapHref + '">' + T.snap + ' →</a></div>';
+  document.body.appendChild(btn); document.body.appendChild(panel);
+  if (document.querySelector("nav.tabs")) document.body.classList.add("ovc-tabs");
+  var log = panel.querySelector(".ovc-log"), chips = panel.querySelector(".ovc-chips"), form = panel.querySelector("form"), input = form.querySelector("input");
+
+  function esc(s) { var d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+  function linkify(s) {
+    return esc(s).replace(/(https?:\/\/[^\s)]+|(?:^|\s)(\/[a-z0-9\-\/.#]*[a-z0-9\/#]))/gi, function (m, full, path) {
+      if (path) { var lead = m.slice(0, m.indexOf(path)); return lead + '<a href="' + path + '">' + path + "</a>"; }
+      return /^https:\/\/(www\.)?ovelani\.com/.test(full) ? '<a href="' + full + '">' + full + "</a>" : full;
+    });
+  }
+  function bubble(role, text) {
+    var d = document.createElement("div"); d.className = "ovc-m " + (role === "user" ? "u" : "a");
+    d.innerHTML = role === "user" ? esc(text) : linkify(text); log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
+  }
+  function draw() {
+    log.innerHTML = ""; bubble("assistant", T.hi);
+    msgs.forEach(function (m) { bubble(m.role, m.content); });
+    chips.innerHTML = msgs.length ? "" : T.chips.map(function (c) { return '<button type="button" class="ovc-chip">' + esc(c) + "</button>"; }).join("");
+    [].forEach.call(chips.querySelectorAll(".ovc-chip"), function (c) { c.addEventListener("click", function () { ask(c.textContent); }); });
+  }
+  var busy = false;
+  function ask(q) {
+    q = (q || "").trim(); if (!q || busy) return;
+    busy = true; chips.innerHTML = ""; msgs.push({ role: "user", content: q }); store(); bubble("user", q); input.value = "";
+    var wait = bubble("assistant", ""); wait.innerHTML = '<span class="ovc-dots"><span></span><span></span><span></span></span>';
+    fetch(RELAY, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ task: "chat", messages: msgs }) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (res.ok && res.j.text) { msgs.push({ role: "assistant", content: res.j.text }); store(); wait.innerHTML = linkify(res.j.text); }
+        else { msgs.pop(); store(); wait.innerHTML = linkify(res.j && res.j.error === "limit_user" ? T.limit : T.err); }
+      })
+      .catch(function () { msgs.pop(); store(); wait.innerHTML = linkify(T.err); })
+      .then(function () { busy = false; log.scrollTop = log.scrollHeight; input.focus(); });
+  }
+  function open() {
+    panel.classList.add("on"); btn.style.display = "none"; draw();
+    var av = panel.querySelector("[data-ovel]");
+    if (window.Ovel && Ovel.render) Ovel.render(av, "happy");
+    else { av.style.cssText = "display:flex;align-items:center;justify-content:center;width:48px;height:36px;border-radius:50%;background:#E8651A"; av.innerHTML = face(); }
+    setTimeout(function () { input.focus(); }, 50);
+  }
+  function close() { panel.classList.remove("on"); btn.style.display = ""; btn.focus(); }
+  btn.addEventListener("click", open);
+  panel.querySelector(".ovc-x").addEventListener("click", close);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && panel.classList.contains("on")) close(); });
+  form.addEventListener("submit", function (e) { e.preventDefault(); ask(input.value); });
+})();
