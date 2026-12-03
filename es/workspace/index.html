@@ -260,8 +260,8 @@
     var added = 0;
     text.split("\n").forEach(function(line){
       var m = line.replace(/^[\s\-•*\d.)]+/, "").split(/\s+[—–-]\s+/);
-      if (m.length === 3 && m[0].length > 3 && m[0].length < 160 && !/^task$/i.test(m[0])) {
-        (c.todos = c.todos || []).push({ text: m[0].trim(), owner: /tbd/i.test(m[1]) ? "" : m[1].trim(), due: /tbd/i.test(m[2]) ? "" : m[2].trim(), done: false }); added++;
+      if (m.length === 3 && m[0].length > 3 && m[0].length < 160 && !/^(task|tarea)$/i.test(m[0])) {
+        (c.todos = c.todos || []).push({ text: m[0].trim(), owner: /tbd|pendiente|por definir/i.test(m[1]) ? "" : m[1].trim(), due: /tbd|pendiente|por definir/i.test(m[2]) ? "" : m[2].trim(), done: false }); added++;
       }
     });
     return added;
