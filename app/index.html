@@ -121,6 +121,13 @@
   .ovel-btn .dot{width:18px;height:12px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px rgba(31,26,23,.18);flex:0 0 auto}
   @keyframes ovelpulse{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.28,1.45);opacity:0}}
   @media (prefers-reduced-motion:reduce){.ovel-btn::after{animation:none}}
+  .rm-head{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+  .phase{border-left:0}
+  .phase .when{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--burnt);margin:0 0 2px}
+  .phase h3{margin:0 0 4px}
+  .phase ol{margin:10px 0 0;padding-left:20px;color:var(--body)}
+  .phase li{margin:6px 0}
+  @media print{.top,nav.tabs,.foot,.rm-actions,.rm-cta .btn,#quiz,#quizResult,#quizThinking{display:none!important}body,html{background:#fff}main{padding:0}.card{break-inside:avoid;border-color:#ccc}#v-score{display:block!important}.view:not(#v-score){display:none!important}}
 </style>
 </head>
 <body>
@@ -175,13 +182,40 @@
       <div style="text-align:center;margin:22px 0 4px"><span data-ovel="happy" data-size="96" id="resultOvel"></span></div>
       <div class="level"><b id="levelName"></b><span id="levelText" style="color:var(--body)"></span></div>
       <div class="card"><h3 style="margin-bottom:12px">Your Top 3 Opportunities</h3><div id="opps" style="display:grid;gap:14px"></div></div>
+      <button class="btn" type="button" id="roadmapBtn" style="margin-bottom:10px">Get My Free 90-Day AI Roadmap</button>
       <button class="btn dark" type="button" id="badgeBtn" style="margin-bottom:10px">Get My AI Readiness Badge</button>
-      <a class="btn" href="#snapshot" id="scoreCta">Get a Free AI Snapshot</a>
+      <button class="btn ghost" type="button" id="embedBtn" style="margin-bottom:10px">Add a Badge to Your Website</button>
+      <div class="card" id="embedBox" hidden>
+        <h3>Add Your Badge to Your Website</h3>
+        <p style="margin-bottom:12px">Paste this code anywhere on your site to show your AI Readiness level.</p>
+        <div style="text-align:center;margin:0 0 12px"><img id="embedPreview" alt="" width="260" height="64"></div>
+        <textarea id="embedCode" readonly style="width:100%;min-height:96px;font:13px/1.5 ui-monospace,Menlo,monospace;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--cream);color:var(--ink)"></textarea>
+        <button class="btn dark" type="button" id="copyEmbed" style="margin-top:10px">Copy Code</button>
+      </div>
+      <a class="btn ghost" href="#snapshot" id="scoreCta">Get a Free AI Snapshot</a>
       <div class="row" style="margin-top:10px">
         <button class="btn ghost" id="shareScore" type="button">Share</button>
         <button class="btn ghost" id="retake" type="button">Retake</button>
       </div>
       <p class="note">A quick self-check, not a formal audit. Your free AI Snapshot gives specific next steps.</p>
+    </div>
+    <div id="roadmap" hidden>
+      <div class="rm-head">
+        <span data-ovel="happy" data-size="80"></span>
+        <div><div class="kicker">Your Free Roadmap</div><h2 style="margin:4px 0 0">Your 90-Day AI Roadmap</h2></div>
+      </div>
+      <p class="lead" id="rmIntro"></p>
+      <div id="rmPhases"></div>
+      <div class="card rm-cta">
+        <h3>Want It Built for Your Business?</h3>
+        <p>Your $149 AI Business Plan turns this into a detailed plan with the exact tools, costs and expected savings for your company, delivered in 48 hours.</p>
+        <a class="btn" href="/sample-plan.html" style="margin-top:12px">See a Sample Plan</a>
+      </div>
+      <div class="row rm-actions">
+        <button class="btn dark" type="button" onclick="window.print()">Save as PDF</button>
+        <button class="btn ghost" type="button" id="rmBack">My Score</button>
+      </div>
+      <p class="note">Made by Ovel from your answers · ovelani.com/app</p>
     </div>
   </section>
 
@@ -354,6 +388,7 @@
     $("levelName").textContent=lv[0]; $("levelText").textContent=lv[1]; lastLevel=lv[0];
     Ovel.render($("resultOvel"),"happy");
     var low=Q.map(function(q,i){return {k:q.k,v:answers[i]}}).sort(function(a,b){return a.v-b.v}).slice(0,3);
+    lastLow=low.map(function(x){return x.k});
     $("opps").innerHTML=low.map(function(x,i){var t=TIPS[x.k];return '<div class="opp"><span class="n">'+(i+1)+'</span><div><b>'+t[0]+'</b><div style="color:var(--body)">'+t[1]+'</div></div></div>'}).join("");
     $("quiz").hidden=true; $("quizResult").hidden=false;
     var arc=$("scoreArc"), num=$("scoreNum"); arc.setAttribute("stroke-dasharray","0 100");
@@ -362,6 +397,41 @@
     $("progBar").style.width="100%";
     var msg=$("snapMsg"); if(msg && !msg.value) msg.value="My AI Readiness Score is "+pct+"/100 ("+lv[0]+"). Top opportunities: "+low.map(function(x){return TIPS[x.k][0]}).join("; ")+".";
   }
+  var STEPS={
+    use:["List your team's 10 most repetitive tasks","Pick one and pilot an AI tool on it for two weeks","Write down the time saved and share the result with the team"],
+    service:["Turn on missed-call text-back or an instant auto-reply","Write clear answers to your 10 most common questions","Add website chat or an AI receptionist for after hours"],
+    follow:["Map every follow-up you send: leads, quotes, reminders, reviews","Write a short template for each one","Automate the top two using tools you already have"],
+    admin:["Track admin hours for one week","Automate scheduling and reminders","Use AI to draft routine documents and emails"],
+    data:["Choose the 5 numbers that matter most","Put them in one simple weekly report","Use AI to summarize trends and answer questions each week"],
+    tools:["List every tool your team uses","Find where information gets typed in twice","Connect the top two with an automation"],
+    knowledge:["Collect policies and how-tos in one shared place","Fill the gaps with short written answers","Set up an AI assistant that answers from them"],
+    policy:["Fill in the free AI Use Policy Template (ovelani.com/ai-policy-template.html)","Choose your approved AI tools","Train the team and collect sign-offs"],
+    marketing:["Write a one-page voice guide for AI","Batch a week of content in one hour with AI","Turn each piece into three formats: post, email, short video"],
+    appetite:["Pick one measurable goal for AI this quarter","Estimate the payoff with the AI Savings Calculator","Get a written plan with costs and expected savings"]
+  };
+  var lastLow=[];
+  function buildRoadmap(){
+    var names=["Days 1–30 · Quick Win","Days 31–60 · Build","Days 61–90 · Scale and Measure"];
+    $("rmIntro").textContent="Based on your answers (score "+lastScore+"/100, "+lastLevel+"), here's where to focus first. One area per month, so it's doable alongside everything else.";
+    $("rmPhases").innerHTML=lastLow.map(function(k,i){
+      var t=TIPS[k], steps=STEPS[k].slice();
+      if(i===2) steps.push("Review results from all three months and pick your next three areas (retake the score)");
+      return '<div class="card phase"><p class="when">'+names[i]+'</p><h3>'+t[0]+'</h3><p>'+t[1]+'</p><ol>'+steps.map(function(s){var e=document.createElement("span");e.textContent=s;return "<li>"+e.innerHTML+"</li>"}).join("")+'</ol></div>';
+    }).join("");
+  }
+  $("roadmapBtn").addEventListener("click",function(){buildRoadmap();$("quizResult").hidden=true;$("roadmap").hidden=false;window.scrollTo(0,0)});
+  $("rmBack").addEventListener("click",function(){$("roadmap").hidden=true;$("quizResult").hidden=false;window.scrollTo(0,0)});
+  $("embedBtn").addEventListener("click",function(){
+    var slug=lastLevel.toLowerCase().replace(/\s+/g,"-");
+    var src="https://ovelani.com/badge/"+slug+".svg";
+    var code='<a href="https://ovelani.com/app/?ref=badge#score" target="_blank" rel="noopener" title="AI Readiness by Ovelani"><img src="'+src+'" width="260" height="64" alt="Ovelani AI Readiness: '+lastLevel+'"></a>';
+    $("embedPreview").src="/badge/"+slug+".svg"; $("embedPreview").alt="Ovelani AI Readiness: "+lastLevel;
+    $("embedCode").value=code; $("embedBox").hidden=false; $("embedBox").scrollIntoView({behavior:"smooth",block:"center"});
+  });
+  $("copyEmbed").addEventListener("click",function(){
+    var b=this, t=$("embedCode");
+    (navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(function(){b.textContent="Copied!"}).catch(function(){t.select();b.textContent="Selected, press Ctrl+C"});
+  });
   $("badgeBtn").addEventListener("click",function(){
     var b=$("badgeBtn"); b.disabled=true;
     Ovel.drawBadge(lastScore,lastLevel).then(function(blob){
@@ -375,7 +445,7 @@
       }
     });
   });
-  $("retake").addEventListener("click",function(){answers=[];store.set("ov_quiz",answers);qi=0;$("quiz").hidden=false;$("quizResult").hidden=true;renderQ()});
+  $("retake").addEventListener("click",function(){answers=[];store.set("ov_quiz",answers);qi=0;$("quiz").hidden=false;$("quizResult").hidden=true;$("roadmap").hidden=true;$("embedBox").hidden=true;renderQ()});
   $("shareScore").addEventListener("click",function(){
     var text="My AI Readiness Score is "+lastScore+"/100. Check yours free:";
     var url="https://ovelani.com/app/#score";
