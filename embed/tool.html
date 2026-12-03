@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ovel Free AI Tool | Ovelani</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://ovelani.com/tools/">
+<style>
+  :root{--cream:#F6EFE3;--line:#E0D2BA;--orange:#E8651A;--burnt:#B8470C;--ink:#1F1A17;--muted:#6B5F55;--white:#FFFDF9}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:transparent;color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .box{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:16px}
+  .hd{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+  .hd b{font-size:17px;letter-spacing:-.01em}
+  label{display:block;font-weight:600;font-size:13px;margin:0 0 6px;color:#3A322C}
+  textarea{display:block;width:100%;min-height:130px;resize:vertical;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--cream);color:var(--ink);font:inherit}
+  textarea:focus{outline:2px solid var(--orange);border-color:transparent}
+  .go{margin-top:10px;width:100%;border:0;border-radius:50%;min-height:52px;background:var(--orange);color:var(--ink);font:inherit;font-weight:600;font-size:16px;cursor:pointer}
+  .go:disabled{opacity:.6;cursor:default}
+  .out{display:none;margin-top:12px}.out.on{display:block}
+  .out pre{white-space:pre-wrap;word-break:break-word;background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:14px;line-height:1.6;margin:0 0 8px;max-height:480px;overflow:auto}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .sm{border:0;border-radius:999px;padding:7px 14px;background:var(--ink);color:var(--cream);font:inherit;font-weight:600;font-size:13px;cursor:pointer}
+  .msg{color:var(--muted);font-size:13px;margin:8px 0 0}
+  .msg a,.pw a{color:var(--burnt);font-weight:600}
+  .pw{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--muted)}
+  .pw a{text-decoration:none}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="hd"><svg width="34" height="26" viewBox="0 0 60 44" aria-hidden="true"><ellipse cx="30" cy="22" rx="28" ry="20" fill="#E8651A" opacity=".25"/><ellipse cx="30" cy="22" rx="20" ry="14" fill="#E8651A"/><ellipse cx="23" cy="20" rx="2.6" ry="3.4" fill="#1F1A17"/><ellipse cx="37" cy="20" rx="2.6" ry="3.4" fill="#1F1A17"/><path d="M24 27q6 5 12 0" stroke="#1F1A17" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><b id="tt"></b></div>
+  <form id="f">
+    <label for="in" id="lb"></label>
+    <textarea id="in" maxlength="12000" required></textarea>
+    <button class="go" id="go" type="submit"></button>
+    <p class="msg" id="msg" aria-live="polite"></p>
+  </form>
+  <div class="out" id="out" aria-live="polite"><pre id="tx"></pre><div class="row"><button class="sm" type="button" id="cp"></button></div></div>
+  <div class="pw"><span id="pw1"></span><a id="pw2" target="_blank" rel="noopener"></a></div>
+</div>
+<script>
+(function(){
+  var D={"proposal": {"en": {"title": "Free AI Proposal Writer", "label": "Your call notes", "ph": "Call with Dana, owner of Brightside Dental (2 locations). Front desk misses calls at lunch. Wants online booking and reminders by spring. Budget around $3k. Decision by end of month.", "btn": "Write My Proposal", "page": "/tools/ai-proposal-writer.html"}, "es": {"title": "Redactor de Propuestas con IA", "label": "Tus notas de la llamada", "ph": "Llamada con Ana, dueña de Clínica Dental Sonrisa (2 locales). La recepción pierde llamadas al mediodía. Quiere citas en línea y recordatorios para la primavera. Presupuesto de unos $3,000. Decide a fin de mes.", "btn": "Escribir Mi Propuesta", "page": "/es/herramientas/redactor-de-propuestas-ia.html"}}, "meeting": {"en": {"title": "Meeting Notes to Action Items", "label": "Your meeting notes or transcript", "ph": "Weekly sync with Acme. Jen says the new site launches March 3. Mike to send the product photos by Friday. We still need the shipping rates. Jen wants a quote for email marketing. Next call Tuesday.", "btn": "Turn Into Action Items", "page": "/tools/meeting-notes-to-action-items.html"}, "es": {"title": "Notas de Reunión a Tareas", "label": "Tus notas o la transcripción", "ph": "Reunión semanal con Acme. Jen dice que el sitio nuevo sale el 3 de marzo. Mike envía las fotos del producto el viernes. Falta saber las tarifas de envío. Jen quiere una cotización de email marketing. Próxima llamada el martes.", "btn": "Convertir en Tareas", "page": "/es/herramientas/notas-de-reunion-a-tareas.html"}}, "followup": {"en": {"title": "AI Follow-Up Email Writer", "label": "What happened and what's next", "ph": "Met with Carlos from Rivera HVAC about AI phone answering. He liked the idea, wants to see pricing. I'll send the proposal Thursday. He'll check with his partner.", "btn": "Write My Email", "page": "/tools/follow-up-email-writer.html"}, "es": {"title": "Redactor de Correos de Seguimiento con IA", "label": "Qué pasó y qué sigue", "ph": "Me reuní con Carlos de Rivera HVAC sobre contestar llamadas con IA. Le gustó la idea y quiere ver precios. Le envío la propuesta el jueves. Él lo consulta con su socio.", "btn": "Escribir Mi Correo", "page": "/es/herramientas/redactor-de-correos-de-seguimiento.html"}}, "plan": {"en": {"title": "AI 90-Day Plan Generator", "label": "Your goal and situation", "ph": "Small bakery, 4 staff. We want more catering orders. Right now they come by phone and Instagram DMs and we lose track. Want a simple online order form and follow-ups.", "btn": "Write My 90-Day Plan", "page": "/tools/ai-90-day-plan-generator.html"}, "es": {"title": "Generador de Plan de 90 Días con IA", "label": "Tu meta y tu situación", "ph": "Panadería pequeña, 4 empleados. Queremos más pedidos de catering. Ahora llegan por teléfono y mensajes de Instagram y se nos pierden. Queremos un formulario de pedidos en línea y seguimientos.", "btn": "Escribir Mi Plan", "page": "/es/herramientas/generador-de-plan-de-90-dias.html"}}, "jobpost": {"en": {"title": "AI Job Description Writer", "label": "About the role", "ph": "Front desk / receptionist at our hair salon in Newark. Answer phones, book appointments, greet clients, sell products. Part-time, Tue-Sat. Must be friendly and reliable. Spanish a plus. $17-19/hr.", "btn": "Write My Job Post", "page": "/tools/ai-job-description-writer.html"}, "es": {"title": "Redactor de Ofertas de Empleo con IA", "label": "Sobre el puesto", "ph": "Recepcionista en nuestro salón de belleza en Newark. Contestar teléfonos, dar citas, recibir clientes, vender productos. Medio tiempo, martes a sábado. Amable y responsable. Inglés y español. $17-19 por hora.", "btn": "Escribir Mi Oferta", "page": "/es/herramientas/redactor-de-ofertas-de-empleo.html"}}, "reply": {"en": {"title": "AI Review Reply Generator", "label": "The review or customer message", "ph": "2 stars. Food was good but we waited 45 minutes for a table even with a reservation, and nobody told us why. Probably won't come back.", "btn": "Write My Reply", "page": "/tools/ai-review-reply-generator.html"}, "es": {"title": "Respuestas a Reseñas con IA", "label": "La reseña o el mensaje del cliente", "ph": "2 estrellas. La comida estaba buena pero esperamos 45 minutos por una mesa aunque teníamos reservación, y nadie nos explicó nada.", "btn": "Escribir Mi Respuesta", "page": "/es/herramientas/respuestas-a-resenas-con-ia.html"}}, "social": {"en": {"title": "AI Social Media Post Generator", "label": "What do you want to post about?", "ph": "Our bakery is starting holiday pre-orders for cookie trays and pies. Order by Dec 20, pick up Dec 23-24. Order online or call. Family-owned in Hoboken since 2009.", "btn": "Write My Posts", "page": "/tools/ai-social-media-post-generator.html"}, "es": {"title": "Generador de Publicaciones para Redes con IA", "label": "¿Sobre qué quieres publicar?", "ph": "Nuestra panadería abre los pedidos navideños de bandejas de galletas y pays. Pide antes del 20 de diciembre, recoge el 23 o 24. Pedidos en línea o por teléfono. Negocio familiar en Paterson desde 2009.", "btn": "Escribir Mis Publicaciones", "page": "/es/herramientas/generador-de-publicaciones-para-redes.html"}}};
+  var q=new URLSearchParams(location.search), task=q.get("tool")||"proposal", lang=q.get("lang")==="es"?"es":"en";
+  if(!D[task]) task="proposal";
+  var t=D[task][lang], ES=lang==="es";
+  var L=ES?{wait:"Ovel está escribiendo…",short:"Agrega un poco más de detalle.",lim:"Llegaste al límite gratis de hoy. Prueba mañana en ",err:"Ovel no pudo escribirlo ahora. Prueba en ",cp:"Copiar",cpd:"¡Copiado!",pw:"Hecho por Ovel, la IA de Ovelani",cta:"Pide tu AI Snapshot gratis →",home:"https://ovelani.com/es/"}
+           :{wait:"Ovel is writing…",short:"Add a few more details first.",lim:"You've hit today's free limit. Try again tomorrow at ",err:"Ovel couldn't write that right now. Try it at ",cp:"Copy",cpd:"Copied!",pw:"Powered by Ovel, Ovelani's AI",cta:"Get a free AI Snapshot →",home:"https://ovelani.com/"};
+  document.documentElement.lang=lang; document.title=t.title+" | Ovelani";
+  var $=function(i){return document.getElementById(i)};
+  $("tt").textContent=t.title; $("lb").textContent=t.label; $("in").placeholder=t.ph; $("go").textContent=t.btn; $("cp").textContent=L.cp;
+  var a=document.createElement("a"); a.href="https://ovelani.com"+t.page; a.target="_blank"; a.rel="noopener"; a.textContent=L.pw; $("pw1").appendChild(a);
+  $("pw2").href=L.home+"?ref=embed#contact"; $("pw2").textContent=L.cta;
+  function size(){try{parent.postMessage({ovelEmbed:true,h:document.documentElement.scrollHeight},"*")}catch(e){}}
+  window.addEventListener("load",size); setInterval(size,700);
+  var site=""; try{site=document.referrer?new URL(document.referrer).hostname:""}catch(e){}
+  function fail(pre){var u="https://ovelani.com"+t.page; $("msg").textContent=pre; var l=document.createElement("a"); l.href=u; l.target="_blank"; l.rel="noopener"; l.textContent="ovelani.com"; $("msg").appendChild(l);}
+  $("f").addEventListener("submit",function(e){
+    e.preventDefault(); var v=$("in").value.trim(); $("msg").textContent="";
+    if(v.length<10){$("msg").textContent=L.short;return}
+    $("go").disabled=true; $("go").textContent=L.wait; $("out").classList.remove("on");
+    fetch("https://ovel.cuccio-nicholas.workers.dev",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task:task,input:v,context:(ES?"Responde en español. ":"")+"Embedded tool"+(site?" on "+site:"")})})
+      .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+      .then(function(res){
+        if(res.ok&&res.j.text){$("tx").textContent=res.j.text;$("out").classList.add("on");return}
+        fail(res.j&&res.j.error&&res.j.error.indexOf("limit")===0?L.lim:L.err);
+      })
+      .catch(function(){fail(L.err)})
+      .then(function(){$("go").disabled=false;$("go").textContent=t.btn;size()});
+  });
+  $("cp").addEventListener("click",function(){var b=this;if(navigator.clipboard)navigator.clipboard.writeText($("tx").textContent).then(function(){b.textContent=L.cpd})});
+})();
+</script>
+</body>
+</html>
