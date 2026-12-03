@@ -119,6 +119,6 @@ export default {
     if (!r.ok) return json({ error: "upstream", status: r.status }, 502, headers);
     const data = await r.json();
     const text = (data.content || []).filter((c) => c.type === "text").map((c) => c.text).join("\n").trim();
-    return json({ text: clean(text) }, 200, headers);
+    return json({ text: clean(text), stop: data.stop_reason || "" }, 200, headers);
   },
 };
