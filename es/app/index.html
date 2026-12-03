@@ -113,7 +113,7 @@
   nav.tabs a.on svg .f{fill:var(--orange)}
   nav.tabs a.on svg .s{stroke:var(--orange)}
   @media (min-width:700px){nav.tabs{left:50%;right:auto;width:600px;transform:translateX(-50%);bottom:16px;border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 30px rgba(31,26,23,.08)}main{padding-bottom:130px}}
-  .ios-tip{display:none;font-size:14px;color:var(--body);background:var(--white);border:1px dashed var(--orange);border-radius:16px;padding:12px 14px;margin:0 0 14px}
+  .ios-tip{display:none;font-size:15px;line-height:1.5;color:var(--ink);background:#FDEBDD;border:1.5px solid var(--orange);border-radius:16px;padding:14px 16px;margin:0 0 14px}
   .foot{font-size:12.5px;color:var(--muted);text-align:center;margin-top:22px}
   .ovel-btn{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;background:var(--orange);color:var(--ink);font-family:Sora,Inter,sans-serif;font-weight:600;font-size:17px;letter-spacing:-0.01em;text-decoration:none;border-radius:50%;min-height:84px;padding:20px 56px;margin:16px auto;width:calc(100% - 40px);max-width:400px;isolation:isolate;transition:transform .2s ease}
   .ovel-btn::before,.ovel-btn::after{content:"";position:absolute;inset:-9px -16px;border-radius:50%;border:2px solid var(--orange);opacity:.35;z-index:-1;pointer-events:none}
@@ -148,7 +148,7 @@
     <div class="kicker">Consultoría de IA</div>
     <h1>IA Que Trabaja para Tu Negocio.</h1>
     <p class="lead">Herramientas gratis para ver dónde encaja la IA en tu empresa, desde un equipo de una persona hasta uno de miles.</p>
-    <div class="ios-tip" id="iosTip">Para instalarla: toca el botón <b>Compartir</b> y luego <b>Agregar a inicio</b>.</div>
+    <div class="ios-tip" id="iosTip"></div>
     <a class="card tile" href="#score"><span class="ico"><svg width="30" height="20" viewBox="0 0 30 20"><ellipse cx="15" cy="10" rx="13" ry="8" fill="none" stroke="#E8651A" stroke-width="2"/><ellipse cx="15" cy="10" rx="5" ry="3.2" fill="#E8651A"/></svg></span><span><h3>Puntaje de Preparación para la IA</h3><p>10 preguntas rápidas. Descubre dónde estás y tus 3 mejores oportunidades.</p></span><span class="go">›</span></a>
     <a class="card tile" href="#savings"><span class="ico"><b style="font-family:Sora;color:#E8651A;font-size:20px">$</b></span><span><h3>Calculadora de Ahorro con IA</h3><p>Cuánto te pueden costar al año las llamadas perdidas y el trabajo repetitivo.</p></span><span class="go">›</span></a>
     <a class="card tile" href="#guides"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8651A" stroke-width="2"><path d="M4 5h11a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z"/><path d="M8 9h6M8 13h6"/></svg></span><span><h3>Guías Prácticas de IA</h3><p>Guías en palabras sencillas para tu negocio.</p></span><span class="go">›</span></a>
@@ -328,7 +328,15 @@
   var standalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone;
   window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;if(!standalone)btn.style.display="inline-block"});
   btn.addEventListener("click",function(){if(!deferred)return;deferred.prompt();deferred.userChoice.finally(function(){deferred=null;btn.style.display="none"})});
-  if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!standalone) $("iosTip").style.display="block";
+  (function(){
+    if(standalone) return;
+    var tip=$("iosTip"), ua=navigator.userAgent, ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1), mobile=ios||/android|mobile/i.test(ua);
+    var M={"ios": "<b>Obtén la app:</b> toca <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#1F1A17\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"vertical-align:-3px\"><path d=\"M12 3v12M8 7l4-4 4 4\"/><path d=\"M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7\"/></svg> <b>Compartir</b> abajo en Safari y luego <b>Agregar a inicio</b>.", "andr": "<b>Obtén la app en tu teléfono.</b> <button type=\"button\" class=\"btn\" id=\"getBtn\" style=\"border:0;cursor:pointer;margin-top:8px;width:100%\">Agregar a Inicio</button>", "desk": "<b>Obtén la app:</b> en tu teléfono, entra a <b>ovelani.com/es/app</b>."};
+    function show(h){tip.innerHTML=h;tip.style.display="block";}
+    if(ios) show(M.ios);
+    else if(!mobile) show(M.desk);
+    window.addEventListener("beforeinstallprompt",function(){if(!ios){show(M.andr);var g=$("getBtn");if(g)g.addEventListener("click",function(){btn.click();});}});
+  })();
   if("serviceWorker" in navigator) window.addEventListener("load",function(){navigator.serviceWorker.register("/es/app/sw.js",{scope:"/es/app/"}).catch(function(){})});
 
   /* ---------- readiness quiz ---------- */
