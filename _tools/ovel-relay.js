@@ -52,10 +52,12 @@ const json = (obj, status, headers) => new Response(JSON.stringify(obj), { statu
 const clean = (t) => t.replace(/\*\*([^*\n]+)\*\*/g, "$1").replace(/^#{1,6}\s+/gm, "").replace(/^\s*\*\s+/gm, "- ").trim();
 
 async function bump(env, key, cap) {
+  // Daily caps. If KV is unavailable or its free write quota runs out, fail open so Ovel keeps working.
   if (!env.LIMITS) return true;
-  const n = parseInt((await env.LIMITS.get(key)) || "0", 10);
+  let n = 0;
+  try { n = parseInt((await env.LIMITS.get(key)) || "0", 10); } catch (e) { return true; }
   if (n >= cap) return false;
-  await env.LIMITS.put(key, String(n + 1), { expirationTtl: 60 * 60 * 26 });
+  try { await env.LIMITS.put(key, String(n + 1), { expirationTtl: 60 * 60 * 26 }); } catch (e) {}
   return true;
 }
 
