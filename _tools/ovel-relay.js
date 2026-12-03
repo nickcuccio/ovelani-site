@@ -45,6 +45,8 @@ function cors(origin) {
 }
 const json = (obj, status, headers) => new Response(JSON.stringify(obj), { status, headers: { ...headers, "Content-Type": "application/json" } });
 
+const clean = (t) => t.replace(/\*\*([^*\n]+)\*\*/g, "$1").replace(/^#{1,6}\s+/gm, "").replace(/^\s*\*\s+/gm, "- ").trim();
+
 async function bump(env, key, cap) {
   if (!env.LIMITS) return true;
   const n = parseInt((await env.LIMITS.get(key)) || "0", 10);
@@ -82,7 +84,7 @@ export default {
       });
       if (!cr.ok) return json({ error: "upstream", status: cr.status }, 502, headers);
       const cd = await cr.json();
-      return json({ text: (cd.content || []).filter((c) => c.type === "text").map((c) => c.text).join("\n").trim() }, 200, headers);
+      return json({ text: clean((cd.content || []).filter((c) => c.type === "text").map((c) => c.text).join("\n")) }, 200, headers);
     }
     const task = TASKS[body && body.task];
     const input = String((body && body.input) || "").slice(0, MAX_INPUT_CHARS).trim();
@@ -110,6 +112,6 @@ export default {
     if (!r.ok) return json({ error: "upstream", status: r.status }, 502, headers);
     const data = await r.json();
     const text = (data.content || []).filter((c) => c.type === "text").map((c) => c.text).join("\n").trim();
-    return json({ text }, 200, headers);
+    return json({ text: clean(text) }, 200, headers);
   },
 };
