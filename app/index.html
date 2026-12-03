@@ -111,6 +111,14 @@
   @media (min-width:700px){nav.tabs{left:50%;right:auto;width:600px;transform:translateX(-50%);bottom:16px;border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 30px rgba(31,26,23,.08)}main{padding-bottom:130px}}
   .ios-tip{display:none;font-size:14px;color:var(--body);background:var(--white);border:1px dashed var(--orange);border-radius:16px;padding:12px 14px;margin:0 0 14px}
   .foot{font-size:12.5px;color:var(--muted);text-align:center;margin-top:22px}
+  .ovel-btn{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;background:var(--orange);color:var(--ink);font-family:Sora,Inter,sans-serif;font-weight:600;font-size:17px;letter-spacing:-0.01em;text-decoration:none;border-radius:50%;min-height:84px;padding:20px 56px;margin:16px auto;width:calc(100% - 40px);max-width:400px;isolation:isolate;transition:transform .2s ease}
+  .ovel-btn::before,.ovel-btn::after{content:"";position:absolute;inset:-9px -16px;border-radius:50%;border:2px solid var(--orange);opacity:.35;z-index:-1;pointer-events:none}
+  .ovel-btn::after{inset:0;opacity:.5;animation:ovelpulse 2.8s ease-out infinite}
+  .ovel-btn:hover{transform:scale(1.03)}
+  .ovel-btn:disabled{opacity:.6;cursor:default}
+  .ovel-btn .dot{width:18px;height:12px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px rgba(31,26,23,.18);flex:0 0 auto}
+  @keyframes ovelpulse{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.28,1.45);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.ovel-btn::after{animation:none}}
 </style>
 </head>
 <body>
@@ -138,7 +146,7 @@
     <a class="card tile" href="#score"><span class="ico"><svg width="30" height="20" viewBox="0 0 30 20"><ellipse cx="15" cy="10" rx="13" ry="8" fill="none" stroke="#E8651A" stroke-width="2"/><ellipse cx="15" cy="10" rx="5" ry="3.2" fill="#E8651A"/></svg></span><span><h3>AI Readiness Score</h3><p>10 quick questions. See where you stand and your top 3 opportunities.</p></span><span class="go">›</span></a>
     <a class="card tile" href="#savings"><span class="ico"><b style="font-family:Sora;color:#E8651A;font-size:20px">$</b></span><span><h3>AI Savings Calculator</h3><p>What missed calls and busywork may cost you each year.</p></span><span class="go">›</span></a>
     <a class="card tile" href="#guides"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8651A" stroke-width="2"><path d="M4 5h11a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z"/><path d="M8 9h6M8 13h6"/></svg></span><span><h3>Practical AI Guides</h3><p>Plain-English guides, new every week.</p></span><span class="go">›</span></a>
-    <a class="btn" href="#snapshot" style="margin-top:6px">Ask Ovel for a Free AI Snapshot</a>
+    <a class="ovel-btn" href="#snapshot"><span class="dot" aria-hidden="true"></span>Ask Ovel for Free</a>
     <p class="note">Ovel, our AI, emails you three specific ways AI can help your business within one business day.</p>
   </section>
 
@@ -232,7 +240,7 @@
           <select name="company_size"><option>Just me</option><option>2–10 people</option><option>11–50 people</option><option>51–200 people</option><option>200+ people</option></select>
         </label>
         <label>What takes up the most time, or what do you want to improve?<textarea name="message" id="snapMsg" placeholder="We spend hours answering the same questions and following up on quotes."></textarea></label>
-        <button class="btn" type="submit" id="snapBtn">Send to Ovel</button>
+        <button class="ovel-btn" type="submit" id="snapBtn"><span class="dot" aria-hidden="true"></span><span id="snapBtnText">Send to Ovel</span></button>
         <p class="err" id="snapErr" hidden></p>
         <p class="note">We only use this to reply to you. <a href="/privacy.html">Privacy</a></p>
       </form>
@@ -399,14 +407,14 @@
     delete data.botcheck;
     var s=store.get("ov_score"); if(s!=null) data.readiness_score=s+"/100";
     data.source="Ovelani app";
-    var b=$("snapBtn"); b.disabled=true; b.textContent="Sending…";
+    var b=$("snapBtn"); b.disabled=true; $("snapBtnText").textContent="Ovel is sending…";
     fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)})
       .then(function(r){return r.json()}).then(function(j){
         if(!j.success) throw new Error(j.message||"error");
         $("snapForm").hidden=true; $("snapDone").hidden=false; window.scrollTo(0,0);
       }).catch(function(){
         err.textContent="Something went wrong. Please try again, or email hello@ovelani.com."; err.hidden=false;
-        b.disabled=false; b.textContent="Send to Ovel";
+        b.disabled=false; $("snapBtnText").textContent="Send to Ovel";
       });
   });
 
