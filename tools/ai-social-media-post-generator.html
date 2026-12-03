@@ -108,6 +108,7 @@
   @media print{header,footer,.aitool form,.steps3,.tips,.others,.cards,details,h2,.pg-hero p{display:none!important}.aitool{border:0}}
 </style>
 <script src="/ovel.js" defer></script>
+<script src="/ovel-voice.js" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "AI Social Media Post Generator", "url": "https://ovelani.com/tools/ai-social-media-post-generator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free AI social media post generator. Tell Ovel what's new at your business and get ready-to-post captions for Instagram/Facebook, LinkedIn and X, with hashtags. No signup.", "publisher": {"@type": "Organization", "name": "Ovelani LLC", "url": "https://ovelani.com/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Free, no signup, with a daily limit so it stays free for everyone."}}, {"@type": "Question", "name": "Will it make up details?", "acceptedAnswer": {"@type": "Answer", "text": "No. Anything missing, like dates or links, shows up as a [PLACEHOLDER]."}}, {"@type": "Question", "name": "Can it write in Spanish?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Write your notes in Spanish and Ovel replies in Spanish."}}, {"@type": "Question", "name": "Can AI run my social media?", "acceptedAnswer": {"@type": "Answer", "text": "Ovelani can set up AI that drafts your posts every week in your voice. Start with a free AI Snapshot."}}]}</script>
 </head>
@@ -140,7 +141,7 @@
 <section class="aitool" aria-label="AI Social Media Post Generator">
   <form id="aiForm">
     <label for="aiIn">What do you want to post about? <span class="count" id="aiCount">0 / 12,000</span>
-      <textarea id="aiIn" maxlength="12000" required placeholder="Our bakery is starting holiday pre-orders for cookie trays and pies. Order by Dec 20, pick up Dec 23-24. Order online or call. Family-owned in Hoboken since 2009."></textarea></label>
+      <textarea id="aiIn" data-voice maxlength="12000" required placeholder="Our bakery is starting holiday pre-orders for cookie trays and pies. Order by Dec 20, pick up Dec 23-24. Order online or call. Family-owned in Hoboken since 2009."></textarea></label>
     <label for="aiCtx">Business name (optional)<input id="aiCtx" maxlength="200"></label>
     <div class="row"><button class="ovel-btn" id="aiGo" type="submit"><span class="dot" aria-hidden="true"></span>Write My Posts</button></div>
     <p class="msg" id="aiMsg" aria-live="polite"></p>

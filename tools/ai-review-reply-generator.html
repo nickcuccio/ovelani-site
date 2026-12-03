@@ -108,6 +108,7 @@
   @media print{header,footer,.aitool form,.steps3,.tips,.others,.cards,details,h2,.pg-hero p{display:none!important}.aitool{border:0}}
 </style>
 <script src="/ovel.js" defer></script>
+<script src="/ovel-voice.js" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "AI Review Reply Generator", "url": "https://ovelani.com/tools/ai-review-reply-generator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free AI review reply generator. Paste a Google review or customer message and Ovel writes a warm, professional reply, plus a shorter version. Works for good and bad reviews. No signup.", "publisher": {"@type": "Organization", "name": "Ovelani LLC", "url": "https://ovelani.com/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Free, no signup, with a daily limit so it stays free for everyone."}}, {"@type": "Question", "name": "Does it work for bad reviews?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Ovel stays calm, acknowledges the problem and invites the customer to reach out, without arguing."}}, {"@type": "Question", "name": "Will it offer discounts or refunds?", "acceptedAnswer": {"@type": "Answer", "text": "No, not unless your notes say to."}}, {"@type": "Question", "name": "Can replies be automatic?", "acceptedAnswer": {"@type": "Answer", "text": "Ovelani can set up AI that drafts review replies for you every day. Get a free AI Snapshot to see how."}}]}</script>
 </head>
@@ -140,7 +141,7 @@
 <section class="aitool" aria-label="AI Review Reply Generator">
   <form id="aiForm">
     <label for="aiIn">The review or customer message <span class="count" id="aiCount">0 / 12,000</span>
-      <textarea id="aiIn" maxlength="12000" required placeholder="2 stars. Food was good but we waited 45 minutes for a table even with a reservation, and nobody told us why. Probably won&#x27;t come back."></textarea></label>
+      <textarea id="aiIn" data-voice maxlength="12000" required placeholder="2 stars. Food was good but we waited 45 minutes for a table even with a reservation, and nobody told us why. Probably won&#x27;t come back."></textarea></label>
     <label for="aiCtx">Your business name (optional)<input id="aiCtx" maxlength="200"></label>
     <div class="row"><button class="ovel-btn" id="aiGo" type="submit"><span class="dot" aria-hidden="true"></span>Write My Reply</button></div>
     <p class="msg" id="aiMsg" aria-live="polite"></p>

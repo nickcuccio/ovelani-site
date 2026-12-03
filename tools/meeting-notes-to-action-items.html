@@ -108,6 +108,7 @@
   @media print{header,footer,.aitool form,.steps3,.tips,.others,.cards,details,h2,.pg-hero p{display:none!important}.aitool{border:0}}
 </style>
 <script src="/ovel.js" defer></script>
+<script src="/ovel-voice.js" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Meeting Notes to Action Items", "url": "https://ovelani.com/tools/meeting-notes-to-action-items.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Turn messy meeting notes or a transcript into a summary, action items with owners and due dates, open questions and a follow-up email. Free AI tool from Ovelani. No signup.", "publisher": {"@type": "Organization", "name": "Ovelani LLC", "url": "https://ovelani.com/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Free, no signup, with a daily limit so it stays free for everyone."}}, {"@type": "Question", "name": "Can I paste a full transcript?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, up to about 12,000 characters. For longer meetings, paste the most important part."}}, {"@type": "Question", "name": "Will it invent tasks?", "acceptedAnswer": {"@type": "Answer", "text": "No. Ovel only lists tasks that were actually mentioned and writes TBD for missing owners or dates."}}, {"@type": "Question", "name": "Where can I keep action items for each client?", "acceptedAnswer": {"@type": "Answer", "text": "In the free Ovel Workspace, which can add action items straight from your meeting notes."}}]}</script>
 </head>
@@ -140,7 +141,7 @@
 <section class="aitool" aria-label="Meeting Notes to Action Items">
   <form id="aiForm">
     <label for="aiIn">Your meeting notes or transcript <span class="count" id="aiCount">0 / 12,000</span>
-      <textarea id="aiIn" maxlength="12000" required placeholder="Weekly sync with Acme. Jen says the new site launches March 3. Mike to send the product photos by Friday. We still need the shipping rates. Jen wants a quote for email marketing. Next call Tuesday."></textarea></label>
+      <textarea id="aiIn" data-voice maxlength="12000" required placeholder="Weekly sync with Acme. Jen says the new site launches March 3. Mike to send the product photos by Friday. We still need the shipping rates. Jen wants a quote for email marketing. Next call Tuesday."></textarea></label>
     <label for="aiCtx">Meeting or client name (optional)<input id="aiCtx" maxlength="200"></label>
     <div class="row"><button class="ovel-btn" id="aiGo" type="submit"><span class="dot" aria-hidden="true"></span>Turn Into Action Items</button></div>
     <p class="msg" id="aiMsg" aria-live="polite"></p>

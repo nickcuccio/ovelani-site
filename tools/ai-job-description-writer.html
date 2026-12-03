@@ -108,6 +108,7 @@
   @media print{header,footer,.aitool form,.steps3,.tips,.others,.cards,details,h2,.pg-hero p{display:none!important}.aitool{border:0}}
 </style>
 <script src="/ovel.js" defer></script>
+<script src="/ovel-voice.js" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "AI Job Description Writer", "url": "https://ovelani.com/tools/ai-job-description-writer.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free AI job description writer. Jot down the role, duties and must-haves, and Ovel, Ovelani's AI, writes a clear, fair job post with duties, requirements, pay placeholders and how to apply. No signup.", "publisher": {"@type": "Organization", "name": "Ovelani LLC", "url": "https://ovelani.com/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Free, no signup, with a daily limit so it stays free for everyone."}}, {"@type": "Question", "name": "Will it add requirements I didn't ask for?", "acceptedAnswer": {"@type": "Answer", "text": "No. Ovel works from your notes and leaves placeholders for anything missing."}}, {"@type": "Question", "name": "Is the language fair and inclusive?", "acceptedAnswer": {"@type": "Answer", "text": "Ovel is told to avoid age, gender or national-origin preferences and inflated requirements. Always review it before posting."}}, {"@type": "Question", "name": "Can AI help with the rest of hiring?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Ovelani can set up AI for screening questions, scheduling interviews and onboarding. Start with a free AI Snapshot."}}]}</script>
 </head>
@@ -140,7 +141,7 @@
 <section class="aitool" aria-label="AI Job Description Writer">
   <form id="aiForm">
     <label for="aiIn">About the role <span class="count" id="aiCount">0 / 12,000</span>
-      <textarea id="aiIn" maxlength="12000" required placeholder="Front desk / receptionist at our hair salon in Newark. Answer phones, book appointments, greet clients, sell products. Part-time, Tue-Sat. Must be friendly and reliable. Spanish a plus. $17-19/hr."></textarea></label>
+      <textarea id="aiIn" data-voice maxlength="12000" required placeholder="Front desk / receptionist at our hair salon in Newark. Answer phones, book appointments, greet clients, sell products. Part-time, Tue-Sat. Must be friendly and reliable. Spanish a plus. $17-19/hr."></textarea></label>
     <label for="aiCtx">Business name (optional)<input id="aiCtx" maxlength="200"></label>
     <div class="row"><button class="ovel-btn" id="aiGo" type="submit"><span class="dot" aria-hidden="true"></span>Write My Job Post</button></div>
     <p class="msg" id="aiMsg" aria-live="polite"></p>

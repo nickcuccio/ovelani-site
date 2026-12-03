@@ -109,6 +109,7 @@
   @media print{header,footer,.aitool form,.steps3,.tips,.others,.cards,details,h2,.pg-hero p{display:none!important}.aitool{border:0}}
 </style>
 <script src="/ovel.js" defer></script>
+<script src="/ovel-voice.js" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Generador de Plan de 90 Días con IA", "url": "https://ovelani.com/es/herramientas/generador-de-plan-de-90-dias.html", "inLanguage": "es", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Generador de plan de 90 días con IA gratis. Describe tu meta y Ovel escribe un plan de acción simple en tres etapas, con pasos concretos y los números a seguir. Sin registro.", "publisher": {"@type": "Organization", "name": "Ovelani LLC", "url": "https://ovelani.com/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Es gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Gratis, sin registro, con un límite diario."}}, {"@type": "Question", "name": "¿Es un plan de negocios?", "acceptedAnswer": {"@type": "Answer", "text": "Es un plan de acción para los próximos 90 días. Para un plan de IA completo, Ovelani ofrece el AI Business Plan."}}, {"@type": "Question", "name": "¿Sirve para proyectos con clientes?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Los consultores lo usan para los primeros 90 días de un proyecto."}}, {"@type": "Question", "name": "¿Cómo obtengo ideas de IA para mi negocio?", "acceptedAnswer": {"@type": "Answer", "text": "Pide tu AI Snapshot gratis en nuestra página en español. Ovel lo escribe en unos 20 segundos."}}]}</script>
 </head>
@@ -140,7 +141,7 @@
 <section class="aitool" aria-label="Generador de Plan de 90 Días con IA">
   <form id="aiForm">
     <label for="aiIn">Tu meta y tu situación <span class="count" id="aiCount">0 / 12.000</span>
-      <textarea id="aiIn" maxlength="12000" required placeholder="Panadería pequeña, 4 empleados. Queremos más pedidos de catering. Ahora llegan por teléfono y mensajes de Instagram y se nos pierden. Queremos un formulario de pedidos en línea y seguimientos."></textarea></label>
+      <textarea id="aiIn" data-voice maxlength="12000" required placeholder="Panadería pequeña, 4 empleados. Queremos más pedidos de catering. Ahora llegan por teléfono y mensajes de Instagram y se nos pierden. Queremos un formulario de pedidos en línea y seguimientos."></textarea></label>
     <label for="aiCtx">Negocio o proyecto (opcional)<input id="aiCtx" maxlength="200"></label>
     <div class="row"><button class="ovel-btn" id="aiGo" type="submit"><span class="dot" aria-hidden="true"></span>Escribir Mi Plan</button></div>
     <p class="msg" id="aiMsg" aria-live="polite"></p>

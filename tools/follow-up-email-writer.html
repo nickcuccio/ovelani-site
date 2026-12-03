@@ -108,6 +108,7 @@
   @media print{header,footer,.aitool form,.steps3,.tips,.others,.cards,details,h2,.pg-hero p{display:none!important}.aitool{border:0}}
 </style>
 <script src="/ovel.js" defer></script>
+<script src="/ovel-voice.js" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "AI Follow-Up Email Writer", "url": "https://ovelani.com/tools/follow-up-email-writer.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free AI follow-up email writer. Paste your notes and Ovel writes a short, friendly follow-up email with a subject line, a recap and clear next steps. No signup.", "publisher": {"@type": "Organization", "name": "Ovelani LLC", "url": "https://ovelani.com/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Free, no signup, with a daily limit so it stays free for everyone."}}, {"@type": "Question", "name": "Does it work for sales follow-ups?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It works after meetings, calls, proposals, quotes and demos."}}, {"@type": "Question", "name": "Can it write in Spanish?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Write your notes in Spanish and Ovel replies in Spanish."}}, {"@type": "Question", "name": "Can I save my emails per client?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in the free Ovel Workspace."}}]}</script>
 </head>
@@ -140,7 +141,7 @@
 <section class="aitool" aria-label="AI Follow-Up Email Writer">
   <form id="aiForm">
     <label for="aiIn">What happened and what&#x27;s next <span class="count" id="aiCount">0 / 12,000</span>
-      <textarea id="aiIn" maxlength="12000" required placeholder="Met with Carlos from Rivera HVAC about AI phone answering. He liked the idea, wants to see pricing. I&#x27;ll send the proposal Thursday. He&#x27;ll check with his partner."></textarea></label>
+      <textarea id="aiIn" data-voice maxlength="12000" required placeholder="Met with Carlos from Rivera HVAC about AI phone answering. He liked the idea, wants to see pricing. I&#x27;ll send the proposal Thursday. He&#x27;ll check with his partner."></textarea></label>
     <label for="aiCtx">Who it&#x27;s to (optional)<input id="aiCtx" maxlength="200"></label>
     <div class="row"><button class="ovel-btn" id="aiGo" type="submit"><span class="dot" aria-hidden="true"></span>Write My Email</button></div>
     <p class="msg" id="aiMsg" aria-live="polite"></p>

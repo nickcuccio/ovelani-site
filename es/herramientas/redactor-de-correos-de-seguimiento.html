@@ -109,6 +109,7 @@
   @media print{header,footer,.aitool form,.steps3,.tips,.others,.cards,details,h2,.pg-hero p{display:none!important}.aitool{border:0}}
 </style>
 <script src="/ovel.js" defer></script>
+<script src="/ovel-voice.js" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Redactor de Correos de Seguimiento con IA", "url": "https://ovelani.com/es/herramientas/redactor-de-correos-de-seguimiento.html", "inLanguage": "es", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Redactor de correos de seguimiento con IA gratis. Pega tus notas y Ovel escribe un correo corto y amable con asunto, resumen y próximos pasos claros. Sin registro.", "publisher": {"@type": "Organization", "name": "Ovelani LLC", "url": "https://ovelani.com/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Es gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Gratis, sin registro, con un límite diario."}}, {"@type": "Question", "name": "¿Sirve para ventas?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Después de reuniones, llamadas, propuestas, cotizaciones y demostraciones."}}, {"@type": "Question", "name": "¿Escribe en inglés también?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Si escribes tus notas en inglés, Ovel responde en inglés."}}, {"@type": "Question", "name": "¿Puedo guardar mis correos por cliente?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, en el Espacio de Trabajo Ovel."}}]}</script>
 </head>
@@ -140,7 +141,7 @@
 <section class="aitool" aria-label="Redactor de Correos de Seguimiento con IA">
   <form id="aiForm">
     <label for="aiIn">Qué pasó y qué sigue <span class="count" id="aiCount">0 / 12.000</span>
-      <textarea id="aiIn" maxlength="12000" required placeholder="Me reuní con Carlos de Rivera HVAC sobre contestar llamadas con IA. Le gustó la idea y quiere ver precios. Le envío la propuesta el jueves. Él lo consulta con su socio."></textarea></label>
+      <textarea id="aiIn" data-voice maxlength="12000" required placeholder="Me reuní con Carlos de Rivera HVAC sobre contestar llamadas con IA. Le gustó la idea y quiere ver precios. Le envío la propuesta el jueves. Él lo consulta con su socio."></textarea></label>
     <label for="aiCtx">Para quién es (opcional)<input id="aiCtx" maxlength="200"></label>
     <div class="row"><button class="ovel-btn" id="aiGo" type="submit"><span class="dot" aria-hidden="true"></span>Escribir Mi Correo</button></div>
     <p class="msg" id="aiMsg" aria-live="polite"></p>

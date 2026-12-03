@@ -103,6 +103,7 @@
 </style>
 <script src="/ovel.js" defer></script>
 <script src="/ovel-snapshot.js" defer></script>
+<script src="/ovel-voice.js" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "AI Consulting for Consultants", "serviceType": "AI consulting", "provider": {"@type": "ProfessionalService", "name": "Ovelani", "url": "https://ovelani.com/"}, "audience": {"@type": "BusinessAudience", "name": "Consultants, coaches and advisory firms"}, "areaServed": "US", "url": "https://ovelani.com/consultants.html"}</script>
 </head>
 <body>
@@ -187,7 +188,7 @@
         <select name="company_size"><option>Just starting out</option><option>Solo, with clients</option><option>Small team (2–10)</option><option>Firm (11+)</option></select>
       </label>
     </div>
-    <label>What takes up most of your time?<textarea name="message" placeholder="Writing proposals, researching new clients and following up after meetings."></textarea></label>
+    <label>What takes up most of your time?<textarea name="message" data-voice placeholder="Writing proposals, researching new clients and following up after meetings."></textarea></label>
     <button class="ovel-btn" type="submit"><span class="dot" aria-hidden="true"></span>Ask Ovel for Free</button>
   </form>
 </div>

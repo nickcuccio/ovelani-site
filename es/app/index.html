@@ -279,7 +279,7 @@
         <label>Tamaño de la empresa
           <select name="company_size"><option value="Just me">Solo yo</option><option value="2–10 people">2–10 personas</option><option value="11–50 people">11–50 personas</option><option value="51–200 people">51–200 personas</option><option value="200+ people">200+ personas</option></select>
         </label>
-        <label>¿Qué te quita más tiempo o qué quieres mejorar?<textarea name="message" id="snapMsg" placeholder="Pasamos horas respondiendo las mismas preguntas y dando seguimiento a cotizaciones."></textarea></label>
+        <label>¿Qué te quita más tiempo o qué quieres mejorar?<textarea name="message" id="snapMsg" data-voice placeholder="Pasamos horas respondiendo las mismas preguntas y dando seguimiento a cotizaciones."></textarea></label>
         <button class="ovel-btn" type="submit" id="snapBtn"><span class="dot" aria-hidden="true"></span><span id="snapBtnText">Enviar a Ovel</span></button>
         <p class="err" id="snapErr" hidden></p>
         <p class="note">Solo usamos esto para responderte. <a href="/privacy.html">Privacidad</a></p>
@@ -528,5 +528,6 @@
 })();
 </script>
 <script src="/ovel-chat.js" defer></script>
+<script src="/ovel-voice.js" defer></script>
 </body>
 </html>

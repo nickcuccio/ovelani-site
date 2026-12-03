@@ -108,6 +108,7 @@
   @media print{header,footer,.aitool form,.steps3,.tips,.others,.cards,details,h2,.pg-hero p{display:none!important}.aitool{border:0}}
 </style>
 <script src="/ovel.js" defer></script>
+<script src="/ovel-voice.js" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free AI Proposal Writer", "url": "https://ovelani.com/tools/ai-proposal-writer.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free AI proposal writer. Paste your discovery-call notes and Ovel, Ovelani's AI, drafts a clear client proposal with goals, approach, deliverables, timeline and next steps. No signup.", "publisher": {"@type": "Organization", "name": "Ovelani LLC", "url": "https://ovelani.com/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the AI Proposal Writer free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It's free with no signup. There's a daily limit so it stays free for everyone."}}, {"@type": "Question", "name": "Will Ovel make up prices or promises?", "acceptedAnswer": {"@type": "Answer", "text": "No. Ovel only uses what's in your notes. Anything missing shows up as a [BRACKETED PLACEHOLDER] for you to fill in."}}, {"@type": "Question", "name": "Do you keep my notes?", "acceptedAnswer": {"@type": "Answer", "text": "Your notes are sent to Ovel to write the draft and aren't saved on our site. Leave out anything confidential you don't need."}}, {"@type": "Question", "name": "Can I keep all my client proposals in one place?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The free Ovel Workspace keeps clients, notes, action items and drafts together."}}]}</script>
 </head>
@@ -140,7 +141,7 @@
 <section class="aitool" aria-label="Free AI Proposal Writer">
   <form id="aiForm">
     <label for="aiIn">Your call notes <span class="count" id="aiCount">0 / 12,000</span>
-      <textarea id="aiIn" maxlength="12000" required placeholder="Call with Dana, owner of Brightside Dental (2 locations). Front desk misses calls at lunch. Wants online booking and reminders by spring. Budget around $3k. Decision by end of month."></textarea></label>
+      <textarea id="aiIn" data-voice maxlength="12000" required placeholder="Call with Dana, owner of Brightside Dental (2 locations). Front desk misses calls at lunch. Wants online booking and reminders by spring. Budget around $3k. Decision by end of month."></textarea></label>
     <label for="aiCtx">Client or company (optional)<input id="aiCtx" maxlength="200"></label>
     <div class="row"><button class="ovel-btn" id="aiGo" type="submit"><span class="dot" aria-hidden="true"></span>Write My Proposal</button></div>
     <p class="msg" id="aiMsg" aria-live="polite"></p>

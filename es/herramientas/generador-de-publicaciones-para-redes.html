@@ -109,6 +109,7 @@
   @media print{header,footer,.aitool form,.steps3,.tips,.others,.cards,details,h2,.pg-hero p{display:none!important}.aitool{border:0}}
 </style>
 <script src="/ovel.js" defer></script>
+<script src="/ovel-voice.js" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Generador de Publicaciones para Redes con IA", "url": "https://ovelani.com/es/herramientas/generador-de-publicaciones-para-redes.html", "inLanguage": "es", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Generador de publicaciones para redes sociales con IA gratis. Cuéntale a Ovel qué hay de nuevo en tu negocio y recibe textos listos para Instagram/Facebook, LinkedIn y X, con hashtags. Sin registro.", "publisher": {"@type": "Organization", "name": "Ovelani LLC", "url": "https://ovelani.com/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Es gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Gratis, sin registro, con un límite diario."}}, {"@type": "Question", "name": "¿Inventa detalles?", "acceptedAnswer": {"@type": "Answer", "text": "No. Lo que falte, como fechas o enlaces, aparece como [MARCADOR]."}}, {"@type": "Question", "name": "¿Escribe en inglés también?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Si escribes tus notas en inglés, Ovel responde en inglés."}}, {"@type": "Question", "name": "¿La IA puede manejar mis redes?", "acceptedAnswer": {"@type": "Answer", "text": "Ovelani puede instalar IA que redacta tus publicaciones cada semana con tu estilo. Empieza con un AI Snapshot gratis."}}]}</script>
 </head>
@@ -140,7 +141,7 @@
 <section class="aitool" aria-label="Generador de Publicaciones para Redes con IA">
   <form id="aiForm">
     <label for="aiIn">¿Sobre qué quieres publicar? <span class="count" id="aiCount">0 / 12.000</span>
-      <textarea id="aiIn" maxlength="12000" required placeholder="Nuestra panadería abre los pedidos navideños de bandejas de galletas y pays. Pide antes del 20 de diciembre, recoge el 23 o 24. Pedidos en línea o por teléfono. Negocio familiar en Paterson desde 2009."></textarea></label>
+      <textarea id="aiIn" data-voice maxlength="12000" required placeholder="Nuestra panadería abre los pedidos navideños de bandejas de galletas y pays. Pide antes del 20 de diciembre, recoge el 23 o 24. Pedidos en línea o por teléfono. Negocio familiar en Paterson desde 2009."></textarea></label>
     <label for="aiCtx">Nombre del negocio (opcional)<input id="aiCtx" maxlength="200"></label>
     <div class="row"><button class="ovel-btn" id="aiGo" type="submit"><span class="dot" aria-hidden="true"></span>Escribir Mis Publicaciones</button></div>
     <p class="msg" id="aiMsg" aria-live="polite"></p>

@@ -135,7 +135,7 @@
       <div class="card">
         <div class="row between"><h2 style="font-size:19px">Notes</h2><span class="muted" id="saved">Saved</span></div>
         <p class="muted" style="margin:4px 0 8px">Paste call notes, transcripts or anything you know. Ovel drafts from these.</p>
-        <textarea class="notes" id="fNotes" aria-label="Notes"></textarea>
+        <textarea class="notes" id="fNotes" data-voice aria-label="Notes"></textarea>
         <div class="ovelbar" role="group" aria-label="Draft with Ovel">
           <button class="ovelbtn" type="button" data-task="meeting">Meeting → Actions</button>
           <button class="ovelbtn" type="button" data-task="proposal">Draft Proposal</button>
@@ -181,6 +181,7 @@
 </div>
 
 <script src="/ovel.js"></script>
+<script src="/ovel-voice.js" defer></script>
 <script>
 (function(){
   "use strict";
