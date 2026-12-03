@@ -75,6 +75,7 @@
   .modal{position:fixed;inset:0;background:rgba(31,26,23,.45);display:none;align-items:center;justify-content:center;padding:18px;z-index:20}
   .modal.on{display:flex}
   .modal .card{max-width:560px;width:100%;max-height:90vh;overflow:auto}
+  @media (max-width:560px){.hide-sm{display:none!important}.logo small{display:none}.top .row{flex-wrap:nowrap}}
   @media (max-width:760px){aside{border-right:0;border-bottom:1px solid var(--line)}.grid2{grid-template-columns:1fr}main{padding:18px 16px 60px}}
   @media print{.top,aside,.ovelbar,.noprint,.iconbtn{display:none!important}main{padding:0}.card{border-color:#ccc;break-inside:avoid}body{background:#fff}}
 </style>
@@ -87,7 +88,7 @@
   </a>
   <div class="row">
     <button class="btn ghost sm" type="button" id="menuBtn" aria-haspopup="dialog">Backup</button>
-    <a class="btn ghost sm" href="/es/workspace/" lang="es" hreflang="es">Español</a><a class="btn sm" href="/consultants.html">For Consultants</a>
+    <a class="btn ghost sm" href="/es/workspace/" lang="es" hreflang="es">Español</a><a class="btn sm hide-sm" href="/consultants.html">For Consultants</a>
   </div>
 </header>
 
@@ -113,7 +114,7 @@
     <div id="detail" hidden>
       <div class="card">
         <div class="row between">
-          <h1 id="dTitle" style="font-size:26px"></h1>
+          <h1 id="dTitle" data-u="Untitled" style="font-size:26px"></h1>
           <div class="row noprint">
             <button class="btn ghost sm" type="button" onclick="window.print()">Print</button>
             <button class="iconbtn" type="button" id="delBtn" aria-label="Delete this client or project">
@@ -238,7 +239,7 @@
   $("search").addEventListener("input", renderList);
   var t;
   [["fName","name"],["fCompany","company"],["fEmail","email"],["fStage","stage"],["fNotes","notes"]].forEach(function(p){
-    $(p[0]).addEventListener("input", function(){ var c = cur(); if (!c) return; c[p[1]] = $(p[0]).value; $("saved").textContent = "Saving…"; clearTimeout(t); t = setTimeout(function(){ save(); if (p[1] !== "notes") { $("dTitle").textContent = c.name || "Untitled"; renderList(); } }, 300); });
+    $(p[0]).addEventListener("input", function(){ var c = cur(); if (!c) return; c[p[1]] = $(p[0]).value; if (p[1] === "name") $("dTitle").textContent = c.name || $("dTitle").getAttribute("data-u"); $("saved").textContent = "Saving…"; clearTimeout(t); t = setTimeout(function(){ save(); renderList(); }, 300); });
   });
   $("fStage").addEventListener("change", function(){ var c = cur(); c.stage = $("fStage").value; save(); renderList(); });
   $("delBtn").addEventListener("click", function(){
