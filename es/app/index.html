@@ -266,7 +266,7 @@
     <div id="snapForm">
       <div style="display:flex;align-items:center;gap:12px"><span data-ovel="listening" data-size="72" id="formOvel"></span><div class="kicker">Pregúntale a Ovel</div></div>
       <h2>Tres Formas en que la IA Puede Ayudarte.</h2>
-      <p class="lead">Cuéntale a Ovel, la IA de Ovelani, sobre tu negocio. Ovel te enviará por correo tres ideas específicas en un día hábil. Gratis, sin compromiso.</p>
+      <p class="lead">Cuéntale a Ovel, la IA de Ovelani, sobre tu negocio. Ovel te escribe tres ideas específicas aquí mismo en unos 20 segundos, con una copia por correo. Gratis, sin compromiso.</p>
       <form id="snap" novalidate>
         <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label>Tu nombre<input name="name" required autocomplete="name"></label>
@@ -287,9 +287,10 @@
     </div>
     <div id="snapDone" hidden style="text-align:center;padding-top:30px">
       <span data-ovel="happy" data-size="170" id="doneOvel"></span>
-      <h2>¡Gracias! Ovel Ya Está en Eso.</h2>
-      <p class="lead">Ovel ya está trabajando. Tu AI Snapshot gratis llegará a tu correo en un día hábil, desde hello@ovelani.com.</p>
-      <a class="btn dark" href="#guides">Lee Nuestras Guías</a>
+      <h2 id="doneTitle">¡Gracias! Ovel Ya Está en Eso.</h2>
+      <p class="lead" id="doneLead">Ovel ya está trabajando. Tu AI Snapshot gratis llegará a tu correo en un día hábil, desde hello@ovelani.com.</p>
+      <div class="card" id="snapText" hidden style="text-align:left;white-space:pre-wrap;line-height:1.65"></div>
+      <p><button class="btn" type="button" id="snapCopy" hidden style="border:0;cursor:pointer">Copiar</button> <a class="btn dark" href="#guides">Lee Nuestras Guías</a></p>
     </div>
   </section>
 
@@ -503,10 +504,19 @@
     delete data.botcheck;
     var s=store.get("ov_score"); if(s!=null) data.readiness_score=s+"/100";
     data.source="Ovelani app (Español)";
-    var b=$("snapBtn"); b.disabled=true; $("snapBtnText").textContent="Ovel está enviando…"; Ovel.render($("formOvel"),"thinking");
-    fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)})
+    var b=$("snapBtn"); b.disabled=true; $("snapBtnText").textContent="Ovel está escribiendo…"; Ovel.render($("formOvel"),"thinking");
+    var snapIn=["Name: "+(data.name||""),"Company: "+(data.business||""),"Website: "+(data.website||"(none)"),"Industry: "+(data.industry||""),"Company size: "+(data.company_size||""),"What takes their time / what they want to grow: "+(data.message||"(not given)")];
+    if(data.readiness_score) snapIn.push("Readiness score: "+data.readiness_score);
+    snapIn.push("language: Spanish");
+    var snap="";
+    fetch("https://ovel.cuccio-nicholas.workers.dev",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task:"snapshot",input:snapIn.join("\n"),context:"Free AI Snapshot request from the Ovelani app (Spanish)"})})
+      .then(function(r){return r.json().then(function(j){return r.ok&&j.text?j.text:""})}).catch(function(){return ""})
+      .then(function(t){snap=t; data.instant_snapshot=t||"(not generated: write and email a Snapshot as usual)";
+        return fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)})})
       .then(function(r){return r.json()}).then(function(j){
         if(!j.success) throw new Error(j.message||"error");
+        if(snap){$("doneTitle").textContent="Tu AI Snapshot Gratis";$("doneLead").textContent="Te enviamos una copia a tu correo desde hello@ovelani.com.";$("snapText").textContent=snap;$("snapText").hidden=false;$("snapCopy").hidden=false;
+          $("snapCopy").onclick=function(){var c=this;if(navigator.clipboard)navigator.clipboard.writeText(snap).then(function(){c.textContent="¡Copiado!"})};}
         $("snapForm").hidden=true; $("snapDone").hidden=false; Ovel.render($("doneOvel"),"happy"); window.scrollTo(0,0);
       }).catch(function(){
         err.textContent="Algo salió mal. Inténtalo de nuevo o escribe a hello@ovelani.com."; err.hidden=false;
@@ -517,5 +527,6 @@
   route();
 })();
 </script>
+<script src="/ovel-chat.js" defer></script>
 </body>
 </html>
