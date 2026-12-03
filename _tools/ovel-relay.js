@@ -87,7 +87,7 @@ export default {
       const cr = await fetch("https://api.anthropic.com/v1/messages", {
         method: "POST",
         headers: { "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-        body: JSON.stringify({ model: env.MODEL || "claude-haiku-5-5", max_tokens: 400, system: CHAT, messages: msgs }),
+        body: JSON.stringify({ model: env.MODEL || "claude-haiku-5-5", max_tokens: 1500, system: CHAT, messages: msgs }),
       });
       if (!cr.ok) return json({ error: "upstream", status: cr.status }, 502, headers);
       const cd = await cr.json();
@@ -111,7 +111,7 @@ export default {
       },
       body: JSON.stringify({
         model: env.MODEL || "claude-haiku-5-5",
-        max_tokens: 1500,
+        max_tokens: 4000,
         system: BASE,
         messages: [{ role: "user", content: userMsg }],
       }),
