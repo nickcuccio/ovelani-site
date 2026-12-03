@@ -133,12 +133,7 @@
 <main>
   <!-- HOME -->
   <section class="view" id="v-home" aria-label="Home">
-    <svg class="hero-mark" viewBox="0 0 200 140" aria-hidden="true">
-      <ellipse class="rip" cx="100" cy="70" rx="28" ry="18.5"/><ellipse class="rip r2" cx="100" cy="70" rx="28" ry="18.5"/><ellipse class="rip r3" cx="100" cy="70" rx="28" ry="18.5"/>
-      <ellipse cx="100" cy="70" rx="96" ry="64" fill="none" stroke="#E8651A" stroke-width="1.6" opacity="0.28"/>
-      <ellipse cx="100" cy="70" rx="68" ry="45" fill="none" stroke="#E8651A" stroke-width="3" opacity="0.6"/>
-      <ellipse cx="100" cy="70" rx="34" ry="22.5" fill="#E8651A"/>
-    </svg>
+    <div style="text-align:center;margin:4px 0 14px"><span data-ovel="listening" data-size="210" id="homeOvel"></span></div>
     <div class="kicker">AI Consulting</div>
     <h1>AI That Works for Your Business.</h1>
     <p class="lead">Free tools to see where AI fits your company, from a team of one to a team of thousands.</p>
@@ -153,7 +148,7 @@
   <!-- SCORE / QUIZ -->
   <section class="view" id="v-score" aria-label="AI Readiness Score">
     <div id="quiz">
-      <div class="kicker">AI Readiness Score</div>
+      <div style="display:flex;align-items:center;gap:12px"><span data-ovel="listening" data-size="64"></span><div class="kicker">AI Readiness Score</div></div>
       <div class="prog" aria-hidden="true"><span id="progBar"></span></div>
       <div class="qnum" id="qNum"></div>
       <h2 id="qText"></h2>
@@ -163,6 +158,10 @@
         <button class="btn dark" id="qNext" type="button" disabled>Next</button>
       </div>
     </div>
+    <div id="quizThinking" hidden style="text-align:center;padding:60px 0">
+      <span data-ovel="thinking" data-size="190"></span>
+      <h2>Ovel is scoring your answers…</h2>
+    </div>
     <div id="quizResult" hidden>
       <div class="kicker">Your AI Readiness Score</div>
       <svg class="score" viewBox="0 0 240 160" aria-hidden="true">
@@ -171,8 +170,10 @@
         <text class="score-num" id="scoreNum" x="120" y="92">0</text>
         <text class="score-of" x="120" y="116">out of 100</text>
       </svg>
+      <div style="text-align:center;margin:22px 0 4px"><span data-ovel="happy" data-size="96" id="resultOvel"></span></div>
       <div class="level"><b id="levelName"></b><span id="levelText" style="color:var(--body)"></span></div>
       <div class="card"><h3 style="margin-bottom:12px">Your Top 3 Opportunities</h3><div id="opps" style="display:grid;gap:14px"></div></div>
+      <button class="btn dark" type="button" id="badgeBtn" style="margin-bottom:10px">Get My AI Readiness Badge</button>
       <a class="btn" href="#snapshot" id="scoreCta">Get a Free AI Snapshot</a>
       <div class="row" style="margin-top:10px">
         <button class="btn ghost" id="shareScore" type="button">Share</button>
@@ -224,7 +225,7 @@
   <!-- SNAPSHOT -->
   <section class="view" id="v-snapshot" aria-label="Free AI Snapshot">
     <div id="snapForm">
-      <div class="kicker">Ask Ovel</div>
+      <div style="display:flex;align-items:center;gap:12px"><span data-ovel="listening" data-size="72" id="formOvel"></span><div class="kicker">Ask Ovel</div></div>
       <h2>Three Ways AI Can Help You.</h2>
       <p class="lead">Tell Ovel, Ovelani's AI, about your business. Ovel will email you three specific ideas within one business day. Free, no obligation.</p>
       <form id="snap" novalidate>
@@ -246,7 +247,7 @@
       </form>
     </div>
     <div id="snapDone" hidden style="text-align:center;padding-top:30px">
-      <svg width="120" height="84" viewBox="0 0 200 140" aria-hidden="true"><ellipse cx="100" cy="70" rx="94" ry="62" fill="none" stroke="#E8651A" stroke-width="6" opacity="0.3"/><ellipse cx="100" cy="70" rx="64" ry="42" fill="#E8651A"/><path d="M76 70l16 15 32-32" fill="none" stroke="#FFFDF9" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span data-ovel="happy" data-size="170" id="doneOvel"></span>
       <h2>Thanks! Ovel's On It.</h2>
       <p class="lead">Ovel is on it. Your free AI Snapshot will land in your inbox within one business day, from hello@ovelani.com.</p>
       <a class="btn dark" href="#guides">Read Our Guides</a>
@@ -264,6 +265,7 @@
   <a href="#snapshot" data-v="snapshot"><svg viewBox="0 0 24 24" fill="none"><path class="s" d="M4 6h16v12H4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path class="s" d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Snapshot</a>
 </nav>
 
+<script src="/ovel.js"></script>
 <script>
 (function(){
   "use strict";
@@ -331,18 +333,24 @@
     $("qNext").disabled=answers[qi]==null;
     $("qNext").textContent=qi===Q.length-1?"See My Score":"Next";
   }
-  function next(){ if(answers[qi]==null) return; if(qi<Q.length-1){qi++;renderQ()} else showResult(); }
+  function next(){ if(answers[qi]==null) return; if(qi<Q.length-1){qi++;renderQ()} else showResult(true); }
   $("qNext").addEventListener("click",next);
   $("qBack").addEventListener("click",function(){if(qi>0){qi--;renderQ()}});
-  var lastScore=null;
-  function showResult(){
+  var lastScore=null, lastLevel="";
+  function showResult(animate){
+    if(animate){
+      $("quiz").hidden=true; $("quizThinking").hidden=false; $("quizResult").hidden=true;
+      setTimeout(function(){ $("quizThinking").hidden=true; showResult(false); }, 1600);
+      return;
+    }
     var total=answers.reduce(function(a,b){return a+(b||0)},0);
     var pct=Math.round(total/(Q.length*3)*100); lastScore=pct; store.set("ov_score",pct);
     var lv=pct<40?["Getting Started","Big, easy wins are waiting. A few simple changes can save real time right away."]:
            pct<65?["Building Momentum","You've started. Now it's about connecting the pieces and automating what repeats."]:
            pct<85?["Scaling Up","You're ahead of most. The next gains come from company-wide strategy, custom assistants and training."]:
                   ["AI Leader","You're running on AI. Keep improving, measuring and finding the next opportunity."];
-    $("levelName").textContent=lv[0]; $("levelText").textContent=lv[1];
+    $("levelName").textContent=lv[0]; $("levelText").textContent=lv[1]; lastLevel=lv[0];
+    Ovel.render($("resultOvel"),"happy");
     var low=Q.map(function(q,i){return {k:q.k,v:answers[i]}}).sort(function(a,b){return a.v-b.v}).slice(0,3);
     $("opps").innerHTML=low.map(function(x,i){var t=TIPS[x.k];return '<div class="opp"><span class="n">'+(i+1)+'</span><div><b>'+t[0]+'</b><div style="color:var(--body)">'+t[1]+'</div></div></div>'}).join("");
     $("quiz").hidden=true; $("quizResult").hidden=false;
@@ -352,6 +360,19 @@
     $("progBar").style.width="100%";
     var msg=$("snapMsg"); if(msg && !msg.value) msg.value="My AI Readiness Score is "+pct+"/100 ("+lv[0]+"). Top opportunities: "+low.map(function(x){return TIPS[x.k][0]}).join("; ")+".";
   }
+  $("badgeBtn").addEventListener("click",function(){
+    var b=$("badgeBtn"); b.disabled=true;
+    Ovel.drawBadge(lastScore,lastLevel).then(function(blob){
+      b.disabled=false;
+      var file=new File([blob],"ovelani-ai-readiness-"+lastScore+".png",{type:"image/png"});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){
+        navigator.share({files:[file],title:"My AI Readiness Score",text:"My AI Readiness Score is "+lastScore+"/100. Check yours free at ovelani.com/app"}).catch(function(){});
+      } else {
+        var u=URL.createObjectURL(blob), l=document.createElement("a"); l.href=u; l.download=file.name; document.body.appendChild(l); l.click(); l.remove();
+        setTimeout(function(){URL.revokeObjectURL(u)},4000); b.textContent="Badge Downloaded";
+      }
+    });
+  });
   $("retake").addEventListener("click",function(){answers=[];store.set("ov_quiz",answers);qi=0;$("quiz").hidden=false;$("quizResult").hidden=true;renderQ()});
   $("shareScore").addEventListener("click",function(){
     var text="My AI Readiness Score is "+lastScore+"/100. Check yours free:";
@@ -407,14 +428,14 @@
     delete data.botcheck;
     var s=store.get("ov_score"); if(s!=null) data.readiness_score=s+"/100";
     data.source="Ovelani app";
-    var b=$("snapBtn"); b.disabled=true; $("snapBtnText").textContent="Ovel is sending…";
+    var b=$("snapBtn"); b.disabled=true; $("snapBtnText").textContent="Ovel is sending…"; Ovel.render($("formOvel"),"thinking");
     fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)})
       .then(function(r){return r.json()}).then(function(j){
         if(!j.success) throw new Error(j.message||"error");
-        $("snapForm").hidden=true; $("snapDone").hidden=false; window.scrollTo(0,0);
+        $("snapForm").hidden=true; $("snapDone").hidden=false; Ovel.render($("doneOvel"),"happy"); window.scrollTo(0,0);
       }).catch(function(){
         err.textContent="Something went wrong. Please try again, or email hello@ovelani.com."; err.hidden=false;
-        b.disabled=false; $("snapBtnText").textContent="Send to Ovel";
+        b.disabled=false; $("snapBtnText").textContent="Send to Ovel"; Ovel.render($("formOvel"),"listening");
       });
   });
 

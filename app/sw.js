@@ -1,6 +1,6 @@
 // Ovelani app service worker: offline shell + fresh-first for everything else.
-const CACHE = "ovelani-app-v5";
-const SHELL = ["/app/", "/app/index.html", "/app/manifest.webmanifest", "/app/icon-192.png", "/app/icon-512.png"];
+const CACHE = "ovelani-app-v7";
+const SHELL = ["/app/", "/app/index.html", "/ovel.js", "/app/manifest.webmanifest", "/app/icon-192.png", "/app/icon-512.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
