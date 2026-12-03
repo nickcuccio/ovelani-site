@@ -1,0 +1,35 @@
+{
+  "name": "Ovelani — IA Que Trabaja para Tu Negocio",
+  "short_name": "Ovelani",
+  "description": "Herramientas de IA gratis de Ovelani: puntaje de preparación, calculadora de ahorro, guías y un AI Snapshot gratis.",
+  "id": "/es/app/",
+  "start_url": "/es/app/",
+  "scope": "/es/app/",
+  "display": "standalone",
+  "background_color": "#F6EFE3",
+  "theme_color": "#F6EFE3",
+  "orientation": "portrait",
+  "categories": [
+    "business",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "/app/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/app/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "lang": "es"
+}

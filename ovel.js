@@ -64,7 +64,8 @@
     if (!el.hasAttribute("role")) { el.setAttribute("role", "img"); el.setAttribute("aria-label", "Ovel, Ovelani's AI"); }
   }
 
-  function drawBadge(score, level) {
+  function drawBadge(score, level, lang) {
+    var ES = lang === "es";
     var c = document.createElement("canvas"); c.width = 1080; c.height = 1080;
     var x = c.getContext("2d");
     x.fillStyle = "#F6EFE3"; x.fillRect(0, 0, 1080, 1080);
@@ -86,14 +87,14 @@
     x.textAlign = "left"; x.fillStyle = INK; x.font = "600 46px Sora, Inter, Arial, sans-serif"; x.fillText("ovelani", 136, 106);
     x.textAlign = "center";
     x.fillStyle = "#B8470C"; x.font = "600 34px Inter, Arial, sans-serif";
-    x.fillText("A I   R E A D I N E S S   S C O R E", 540, 545);
+    x.fillText(ES ? "P R E P A R A C I Ó N   P A R A   L A   I A" : "A I   R E A D I N E S S   S C O R E", 540, 545);
     x.fillStyle = INK; x.font = "700 230px Sora, Inter, Arial, sans-serif"; x.fillText(String(score), 540, 760);
-    x.fillStyle = "#6B5F55"; x.font = "500 40px Inter, Arial, sans-serif"; x.fillText("out of 100", 540, 815);
+    x.fillStyle = "#6B5F55"; x.font = "500 40px Inter, Arial, sans-serif"; x.fillText(ES ? "de 100" : "out of 100", 540, 815);
     x.fillStyle = O; var lw = Math.max(360, x.measureText(level).width + 140);
     x.font = "600 46px Sora, Inter, Arial, sans-serif"; lw = Math.max(360, x.measureText(level).width + 120);
     x.beginPath(); x.ellipse(540, 900, lw / 2, 52, 0, 0, Math.PI * 2); x.fill();
     x.fillStyle = INK; x.fillText(level, 540, 916);
-    x.fillStyle = "#3A322C"; x.font = "500 34px Inter, Arial, sans-serif"; x.fillText("Check yours free at ovelani.com/app", 540, 1020);
+    x.fillStyle = "#3A322C"; x.font = "500 34px Inter, Arial, sans-serif"; x.fillText(ES ? "Revisa el tuyo gratis en ovelani.com/es/app" : "Check yours free at ovelani.com/app", 540, 1020);
     return new Promise(function (res) { c.toBlob(res, "image/png"); });
   }
 

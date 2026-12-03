@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>App de Ovelani: Herramientas de IA Gratis para Tu Negocio</title>
+<meta name="description" content="La app gratis de Ovelani: obtén tu puntaje de preparación para la IA, calcula cuánto podrías ahorrar, lee guías prácticas y pide un AI Snapshot gratis.">
+<link rel="alternate" hreflang="en" href="https://ovelani.com/app/">
+<link rel="alternate" hreflang="es" href="https://ovelani.com/es/app/">
+<link rel="canonical" href="https://ovelani.com/es/app/">
+<meta property="og:site_name" content="Ovelani">
+<meta property="og:title" content="App de Ovelani: Herramientas de IA Gratis para Tu Negocio">
+<meta property="og:description" content="Obtén tu puntaje de preparación para la IA, calcula cuánto podrías ahorrar y pide un AI Snapshot gratis.">
+<meta property="og:url" content="https://ovelani.com/es/app/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ovelani.com/app/og-app.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6EFE3">
+<link rel="manifest" href="/es/app/manifest.webmanifest">
+<link rel="icon" href="/app/icon-192.png">
+<link rel="apple-touch-icon" href="/app/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ovelani">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#F6EFE3;--cream2:#EADFCB;--line:#E0D2BA;--orange:#E8651A;--burnt:#B8470C;--ink:#1F1A17;--muted:#6B5F55;--body:#3A322C;--white:#FFFDF9;--tab:72px}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55}
+  h1,h2,h3,.brand,.big{font-family:Sora,Inter,sans-serif;letter-spacing:-0.02em;font-weight:600}
+  a{color:var(--burnt)}
+  button{font:inherit}
+  .top{position:sticky;top:0;z-index:5;background:rgba(246,239,227,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 18px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+  .logo .brand{font-size:21px;letter-spacing:-0.035em}
+  .install{display:none;border:0;border-radius:999px;background:var(--ink);color:var(--cream);font-weight:600;font-size:14px;padding:8px 14px;cursor:pointer}
+  main{max-width:640px;margin:0 auto;padding:20px 18px calc(var(--tab) + 28px + env(safe-area-inset-bottom))}
+  .view{display:none;animation:in .25s ease}
+  .view.on{display:block}
+  @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--burnt)}
+  .kicker::before{content:"";width:14px;height:9px;border-radius:50%;background:var(--orange)}
+  h1{font-size:34px;line-height:1.08;margin:10px 0 10px}
+  h2{font-size:24px;line-height:1.15;margin:8px 0 8px}
+  p.lead{font-size:17px;color:var(--body);margin:0 0 18px}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:20px;margin:0 0 14px;position:relative;overflow:hidden}
+  .card::after{content:"";position:absolute;width:150px;height:98px;right:-64px;top:-56px;border-radius:50%;border:2px solid var(--orange);opacity:.2;pointer-events:none}
+  .card h3{margin:0 0 4px;font-size:19px}
+  .card p{margin:0;color:var(--body)}
+  .tile{display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;cursor:pointer;width:100%;text-align:left;border:1px solid var(--line)}
+  .tile .ico{flex:0 0 52px;height:52px;border-radius:16px;background:var(--cream);display:grid;place-items:center}
+  .tile .go{margin-left:auto;color:var(--orange);font-size:22px}
+  .btn{display:flex;align-items:center;justify-content:center;width:100%;border:0;border-radius:999px;padding:15px 20px;min-height:52px;background:var(--orange);color:var(--ink);font-weight:600;font-size:16px;text-decoration:none;cursor:pointer}
+  .btn.dark{background:var(--ink);color:var(--cream)}
+  .btn.ghost{background:transparent;border:1.5px solid var(--ink)}
+  .btn:disabled{opacity:.5}
+  .row{display:flex;gap:10px}
+  .hero-mark{display:block;margin:6px auto 18px;width:220px;max-width:70%}
+  .hero-mark .rip{transform-origin:100px 70px;animation:rip 3.6s ease-out infinite;fill:none;stroke:var(--orange);stroke-width:2}
+  .hero-mark .rip.r2{animation-delay:1.2s}.hero-mark .rip.r3{animation-delay:2.4s}
+  @keyframes rip{0%{transform:scale(1);opacity:.55}100%{transform:scale(3.3);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.hero-mark .rip,.view{animation:none}}
+  /* quiz */
+  .prog{height:8px;border-radius:99px;background:var(--cream2);overflow:hidden;margin:6px 0 18px}
+  .prog span{display:block;height:100%;width:0;background:var(--orange);border-radius:99px;transition:width .3s}
+  .qnum{font-size:13px;color:var(--muted);font-weight:600}
+  .opts{display:grid;gap:10px;margin:16px 0}
+  .opt{border:1.5px solid var(--line);background:var(--white);border-radius:18px;padding:15px 16px;text-align:left;cursor:pointer;font-size:16px;color:var(--ink)}
+  .opt:hover{border-color:var(--orange)}
+  .opt.sel{border-color:var(--orange);background:#FDEBDD}
+  .score{position:relative;width:240px;max-width:80%;margin:6px auto 4px;display:block}
+  .score-num{font-family:Sora,Inter,sans-serif;font-weight:700;font-size:54px;letter-spacing:-0.03em;text-anchor:middle;fill:var(--ink)}
+  .score-of{font-size:14px;text-anchor:middle;fill:var(--muted)}
+  .level{text-align:center;margin:0 0 18px}
+  .level b{display:block;font-family:Sora,Inter,sans-serif;font-size:24px}
+  .opp{display:flex;gap:12px;align-items:flex-start}
+  .opp .n{flex:0 0 34px;height:24px;border-radius:50%;background:var(--orange);color:var(--white);font-weight:700;font-size:13px;display:grid;place-items:center;margin-top:2px}
+  /* calc */
+  .field{margin:0 0 18px}
+  .field label{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:15px;margin-bottom:6px}
+  .field output{font-family:Sora,Inter,sans-serif;color:var(--burnt)}
+  input[type=range]{width:100%;accent-color:var(--orange);height:30px}
+  .money{display:flex;align-items:center;background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:0 14px}
+  .money span{color:var(--muted);font-weight:600}
+  .money input{border:0;background:transparent;font:inherit;font-size:16px;padding:12px 8px;width:100%;color:var(--ink);outline:none}
+  .result{background:var(--ink);color:var(--cream);border-radius:22px;padding:22px;margin:0 0 14px;position:relative;overflow:hidden}
+  .result::before{content:"";position:absolute;width:220px;height:144px;top:-80px;right:-80px;border-radius:50%;border:2px solid var(--orange);opacity:.35}
+  .result .lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin:0}
+  .result .big{font-size:46px;color:#F7A06A;margin:4px 0 2px;line-height:1.05}
+  .result .split{display:grid;gap:8px;margin-top:14px}
+  .result .split div{display:flex;justify-content:space-between;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.07)}
+  /* form */
+  form label{display:block;font-weight:600;font-size:14px;margin:0 0 12px}
+  form input,form select,form textarea{display:block;width:100%;margin-top:6px;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--white);color:var(--ink)}
+  form textarea{min-height:110px;resize:vertical}
+  form input:focus,form select:focus,form textarea:focus{outline:2px solid var(--orange);border-color:transparent}
+  .note{font-size:13px;color:var(--muted);margin:10px 0 0;text-align:center}
+  .err{color:#A32D0C;font-weight:600;margin:10px 0 0}
+  /* guides */
+  .guide{display:block;text-decoration:none;color:inherit}
+  .guide .more{display:inline-block;margin-top:10px;font-weight:600;color:var(--burnt)}
+  .skeleton{height:96px;border-radius:22px;background:linear-gradient(90deg,var(--cream2),#F1E6D4,var(--cream2));background-size:200% 100%;animation:sk 1.2s infinite;margin-bottom:14px}
+  @keyframes sk{to{background-position:-200% 0}}
+  /* tabs */
+  nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(255,253,249,.97);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:var(--muted);font-size:11.5px;font-weight:600;padding:6px 0;border-radius:14px}
+  nav.tabs a svg{width:26px;height:18px}
+  nav.tabs a.on{color:var(--ink)}
+  nav.tabs a.on svg .f{fill:var(--orange)}
+  nav.tabs a.on svg .s{stroke:var(--orange)}
+  @media (min-width:700px){nav.tabs{left:50%;right:auto;width:600px;transform:translateX(-50%);bottom:16px;border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 30px rgba(31,26,23,.08)}main{padding-bottom:130px}}
+  .ios-tip{display:none;font-size:14px;color:var(--body);background:var(--white);border:1px dashed var(--orange);border-radius:16px;padding:12px 14px;margin:0 0 14px}
+  .foot{font-size:12.5px;color:var(--muted);text-align:center;margin-top:22px}
+  .ovel-btn{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;background:var(--orange);color:var(--ink);font-family:Sora,Inter,sans-serif;font-weight:600;font-size:17px;letter-spacing:-0.01em;text-decoration:none;border-radius:50%;min-height:84px;padding:20px 56px;margin:16px auto;width:calc(100% - 40px);max-width:400px;isolation:isolate;transition:transform .2s ease}
+  .ovel-btn::before,.ovel-btn::after{content:"";position:absolute;inset:-9px -16px;border-radius:50%;border:2px solid var(--orange);opacity:.35;z-index:-1;pointer-events:none}
+  .ovel-btn::after{inset:0;opacity:.5;animation:ovelpulse 2.8s ease-out infinite}
+  .ovel-btn:hover{transform:scale(1.03)}
+  .ovel-btn:disabled{opacity:.6;cursor:default}
+  .ovel-btn .dot{width:18px;height:12px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px rgba(31,26,23,.18);flex:0 0 auto}
+  @keyframes ovelpulse{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.28,1.45);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.ovel-btn::after{animation:none}}
+  .rm-head{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+  .phase{border-left:0}
+  .phase .when{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--burnt);margin:0 0 2px}
+  .phase h3{margin:0 0 4px}
+  .phase ol{margin:10px 0 0;padding-left:20px;color:var(--body)}
+  .phase li{margin:6px 0}
+  @media print{.top,nav.tabs,.foot,.rm-actions,.rm-cta .btn,#quiz,#quizResult,#quizThinking{display:none!important}body,html{background:#fff}main{padding:0}.card{break-inside:avoid;border-color:#ccc}#v-score{display:block!important}.view:not(#v-score){display:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#home" aria-label="Inicio de Ovelani">
+    <svg width="34" height="24" viewBox="0 0 200 140" aria-hidden="true"><ellipse cx="100" cy="70" rx="94" ry="62" fill="none" stroke="#E8651A" stroke-width="7" opacity="0.3"/><ellipse cx="100" cy="70" rx="68" ry="45" fill="none" stroke="#E8651A" stroke-width="9" opacity="0.6"/><ellipse cx="100" cy="70" rx="34" ry="22.5" fill="#E8651A"/></svg>
+    <span class="brand">ovelani</span>
+  </a>
+  <button class="install" id="installBtn" type="button">Instalar App</button>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section class="view" id="v-home" aria-label="Inicio">
+    <div style="text-align:center;margin:4px 0 14px"><span data-ovel="listening" data-size="210" id="homeOvel"></span></div>
+    <div class="kicker">Consultoría de IA</div>
+    <h1>IA Que Trabaja para Tu Negocio.</h1>
+    <p class="lead">Herramientas gratis para ver dónde encaja la IA en tu empresa, desde un equipo de una persona hasta uno de miles.</p>
+    <div class="ios-tip" id="iosTip">Para instalarla: toca el botón <b>Compartir</b> y luego <b>Agregar a inicio</b>.</div>
+    <a class="card tile" href="#score"><span class="ico"><svg width="30" height="20" viewBox="0 0 30 20"><ellipse cx="15" cy="10" rx="13" ry="8" fill="none" stroke="#E8651A" stroke-width="2"/><ellipse cx="15" cy="10" rx="5" ry="3.2" fill="#E8651A"/></svg></span><span><h3>Puntaje de Preparación para la IA</h3><p>10 preguntas rápidas. Descubre dónde estás y tus 3 mejores oportunidades.</p></span><span class="go">›</span></a>
+    <a class="card tile" href="#savings"><span class="ico"><b style="font-family:Sora;color:#E8651A;font-size:20px">$</b></span><span><h3>Calculadora de Ahorro con IA</h3><p>Cuánto te pueden costar al año las llamadas perdidas y el trabajo repetitivo.</p></span><span class="go">›</span></a>
+    <a class="card tile" href="#guides"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8651A" stroke-width="2"><path d="M4 5h11a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z"/><path d="M8 9h6M8 13h6"/></svg></span><span><h3>Guías Prácticas de IA</h3><p>Guías en palabras sencillas para tu negocio.</p></span><span class="go">›</span></a>
+    <a class="ovel-btn" href="#snapshot"><span class="dot" aria-hidden="true"></span>Pregúntale a Ovel Gratis</a>
+    <p class="note">Ovel, nuestra IA, te envía por correo tres formas específicas en que la IA puede ayudar a tu negocio, en un día hábil.</p>
+  </section>
+
+  <!-- SCORE / QUIZ -->
+  <section class="view" id="v-score" aria-label="Puntaje de Preparación para la IA">
+    <div id="quiz">
+      <div style="display:flex;align-items:center;gap:12px"><span data-ovel="listening" data-size="64"></span><div class="kicker">Preparación para la IA</div></div>
+      <div class="prog" aria-hidden="true"><span id="progBar"></span></div>
+      <div class="qnum" id="qNum"></div>
+      <h2 id="qText"></h2>
+      <div class="opts" id="qOpts" role="radiogroup"></div>
+      <div class="row">
+        <button class="btn ghost" id="qBack" type="button">Atrás</button>
+        <button class="btn dark" id="qNext" type="button" disabled>Siguiente</button>
+      </div>
+    </div>
+    <div id="quizThinking" hidden style="text-align:center;padding:60px 0">
+      <span data-ovel="thinking" data-size="190"></span>
+      <h2>Ovel está calificando tus respuestas…</h2>
+    </div>
+    <div id="quizResult" hidden>
+      <div class="kicker">Tu Preparación para la IA</div>
+      <svg class="score" viewBox="0 0 240 160" aria-hidden="true">
+        <ellipse cx="120" cy="80" rx="110" ry="72" fill="none" stroke="#EADFCB" stroke-width="12"/>
+        <ellipse id="scoreArc" cx="120" cy="80" rx="110" ry="72" fill="none" stroke="#E8651A" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" stroke-dashoffset="25" style="transition:stroke-dasharray 1s ease"/>
+        <text class="score-num" id="scoreNum" x="120" y="92">0</text>
+        <text class="score-of" x="120" y="116">de 100</text>
+      </svg>
+      <div style="text-align:center;margin:22px 0 4px"><span data-ovel="happy" data-size="96" id="resultOvel"></span></div>
+      <div class="level"><b id="levelName"></b><span id="levelText" style="color:var(--body)"></span></div>
+      <div class="card"><h3 style="margin-bottom:12px">Tus 3 Mejores Oportunidades</h3><div id="opps" style="display:grid;gap:14px"></div></div>
+      <button class="btn" type="button" id="roadmapBtn" style="margin-bottom:10px">Mi Hoja de Ruta de IA de 90 Días Gratis</button>
+      <button class="btn dark" type="button" id="badgeBtn" style="margin-bottom:10px">Mi Insignia de Preparación para la IA</button>
+      <button class="btn ghost" type="button" id="embedBtn" style="margin-bottom:10px">Agrega una Insignia a Tu Sitio Web</button>
+      <div class="card" id="embedBox" hidden>
+        <h3>Agrega Tu Insignia a Tu Sitio Web</h3>
+        <p style="margin-bottom:12px">Pega este código en cualquier parte de tu sitio para mostrar tu nivel de preparación para la IA.</p>
+        <div style="text-align:center;margin:0 0 12px"><img id="embedPreview" alt="" width="260" height="64"></div>
+        <textarea id="embedCode" readonly style="width:100%;min-height:96px;font:13px/1.5 ui-monospace,Menlo,monospace;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--cream);color:var(--ink)"></textarea>
+        <button class="btn dark" type="button" id="copyEmbed" style="margin-top:10px">Copiar Código</button>
+      </div>
+      <a class="btn ghost" href="#snapshot" id="scoreCta">Obtén un AI Snapshot Gratis</a>
+      <div class="row" style="margin-top:10px">
+        <button class="btn ghost" id="shareScore" type="button">Compartir</button>
+        <button class="btn ghost" id="retake" type="button">Repetir</button>
+      </div>
+      <p class="note">Una autoevaluación rápida, no una auditoría formal. Tu AI Snapshot gratis te da los siguientes pasos específicos.</p>
+    </div>
+    <div id="roadmap" hidden>
+      <div class="rm-head">
+        <span data-ovel="happy" data-size="80"></span>
+        <div><div class="kicker">Tu Hoja de Ruta Gratis</div><h2 style="margin:4px 0 0">Tu Hoja de Ruta de IA de 90 Días</h2></div>
+      </div>
+      <p class="lead" id="rmIntro"></p>
+      <div id="rmPhases"></div>
+      <div class="card rm-cta">
+        <h3>¿Quieres Que Lo Construyamos para Tu Negocio?</h3>
+        <p>Tu Plan de Negocio con IA de $149 convierte esto en un plan detallado con las herramientas exactas, costos y ahorros esperados para tu empresa, entregado en 48 horas.</p>
+        <a class="btn" href="/sample-plan.html" style="margin-top:12px">Ver un Plan de Ejemplo</a>
+      </div>
+      <div class="row rm-actions">
+        <button class="btn dark" type="button" onclick="window.print()">Guardar como PDF</button>
+        <button class="btn ghost" type="button" id="rmBack">Mi Puntaje</button>
+      </div>
+      <p class="note">Hecho por Ovel con tus respuestas · ovelani.com/es/app</p>
+    </div>
+  </section>
+
+  <!-- SAVINGS -->
+  <section class="view" id="v-savings" aria-label="Calculadora de Ahorro con IA">
+    <div class="kicker">Calculadora de Ahorro</div>
+    <h2>¿Cuánto Podría Recuperar la IA?</h2>
+    <div class="result" aria-live="polite">
+      <p class="lbl">Oportunidad anual estimada</p>
+      <div class="big" id="cTotal">$0</div>
+      <div style="opacity:.8" id="cMonth">unos $0 al mes</div>
+      <div class="split">
+        <div><span>Ingresos perdidos</span><b id="cRev">$0</b></div>
+        <div><span>Tiempo recuperado</span><b id="cHrs">0 h/año</b></div>
+        <div><span>Valor de ese tiempo</span><b id="cTv">$0</b></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:12px">Llamadas y Mensajes Perdidos</h3>
+      <div class="field"><label for="c-missed">Perdidos por semana <output id="o-missed"></output></label><input type="range" id="c-missed" min="0" max="60" value="10"></div>
+      <div class="field"><label for="c-new">% de clientes nuevos <output id="o-new"></output></label><input type="range" id="c-new" min="0" max="100" step="5" value="40"></div>
+      <div class="field"><label for="c-book">% que habría reservado <output id="o-book"></output></label><input type="range" id="c-book" min="0" max="100" step="5" value="30"></div>
+      <div class="field" style="margin:0"><label for="c-sale">Venta o trabajo promedio</label><div class="money"><span>$</span><input id="c-sale" type="number" inputmode="decimal" min="0" value="150"></div></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:12px">Trabajo Repetitivo</h3>
+      <div class="field"><label for="c-hours">Horas del equipo por semana <output id="o-hours"></output></label><input type="range" id="c-hours" min="0" max="200" step="2" value="8"></div>
+      <div class="field"><label for="c-share">% que la IA podría hacer <output id="o-share"></output></label><input type="range" id="c-share" min="0" max="80" step="5" value="40"></div>
+      <div class="field" style="margin:0"><label for="c-rate">Valor de una hora</label><div class="money"><span>$</span><input id="c-rate" type="number" inputmode="decimal" min="0" value="40"></div></div>
+    </div>
+    <a class="btn" href="#snapshot">Obtén un AI Snapshot Gratis</a>
+    <p class="note">Un estimado aproximado según tus datos, no una garantía.</p>
+  </section>
+
+  <!-- GUIDES -->
+  <section class="view" id="v-guides" aria-label="Guías">
+    <div class="kicker">Guías</div>
+    <h2>IA Práctica para Negocios.</h2>
+    <p class="lead">En palabras sencillas, sin exageraciones.</p>
+    <div id="guideList"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+  </section>
+
+  <!-- SNAPSHOT -->
+  <section class="view" id="v-snapshot" aria-label="AI Snapshot gratis">
+    <div id="snapForm">
+      <div style="display:flex;align-items:center;gap:12px"><span data-ovel="listening" data-size="72" id="formOvel"></span><div class="kicker">Pregúntale a Ovel</div></div>
+      <h2>Tres Formas en que la IA Puede Ayudarte.</h2>
+      <p class="lead">Cuéntale a Ovel, la IA de Ovelani, sobre tu negocio. Ovel te enviará por correo tres ideas específicas en un día hábil. Gratis, sin compromiso.</p>
+      <form id="snap" novalidate>
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label>Tu nombre<input name="name" required autocomplete="name"></label>
+        <label>Nombre de la empresa<input name="business" required autocomplete="organization"></label>
+        <label>Correo<input type="email" name="email" required autocomplete="email"></label>
+        <label>Sitio web (opcional)<input type="url" name="website" placeholder="https://"></label>
+        <label>Tipo de negocio
+          <select name="industry"><option value="Salon / Barbershop">Salón / Barbería</option><option value="Contractor / Home Services">Contratista / Servicios del Hogar</option><option value="Dental / Medical">Dental / Médico</option><option value="Law / Accounting">Legal / Contabilidad</option><option value="Real Estate">Bienes Raíces</option><option value="Restaurant">Restaurante</option><option value="Online Store">Tienda en Línea</option><option value="Agency / Freelancer">Agencia / Freelancer</option><option value="Startup / Tech">Startup / Tecnología</option><option value="Other">Otro</option></select>
+        </label>
+        <label>Tamaño de la empresa
+          <select name="company_size"><option value="Just me">Solo yo</option><option value="2–10 people">2–10 personas</option><option value="11–50 people">11–50 personas</option><option value="51–200 people">51–200 personas</option><option value="200+ people">200+ personas</option></select>
+        </label>
+        <label>¿Qué te quita más tiempo o qué quieres mejorar?<textarea name="message" id="snapMsg" placeholder="Pasamos horas respondiendo las mismas preguntas y dando seguimiento a cotizaciones."></textarea></label>
+        <button class="ovel-btn" type="submit" id="snapBtn"><span class="dot" aria-hidden="true"></span><span id="snapBtnText">Enviar a Ovel</span></button>
+        <p class="err" id="snapErr" hidden></p>
+        <p class="note">Solo usamos esto para responderte. <a href="/privacy.html">Privacidad</a></p>
+      </form>
+    </div>
+    <div id="snapDone" hidden style="text-align:center;padding-top:30px">
+      <span data-ovel="happy" data-size="170" id="doneOvel"></span>
+      <h2>¡Gracias! Ovel Ya Está en Eso.</h2>
+      <p class="lead">Ovel ya está trabajando. Tu AI Snapshot gratis llegará a tu correo en un día hábil, desde hello@ovelani.com.</p>
+      <a class="btn dark" href="#guides">Lee Nuestras Guías</a>
+    </div>
+  </section>
+
+  <p class="foot">© 2026 Ovelani LLC · <a href="/es/">ovelani.com</a> · <a href="/terms.html">Términos</a> · <a href="/app/" lang="en">English</a></p>
+</main>
+
+<nav class="tabs" aria-label="App">
+  <a href="#home" data-v="home"><svg viewBox="0 0 30 20"><ellipse class="s" cx="15" cy="10" rx="13" ry="8" fill="none" stroke="currentColor" stroke-width="2"/><ellipse class="f" cx="15" cy="10" rx="5" ry="3.2" fill="currentColor"/></svg>Inicio</a>
+  <a href="#score" data-v="score"><svg viewBox="0 0 24 24" fill="none"><path class="s" d="M4 18a8 8 0 1 1 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="s" d="M12 18l4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Puntaje</a>
+  <a href="#savings" data-v="savings"><svg viewBox="0 0 24 24" fill="none"><path class="s" d="M12 3v18M16.5 7.5c-.8-1.4-2.5-2-4.5-2-2.8 0-4.5 1.4-4.5 3.2 0 4.3 9 2.4 9 6.8 0 1.9-1.9 3.3-4.6 3.3-2.1 0-3.9-.8-4.7-2.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Ahorro</a>
+  <a href="#guides" data-v="guides"><svg viewBox="0 0 24 24" fill="none"><path class="s" d="M4 5h11a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z" stroke="currentColor" stroke-width="2"/></svg>Guías</a>
+  <a href="#snapshot" data-v="snapshot"><svg viewBox="0 0 24 24" fill="none"><path class="s" d="M4 6h16v12H4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path class="s" d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Snapshot</a>
+</nav>
+
+<script src="/ovel.js"></script>
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id)};
+  var store={get:function(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+  /* ---------- routing ---------- */
+  var views=["home","score","savings","guides","snapshot"];
+  function route(){
+    var v=(location.hash||"#home").slice(1); if(views.indexOf(v)<0) v="home";
+    views.forEach(function(n){$("v-"+n).classList.toggle("on",n===v)});
+    document.querySelectorAll("nav.tabs a").forEach(function(a){a.classList.toggle("on",a.dataset.v===v)});
+    window.scrollTo(0,0);
+    if(v==="guides") loadGuides();
+  }
+  window.addEventListener("hashchange",route);
+
+  /* ---------- install ---------- */
+  var deferred=null, btn=$("installBtn");
+  var standalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;if(!standalone)btn.style.display="inline-block"});
+  btn.addEventListener("click",function(){if(!deferred)return;deferred.prompt();deferred.userChoice.finally(function(){deferred=null;btn.style.display="none"})});
+  if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!standalone) $("iosTip").style.display="block";
+  if("serviceWorker" in navigator) window.addEventListener("load",function(){navigator.serviceWorker.register("/es/app/sw.js",{scope:"/es/app/"}).catch(function(){})});
+
+  /* ---------- readiness quiz ---------- */
+  var Q=[
+    {k:"use",q:"¿Cómo usa tu equipo la IA hoy?",o:["Todavía no la usamos","Algunas personas prueban chats de IA de vez en cuando","Usamos algunas herramientas de IA con regularidad","La IA es parte de cómo trabajamos"]},
+    {k:"service",q:"Cuando los clientes escriben fuera de horario, ¿qué pasa?",o:["Nadie responde","Buzón de voz o respuesta al día siguiente","Respuestas en parte automáticas","Se responde al instante, 24/7"]},
+    {k:"follow",q:"¿Cómo se dan los seguimientos (clientes potenciales, cotizaciones, recordatorios)?",o:["Cuando alguien se acuerda","A mano, con un calendario","En parte automáticos","Totalmente automáticos"]},
+    {k:"admin",q:"¿Cuántas horas a la semana dedica tu equipo a trabajo administrativo repetitivo?",o:["Más de 20 horas","10–20 horas","5–10 horas","Menos de 5 horas"]},
+    {k:"data",q:"¿Cómo ves cómo va el negocio?",o:["Los números están dispersos o son suposiciones","Hojas de cálculo actualizadas a mano","Algunos paneles","Reportes claros y al día"]},
+    {k:"tools",q:"¿Qué tan bien trabajan juntas tus herramientas?",o:["Mayormente papel o herramientas separadas","Apps separadas que no se conectan","Algunas están conectadas","Bien conectadas y automatizadas"]},
+    {k:"knowledge",q:"¿Dónde vive el conocimiento de tu empresa?",o:["En la cabeza de las personas","Documentos dispersos","Documentos compartidos y organizados","Una base de conocimiento con buscador"]},
+    {k:"policy",q:"¿Tienen reglas sobre cómo usa tu equipo la IA?",o:["Sin reglas","Un acuerdo informal","Lineamientos por escrito","Política clara y capacitación"]},
+    {k:"marketing",q:"¿Cómo se crea el contenido de marketing?",o:["Casi nunca, no hay tiempo","A mano, y toma tiempo","Con algo de ayuda de IA","Un flujo regular con apoyo de IA"]},
+    {k:"appetite",q:"¿Qué tan lista está la dirección para invertir en IA?",o:["No sabemos si vale la pena","Con curiosidad","Listos para probar algo","Ya estamos invirtiendo"]}
+  ];
+  var TIPS={
+    use:["Empieza con un caso de alto valor","Elige la tarea más repetitiva de tu semana y pon la IA a trabajar ahí primero. Una victoria que funciona vale más que diez experimentos."],
+    service:["Responde a cada cliente al instante","Un mensaje automático tras llamada perdida, chat en tu web o un recepcionista con IA pueden responder 24/7 y pasar lo inusual a una persona."],
+    follow:["Automatiza tus seguimientos","Respuestas a clientes potenciales, seguimiento de cotizaciones, recordatorios y solicitudes de reseñas pueden enviarse solos, para que nada se escape."],
+    admin:["Recupera horas de trabajo administrativo","La agenda, la captura de datos, la facturación y la preparación de documentos son candidatos ideales para la IA y la automatización."],
+    data:["Convierte tus números en respuestas","Junta los números clave en un reporte simple y usa la IA para detectar tendencias y responder preguntas sobre el negocio."],
+    tools:["Conecta tus herramientas","Conectar las apps que ya usas elimina la doble captura y deja que el trabajo avance solo."],
+    knowledge:["Crea un asistente de IA para tu empresa","Pon políticas y guías en un solo lugar y dale al equipo un asistente que responda con ellas en segundos."],
+    policy:["Define reglas claras de IA y capacita al equipo","Una política corta de uso de IA y capacitación práctica hacen que la adopción sea segura y consistente."],
+    marketing:["Acelera tu contenido con tu voz","Una guía de voz de una página y un flujo semanal con IA pueden reducir el tiempo de contenido sin sonar genérico."],
+    appetite:["Arma el caso de negocio","Una hoja de ruta clara con el ahorro esperado de tiempo y dinero facilita la decisión. Eso es lo que hace nuestro Plan de Negocio con IA."]
+  };
+  var qi=0, answers=store.get("ov_quiz")||[];
+  function renderQ(){
+    var q=Q[qi];
+    $("qNum").textContent="Pregunta "+(qi+1)+" de "+Q.length;
+    $("qText").textContent=q.q;
+    $("progBar").style.width=(qi/Q.length*100)+"%";
+    var box=$("qOpts"); box.innerHTML="";
+    q.o.forEach(function(t,i){
+      var b=document.createElement("button"); b.type="button"; b.className="opt"+(answers[qi]===i?" sel":""); b.textContent=t;
+      b.setAttribute("role","radio"); b.setAttribute("aria-checked",answers[qi]===i?"true":"false");
+      b.addEventListener("click",function(){answers[qi]=i;store.set("ov_quiz",answers);renderQ();setTimeout(next,180)});
+      box.appendChild(b);
+    });
+    $("qBack").disabled=qi===0;
+    $("qNext").disabled=answers[qi]==null;
+    $("qNext").textContent=qi===Q.length-1?"Ver Mi Puntaje":"Siguiente";
+  }
+  function next(){ if(answers[qi]==null) return; if(qi<Q.length-1){qi++;renderQ()} else showResult(true); }
+  $("qNext").addEventListener("click",next);
+  $("qBack").addEventListener("click",function(){if(qi>0){qi--;renderQ()}});
+  var lastScore=null, lastLevel="";
+  function showResult(animate){
+    if(animate){
+      $("quiz").hidden=true; $("quizThinking").hidden=false; $("quizResult").hidden=true;
+      setTimeout(function(){ $("quizThinking").hidden=true; showResult(false); }, 1600);
+      return;
+    }
+    var total=answers.reduce(function(a,b){return a+(b||0)},0);
+    var pct=Math.round(total/(Q.length*3)*100); lastScore=pct; store.set("ov_score",pct);
+    var lv=pct<40?["Primeros Pasos","Hay victorias grandes y fáciles esperando. Unos cambios simples pueden ahorrarte tiempo real de inmediato."]:
+           pct<65?["Tomando Impulso","Ya empezaste. Ahora se trata de conectar las piezas y automatizar lo que se repite."]:
+           pct<85?["Escalando","Vas adelante de la mayoría. Lo siguiente viene de una estrategia para toda la empresa, asistentes a medida y capacitación."]:
+                  ["Líder en IA","Tu negocio ya funciona con IA. Sigue mejorando, midiendo y buscando la siguiente oportunidad."];
+    $("levelName").textContent=lv[0]; $("levelText").textContent=lv[1]; lastLevel=lv[0];
+    Ovel.render($("resultOvel"),"happy");
+    var low=Q.map(function(q,i){return {k:q.k,v:answers[i]}}).sort(function(a,b){return a.v-b.v}).slice(0,3);
+    lastLow=low.map(function(x){return x.k});
+    $("opps").innerHTML=low.map(function(x,i){var t=TIPS[x.k];return '<div class="opp"><span class="n">'+(i+1)+'</span><div><b>'+t[0]+'</b><div style="color:var(--body)">'+t[1]+'</div></div></div>'}).join("");
+    $("quiz").hidden=true; $("quizResult").hidden=false;
+    var arc=$("scoreArc"), num=$("scoreNum"); arc.setAttribute("stroke-dasharray","0 100");
+    requestAnimationFrame(function(){setTimeout(function(){arc.setAttribute("stroke-dasharray",pct+" "+(100-pct))},50)});
+    var n=0, step=Math.max(1,Math.round(pct/30)); (function tick(){n=Math.min(pct,n+step);num.textContent=n;if(n<pct)requestAnimationFrame(tick)})();
+    $("progBar").style.width="100%";
+    var msg=$("snapMsg"); if(msg && !msg.value) msg.value="Mi puntaje de preparación para la IA es "+pct+"/100 ("+lv[0]+"). Principales oportunidades: "+low.map(function(x){return TIPS[x.k][0]}).join("; ")+".";
+  }
+  var STEPS={
+    use:["Haz una lista de las 10 tareas más repetitivas de tu equipo","Elige una y prueba una herramienta de IA en ella por dos semanas","Anota el tiempo ahorrado y comparte el resultado con el equipo"],
+    service:["Activa el mensaje automático tras llamadas perdidas o una respuesta instantánea","Escribe respuestas claras a tus 10 preguntas más comunes","Agrega chat en tu web o un recepcionista con IA fuera de horario"],
+    follow:["Haz un mapa de cada seguimiento que envías: clientes potenciales, cotizaciones, recordatorios, reseñas","Escribe una plantilla corta para cada uno","Automatiza los dos principales con herramientas que ya tienes"],
+    admin:["Registra las horas administrativas durante una semana","Automatiza la agenda y los recordatorios","Usa la IA para redactar documentos y correos de rutina"],
+    data:["Elige los 5 números que más importan","Ponlos en un reporte semanal simple","Usa la IA para resumir tendencias y responder preguntas cada semana"],
+    tools:["Haz una lista de todas las herramientas que usa tu equipo","Encuentra dónde se captura la misma información dos veces","Conecta las dos principales con una automatización"],
+    knowledge:["Junta políticas y guías en un solo lugar compartido","Llena los huecos con respuestas cortas por escrito","Configura un asistente de IA que responda con ellas"],
+    policy:["Llena la plantilla gratis de política de uso de IA (ovelani.com/ai-policy-template.html, en inglés)","Elige tus herramientas de IA aprobadas","Capacita al equipo y recopila firmas"],
+    marketing:["Escribe una guía de voz de una página para la IA","Crea una semana de contenido en una hora con IA","Convierte cada pieza en tres formatos: publicación, correo y video corto"],
+    appetite:["Elige una meta medible para la IA este trimestre","Calcula el beneficio con la Calculadora de Ahorro con IA","Obtén un plan escrito con costos y ahorros esperados"]
+  };
+  var lastLow=[];
+  function buildRoadmap(){
+    var names=["Días 1–30 · Victoria Rápida","Días 31–60 · Construir","Días 61–90 · Escalar y Medir"];
+    $("rmIntro").textContent="Según tus respuestas (puntaje "+lastScore+"/100, "+lastLevel+"), aquí es donde conviene enfocarte primero. Un área por mes, para que sea posible junto con todo lo demás.";
+    $("rmPhases").innerHTML=lastLow.map(function(k,i){
+      var t=TIPS[k], steps=STEPS[k].slice();
+      if(i===2) steps.push("Revisa los resultados de los tres meses y elige tus siguientes tres áreas (repite el puntaje)");
+      return '<div class="card phase"><p class="when">'+names[i]+'</p><h3>'+t[0]+'</h3><p>'+t[1]+'</p><ol>'+steps.map(function(s){var e=document.createElement("span");e.textContent=s;return "<li>"+e.innerHTML+"</li>"}).join("")+'</ol></div>';
+    }).join("");
+  }
+  $("roadmapBtn").addEventListener("click",function(){buildRoadmap();$("quizResult").hidden=true;$("roadmap").hidden=false;window.scrollTo(0,0)});
+  $("rmBack").addEventListener("click",function(){$("roadmap").hidden=true;$("quizResult").hidden=false;window.scrollTo(0,0)});
+  $("embedBtn").addEventListener("click",function(){
+    var slug={"Primeros Pasos":"getting-started","Tomando Impulso":"building-momentum","Escalando":"scaling-up","Líder en IA":"ai-leader"}[lastLevel]||"getting-started";
+    var src="https://ovelani.com/badge/es/"+slug+".svg";
+    var code='<a href="https://ovelani.com/es/app/?ref=badge#score" target="_blank" rel="noopener" title="Preparación para la IA por Ovelani"><img src="'+src+'" width="260" height="64" alt="Preparación para la IA de Ovelani: '+lastLevel+'"></a>';
+    $("embedPreview").src="/badge/es/"+slug+".svg"; $("embedPreview").alt="Preparación para la IA de Ovelani: "+lastLevel;
+    $("embedCode").value=code; $("embedBox").hidden=false; $("embedBox").scrollIntoView({behavior:"smooth",block:"center"});
+  });
+  $("copyEmbed").addEventListener("click",function(){
+    var b=this, t=$("embedCode");
+    (navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(function(){b.textContent="¡Copiado!"}).catch(function(){t.select();b.textContent="Seleccionado, presiona Ctrl+C"});
+  });
+  $("badgeBtn").addEventListener("click",function(){
+    var b=$("badgeBtn"); b.disabled=true;
+    Ovel.drawBadge(lastScore,lastLevel,"es").then(function(blob){
+      b.disabled=false;
+      var file=new File([blob],"ovelani-preparacion-ia-"+lastScore+".png",{type:"image/png"});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){
+        navigator.share({files:[file],title:"Mi puntaje de preparación para la IA",text:"Mi puntaje de preparación para la IA es "+lastScore+"/100. Revisa el tuyo gratis en ovelani.com/es/app"}).catch(function(){});
+      } else {
+        var u=URL.createObjectURL(blob), l=document.createElement("a"); l.href=u; l.download=file.name; document.body.appendChild(l); l.click(); l.remove();
+        setTimeout(function(){URL.revokeObjectURL(u)},4000); b.textContent="Insignia Descargada";
+      }
+    });
+  });
+  $("retake").addEventListener("click",function(){answers=[];store.set("ov_quiz",answers);qi=0;$("quiz").hidden=false;$("quizResult").hidden=true;$("roadmap").hidden=true;$("embedBox").hidden=true;renderQ()});
+  $("shareScore").addEventListener("click",function(){
+    var text="Mi puntaje de preparación para la IA es "+lastScore+"/100. Revisa el tuyo gratis:";
+    var url="https://ovelani.com/es/app/#score";
+    if(navigator.share){navigator.share({title:"Preparación para la IA",text:text,url:url}).catch(function(){})}
+    else if(navigator.clipboard){navigator.clipboard.writeText(text+" "+url).then(function(){$("shareScore").textContent="Enlace Copiado"})}
+  });
+  if(answers.length===Q.length && answers.every(function(a){return a!=null})) showResult(); else { qi=Math.min(answers.filter(function(a){return a!=null}).length,Q.length-1); renderQ(); }
+
+  /* ---------- savings calculator ---------- */
+  var fmt=function(n){return "$"+Math.round(n).toLocaleString("en-US")};
+  var num=function(id){var v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0};
+  function calc(){
+    $("o-missed").textContent=$("c-missed").value;
+    $("o-new").textContent=$("c-new").value+"%";
+    $("o-book").textContent=$("c-book").value+"%";
+    $("o-hours").textContent=$("c-hours").value+" h";
+    $("o-share").textContent=$("c-share").value+"%";
+    var rev=num("c-missed")*num("c-new")/100*num("c-book")/100*num("c-sale")*52;
+    var hrs=num("c-hours")*num("c-share")/100*52, tv=hrs*num("c-rate");
+    $("cRev").textContent=fmt(rev); $("cHrs").textContent=Math.round(hrs).toLocaleString("en-US")+" h/año";
+    $("cTv").textContent=fmt(tv); $("cTotal").textContent=fmt(rev+tv); $("cMonth").textContent="unos "+fmt((rev+tv)/12)+" al mes";
+  }
+  ["c-missed","c-new","c-book","c-sale","c-hours","c-share","c-rate"].forEach(function(id){$(id).addEventListener("input",calc)});
+  calc();
+
+  /* ---------- guides (live from ovelani.com/guides/) ---------- */
+  var guidesLoaded=false;
+  function loadGuides(){
+    if(guidesLoaded) return; guidesLoaded=true;
+    fetch("/es/guias/",{cache:"no-cache"}).then(function(r){return r.text()}).then(function(html){
+      var doc=new DOMParser().parseFromString(html,"text/html");
+      var cards=[].slice.call(doc.querySelectorAll(".card")).map(function(c){
+        var a=c.querySelector("a[href]"), h=c.querySelector("h2,h3"), p=c.querySelector("p");
+        return a&&h?{t:h.textContent.trim(),d:p?p.textContent.trim():"",u:a.getAttribute("href")}:null;
+      }).filter(Boolean);
+      if(!cards.length) throw 0;
+      $("guideList").innerHTML=cards.map(function(g){
+        var e=document.createElement("div"); e.textContent=g.t; var t=e.innerHTML; e.textContent=g.d; var d=e.innerHTML;
+        return '<a class="card guide" href="'+encodeURI(g.u)+'"><h3>'+t+'</h3><p>'+d+'</p><span class="more">Leer la guía →</span></a>';
+      }).join("");
+    }).catch(function(){guidesLoaded=false;$("guideList").innerHTML='<div class="card"><h3>Sin conexión</h3><p>Conéctate a internet para cargar las guías.</p></div>'});
+  }
+
+  /* ---------- free AI Snapshot ---------- */
+  $("snap").addEventListener("submit",function(e){
+    e.preventDefault();
+    var f=e.target, err=$("snapErr"); err.hidden=true;
+    if(!f.checkValidity()){err.textContent="Agrega tu nombre, empresa y un correo válido.";err.hidden=false;return}
+    var data={access_key:"83f2fdb6-37b2-49b2-8d1e-ed6f833524c8",subject:"New Ovelani AI Snapshot request",from_name:"Ovelani App (Español)",language:"Spanish"};
+    new FormData(f).forEach(function(v,k){data[k]=v});
+    if(data.botcheck) return;
+    delete data.botcheck;
+    var s=store.get("ov_score"); if(s!=null) data.readiness_score=s+"/100";
+    data.source="Ovelani app (Español)";
+    var b=$("snapBtn"); b.disabled=true; $("snapBtnText").textContent="Ovel está enviando…"; Ovel.render($("formOvel"),"thinking");
+    fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)})
+      .then(function(r){return r.json()}).then(function(j){
+        if(!j.success) throw new Error(j.message||"error");
+        $("snapForm").hidden=true; $("snapDone").hidden=false; Ovel.render($("doneOvel"),"happy"); window.scrollTo(0,0);
+      }).catch(function(){
+        err.textContent="Algo salió mal. Inténtalo de nuevo o escribe a hello@ovelani.com."; err.hidden=false;
+        b.disabled=false; $("snapBtnText").textContent="Enviar a Ovel"; Ovel.render($("formOvel"),"listening");
+      });
+  });
+
+  route();
+})();
+</script>
+</body>
+</html>
