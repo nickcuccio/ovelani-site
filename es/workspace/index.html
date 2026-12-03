@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Espacio de Trabajo Ovel: Gratis para Consultores | Ovelani</title>
+<meta name="description" content="Espacio de Trabajo Ovel: gratis para consultores y las empresas que los contratan. Clientes, notas y tareas, y propuestas, informes y seguimientos redactados por Ovel, la IA de Ovelani.">
+<link rel="canonical" href="https://ovelani.com/es/workspace/">
+<link rel="alternate" hreflang="en" href="https://ovelani.com/workspace/">
+<link rel="alternate" hreflang="es" href="https://ovelani.com/es/workspace/">
+<meta property="og:site_name" content="Ovelani">
+<meta property="og:title" content="Espacio de Trabajo Ovel: Gratis para Consultores">
+<meta property="og:description" content="Clientes, notas, tareas y propuestas, informes y seguimientos redactados por Ovel.">
+<meta property="og:url" content="https://ovelani.com/es/workspace/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ovelani.com/app/og-app.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6EFE3">
+<link rel="icon" href="/app/icon-192.png">
+<link rel="apple-touch-icon" href="/app/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#F6EFE3;--cream2:#EADFCB;--line:#E0D2BA;--orange:#E8651A;--burnt:#B8470C;--ink:#1F1A17;--muted:#6B5F55;--body:#3A322C;--white:#FFFDF9}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.5}
+  h1,h2,h3,.brand{font-family:Sora,Inter,sans-serif;letter-spacing:-0.02em;font-weight:600;margin:0}
+  a{color:var(--burnt)}
+  button,input,select,textarea{font:inherit}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--cream);position:sticky;top:0;z-index:5}
+  .logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+  .logo .brand{font-size:20px;letter-spacing:-0.035em}
+  .logo small{font-weight:600;color:var(--burnt);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-left:4px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:10px 18px;min-height:44px;background:var(--orange);color:var(--ink);font-weight:600;cursor:pointer;text-decoration:none}
+  .btn.dark{background:var(--ink);color:var(--cream)}
+  .btn.ghost{background:transparent;border:1.5px solid var(--ink)}
+  .btn.sm{min-height:36px;padding:6px 14px;font-size:14px}
+  .btn:disabled{opacity:.55;cursor:default}
+  .layout{display:flex;flex-wrap:wrap;min-height:calc(100vh - 70px)}
+  aside{flex:1 1 280px;max-width:100%;border-right:1px solid var(--line);padding:18px;background:#F2EADC}
+  main{flex:999 1 560px;min-width:0;padding:22px 24px 60px}
+  .search{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--white);margin:12px 0}
+  .clist{display:grid;gap:8px}
+  .citem{display:block;width:100%;text-align:left;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;color:var(--ink)}
+  .citem:hover{border-color:var(--orange)}
+  .citem.on{border-color:var(--orange);box-shadow:0 0 0 2px rgba(232,101,26,.18)}
+  .citem b{display:block}
+  .citem span{font-size:13px;color:var(--muted)}
+  .pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--cream2);color:var(--ink)}
+  .pill.Lead{background:#EADFCB}.pill.Proposal{background:#FCE3D2}.pill.Active{background:#DDEBD8}.pill.Done{background:#E4E1DC}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:20px;margin:0 0 16px}
+  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  label{display:block;font-weight:600;font-size:13px;color:var(--body)}
+  label input,label select,label textarea,.notes{display:block;width:100%;margin-top:5px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--cream);color:var(--ink)}
+  .notes{min-height:170px;resize:vertical;font-size:15px}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--orange);border-color:transparent}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .between{justify-content:space-between}
+  .ovelbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .ovelbtn{border:1.5px solid var(--orange);background:#FDEBDD;color:var(--ink);border-radius:50%;padding:10px 20px;min-height:44px;font-weight:600;cursor:pointer;font-size:14px}
+  .ovelbtn:hover{background:var(--orange)}
+  .todo{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+  .todo input[type=checkbox]{width:20px;height:20px;accent-color:var(--orange)}
+  .todo .t{flex:1}
+  .todo.done .t{text-decoration:line-through;color:var(--muted)}
+  .todo small{color:var(--muted)}
+  .iconbtn{border:0;background:transparent;cursor:pointer;color:var(--muted);min-width:36px;min-height:36px;border-radius:10px}
+  .iconbtn:hover{background:var(--cream2);color:var(--ink)}
+  .draft{border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;background:var(--cream)}
+  .draft pre{white-space:pre-wrap;word-break:break-word;font:14px/1.6 Inter,system-ui,sans-serif;margin:8px 0 0;color:var(--ink)}
+  .muted{color:var(--muted);font-size:14px}
+  .empty{text-align:center;padding:60px 20px}
+  .thinking{display:none;align-items:center;gap:10px;margin-top:10px;color:var(--body)}
+  .thinking.on{display:flex}
+  .modal{position:fixed;inset:0;background:rgba(31,26,23,.45);display:none;align-items:center;justify-content:center;padding:18px;z-index:20}
+  .modal.on{display:flex}
+  .modal .card{max-width:560px;width:100%;max-height:90vh;overflow:auto}
+  @media (max-width:760px){aside{border-right:0;border-bottom:1px solid var(--line)}.grid2{grid-template-columns:1fr}main{padding:18px 16px 60px}}
+  @media print{.top,aside,.ovelbar,.noprint,.iconbtn{display:none!important}main{padding:0}.card{border-color:#ccc;break-inside:avoid}body{background:#fff}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/es/workspace/" aria-label="Inicio del Espacio de Trabajo Ovel">
+    <svg width="34" height="24" viewBox="0 0 200 140" aria-hidden="true"><ellipse cx="100" cy="70" rx="94" ry="62" fill="none" stroke="#E8651A" stroke-width="7" opacity="0.3"/><ellipse cx="100" cy="70" rx="68" ry="45" fill="none" stroke="#E8651A" stroke-width="9" opacity="0.6"/><ellipse cx="100" cy="70" rx="34" ry="22.5" fill="#E8651A"/></svg>
+    <span class="brand">ovelani</span><small>Espacio</small>
+  </a>
+  <div class="row">
+    <button class="btn ghost sm" type="button" id="menuBtn" aria-haspopup="dialog">Copia</button>
+    <a class="btn ghost sm" href="/workspace/" lang="en" hreflang="en">English</a>
+  </div>
+</header>
+
+<div class="layout">
+  <aside aria-label="Clientes y proyectos">
+    <div class="row between">
+      <h2 style="font-size:18px">Clientes y Proyectos</h2>
+      <button class="btn sm" type="button" id="addBtn">+ Nuevo</button>
+    </div>
+    <input class="search" id="search" type="search" placeholder="Buscar" aria-label="Buscar clientes y proyectos">
+    <div class="clist" id="clist"></div>
+    <p class="muted" style="margin-top:16px">Se guarda solo en este dispositivo. Usa Copia para guardar una copia o pasarlo a otro dispositivo.</p>
+  </aside>
+
+  <main id="main">
+    <div class="empty" id="emptyState">
+      <span data-ovel="listening" data-size="150" style="display:inline-block"></span>
+      <h1 style="font-size:30px;margin-top:10px">Bienvenido al Espacio de Trabajo Ovel.</h1>
+      <p class="muted" style="max-width:520px;margin:10px auto 18px">Ten cada cliente o proyecto en un solo lugar: notas, tareas y borradores. Cuando necesites una propuesta, un informe, las tareas de una reunión o un correo de seguimiento, Ovel escribe el primer borrador. Sirve si eres consultor o una empresa que trabaja con uno.</p>
+      <button class="btn" type="button" id="addBtn2">Agrega Tu Primer Cliente o Proyecto</button>
+    </div>
+
+    <div id="detail" hidden>
+      <div class="card">
+        <div class="row between">
+          <h1 id="dTitle" style="font-size:26px"></h1>
+          <div class="row noprint">
+            <button class="btn ghost sm" type="button" onclick="window.print()">Imprimir</button>
+            <button class="iconbtn" type="button" id="delBtn" aria-label="Eliminar este cliente o proyecto">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="grid2" style="margin-top:14px">
+          <label>Nombre del cliente o proyecto<input id="fName"></label>
+          <label>Empresa<input id="fCompany"></label>
+          <label>Correo de contacto<input id="fEmail" type="email"></label>
+          <label>Etapa
+            <select id="fStage"><option value="Lead">Prospecto</option><option value="Proposal">Propuesta</option><option value="Active">Activo</option><option value="Done">Terminado</option></select>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row between"><h2 style="font-size:19px">Notas</h2><span class="muted" id="saved">Guardado</span></div>
+        <p class="muted" style="margin:4px 0 8px">Pega notas de llamadas, transcripciones o lo que sepas. Ovel redacta a partir de esto.</p>
+        <textarea class="notes" id="fNotes" aria-label="Notas"></textarea>
+        <div class="ovelbar" role="group" aria-label="Redactar con Ovel">
+          <button class="ovelbtn" type="button" data-task="meeting">Reunión → Tareas</button>
+          <button class="ovelbtn" type="button" data-task="proposal">Propuesta</button>
+          <button class="ovelbtn" type="button" data-task="followup">Correo de Seguimiento</button>
+          <button class="ovelbtn" type="button" data-task="brief">Informe de Cliente</button>
+          <button class="ovelbtn" type="button" data-task="plan">Plan de 90 Días</button>
+        </div>
+        <div class="thinking" id="thinking"><span data-ovel="thinking" data-size="56"></span><span>Ovel está redactando…</span></div>
+        <p class="muted" id="relayNote" style="margin:10px 0 0"></p>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size:19px">Tareas</h2>
+        <form class="row" id="todoForm" style="margin:10px 0 4px">
+          <input id="tText" placeholder="Tarea" aria-label="Tarea" style="flex:3 1 200px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--cream)">
+          <input id="tOwner" placeholder="Responsable" aria-label="Responsable" style="flex:1 1 100px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--cream)">
+          <input id="tDue" type="date" aria-label="Fecha límite" style="flex:1 1 140px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--cream)">
+          <button class="btn sm" type="submit">Agregar</button>
+        </form>
+        <div id="todos"></div>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size:19px">Borradores</h2>
+        <p class="muted" style="margin:4px 0 0">Primeros borradores de Ovel. Revisa siempre nombres, cifras y compromisos antes de enviar.</p>
+        <div id="drafts"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="modal" id="backup" role="dialog" aria-modal="true" aria-labelledby="bkTitle">
+  <div class="card">
+    <h2 id="bkTitle" style="font-size:20px">Copia y Traslado</h2>
+    <p class="muted">Tu espacio vive en este navegador. Descarga una copia para guardarla o abrirla en otro dispositivo.</p>
+    <div class="row" style="margin:12px 0">
+      <button class="btn dark" type="button" id="exportBtn">Descargar Copia</button>
+      <label class="btn ghost" style="cursor:pointer">Restaurar Desde Archivo<input type="file" id="importFile" accept="application/json" hidden></label>
+    </div>
+    <p class="muted" id="bkMsg"></p>
+    <button class="btn ghost sm" type="button" id="closeBk">Cerrar</button>
+  </div>
+</div>
+
+<script src="/ovel.js"></script>
+<script>
+(function(){
+  "use strict";
+  // Set this to the Ovel relay URL once it's live; empty = open drafts in the person's own AI chat.
+  var RELAY_URL = "https://ovel.cuccio-nicholas.workers.dev";
+  var KEY = "ovel_workspace_v1"; var ES = {Lead:"Prospecto",Proposal:"Propuesta",Active:"Activo",Done:"Terminado"};
+  var $ = function(id){ return document.getElementById(id); };
+  var mem = { items: [], sel: null };
+  function load(){ try { var d = JSON.parse(localStorage.getItem(KEY)); if (d && d.items) mem = d; } catch(e){} }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(mem)); $("saved").textContent = "Guardado"; } catch(e){ $("saved").textContent = "No se guardó (almacenamiento bloqueado)"; } }
+  function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+  function cur(){ return mem.items.find(function(x){ return x.id === mem.sel; }); }
+  function esc(s){ var e = document.createElement("span"); e.textContent = s == null ? "" : String(s); return e.innerHTML; }
+
+  function renderList(){
+    var q = $("search").value.toLowerCase();
+    var items = mem.items.filter(function(x){ return !q || (x.name + " " + x.company).toLowerCase().indexOf(q) > -1; });
+    $("clist").innerHTML = items.map(function(x){
+      var open = (x.todos||[]).filter(function(t){ return !t.done; }).length;
+      return '<button type="button" class="citem' + (x.id === mem.sel ? ' on' : '') + '" data-id="' + x.id + '"><b>' + esc(x.name || "Sin título") + '</b><span>' + esc(x.company || "") + '</span><div class="row" style="margin-top:6px"><span class="pill ' + esc(x.stage) + '">' + esc(ES[x.stage] || x.stage) + '</span><span>' + open + ' pendientes</span></div></button>';
+    }).join("") || '<p class="muted">Nada todavía.</p>';
+    [].forEach.call($("clist").querySelectorAll(".citem"), function(b){ b.addEventListener("click", function(){ mem.sel = b.getAttribute("data-id"); save(); render(); }); });
+  }
+  function renderDetail(){
+    var c = cur();
+    $("emptyState").hidden = !!c; $("detail").hidden = !c;
+    if (!c) return;
+    $("dTitle").textContent = c.name || "Sin título";
+    $("fName").value = c.name || ""; $("fCompany").value = c.company || ""; $("fEmail").value = c.email || ""; $("fStage").value = c.stage || "Lead"; $("fNotes").value = c.notes || "";
+    renderTodos(); renderDrafts();
+  }
+  function renderTodos(){
+    var c = cur();
+    $("todos").innerHTML = (c.todos||[]).map(function(t, i){
+      return '<div class="todo' + (t.done ? ' done' : '') + '"><input type="checkbox" data-i="' + i + '" aria-label="Hecho"' + (t.done ? ' checked' : '') + '><div class="t">' + esc(t.text) + '<br><small>' + esc(t.owner || "Sin responsable") + (t.due ? ' · vence ' + esc(t.due) : '') + '</small></div><button class="iconbtn" type="button" data-del="' + i + '" aria-label="Quitar tarea">✕</button></div>';
+    }).join("") || '<p class="muted">Aún no hay tareas. Consejo: "Reunión → Tareas" las saca de tus notas.</p>';
+    [].forEach.call($("todos").querySelectorAll("input[type=checkbox]"), function(cb){ cb.addEventListener("change", function(){ c.todos[+cb.getAttribute("data-i")].done = cb.checked; save(); renderTodos(); renderList(); }); });
+    [].forEach.call($("todos").querySelectorAll("[data-del]"), function(b){ b.addEventListener("click", function(){ c.todos.splice(+b.getAttribute("data-del"), 1); save(); renderTodos(); renderList(); }); });
+  }
+  var LABEL = { meeting:"Resumen de Reunión + Tareas", proposal:"Propuesta", followup:"Correo de Seguimiento", brief:"Informe de Cliente", plan:"Plan de 90 Días" };
+  function renderDrafts(){
+    var c = cur();
+    $("drafts").innerHTML = (c.drafts||[]).map(function(d, i){
+      return '<div class="draft"><div class="row between"><b>' + esc(LABEL[d.task] || d.task) + '</b><span class="row"><small class="muted">' + esc(new Date(d.at).toLocaleString("es")) + '</small><button class="btn ghost sm noprint" type="button" data-copy="' + i + '">Copiar</button><button class="iconbtn noprint" type="button" data-rm="' + i + '" aria-label="Eliminar borrador">✕</button></span></div><pre>' + esc(d.text) + '</pre></div>';
+    }).join("") || '<p class="muted">Aún no hay borradores.</p>';
+    [].forEach.call($("drafts").querySelectorAll("[data-copy]"), function(b){ b.addEventListener("click", function(){ var t = c.drafts[+b.getAttribute("data-copy")].text; if (navigator.clipboard) navigator.clipboard.writeText(t).then(function(){ b.textContent = "¡Copiado!"; }); }); });
+    [].forEach.call($("drafts").querySelectorAll("[data-rm]"), function(b){ b.addEventListener("click", function(){ c.drafts.splice(+b.getAttribute("data-rm"), 1); save(); renderDrafts(); }); });
+  }
+  function render(){ renderList(); renderDetail(); }
+
+  function addItem(){
+    var it = { id: uid(), name: "Nuevo cliente", company: "", email: "", stage: "Lead", notes: "", todos: [], drafts: [] };
+    mem.items.unshift(it); mem.sel = it.id; save(); render(); $("fName").select();
+  }
+  $("addBtn").addEventListener("click", addItem); $("addBtn2").addEventListener("click", addItem);
+  $("search").addEventListener("input", renderList);
+  var t;
+  [["fName","name"],["fCompany","company"],["fEmail","email"],["fStage","stage"],["fNotes","notes"]].forEach(function(p){
+    $(p[0]).addEventListener("input", function(){ var c = cur(); if (!c) return; c[p[1]] = $(p[0]).value; $("saved").textContent = "Guardando…"; clearTimeout(t); t = setTimeout(function(){ save(); if (p[1] !== "notes") { $("dTitle").textContent = c.name || "Sin título"; renderList(); } }, 300); });
+  });
+  $("fStage").addEventListener("change", function(){ var c = cur(); c.stage = $("fStage").value; save(); renderList(); });
+  $("delBtn").addEventListener("click", function(){
+    var c = cur(); if (!c) return;
+    if (!confirmDelete(c)) return;
+    mem.items = mem.items.filter(function(x){ return x.id !== c.id; }); mem.sel = mem.items[0] ? mem.items[0].id : null; save(); render();
+  });
+  function confirmDelete(c){ return window.confirm('¿Eliminar "' + (c.name || "Sin título") + '" y todo su contenido?'); }
+  $("todoForm").addEventListener("submit", function(e){
+    e.preventDefault(); var c = cur(); var text = $("tText").value.trim(); if (!text) return;
+    (c.todos = c.todos || []).push({ text: text, owner: $("tOwner").value.trim(), due: $("tDue").value, done: false });
+    $("tText").value = ""; $("tOwner").value = ""; $("tDue").value = ""; save(); renderTodos(); renderList();
+  });
+
+  // Pull "Task — Owner — Due" lines out of a meeting draft into action items
+  function harvestTodos(c, text){
+    var added = 0;
+    text.split("\n").forEach(function(line){
+      var m = line.replace(/^[\s\-•*\d.)]+/, "").split(/\s+[—–-]\s+/);
+      if (m.length === 3 && m[0].length > 3 && m[0].length < 160 && !/^task$/i.test(m[0])) {
+        (c.todos = c.todos || []).push({ text: m[0].trim(), owner: /tbd/i.test(m[1]) ? "" : m[1].trim(), due: /tbd/i.test(m[2]) ? "" : m[2].trim(), done: false }); added++;
+      }
+    });
+    return added;
+  }
+
+  var PROMPTS = {
+    _es: "Responde en español. ",
+    proposal: "Draft a client proposal from my notes. Sections: What We Heard; Goals; Approach (phases); Deliverables; Timeline; Investment (use [PRICE] placeholders unless prices are in the notes); Next Steps. Use only facts from my notes; put missing info in [BRACKETS].",
+    brief: "Draft a one-page research brief on this client: what they do, likely customers, strengths, likely pain points, 3 hypotheses to test, 5 smart first-meeting questions. Label guesses as Hypothesis. Don't invent facts.",
+    meeting: "Turn these meeting notes into: a 3–5 sentence summary; action items as lines 'Task — Owner — Due' (TBD if unknown; only tasks mentioned); open questions; and a short warm follow-up email to the client.",
+    followup: "Write a short, friendly follow-up email from these notes with a subject line: thanks, recap decisions in bullets, next steps with owners and dates (TBD if unknown). Under 180 words.",
+    plan: "From these notes, write a simple 90-day action plan: Days 1–30, 31–60, 61–90, each with a goal and 3–4 concrete steps, plus 3 numbers to track."
+  };
+  [].forEach.call(document.querySelectorAll(".ovelbtn"), function(b){
+    b.addEventListener("click", function(){ draft(b.getAttribute("data-task")); });
+  });
+  function draft(task){
+    var c = cur(); var notes = (c.notes || "").trim();
+    if (notes.length < 10) { $("relayNote").textContent = "Primero agrega notas y luego pide a Ovel que redacte."; return; }
+    var context = [c.name && ("Cliente/proyecto: " + c.name), c.company && ("Empresa: " + c.company), "Etapa: " + (ES[c.stage] || c.stage), "Responde en español."].filter(Boolean).join("\n");
+    if (!RELAY_URL) { return openInChat(task, context, notes); }
+    setBusy(true);
+    fetch(RELAY_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ task: task, input: notes, context: context }) })
+      .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
+      .then(function(res){
+        setBusy(false);
+        if (!res.ok || !res.j.text) {
+          var why = res.j && res.j.error;
+          $("relayNote").textContent = why === "limit_user" ? "Llegaste al límite gratis de hoy. Intenta mañana o ábrelo en tu propio chat de IA." : why === "limit_daily" ? "Ovel está ocupado hoy. Lo abrimos en tu propio chat de IA." : "Ovel no pudo redactarlo ahora. Lo abrimos en tu propio chat de IA.";
+          if (why !== "limit_user") openInChat(task, context, notes, true);
+          return;
+        }
+        (c.drafts = c.drafts || []).unshift({ task: task, text: res.j.text, at: Date.now() });
+        var n = task === "meeting" ? harvestTodos(c, res.j.text) : 0;
+        save(); renderDrafts(); renderTodos(); renderList();
+        $("relayNote").textContent = "El borrador de Ovel está abajo" + (n ? (" y se agregaron " + n + " tarea" + (n > 1 ? "s" : "")) : "") + ". Revísalo antes de enviar.";
+      })
+      .catch(function(){ setBusy(false); openInChat(task, context, notes, true); });
+  }
+  function setBusy(on){ $("thinking").classList.toggle("on", on); [].forEach.call(document.querySelectorAll(".ovelbtn"), function(b){ b.disabled = on; }); }
+  function openInChat(task, context, notes, quiet){
+    var prompt = PROMPTS._es + PROMPTS[task] + "\n\n" + context + "\n\nMy notes:\n" + notes;
+    var done = function(){ if (!quiet) $("relayNote").textContent = "La solicitud de Ovel está copiada. Pégala en el chat de IA que se abrió y luego pega el resultado en tus notas."; window.open("https://claude.ai/new", "_blank", "noopener"); };
+    if (navigator.clipboard) navigator.clipboard.writeText(prompt).then(done, function(){ $("relayNote").textContent = "Copia esto en cualquier chat de IA: " + prompt.slice(0, 200) + "…"; });
+    else done();
+  }
+
+  // Backup
+  $("menuBtn").addEventListener("click", function(){ $("backup").classList.add("on"); });
+  $("closeBk").addEventListener("click", function(){ $("backup").classList.remove("on"); });
+  $("exportBtn").addEventListener("click", function(){
+    var u = URL.createObjectURL(new Blob([JSON.stringify(mem, null, 2)], { type: "application/json" }));
+    var a = document.createElement("a"); a.href = u; a.download = "ovel-espacio-copia-" + new Date().toISOString().slice(0,10) + ".json"; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(u); }, 3000); $("bkMsg").textContent = "Copia descargada.";
+  });
+  $("importFile").addEventListener("change", function(e){
+    var f = e.target.files[0]; if (!f) return;
+    f.text().then(function(txt){
+      var d = JSON.parse(txt); if (!d || !Array.isArray(d.items)) throw 0;
+      mem = { items: d.items, sel: d.items[0] ? d.items[0].id : null }; save(); render(); $("bkMsg").textContent = "Se restauraron " + d.items.length + " clientes/proyectos.";
+    }).catch(function(){ $("bkMsg").textContent = "Ese archivo no es una copia del espacio."; });
+  });
+
+  load(); render();
+  if (!RELAY_URL) $("relayNote").textContent = "";
+})();
+</script>
+</body>
+</html>
