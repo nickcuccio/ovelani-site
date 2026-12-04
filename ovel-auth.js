@@ -13,13 +13,15 @@
     sub: "Tus cuentas, chats y borradores se guardan en tu cuenta y te siguen en todos tus dispositivos.",
     note: "Solo usamos tu nombre y correo para tu cuenta de Ovel. <a href=\"/privacy.html\">Privacidad</a>",
     err: "No se pudo iniciar sesión. Inténtalo de nuevo.",
-    out: "Cerrar sesión", back: "Volver a Ovelani", home: "/es/"
+    out: "Cerrar sesión", back: "Volver a Ovelani", home: "/es/",
+    or: "o usa tu correo", emailph: "tu@correo.com", send: "Enviarme un enlace", sent: "Listo. Revisa tu correo y toca el enlace para entrar (revisa también spam).", bad: "Escribe un correo válido.", again: "Abre el enlace en el mismo dispositivo donde lo pediste, o pide uno nuevo.", ask: "Confirma tu correo para terminar de entrar:", limit: "Demasiados intentos. Inténtalo más tarde."
   } : {
     title: "Sign in to use Ovel",
     sub: "Your accounts, chats and drafts are saved to your account and follow you on every device.",
     note: "We only use your name and email for your Ovel account. <a href=\"/privacy.html\">Privacy</a>",
     err: "Sign-in didn't work. Please try again.",
-    out: "Sign out", back: "Back to Ovelani", home: "/"
+    out: "Sign out", back: "Back to Ovelani", home: "/",
+    or: "or use your email", emailph: "you@email.com", send: "Email me a sign-in link", sent: "Done. Check your email and tap the link to sign in (check spam too).", bad: "Enter a valid email.", again: "Open the link on the same device where you asked for it, or request a new one.", ask: "Confirm your email to finish signing in:", limit: "Too many tries. Please try again later."
   };
 
   function get(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
@@ -89,27 +91,51 @@
     st.textContent = "#ovelAuth{position:fixed;inset:0;z-index:9999;background:#F6EFE3;display:flex;align-items:center;justify-content:center;padding:24px;font-family:Inter,system-ui,sans-serif;color:#1F1A17}" +
       "#ovelAuth .c{max-width:420px;width:100%;text-align:center}#ovelAuth h1{font:600 30px/1.15 Sora,Inter,sans-serif;letter-spacing:-.03em;margin:18px 0 10px}" +
       "#ovelAuth p{color:#3A322C;margin:0 0 22px;line-height:1.55}#ovelAuth .g{display:flex;justify-content:center;min-height:44px}#ovelAuth small{display:block;margin-top:18px;color:#6B5F55;font-size:13px}" +
+      "#ovelAuth .or{display:flex;align-items:center;gap:10px;color:#6B5F55;font-size:13px;margin:18px 0 12px}#ovelAuth .or:before,#ovelAuth .or:after{content:'';flex:1;height:1px;background:#E0D2BA}" +
+      "#ovelAuth form{display:flex;flex-direction:column;gap:10px;max-width:300px;margin:0 auto}#ovelAuth input{min-height:46px;border:1px solid #E0D2BA;border-radius:999px;padding:0 18px;font:16px Inter,sans-serif;background:#FFFDF9;color:#1F1A17}" +
+      "#ovelAuth form button{min-height:46px;border:0;border-radius:999px;background:#E8651A;color:#1F1A17;font:600 15px Inter,sans-serif;cursor:pointer}#ovelAuth .ok{color:#14623f;font-size:14px;margin:10px 0 0}" +
       "#ovelAuth a{color:#B8470C}#ovelAuth .err{color:#B42318;font-size:14px;min-height:20px;margin:12px 0 0}#ovelAuth .back{display:inline-block;margin-top:14px;font-weight:600}";
     document.head.appendChild(st);
     var d = document.createElement("div"); d.id = "ovelAuth"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-labelledby", "ovelAuthT");
     d.innerHTML = '<div class="c"><svg width="96" height="64" viewBox="0 0 200 140" aria-hidden="true"><ellipse cx="100" cy="70" rx="94" ry="62" fill="none" stroke="#E8651A" stroke-width="3" opacity=".3"/><ellipse cx="100" cy="70" rx="70" ry="46" fill="none" stroke="#E8651A" stroke-width="5" opacity=".6"/><ellipse cx="100" cy="70" rx="40" ry="26" fill="#E8651A"/><ellipse cx="89" cy="66" rx="4.5" ry="6" fill="#1F1A17"/><ellipse cx="111" cy="66" rx="4.5" ry="6" fill="#1F1A17"/><path d="M90 79 Q100 87 110 79" fill="none" stroke="#1F1A17" stroke-width="3" stroke-linecap="round"/></svg>' +
-      '<h1 id="ovelAuthT">' + T.title + '</h1><p>' + T.sub + '</p><div class="g" id="ovelAuthBtn"></div><p class="err" id="ovelAuthErr" aria-live="polite"></p><small>' + T.note + '</small><a class="back" href="' + T.home + '">' + T.back + '</a></div>';
+      '<h1 id="ovelAuthT">' + T.title + '</h1><p>' + T.sub + '</p><div class="g" id="ovelAuthBtn"></div><div id="ovelEmail" hidden><div class="or">' + T.or + '</div><form id="ovelEmailF"><label for="ovelEmailI" style="position:absolute;left:-9999px">Email</label><input id="ovelEmailI" type="email" autocomplete="email" required placeholder="' + T.emailph + '"><button type="submit">' + T.send + '</button></form></div><p class="err" id="ovelAuthErr" aria-live="polite"></p><small>' + T.note + '</small><a class="back" href="' + T.home + '">' + T.back + '</a></div>';
     (document.body || document.documentElement).appendChild(d);
+    post({ task: "auth_config" }).then(function (r) { if (r.ok && r.j.email) document.getElementById("ovelEmail").hidden = false; }).catch(function () {});
+    document.getElementById("ovelEmailF").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var em = document.getElementById("ovelEmailI").value.trim(), err = document.getElementById("ovelAuthErr");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { err.textContent = T.bad; return; }
+      err.textContent = "";
+      try { localStorage.setItem("ovelauth-email", em); } catch (x) {}
+      post({ task: "email_start", email: em, back: location.pathname }).then(function (r) {
+        if (r.ok) { err.className = "ok"; err.textContent = T.sent; } else { err.className = "err"; err.textContent = (r.j && r.j.error === "limit_user") ? T.limit : T.err; }
+      }).catch(function () { err.textContent = T.err; });
+    });
     loadGsi(function () {
       google.accounts.id.initialize({ client_id: CLIENT_ID, callback: onCredential, auto_select: true, itp_support: true });
       google.accounts.id.renderButton(document.getElementById("ovelAuthBtn"), { theme: "filled_black", size: "large", shape: "pill", text: "continue_with", width: 300, locale: es ? "es" : "en" });
       google.accounts.id.prompt();
     });
   }
+  function finish(r, err) {
+    if (!r.ok || !r.j.session) { if (err) err.textContent = (r.j && r.j.error === "bad_link") ? T.again : T.err; return; }
+    var p = JSON.parse(decodeURIComponent(escape(atob(r.j.session.split(".")[0].replace(/-/g, "+").replace(/_/g, "/")))));
+    if (get(IDKEY) && get(IDKEY) !== p.sub) clearLocal();
+    set(SKEY, r.j.session); set(UKEY, r.j.user); set(IDKEY, p.sub);
+    pull().then(function () { return push(); }).then(function () { location.replace(location.pathname + location.hash); });
+  }
+  function onEmailLink() {
+    var q = new URLSearchParams(location.search);
+    if (q.get("mode") !== "signIn" || !q.get("oobCode")) return false;
+    var em = ""; try { em = localStorage.getItem("ovelauth-email") || ""; } catch (x) {}
+    if (!em) em = (window.prompt(T.ask) || "").trim();
+    if (!em) return false;
+    post({ task: "email_finish", email: em, oobCode: q.get("oobCode") }).then(function (r) { finish(r, document.getElementById("ovelAuthErr")); }).catch(function () {});
+    return true;
+  }
   function onCredential(resp) {
     var err = document.getElementById("ovelAuthErr"); if (err) err.textContent = "";
-    post({ task: "auth", credential: resp.credential }).then(function (r) {
-      if (!r.ok || !r.j.session) { if (err) err.textContent = T.err; return; }
-      var p = JSON.parse(decodeURIComponent(escape(atob(r.j.session.split(".")[0].replace(/-/g, "+").replace(/_/g, "/")))));
-      if (get(IDKEY) && get(IDKEY) !== p.sub) clearLocal();   // a different person on this device: don't mix data
-      set(SKEY, r.j.session); set(UKEY, r.j.user); set(IDKEY, p.sub);
-      pull().then(function () { return push(); }).then(function () { location.reload(); });
-    }).catch(function () { if (err) err.textContent = T.err; });
+    post({ task: "auth", credential: resp.credential }).then(function (r) { finish(r, err); }).catch(function () { if (err) err.textContent = T.err; });
   }
 
   window.OvelAuth = {
@@ -138,7 +164,8 @@
       document.documentElement.classList.add("ovel-locked");
       var css = document.createElement("style"); css.textContent = "html.ovel-locked body>*:not(#ovelAuth){visibility:hidden!important}html.ovel-locked body{overflow:hidden!important}";
       document.head.appendChild(css);
-      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", showGate); else showGate();
+      var startGate = function () { showGate(); onEmailLink(); };
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startGate); else startGate();
     }
   }
 })();

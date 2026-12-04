@@ -194,9 +194,37 @@ export default {
       if (!r.ok) return json({ error: "bad_token" }, 401, headers);
       const t = await r.json();
       if (t.aud !== GOOGLE_CLIENT_ID || !["accounts.google.com", "https://accounts.google.com"].includes(t.iss) || String(t.email_verified) !== "true" || Number(t.exp) * 1000 < Date.now()) return json({ error: "bad_token" }, 401, headers);
-      const user = { sub: String(t.sub), email: String(t.email || ""), name: String(t.name || t.given_name || "").slice(0, 80), picture: String(t.picture || "").slice(0, 300) };
+      const user = { sub: "e:" + String(t.email || "").toLowerCase(), email: String(t.email || "").toLowerCase(), name: String(t.name || t.given_name || "").slice(0, 80), picture: String(t.picture || "").slice(0, 300) };
       if (env.LIMITS) { try { const k = "user:" + user.sub; if (!(await env.LIMITS.get(k))) await env.LIMITS.put(k, JSON.stringify({ email: user.email, name: user.name, joined: new Date().toISOString() })); } catch (e) {} }
       return json({ session: await makeSession(env, user), user: { name: user.name, email: user.email, picture: user.picture } }, 200, headers);
+    }
+    if (!isCuccio && body && body.task === "auth_config") return json({ google: true, email: !!env.FIREBASE_API_KEY }, 200, headers);
+    if (!isCuccio && body && body.task === "email_start") {
+      if (!env.FIREBASE_API_KEY) return json({ error: "not_configured" }, 503, headers);
+      const email = String(body.email || "").trim().toLowerCase();
+      if (!/^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/.test(email)) return json({ error: "bad_email" }, 400, headers);
+      if (!(await bump(env, `mail:${day}:${ip}`, 8)) || !(await bump(env, `mailto:${day}:${email}`, 4))) return json({ error: "limit_user" }, 429, headers);
+      let back = String(body.back || "/app/");
+      if (!/^\/[a-zA-Z0-9\/._-]{0,120}$/.test(back)) back = "/app/";
+      const r = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key=" + env.FIREBASE_API_KEY, {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ requestType: "EMAIL_SIGNIN", email, continueUrl: "https://ovelani.com" + back, canHandleCodeInApp: true })
+      });
+      if (!r.ok) return json({ error: "send_failed" }, 502, headers);
+      return json({ ok: true }, 200, headers);
+    }
+    if (!isCuccio && body && body.task === "email_finish") {
+      if (!env.FIREBASE_API_KEY) return json({ error: "not_configured" }, 503, headers);
+      const email = String(body.email || "").trim().toLowerCase(), code = String(body.oobCode || "");
+      if (!email || !code || code.length > 300) return json({ error: "bad_request" }, 400, headers);
+      const r = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithEmailLink?key=" + env.FIREBASE_API_KEY, {
+        method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email, oobCode: code })
+      });
+      const t = await r.json().catch(() => ({}));
+      if (!r.ok || !t.localId || String(t.email || "").toLowerCase() !== email) return json({ error: "bad_link" }, 401, headers);
+      const user = { sub: "e:" + email, email, name: email.split("@")[0], picture: "" };
+      if (env.LIMITS) { try { const k = "user:" + user.sub; if (!(await env.LIMITS.get(k))) await env.LIMITS.put(k, JSON.stringify({ email, joined: new Date().toISOString(), via: "email" })); } catch (e) {} }
+      return json({ session: await makeSession(env, user), user: { name: user.name, email: user.email, picture: "" } }, 200, headers);
     }
     if (!isCuccio && body && (body.task === "sync_get" || body.task === "sync_put")) {
       const u = await readSession(env, body.session);
