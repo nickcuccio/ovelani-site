@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <script src="/ovel-auth.js?v=3" data-require="1"></script>
 <script src="/ovel-attach.js?v=1"></script>
+<script src="/ovel-spell.js?v=1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Ovel Code: Asistente de Programación con IA para Consultores | Ovelani</title>
 <meta name="description" content="Chatea con Ovel Code para crear fórmulas, scripts de Google Sheets, macros de Excel, fragmentos web, automatizaciones y herramientas pequeñas para tus clientes, con pasos sencillos. No necesitas saber programar.">
@@ -171,7 +172,7 @@ function ask(q){
 $("col").addEventListener("click",function(e){var b=e.target.closest("button[data-act]");if(!b)return;var code=b.closest(".cb").querySelector("code").textContent;
   if(b.dataset.act==="copy"){if(navigator.clipboard)navigator.clipboard.writeText(code).then(function(){b.textContent=L.copied;setTimeout(function(){b.textContent=L.copy},1500)});}
   else{var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([code],{type:"text/plain"}));a.download="ovel-code."+b.dataset.ext;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);}});
-var inp=$("inp");var AT=window.OvelAttach?OvelAttach.mount(document.querySelector("#form .box"),{before:inp,lang:"es"}):null;function grow(){inp.style.height="auto";inp.style.height=Math.min(200,inp.scrollHeight)+"px"}
+var inp=$("inp");if(window.OvelSpell)OvelSpell.mount(inp,{lang:"es",into:document.querySelector("#form .box")});var AT=window.OvelAttach?OvelAttach.mount(document.querySelector("#form .box"),{before:inp,lang:"es"}):null;function grow(){inp.style.height="auto";inp.style.height=Math.min(200,inp.scrollHeight)+"px"}
 inp.addEventListener("input",grow);
 inp.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();ask(inp.value)}});
 $("form").addEventListener("submit",function(e){e.preventDefault();ask(inp.value)});

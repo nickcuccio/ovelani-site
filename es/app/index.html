@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <script src="/ovel-auth.js?v=3" data-require="1"></script>
 <script src="/ovel-attach.js?v=1"></script>
+<script src="/ovel-spell.js?v=1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>App de Ovelani: Ovel, 7 Herramientas de IA y Tu AI Snapshot</title>
 <meta name="description" content="Habla con Ovel, escribe propuestas, seguimientos y respuestas a reseñas, y descubre dónde encaja la IA en tu negocio. Agrégala a tu teléfono.">
@@ -704,7 +705,7 @@
   function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v));}catch(e){return null;}}
 
   /* ----- Ovel chat ----- */
-  var KEY=(window.OvelAcct?OvelAcct.key("ovel-app-chat-"+C.lang):"ovel-app-chat-"+C.lang), msgs=store(KEY)||[], busy=false, log=$("chatLog"), inp=$("chatIn"); var AT=window.OvelAttach?OvelAttach.mount(document.querySelector(".chatbar"),{flow:true,before:inp,lang:"es"}):null;
+  var KEY=(window.OvelAcct?OvelAcct.key("ovel-app-chat-"+C.lang):"ovel-app-chat-"+C.lang), msgs=store(KEY)||[], busy=false, log=$("chatLog"), inp=$("chatIn"); if(window.OvelSpell)OvelSpell.mount(inp,{lang:"es",into:document.querySelector(".chatbar")}); var AT=window.OvelAttach?OvelAttach.mount(document.querySelector(".chatbar"),{flow:true,before:inp,lang:"es"}):null;
   function bubble(role,text,html){var d=document.createElement("div");d.className="msg "+(role==="user"?"u":"a");if(html)d.innerHTML=html;else if(role==="user")d.textContent=text;else d.innerHTML=linkify(text);log.appendChild(d);return d;}
   function draw(){log.innerHTML="";bubble("assistant",C.hi);msgs.forEach(function(m){bubble(m.role,m.content);});$("chatChips").style.display=msgs.length?"none":"";}
   function ask(q){
