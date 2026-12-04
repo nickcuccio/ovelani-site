@@ -98,7 +98,7 @@ button{font:inherit;cursor:pointer}
   <button class="newb" id="newB" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nuevo chat</button>
   <h2>Tus chats</h2>
   <nav class="hist" id="hist"></nav>
-  <div class="sfoot" style="flex-direction:column;gap:6px"><span data-ovel-user style="font-size:13px"></span><span style="display:flex;gap:12px"><a href="/es/">Ovelani</a><a href="/code/" lang="en" hreflang="en">English</a></span></div>
+  <div class="sfoot" style="flex-direction:column;gap:6px"><span data-ovel-user style="font-size:13px"></span><a href="/es/code/proyectos.html" style="font-weight:600">Ideas de proyectos →</a><span style="display:flex;gap:12px"><a href="/es/">Ovelani</a><a href="/code/" lang="en" hreflang="en">English</a></span></div>
 </aside>
 <div class="scrim" id="scrim"></div>
 <div class="main">
@@ -180,6 +180,7 @@ $("newB").addEventListener("click",fresh);$("newB2").addEventListener("click",fr
 $("menuB").addEventListener("click",function(){document.body.classList.toggle("menu")});
 $("scrim").addEventListener("click",function(){document.body.classList.remove("menu")});
 draw();
+try{var q0=new URLSearchParams(location.search).get("q");if(q0){inp.value=q0.slice(0,6000);grow();inp.focus();history.replaceState(null,"",location.pathname);}}catch(e){}
 })();
 </script>
 </body>

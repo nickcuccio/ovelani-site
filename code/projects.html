@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ovel Code Projects: Ready-to-Build Code for Consultants | Ovelani</title>
+<meta name="description" content="Twelve ready-to-build projects for Ovel Code: Excel formulas, Google Sheets scripts, website forms and Python scripts for your clients.">
+<link rel="canonical" href="https://ovelani.com/code/projects.html">
+<meta property="og:site_name" content="Ovelani">
+<meta property="og:title" content="Ovel Code Projects: Ready-to-Build Code for Consultants | Ovelani">
+<meta property="og:description" content="Twelve ready-to-build projects for Ovel Code: Excel formulas, Google Sheets scripts, website forms and Python scripts for your clients.">
+<meta property="og:url" content="https://ovelani.com/code/projects.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ovelani.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ovelani_ai">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#F6EFE3;--cream2:#EADFCB;--line:#E0D2BA;--orange:#E8651A;--burnt:#B8470C;--ink:#1F1A17;--muted:#6B5F55;--body:#3A322C;--white:#FFFDF9}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.65}
+  h1,h2,h3,.brand{font-family:Sora,Inter,sans-serif;letter-spacing:-0.02em;font-weight:600}
+  a{color:var(--burnt)}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  header{border-bottom:1px solid var(--line)}
+  .nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:12px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+  .logo .brand{font-size:24px;letter-spacing:-0.035em}
+  .btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:600;border-radius:999px;padding:12px 22px;background:var(--orange);color:var(--ink);text-decoration:none;min-height:46px}
+  .btn.dark{background:var(--ink);color:var(--cream)}
+  .kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--burnt)}
+  .kicker::before{content:"";width:16px;height:10px;border-radius:50%;background:var(--orange)}
+  .pg-hero{padding:56px 0 28px;max-width:720px}
+  .pg-hero h1{font-size:clamp(34px,5vw,54px);line-height:1.05;margin:12px 0 14px}
+  .pg-hero p{font-size:19px;color:var(--body);margin:0}
+  .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:24px 0 56px}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:28px;position:relative;overflow:hidden}
+  .card::after{content:none}
+  .card h2,.card h3{font-size:22px;margin:0 0 6px}
+  .card p{color:var(--body);margin:0 0 12px}
+  .card ul{margin:0;padding-left:20px;color:var(--body)}
+  .card li{margin:5px 0}
+  .card .lbl{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+  .card a.more{font-weight:600;text-decoration:none}
+  .band{background:var(--ink);color:var(--cream);border-radius:28px;padding:40px;margin:0 0 64px;position:relative;overflow:hidden;text-align:center}
+  .band::before{content:"";position:absolute;width:300px;height:196px;top:-110px;right:-90px;border-radius:50%;border:2px solid var(--orange);opacity:.35}
+  .band h2{font-size:clamp(26px,4vw,36px);margin:0 0 10px;color:var(--cream)}
+  .band p{margin:0 auto 22px;max-width:560px;opacity:.85}
+  .article{max-width:720px;padding:56px 0 40px}
+  .article h1{font-size:clamp(32px,5vw,48px);line-height:1.08;margin:12px 0 12px}
+  .article .meta{color:var(--muted);margin:0 0 28px;font-size:15px}
+  .article h2{font-size:24px;margin:36px 0 8px}
+  .article p,.article li{color:var(--body);font-size:17px}
+  .article ul,.article ol{padding-left:22px}
+  .article li{margin:8px 0}
+  .tip{background:var(--white);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:16px;padding:16px 20px;margin:22px 0}
+  .tip p{margin:0}
+  @media (max-width:760px){.cards{grid-template-columns:1fr}.band{padding:30px 22px}}
+</style>
+<style>
+  .nav{flex-wrap:wrap}
+  header .wrap.nav{padding:16px 24px;max-width:1140px}
+  .navlinks{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .navlinks a:not(.btn){color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+  .navlinks a:not(.btn):hover{color:var(--burnt)}
+  .site-foot{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--muted)}
+  .site-foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  @media (max-width:760px){.navlinks a:not(.btn){display:none}}
+</style>
+<link rel="alternate" hreflang="en" href="https://ovelani.com/code/projects.html">
+<link rel="alternate" hreflang="es" href="https://ovelani.com/es/code/proyectos.html">
+<script src="/ovel.js?v=4" defer></script>
+<style>
+.cp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin:22px 0 40px}
+.cp{background:var(--white,#FFFDF8);border:1px solid var(--line,#E0D2BA);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.cp .tag{align-self:flex-start;font:600 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--burnt,#B4480D);background:rgba(232,101,26,.1);border-radius:999px;padding:4px 10px}
+.cp h2{font-size:19px;margin:2px 0 0}
+.cp p{margin:0;color:var(--muted,#6B5F55);font-size:15px;flex:1}
+.cp a.go{align-self:flex-start;margin-top:6px;background:var(--ink,#1F1A17);color:var(--cream,#F6EFE3);text-decoration:none;font-weight:600;font-size:15px;padding:10px 18px;border-radius:999px}
+.cp a.go:hover{background:var(--orange,#E8651A);color:var(--ink,#1F1A17)}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Ovel Code Projects", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Flag Overdue Invoices"}, {"@type": "ListItem", "position": 2, "name": "Hours to Invoice"}, {"@type": "ListItem", "position": 3, "name": "Weekly Client Report Email"}, {"@type": "ListItem", "position": 4, "name": "Lead Form to a Sheet"}, {"@type": "ListItem", "position": 5, "name": "Instant Quote Calculator"}, {"@type": "ListItem", "position": 6, "name": "Clean a Messy Client List"}, {"@type": "ListItem", "position": 7, "name": "Merge Monthly Exports"}, {"@type": "ListItem", "position": 8, "name": "Monthly KPI Dashboard"}, {"@type": "ListItem", "position": 9, "name": "Client Onboarding Tracker"}, {"@type": "ListItem", "position": 10, "name": "Appointment Reminder Emails"}, {"@type": "ListItem", "position": 11, "name": "Review Request After a Job"}, {"@type": "ListItem", "position": 12, "name": "FAQ Section for a Website"}]}</script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/" aria-label="Ovelani home">
+      <svg width="42" height="30" viewBox="0 0 200 140" aria-hidden="true"><ellipse cx="100" cy="70" rx="94" ry="62" fill="none" stroke="#E8651A" stroke-width="6" opacity="0.3"/><ellipse cx="100" cy="70" rx="68" ry="45" fill="none" stroke="#E8651A" stroke-width="8" opacity="0.6"/><ellipse cx="100" cy="70" rx="34" ry="22.5" fill="#E8651A"/></svg>
+      <span class="brand">ovelani</span>
+    </a>
+    <nav class="navlinks" aria-label="Main">
+      <a href="/industries.html">Industries</a>
+      <a href="/tools/">AI Tools</a>
+      <a href="/app/">App</a>
+      <a href="/guides/">Guides</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/about.html">About</a>
+      <a href="/es/" lang="es" hreflang="es">Español</a>
+      <a class="btn" href="/#contact">Get Your AI Snapshot</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap"><div class="pg-hero"><div class="kicker">Ovel Code</div><h1>Ready-to-Build Projects.</h1><p>Pick a project and Ovel Code writes the code, with plain steps to use it. Tweak the request for your client before you send it. Sign in with Google or email.</p></div><div class="cp-grid"><article class="cp"><span class="tag">Excel</span><h2>Flag Overdue Invoices</h2><p>Highlight invoices more than 30 days late and total what each client owes.</p><a class="go" href="/code/?q=Excel%20formula%20that%20flags%20invoices%20more%20than%2030%20days%20overdue%20and%20totals%20what%20each%20client%20owes.%20Columns%3A%20A%20client%2C%20B%20invoice%20date%2C%20C%20amount%2C%20D%20paid%20%28Yes/No%29.">Build it with Ovel Code →</a></article><article class="cp"><span class="tag">Google Sheets</span><h2>Hours to Invoice</h2><p>Turn a time log into a per-client invoice total at each client&#x27;s rate.</p><a class="go" href="/code/?q=Google%20Sheets%20setup%20that%20turns%20a%20time%20log%20%28date%2C%20client%2C%20task%2C%20hours%29%20into%20a%20monthly%20invoice%20total%20per%20client%2C%20using%20a%20rates%20tab%20with%20each%20client%27s%20hourly%20rate.">Build it with Ovel Code →</a></article><article class="cp"><span class="tag">Apps Script</span><h2>Weekly Client Report Email</h2><p>Email a client a summary of last week&#x27;s numbers every Monday morning.</p><a class="go" href="/code/?q=Google%20Sheets%20script%20that%20emails%20my%20client%20a%20summary%20of%20last%20week%27s%20sales%20every%20Monday%20at%208am%2C%20from%20a%20sheet%20with%20date%2C%20item%20and%20amount%20columns.">Build it with Ovel Code →</a></article><article class="cp"><span class="tag">Website</span><h2>Lead Form to a Sheet</h2><p>A contact form that saves every lead to Google Sheets and emails you.</p><a class="go" href="/code/?q=A%20simple%20contact%20form%20for%20a%20client%27s%20website%20that%20sends%20name%2C%20email%20and%20message%20into%20a%20Google%20Sheet%20and%20emails%20me%20when%20someone%20submits%20it.">Build it with Ovel Code →</a></article><article class="cp"><span class="tag">Website</span><h2>Instant Quote Calculator</h2><p>A small price calculator a client can paste on their website.</p><a class="go" href="/code/?q=A%20small%20price%20quote%20calculator%20for%20a%20cleaning%20company%20website%3A%20square%20feet%2C%20number%20of%20rooms%20and%20add-ons%2C%20showing%20an%20instant%20estimate.">Build it with Ovel Code →</a></article><article class="cp"><span class="tag">Python</span><h2>Clean a Messy Client List</h2><p>Fix capitalization, remove duplicates and format phone numbers in a CSV.</p><a class="go" href="/code/?q=Python%20script%20that%20cleans%20a%20CSV%20of%20client%20contacts%3A%20fixes%20capitalization%2C%20removes%20duplicates%20by%20email%20and%20formats%20phone%20numbers.">Build it with Ovel Code →</a></article><article class="cp"><span class="tag">Python</span><h2>Merge Monthly Exports</h2><p>Combine a folder of monthly CSV exports into one clean file.</p><a class="go" href="/code/?q=Python%20script%20that%20combines%20every%20CSV%20file%20in%20a%20folder%20%28monthly%20sales%20exports%20with%20the%20same%20columns%29%20into%20one%20file%2C%20adds%20a%20column%20with%20the%20source%20month%2C%20and%20removes%20exact%20duplicate%20rows.">Build it with Ovel Code →</a></article><article class="cp"><span class="tag">Excel</span><h2>Monthly KPI Dashboard</h2><p>Revenue by month, top 5 clients and growth vs. last month, from a sales sheet.</p><a class="go" href="/code/?q=Excel%20dashboard%20from%20a%20sales%20sheet%20%28date%2C%20client%2C%20amount%29%3A%20revenue%20by%20month%2C%20top%205%20clients%2C%20and%20percent%20change%20vs.%20last%20month%2C%20with%20steps%20to%20add%20a%20chart.">Build it with Ovel Code →</a></article><article class="cp"><span class="tag">Google Sheets</span><h2>Client Onboarding Tracker</h2><p>Checkboxes for each onboarding step and a percent-complete bar per client.</p><a class="go" href="/code/?q=Google%20Sheets%20client%20onboarding%20tracker%3A%20one%20row%20per%20client%2C%20checkbox%20columns%20for%20each%20onboarding%20step%2C%20and%20a%20percent-complete%20column%20with%20conditional%20formatting.">Build it with Ovel Code →</a></article><article class="cp"><span class="tag">Apps Script</span><h2>Appointment Reminder Emails</h2><p>Email clients a reminder the day before their meeting on your calendar.</p><a class="go" href="/code/?q=Google%20Apps%20Script%20that%20checks%20my%20Google%20Calendar%20every%20evening%20and%20emails%20each%20guest%20a%20friendly%20reminder%20about%20their%20meeting%20tomorrow%2C%20with%20the%20time%20and%20meeting%20link.">Build it with Ovel Code →</a></article><article class="cp"><span class="tag">No-code</span><h2>Review Request After a Job</h2><p>Text customers a thank-you and review link when a job is marked done.</p><a class="go" href="/code/?q=Zapier%20steps%3A%20when%20a%20job%20is%20marked%20complete%20in%20my%20client%27s%20Google%20Sheet%2C%20text%20the%20customer%20a%20thank-you%20with%20a%20review%20link.">Build it with Ovel Code →</a></article><article class="cp"><span class="tag">Website</span><h2>FAQ Section for a Website</h2><p>A clean, mobile-friendly FAQ block a client can paste into their site.</p><a class="go" href="/code/?q=A%20mobile-friendly%20FAQ%20section%20in%20plain%20HTML%20and%20CSS%20that%20a%20client%20can%20paste%20into%20their%20website%2C%20with%20questions%20that%20open%20and%20close%20and%20a%20place%20to%20add%20their%20brand%20color.">Build it with Ovel Code →</a></article></div><p style="margin:0 0 48px">Don't see what you need? <a href="/code/">Describe your own project in Ovel Code →</a></p></main>
+
+<footer class="site-foot ofoot">
+<style>
+  .ofoot{border-top:1px solid var(--line,#E0D2BA);padding:44px 0 28px;font-size:14px;color:var(--muted,#6B5F55);background:var(--cream,#F6EFE3)}
+  .ofoot .wrap{display:block!important}
+  .ofoot .fcols{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:28px}
+  .ofoot h4{font:600 13px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink,#1F1A17);margin:0 0 12px}
+  .ofoot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .ofoot a{color:var(--muted,#6B5F55);text-decoration:none}.ofoot a:hover{color:var(--ink,#1F1A17);text-decoration:underline}
+  .ofoot .fbrand{font:600 20px Sora,Inter,sans-serif;letter-spacing:-.03em;color:var(--ink,#1F1A17);display:block;margin:0 0 6px}
+  .ofoot .fbrand:hover{text-decoration:none}
+  .ofoot p{margin:0 0 10px;max-width:260px}
+  .ofoot .fbottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line,#E0D2BA);margin-top:32px;padding-top:18px;font-size:13px}
+  .ofoot .fbottom span a{margin-left:14px}
+  @media (max-width:760px){.ofoot .fcols{grid-template-columns:1fr 1fr}.ofoot .fcols>div:first-child{grid-column:1/-1}}
+</style>
+  <div class="wrap">
+    <div class="fcols">
+      <div><a class="fbrand" href="/">ovelani</a><p>AI that works for your business. Full-service AI consulting for companies of every size.</p><p>Ovel runs on Claude, the AI model made by Anthropic. Ovelani is an independent company.</p><p><a href="mailto:hello@ovelani.com">hello@ovelani.com</a></p></div>
+      <div><h4>AI Tools</h4><ul><li><a href="/tools/">All AI Tools</a></li><li><a href="/code/">Ovel Code</a></li><li><a href="/workspace/">Ovel Workspace</a></li><li><a href="/app/">Ovelani App</a></li><li><a href="/calculator.html">Savings Calculator</a></li><li><a href="/examples.html">See Ovel in Action</a></li><li><a href="/embed/">Tools for Your Website</a></li></ul></div><div><h4>Company</h4><ul><li><a href="/#services">Services</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/about.html">About</a></li><li><a href="/industries.html">Industries</a></li><li><a href="/consultants.html">For Consultants</a></li><li><a href="/consultants.html#partners">Partner Program</a></li></ul></div><div><h4>Resources</h4><ul><li><a href="/guides/">AI Guides</a></li><li><a href="/picks.html">Ovel's AI Picks</a></li><li><a href="/ai-policy-template.html">AI Policy Template</a></li><li><a href="/consultant-toolkit.html">Consultant Toolkit</a></li><li><a href="/es/">Español</a></li></ul></div>
+    </div>
+    <div class="fbottom"><span>© 2026 Ovelani LLC · <a href="/privacy.html" style="margin:0">Privacy</a> · <a href="/terms.html" style="margin:0">Terms</a></span><span><a href="https://www.linkedin.com/company/ovelani/">LinkedIn</a><a href="https://www.instagram.com/ovelani.ai/">Instagram</a><a href="https://www.youtube.com/@ovelaniai">YouTube</a><a href="https://x.com/ovelani_ai">X</a></span></div>
+  </div>
+</footer>
+<script src="/ovel-chat.js?v=7" defer></script>
+</body>
+</html>
