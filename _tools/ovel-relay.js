@@ -171,11 +171,33 @@ async function readSite(raw) {
   } catch (e) { return ""; }
 }
 
+// ---------- Weekly report: aggregate counts only (no emails or names) ----------
+async function stats(env) {
+  const h = { "content-type": "application/json", "cache-control": "no-store" };
+  if (!env.LIMITS) return new Response(JSON.stringify({ error: "no_storage" }), { status: 503, headers: h });
+  const now = Date.now(), weekAgo = now - 7 * 864e5;
+  let total = 0, fresh = 0, cursor, pages = 0;
+  const via = {};
+  do {
+    const l = await env.LIMITS.list({ prefix: "user:", cursor });
+    for (const k of l.keys) {
+      total++;
+      if (total <= 400) { try { const v = JSON.parse((await env.LIMITS.get(k.name)) || "{}"); if (Date.parse(v.joined) >= weekAgo) { fresh++; const m = v.via || "google"; via[m] = (via[m] || 0) + 1; } } catch (e) {} }
+    }
+    cursor = l.list_complete ? null : l.cursor; pages++;
+  } while (cursor && pages < 10);
+  const days = [...Array(7)].map((_, i) => new Date(now - i * 864e5).toISOString().slice(0, 10));
+  const sum = async (p) => { let n = 0; for (const d of days) { try { n += parseInt((await env.LIMITS.get(p + d)) || "0", 10); } catch (e) {} } return n; };
+  const out = { as_of: new Date(now).toISOString(), accounts_total: total, new_accounts_7d: fresh, new_by_method_7d: via, ovel_tool_runs_7d: await sum("all:"), ovel_chats_7d: await sum("allchat:"), cuccio_assistant_chats_7d: await sum("callchat:") };
+  return new Response(JSON.stringify(out), { headers: h });
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
     const headers = cors(origin);
     if (request.method === "OPTIONS") return new Response(null, { headers });
+    if (request.method === "GET" && new URL(request.url).pathname === "/stats") return stats(env);
     if (request.method !== "POST") return new Response("Ovel relay is running.", { headers });
     if (!ALLOWED_ORIGINS.includes(origin)) return json({ error: "forbidden" }, 403, headers);
     if (!env.ANTHROPIC_API_KEY) return json({ error: "not_configured" }, 503, headers);
