@@ -213,6 +213,35 @@ export default {
       if (!r.ok) return json({ error: "send_failed" }, 502, headers);
       return json({ ok: true }, 200, headers);
     }
+    if (!isCuccio && body && body.task === "email_pw") {
+      if (!env.FIREBASE_API_KEY) return json({ error: "not_configured" }, 503, headers);
+      const email = String(body.email || "").trim().toLowerCase(), pw = String(body.password || ""), mode = body.mode;
+      if (!/^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/.test(email)) return json({ error: "bad_email" }, 400, headers);
+      if (!(await bump(env, `pw:${day}:${ip}`, 30))) return json({ error: "limit_user" }, 429, headers);
+      const IT = "https://identitytoolkit.googleapis.com/v1/accounts:";
+      const call = (path, data) => fetch(IT + path + "?key=" + env.FIREBASE_API_KEY, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) }).then(async (r) => ({ ok: r.ok, j: await r.json().catch(() => ({})) }));
+      if (mode === "reset") {
+        if (!(await bump(env, `mailto:${day}:${email}`, 4))) return json({ error: "limit_user" }, 429, headers);
+        await call("sendOobCode", { requestType: "PASSWORD_RESET", email });
+        return json({ ok: true }, 200, headers);
+      }
+      if (pw.length < 8 || pw.length > 128) return json({ error: "weak_password" }, 400, headers);
+      const r = await call(mode === "signup" ? "signUp" : "signInWithPassword", { email, password: pw, returnSecureToken: true });
+      if (!r.ok) {
+        const m = String((r.j.error && r.j.error.message) || "");
+        const code = m.startsWith("EMAIL_EXISTS") ? "email_exists" : m.startsWith("WEAK_PASSWORD") ? "weak_password" : m.startsWith("TOO_MANY") ? "limit_user" : "bad_login";
+        return json({ error: code }, 400, headers);
+      }
+      const look = await call("lookup", { idToken: r.j.idToken });
+      const u0 = (look.j.users || [])[0] || {};
+      if (!u0.emailVerified) {
+        if (await bump(env, `mailto:${day}:${email}`, 4)) await call("sendOobCode", { requestType: "VERIFY_EMAIL", idToken: r.j.idToken });
+        return json({ error: "verify_email" }, 403, headers);
+      }
+      const user = { sub: "e:" + email, email, name: email.split("@")[0], picture: "" };
+      if (env.LIMITS) { try { const k = "user:" + user.sub; if (!(await env.LIMITS.get(k))) await env.LIMITS.put(k, JSON.stringify({ email, joined: new Date().toISOString(), via: "password" })); } catch (e) {} }
+      return json({ session: await makeSession(env, user), user: { name: user.name, email, picture: "" } }, 200, headers);
+    }
     if (!isCuccio && body && body.task === "email_finish") {
       if (!env.FIREBASE_API_KEY) return json({ error: "not_configured" }, 503, headers);
       const email = String(body.email || "").trim().toLowerCase(), code = String(body.oobCode || "");
