@@ -149,6 +149,12 @@
     av.style.cssText = "display:flex;align-items:center;justify-content:center;width:48px;height:36px;border-radius:50%;background:#E8651A;flex:none"; av.innerHTML = face();
     setTimeout(function () { input.focus(); }, 50);
   }
+  window.OvelChat = { open: open };
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href$="#ask-ovel"]');
+    if (a) { e.preventDefault(); open(); }
+  });
+  if (location.hash === "#ask-ovel") setTimeout(open, 300);
   function close() { panel.classList.remove("on"); btn.style.display = ""; btn.focus(); }
   btn.addEventListener("click", open);
   panel.querySelector(".ovc-x").addEventListener("click", close);
