@@ -193,5 +193,31 @@
   form.parentNode.insertBefore(b,form);
 })();
 </script>
+<script>
+(function(){
+  // Ovel drafts the client's AI Business Plan and adds it to the order email for Ovelani to review.
+  var form=document.querySelector("form.order"); if(!form) return;
+  var busy=false;
+  form.addEventListener("submit",function(e){
+    if(busy) return;
+    var plan=(form.plan&&form.plan.value)||"";
+    if(!plan||/Not sure/i.test(plan)) return;
+    if(!form.checkValidity()) return;
+    e.preventDefault(); busy=true;
+    var btn=form.querySelector('button[type="submit"]'); if(btn){btn.disabled=true;btn.textContent="Sending… (about 30 seconds)";}
+    var labels={plan:"Plan purchased",name:"Name",business:"Company",website:"Website",industry:"What the business does",location:"City and state",team_size:"Team size",revenue:"Rough monthly revenue",customer_flow:"How customers find and contact them",time_drains:"What takes the most time",goal:"Main goal",tools:"Tools they use now",tool_budget:"Monthly budget for new tools",notes:"Other notes"};
+    var lines=[]; Object.keys(labels).forEach(function(k){var el=form.elements[k]; if(el&&el.value) lines.push(labels[k]+": "+el.value);});
+    var done=false;
+    function send(text){
+      if(done) return; done=true;
+      if(text){var t=document.createElement("textarea");t.name="ovel_draft_plan";t.hidden=true;t.value="DRAFT FOR REVIEW (not sent to the client):\n\n"+text;form.appendChild(t);}
+      HTMLFormElement.prototype.submit.call(form);
+    }
+    setTimeout(function(){send("");},90000);
+    fetch("https://ovel.cuccio-nicholas.workers.dev",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task:"bizplan",input:lines.join("\n"),context:"Paid client intake from ovelani.com/get-started"})})
+      .then(function(r){return r.json();}).then(function(j){send(j&&j.text?j.text:"");}).catch(function(){send("");});
+  });
+})();
+</script>
 </body>
 </html>
