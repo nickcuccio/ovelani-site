@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/ovel-auth.js?v=1" data-require="1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Social Media Post Generator: IG, LinkedIn, X | Ovelani</title>
 <meta name="description" content="Tell Ovel what&#x27;s new and get ready-to-post captions for Instagram/Facebook, LinkedIn and X, with hashtags. English or Spanish.">
@@ -192,7 +193,7 @@
   function run(task,input,first){
     msg.textContent=""; setBusy(true);
     var keep=pre.textContent, shown=false;
-    fetch(RELAY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task:task,input:input,context:cx.value,stream:true})})
+    fetch(RELAY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({session:(window.OvelAuth&&OvelAuth.session())||"",task:task,input:input,context:cx.value,stream:true})})
       .then(function(r){
         if(r.ok&&r.headers.get("X-Ovel-Stream")&&r.body&&r.body.getReader){
           var rd=r.body.getReader(), dec=new TextDecoder(), txt="";

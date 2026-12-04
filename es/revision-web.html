@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script src="/ovel-auth.js?v=1" data-require="1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Revisión Web y de Crecimiento con IA: La Opinión de un Consultor | Ovelani</title>
 <meta name="description" content="Ovel lee tu sitio web y escribe una revisión como la de un consultor: lo que funciona, los 5 cambios más importantes, dónde ayuda la IA y un plan de 30 días.">
@@ -155,7 +156,7 @@ f.addEventListener('submit',function(e){
   var lang=document.getElementById('lang').value;
   var input='Website: '+site+'\nBusiness type: '+(document.getElementById('biz').value.trim()||'(not given)')+'\nMain goal: '+document.getElementById('goal').value+'\nLanguage: '+lang;
   go.disabled=true; msg.textContent=T.busy; out.className='on'; out.textContent=''; bar.className='rvbar'; last='';
-  fetch('https://ovel.cuccio-nicholas.workers.dev',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:'review',input:input,stream:true})})
+  fetch('https://ovel.cuccio-nicholas.workers.dev',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session:(window.OvelAuth&&OvelAuth.session())||"",task:'review',input:input,stream:true})})
   .then(function(r){
     if(!r.ok) return r.json().then(function(j){throw (j&&j.error)||'x';},function(){throw 'x';});
     if(!r.body||!/text\/plain/i.test(r.headers.get('content-type')||'')) return r.json().then(function(j){last=j.text||'';show(last);});

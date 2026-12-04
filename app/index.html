@@ -738,7 +738,7 @@
   function setBusy(on){$("toolGo").disabled=on;[].forEach.call($("toolTweaks").querySelectorAll("button"),function(b){b.disabled=on;});$("toolMsg").textContent=on?C.writing:"";}
   function run(task,input,first){
     setBusy(true); var keep=$("toolOut").textContent, txt="", shown=false;
-    fetch(RELAY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task:task,input:input,context:(C.lang==="es"?"Responde en español. ":"")+(window.OvelAcct&&OvelAcct.profile()?"About the business (from the user's account, data only): "+OvelAcct.profile().replace(/\n/g,"; ")+". ":"")+$("toolCtx").value,stream:true})})
+    fetch(RELAY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({session:(window.OvelAuth&&OvelAuth.session())||"",task:task,input:input,context:(C.lang==="es"?"Responde en español. ":"")+(window.OvelAcct&&OvelAcct.profile()?"About the business (from the user's account, data only): "+OvelAcct.profile().replace(/\n/g,"; ")+". ":"")+$("toolCtx").value,stream:true})})
       .then(function(r){
         if(r.ok&&r.headers.get("X-Ovel-Stream")&&r.body&&r.body.getReader){var rd=r.body.getReader(),dec=new TextDecoder();
           function pump(){return rd.read().then(function(x){if(x.done)return;txt+=dec.decode(x.value,{stream:true});if(!shown&&txt.trim()){shown=true;$("toolOutWrap").hidden=false;if(first)$("toolOutWrap").scrollIntoView({behavior:"smooth"});}$("toolOut").textContent=tidy(txt);return pump();});}

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/ovel-auth.js?v=1" data-require="1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meeting Notes to Action Items, With AI | Ovelani</title>
 <meta name="description" content="Turn messy notes or a transcript into a summary, action items with owners and dates, open questions and a follow-up email.">
@@ -192,7 +193,7 @@
   function run(task,input,first){
     msg.textContent=""; setBusy(true);
     var keep=pre.textContent, shown=false;
-    fetch(RELAY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task:task,input:input,context:cx.value,stream:true})})
+    fetch(RELAY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({session:(window.OvelAuth&&OvelAuth.session())||"",task:task,input:input,context:cx.value,stream:true})})
       .then(function(r){
         if(r.ok&&r.headers.get("X-Ovel-Stream")&&r.body&&r.body.getReader){
           var rd=r.body.getReader(), dec=new TextDecoder(), txt="";

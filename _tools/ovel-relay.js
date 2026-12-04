@@ -248,6 +248,8 @@ export default {
     const input = String((body && body.input) || "").slice(0, MAX_INPUT_CHARS).trim();
     const context = String((body && body.context) || "").slice(0, 2000).trim();
     if (!task || input.length < 10) return json({ error: "bad_request" }, 400, headers);
+    const GATED = ["proposal", "meeting", "followup", "plan", "jobpost", "reply", "social", "review", "compete", "report", "refine", "brief"];
+    if (GATED.includes(body.task) && !body.embed && !(await readSession(env, body.session))) return json({ error: "signed_out" }, 401, headers);
 
     if (!(await bump(env, `ip:${day}:${ip}`, parseInt(env.PER_IP_CAP || "25", 10)))) return json({ error: "limit_user" }, 429, headers);
     if (!(await bump(env, `all:${day}`, parseInt(env.DAILY_CAP || "300", 10)))) return json({ error: "limit_daily" }, 429, headers);

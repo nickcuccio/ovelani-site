@@ -308,7 +308,7 @@
     } else if (notes.length < 10) { $("relayNote").textContent = "Primero agrega notas y luego pide a Ovel que redacte."; return; }
     if (!RELAY_URL) { return openInChat(task, context, notes); }
     setBusy(true);
-    fetch(RELAY_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ task: task, input: notes, context: context }) })
+    fetch(RELAY_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ session:(window.OvelAuth&&OvelAuth.session())||"", task: task, input: notes, context: context }) })
       .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
       .then(function(res){
         setBusy(false);

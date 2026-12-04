@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script src="/ovel-auth.js?v=1" data-require="1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Generador de Publicaciones para Redes con IA | Ovelani</title>
 <meta name="description" content="Cuéntale a Ovel qué hay de nuevo y recibe textos listos para Instagram/Facebook, LinkedIn y X, con hashtags. En español o inglés.">
@@ -193,7 +194,7 @@
   function run(task,input,first){
     msg.textContent=""; setBusy(true);
     var keep=pre.textContent, shown=false;
-    fetch(RELAY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task:task,input:input,context:"Responde en español."+(cx.value?" "+cx.value:""),stream:true})})
+    fetch(RELAY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({session:(window.OvelAuth&&OvelAuth.session())||"",task:task,input:input,context:"Responde en español."+(cx.value?" "+cx.value:""),stream:true})})
       .then(function(r){
         if(r.ok&&r.headers.get("X-Ovel-Stream")&&r.body&&r.body.getReader){
           var rd=r.body.getReader(), dec=new TextDecoder(), txt="";

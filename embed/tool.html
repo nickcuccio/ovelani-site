@@ -61,7 +61,7 @@
     e.preventDefault(); var v=$("in").value.trim(); $("msg").textContent="";
     if(v.length<10){$("msg").textContent=L.short;return}
     $("go").disabled=true; $("go").textContent=L.wait; $("out").classList.remove("on");
-    fetch("https://ovel.cuccio-nicholas.workers.dev",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task:task,input:v,context:(ES?"Responde en español. ":"")+"Embedded tool"+(site?" on "+site:"")})})
+    fetch("https://ovel.cuccio-nicholas.workers.dev",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({embed:true,task:task,input:v,context:(ES?"Responde en español. ":"")+"Embedded tool"+(site?" on "+site:"")})})
       .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
       .then(function(res){
         if(res.ok&&res.j.text){$("tx").textContent=res.j.text;$("out").classList.add("on");return}
