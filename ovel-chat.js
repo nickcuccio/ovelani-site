@@ -80,7 +80,7 @@
   if (document.querySelector("nav.tabs")) document.body.classList.add("ovc-tabs");
   var log = panel.querySelector(".ovc-log"), chips = panel.querySelector(".ovc-chips"), form = panel.querySelector("form"), input = form.querySelector("input");
   function mic() { if (window.OvelVoice) OvelVoice.attach(input, { inline: true, onend: function (v) { if (v.trim()) ask(v); } }); }
-  if (window.OvelVoice) mic(); else { var vs = document.createElement("script"); vs.src = "/ovel-voice.js"; vs.onload = mic; document.head.appendChild(vs); }
+  if (window.OvelVoice) mic(); else { var vs = document.createElement("script"); vs.src = "/ovel-voice.js?v=3"; vs.onload = mic; document.head.appendChild(vs); }
 
   function esc(s) { var d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
   function linkify(s) {

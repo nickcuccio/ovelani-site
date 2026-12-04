@@ -13,8 +13,8 @@
   var css = document.createElement("style");
   css.textContent =
     ".ovv-wrap{position:relative;display:block}" +
-    ".ovv-wrap>textarea{padding-bottom:46px!important}" +
-    ".ovv-mic{position:absolute;left:10px;bottom:10px;z-index:2;display:inline-flex;align-items:center;gap:6px;border:0;cursor:pointer;background:#1F1A17;color:#F6EFE3;border-radius:999px;height:34px;padding:0 12px 0 10px;font:600 13px Inter,system-ui,sans-serif}" +
+    ".ovv-wrap>textarea{display:block;padding-bottom:54px!important;scroll-padding-bottom:54px}" +
+    ".ovv-mic{position:absolute;left:11px;bottom:11px;z-index:2;display:inline-flex;align-items:center;gap:6px;border:0;cursor:pointer;background:#1F1A17;color:#F6EFE3;border-radius:999px;height:34px;padding:0 12px 0 10px;font:600 13px Inter,system-ui,sans-serif}" +
     ".ovv-mic svg{width:16px;height:16px;flex:none}" +
     ".ovv-mic.on{background:#E8651A;color:#1F1A17;animation:ovvp 1.2s ease-in-out infinite}" +
     ".ovv-mic.inline{position:static;height:42px;width:42px;padding:0;justify-content:center;flex:none}" +
