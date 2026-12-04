@@ -114,7 +114,7 @@
   @keyframes drift{0%{transform:translate(0,0) rotate(-8deg)}100%{transform:translate(40px,-30px) rotate(10deg)}}
   .mark-wrap{justify-self:center;width:100%;max-width:420px;animation:float 7s ease-in-out infinite}
   .mark-wrap .mark{max-width:none}
-  .mark-cap{margin:44px 0 0;text-align:center;font:500 16px/1.4 Inter,sans-serif;color:var(--body,#3A322C)}.mark-cap b{font-family:Sora,Inter,sans-serif;color:var(--ink,#1F1A17)}
+  .mark-cap{margin:70px 0 0;text-align:center;font:500 16px/1.4 Inter,sans-serif;color:var(--body,#3A322C)}.mark-cap b{font-family:Sora,Inter,sans-serif;color:var(--ink,#1F1A17)}
   @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
   .mark .ripple{fill:none;stroke:#E8651A;stroke-width:2;vector-effect:non-scaling-stroke;transform-origin:100px 70px;transform-box:view-box;animation:ripple 4.5s ease-out infinite;opacity:0}
   .mark .ripple.r2{animation-delay:1.5s}.mark .ripple.r3{animation-delay:3s}
@@ -197,7 +197,7 @@ a.card.svc{display:block;color:inherit;text-decoration:none;cursor:pointer}a.car
   .priceline{display:inline-block;margin:14px 0 0;line-height:1.6;font:600 15px Inter,system-ui,sans-serif;color:#3A322C;text-decoration:none}
   .priceline b{color:#1F1A17}.priceline span{color:#C4520F;text-decoration:underline;text-underline-offset:3px}
   .priceline:hover span{color:#E8651A}
-</style>
+.hero .proof{margin:18px 0 0;font-size:15px;color:var(--body,#3A322C);max-width:560px}.hero .proof a{font-weight:600}</style>
 <style>
 .askbox{margin:22px 0 14px;background:var(--white,#FFFDF9);border:2px solid var(--ink,#1F1A17);border-radius:26px;padding:12px;box-shadow:0 10px 30px rgba(31,26,23,.08)}
 .askbox form{display:flex;gap:10px;align-items:flex-end;border:0!important;background:none!important;padding:0!important;margin:0!important;box-shadow:none!important}
@@ -219,14 +219,13 @@ a.card.svc{display:block;color:inherit;text-decoration:none;cursor:pointer}a.car
     </a>
     <nav class="links" aria-label="Principal">
       <a href="#services">Servicios</a>
-      <a href="/industries.html">Industrias</a>
       <a href="#pricing">Precios</a>
+      <a href="#how">Cómo Funciona</a>
       <a href="/es/herramientas/">Herramientas</a>
       <a class="mapp" href="/es/app/">App</a>
-      <a href="/es/guias/">Guías</a>
-      <a href="/about.html">Nosotros</a>
+      <a href="#contact">Contacto</a>
       <a href="/" lang="en" hreflang="en">English</a>
-      <a class="btn" href="#contact">Empezar</a>
+      <a class="btn" href="#pricing">Obtén Tu Plan de IA</a>
     </nav>
   </div>
 </header>
@@ -238,16 +237,13 @@ a.card.svc{display:block;color:inherit;text-decoration:none;cursor:pointer}a.car
   <div class="wrap hero">
     <div>
       <div class="kicker">Consultoría de IA</div>
-      <h1>Tu Negocio Está Perdiendo Horas Cada Semana.</h1>
-      <p>La IA puede devolverte ese tiempo. Ovelani encuentra dónde la IA puede hacer que tu empresa funcione mejor, y luego lo construye. Ahorra tiempo, reduce costos, atiende mejor a tus clientes y crece más rápido, ya seas un equipo de una persona o de miles. Todo en línea.</p>
-      <div class="askbox"><span class="asklabel">Pídele a Ovel que lo haga</span><form id="askform"><textarea id="askq" rows="2" maxlength="5000" placeholder="Dile a Ovel lo que necesitas. Pega notas, una reseña o tu sitio web…" aria-label="Dile a Ovel lo que necesitas. Pega notas, una reseña o tu sitio web…"></textarea><button class="go" type="submit">Pedírselo a Ovel →</button></form><div class="askchips"><button type="button" data-p="Revisa mi sitio web: ">Revisa mi sitio web</button><button type="button" data-p="Escribe una propuesta para un cliente con estas notas: ">Escribe una propuesta</button><button type="button" data-p="Escribe una respuesta a esta reseña: ">Responde a una reseña</button><button type="button" data-p="Escribe 3 publicaciones sobre: ">Publicaciones</button><button type="button" data-p="¿Cómo me puede ayudar la IA?">¿Cómo me ayuda la IA?</button></div></div>
+      <h1>Recibe un Plan de IA por Escrito para Tu Negocio en 48 Horas.</h1>
+      <p>Precios fijos, sin llamadas de venta. Ovelani te muestra dónde la IA te ahorrará tiempo y dinero, y luego lo instala por ti. Planes desde $149, sin contratos.</p>
       <div class="cta">
-        <a class="btn orange" href="#contact">Descubre Qué Hace la IA por Ti</a>
-        <a class="btn ghost" href="#try-ovel">Pruébalo Ahora</a>
-        <a class="btn ghost" href="/es/app/">Descarga la App</a>
+        <a class="btn orange" href="#pricing">Obtén Tu Plan de IA</a>
+        <a class="btn ghost" href="#ask-ovel">Pregúntale a Ovel</a>
       </div>
-      <div><a class="priceline" href="#pricing"><b>Planes desde $149</b> &nbsp;·&nbsp; Sin contratos &nbsp;·&nbsp; <span>Ver&nbsp;Precios&nbsp;→</span></a></div>
-      <a class="badge" href="/es/ejemplos.html" style="text-decoration:none;color:inherit"><svg width="18" height="12" viewBox="0 0 30 20" aria-hidden="true"><ellipse cx="15" cy="10" rx="13" ry="8" fill="none" stroke="#E8651A" stroke-width="2"/><ellipse cx="15" cy="10" rx="5" ry="3.2" fill="#E8651A"/></svg>Impulsado por Ovel, Nuestra IA · Míralo en Acción →</a>
+      <p class="proof"><b>Ejemplo real:</b> nuestro primer cliente es nuestro propio negocio, Cuccio &amp; Co., que Ovel ahora ayuda a manejar. <a href="/case-study-cuccio.html" lang="en">Ver el caso (en inglés) →</a></p>
     </div>
     <div class="mark-wrap"><a class="mark-link" href="#ask-ovel" aria-label="Habla con Ovel">
     <svg class="mark" viewBox="0 0 200 140" role="img" aria-label="Ovel, la IA de Ovelani: un óvalo naranja sonriente con anillos que se expanden">
@@ -267,23 +263,11 @@ a.card.svc{display:block;color:inherit;text-decoration:none;cursor:pointer}a.car
   </div>
 
   <section id="try-ovel">
-    <style>
-      #try-ovel{padding:56px 0}
-      #try-ovel .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin:22px 0 18px}
-      #try-ovel .tbtn{display:flex;align-items:center;gap:10px;min-height:56px;padding:12px 18px;border-radius:999px;background:var(--white,#FFFDF9);border:1.5px solid var(--line,#E0D2BA);color:var(--ink,#1F1A17);text-decoration:none;font-weight:600;font-size:15px;transition:border-color .15s,transform .15s}
-      #try-ovel .tbtn:hover{border-color:var(--orange,#E8651A);transform:translateY(-1px)}
-      #try-ovel .tbtn svg{flex:none}
-      #try-ovel .more{display:flex;gap:12px;flex-wrap:wrap}
-      @media (max-width:560px){#try-ovel .tgrid{grid-template-columns:1fr 1fr;gap:8px}#try-ovel .tbtn{min-height:52px;padding:8px 12px;gap:8px;font-size:13.5px;line-height:1.25;border-radius:18px}#try-ovel .tbtn svg{width:19px;height:19px}}
-    </style>
-    <div class="wrap">
-      <div class="kicker">Herramientas de IA</div>
-      <h2 style="font-size:clamp(28px,4vw,42px);margin:10px 0 8px">Mira a la IA Escribirlo por Ti. Ahora Mismo.</h2>
-      <p style="margin:0;max-width:640px">Herramientas de IA, sin registro. Escribe o habla tus notas y Ovel hace el primer borrador.</p>
-      <div class="tgrid"><a class="tbtn" href="/es/herramientas/redactor-de-propuestas-ia.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8651A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Redactor de Propuestas</a><a class="tbtn" href="/es/herramientas/notas-de-reunion-a-tareas.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8651A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M3.5 6l1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/></svg>Notas de Reunión a Tareas</a><a class="tbtn" href="/es/herramientas/redactor-de-correos-de-seguimiento.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8651A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Correos de Seguimiento</a><a class="tbtn" href="/es/herramientas/respuestas-a-resenas-con-ia.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8651A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.5 6 .9-4.4 4.2 1 6L12 16.8l-5.3 2.8 1-6L3.3 9.4l6-.9z"/></svg>Respuestas a Reseñas</a><a class="tbtn" href="/es/herramientas/generador-de-publicaciones-para-redes.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8651A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4h4l7 4V6L7 10z"/><path d="M18 9a4 4 0 010 6"/></svg>Publicaciones para Redes</a><a class="tbtn" href="/es/herramientas/redactor-de-ofertas-de-empleo.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8651A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/></svg>Ofertas de Empleo</a><a class="tbtn" href="/es/herramientas/generador-de-plan-de-90-dias.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8651A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Plan de 90 Días</a><a class="tbtn" href="/es/workspace/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8651A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Espacio de Trabajo Ovel</a><a class="tbtn" href="/es/calculadora.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8651A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2"/></svg>Calculadora de Ahorro</a><a class="tbtn" href="/es/app/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8651A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>App</a></div>
-      <div class="more"><a class="btn orange" href="/es/herramientas/">Ver las 7 Herramientas de IA</a><a class="btn ghost" href="/es/ejemplos.html">Mira Lo Que Escribió Ovel</a><a class="btn ghost" href="/es/empieza-aqui.html">¿Nuevo en la IA? Empieza Aquí</a><a class="btn ghost" href="/es/revision-web.html">Revisa Mi Sitio Web</a><a class="btn ghost" href="/es/comparar-competencia.html">Aprende de un Competidor</a></div>
-      <h3 class="explore" style="font-size:22px;margin:34px 0 0">Explora Ovelani</h3>
-      <div class="tgrid"><a class="tbtn" href="#services"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8651A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Nuestros Servicios</a><a class="tbtn" href="#pricing"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8651A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Precios</a><a class="tbtn" href="/es/guias/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8651A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5"/></svg>Guías de IA</a><a class="tbtn" href="/es/ejemplos.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8651A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Ovel en Acción</a><a class="tbtn" href="/es/workspace/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8651A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Espacio de Trabajo</a><a class="tbtn" href="/es/calculadora.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8651A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2"/></svg>Calculadora</a><a class="tbtn" href="/embed/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8651A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/></svg>Herramientas para Tu Sitio</a><a class="tbtn" href="/es/app/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8651A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>App</a></div>
+    <div class="wrap" style="text-align:center">
+      <div class="kicker">Prueba a Ovel</div>
+      <h2 style="font-size:clamp(26px,3.6vw,38px);margin:10px 0 8px">Prueba las Herramientas de IA de Ovel Antes de Comprar.</h2>
+      <p style="margin:0 auto 18px;max-width:620px">Propuestas, correos de seguimiento, respuestas a reseñas, una revisión de tu sitio web y Ovel Code para crear herramientas para clientes. Sin registro.</p>
+      <div class="cta" style="justify-content:center"><a class="btn ghost" href="/es/herramientas/">Ver las Herramientas</a><a class="btn ghost" href="/es/code/">Abrir Ovel Code</a></div>
     </div>
   </section>
 
@@ -305,7 +289,7 @@ a.card.svc{display:block;color:inherit;text-decoration:none;cursor:pointer}a.car
         <a class="card svc" href="/es/plantilla-politica-ia.html"><svg class="ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E8651A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg><h3>Capacitación y Política de IA</h3><p>Capacitación práctica para tu gente y reglas claras para usar la IA de forma segura, desde una persona hasta toda la empresa.</p><span class="go">Obtén la Política de IA →</span></a>
         <a class="card svc" href="/es/app/"><svg class="ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E8651A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l4-4 5 3 5-3 4 4"/><path d="M7 7v6l5 4 5-4V7"/></svg><h3>Socio de IA Continuo</h3><p>Gestionamos lo que construimos, lo mejoramos cada mes y te traemos nuevas oportunidades de IA a medida que avanza la tecnología.</p><span class="go">Descarga la App de Ovelani →</span></a>
       </div>
-      <p class="oval-note"><svg width="22" height="14" viewBox="0 0 30 20" aria-hidden="true"><ellipse cx="15" cy="10" rx="13" ry="8" fill="none" stroke="#E8651A" stroke-width="2"/><ellipse cx="15" cy="10" rx="5" ry="3.2" fill="#E8651A"/></svg>¿Por qué un óvalo? Llega más lejos que un círculo. Nosotros también: un solo socio para todo lo que tu negocio necesita de la IA.</p>
+      
     </div>
   </section>
 
