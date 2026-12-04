@@ -5,25 +5,25 @@
   var RELAY = "https://ovel.cuccio-nicholas.workers.dev";
   var ES = (document.documentElement.lang || "").slice(0, 2) === "es";
   var T = ES ? {
-    btn: "Pregúntale a Ovel", title: "Ovel", sub: "La IA de Ovelani", ph: "Escribe tu pregunta…", send: "Enviar",
-    hi: "¡Hola! Soy Ovel, la IA de Ovelani. ¿En qué te puedo ayudar con la IA para tu negocio?",
-    chips: ["¿Qué hace Ovelani?", "¿Cuánto cuesta?", "¿Cómo me ayuda la IA?"],
+    btn: "Pregúntale a Ovel", title: "Ovel", sub: "La IA de Ovelani", ph: "Pídele algo a Ovel…", send: "Enviar",
+    hi: "¡Hola! Soy Ovel, la IA de Ovelani. Pregúntame lo que quieras o pídeme que haga el trabajo: una propuesta, un correo, publicaciones, la respuesta a una reseña o una revisión de tu sitio web (pega el enlace).",
+    chips: ["Revisa mi sitio web", "Escribe una propuesta", "Responde a una reseña", "¿Cómo me ayuda la IA?"],
     snap: "Pide tu Snapshot", snapHref: "/es/#contact", buy: "Pagar de forma segura",
     err: "Ahora no puedo responder. Pide tu Snapshot o escribe a hello@ovelani.com.",
     limit: "Llegaste al límite de mensajes de hoy. Pide tu Snapshot y te respondemos por correo.",
     close: "Cerrar chat", note: "Ovel es una IA y puede equivocarse.",
     lead: "¿Quieres que te contactemos? Deja tu correo y te escribimos con ideas para tu negocio.", name: "Tu nombre", email: "Tu correo", leadBtn: "Que Me Contacten", later: "Ahora no",
-    thanks: "¡Listo! Te escribiremos pronto a ", leadErr: "No se pudo enviar. Escríbenos a hello@ovelani.com.", emailMe: "Que me contacten"
+    copy: "Copiar", copied: "¡Copiado!", thanks: "¡Listo! Te escribiremos pronto a ", leadErr: "No se pudo enviar. Escríbenos a hello@ovelani.com.", emailMe: "Que me contacten"
   } : {
-    btn: "Ask Ovel", title: "Ovel", sub: "Ovelani's AI", ph: "Ask a question…", send: "Send",
-    hi: "Hi! I'm Ovel, Ovelani's AI. What would you like AI to help your business with?",
-    chips: ["What does Ovelani do?", "How much does it cost?", "How can AI help my business?"],
+    btn: "Ask Ovel", title: "Ovel", sub: "Ovelani's AI", ph: "Ask Ovel to do something…", send: "Send",
+    hi: "Hi! I'm Ovel, Ovelani's AI. Ask me anything, or have me do the work: a proposal, an email, social posts, a review reply or a review of your website (paste the link).",
+    chips: ["Review my website", "Write a proposal", "Reply to a review", "How can AI help my business?"],
     snap: "Get My Snapshot", snapHref: "/#contact", buy: "Buy securely",
     err: "I can't answer right now. Get your Snapshot or email hello@ovelani.com.",
     limit: "You've hit today's message limit. Get your Snapshot and we'll reply by email.",
     close: "Close chat", note: "Ovel is an AI and can make mistakes.",
     lead: "Want us to follow up? Leave your email and we'll send ideas for your business.", name: "Your name", email: "Your email", leadBtn: "Email Me", later: "Not now",
-    thanks: "Got it! We'll email you soon at ", leadErr: "Couldn't send that. Email hello@ovelani.com instead.", emailMe: "Email me"
+    copy: "Copy", copied: "Copied!", thanks: "Got it! We'll email you soon at ", leadErr: "Couldn't send that. Email hello@ovelani.com instead.", emailMe: "Email me"
   };
   var KEY = ES ? "ovel_chat_es" : "ovel_chat";
   var msgs = [];
@@ -48,8 +48,9 @@
     ".ovc-buy{display:inline-block;margin-top:6px;background:#E8651A;color:#1F1A17!important;font-weight:700;text-decoration:none!important;padding:8px 16px;border-radius:999px}" +
     ".ovc-chip:hover{border-color:#6B5F55}.ovc-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 8px}.ovc-chip{border:1px solid #E0D2BA;background:#F6EFE3;border-radius:999px;padding:6px 12px;font:500 13px Inter,sans-serif;cursor:pointer;color:#1F1A17}" +
     ".ovc-form{display:flex;gap:8px;padding:10px;border-top:1px solid #E0D2BA}" +
-    ".ovc-form input{flex:1;min-width:0;border:1px solid #E0D2BA;background:#F6EFE3;border-radius:999px;padding:10px 14px;font:15px Inter,sans-serif;color:#1F1A17}" +
-    ".ovc-form input:focus{outline:2px solid #6B5F55;border-color:transparent}" +
+    ".ovc-form textarea{flex:1;min-width:0;border:1px solid #E0D2BA;background:#F6EFE3;border-radius:20px;padding:10px 14px;font:15px/1.4 Inter,sans-serif;color:#1F1A17;resize:none;max-height:140px;overflow-y:auto}" +
+    ".ovc-panel .ovc-form textarea{min-height:44px!important;height:44px;margin:0!important;box-shadow:none!important;width:auto!important}.ovc-form{align-items:flex-end}.ovc-cp{display:block;margin-top:8px;border:1px solid #E0D2BA;background:#FFFDF9;border-radius:999px;padding:5px 12px;font:600 12.5px Inter,sans-serif;color:#1F1A17;cursor:pointer}" +
+    ".ovc-form textarea:focus{outline:2px solid #6B5F55;border-color:transparent}" +
     ".ovc-form button{border:0;background:#1F1A17;color:#F6EFE3;border-radius:999px;padding:0 16px;font:600 14px Inter,sans-serif;cursor:pointer;min-height:42px}" +
     ".ovc-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 12px 10px;font-size:12px;color:#6B5F55}" +
     ".ovc-foot a{color:#B8470C;font-weight:600;text-decoration:none}" +
@@ -74,11 +75,11 @@
   panel.innerHTML =
     '<div class="ovc-head"><span data-ovel="happy" data-size="44"></span><span><b>' + T.title + '</b><small>' + T.sub + '</small></span><button type="button" class="ovc-x" aria-label="' + T.close + '">×</button></div>' +
     '<div class="ovc-log" aria-live="polite"></div><div class="ovc-chips"></div>' +
-    '<form class="ovc-form"><input type="text" maxlength="1200" placeholder="' + T.ph + '" aria-label="' + T.ph + '"><button type="submit">' + T.send + '</button></form>' +
+    '<form class="ovc-form"><textarea rows="1" maxlength="5000" placeholder="' + T.ph + '" aria-label="' + T.ph + '"></textarea><button type="submit">' + T.send + '</button></form>' +
     '<div class="ovc-foot"><span>' + T.note + '</span><span><button type="button" class="ovc-em">' + T.emailMe + '</button> · <a href="' + T.snapHref + '">' + T.snap + ' →</a></span></div>';
   document.body.appendChild(btn); document.body.appendChild(panel);
   if (document.querySelector("nav.tabs")) document.body.classList.add("ovc-tabs");
-  var log = panel.querySelector(".ovc-log"), chips = panel.querySelector(".ovc-chips"), form = panel.querySelector("form"), input = form.querySelector("input");
+  var log = panel.querySelector(".ovc-log"), chips = panel.querySelector(".ovc-chips"), form = panel.querySelector("form"), input = form.querySelector("textarea");
   function mic() { if (window.OvelVoice) OvelVoice.attach(input, { inline: true, onend: function (v) { if (v.trim()) ask(v); } }); }
   if (window.OvelVoice) mic(); else { var vs = document.createElement("script"); vs.src = "/ovel-voice.js?v=3"; vs.onload = mic; document.head.appendChild(vs); }
 
@@ -90,9 +91,15 @@
       return /^https:\/\/(www\.)?ovelani\.com/.test(full) ? '<a href="' + full + '">' + full + "</a>" : full;
     });
   }
+  function addCopy(d, text) {
+    if (!text || text.length < 350) return;
+    var b = document.createElement("button"); b.type = "button"; b.className = "ovc-cp"; b.textContent = T.copy;
+    b.addEventListener("click", function () { try { navigator.clipboard.writeText(text).then(function () { b.textContent = T.copied; }); } catch (e) {} });
+    d.appendChild(b);
+  }
   function bubble(role, text) {
     var d = document.createElement("div"); d.className = "ovc-m " + (role === "user" ? "u" : "a");
-    d.innerHTML = role === "user" ? esc(text) : linkify(text); log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
+    d.innerHTML = role === "user" ? esc(text) : linkify(text); if (role !== "user") addCopy(d, text); log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
   }
   function draw() {
     log.innerHTML = ""; leadShown = false; bubble("assistant", T.hi);
@@ -130,13 +137,13 @@
   var busy = false;
   function ask(q) {
     q = (q || "").trim(); if (!q || busy) return;
-    busy = true; chips.innerHTML = ""; msgs.push({ role: "user", content: q }); store(); bubble("user", q); input.value = "";
+    busy = true; chips.innerHTML = ""; msgs.push({ role: "user", content: q }); store(); bubble("user", q); input.value = ""; input.style.height = "auto";
     var wait = bubble("assistant", ""); wait.innerHTML = '<span class="ovc-dots"><span></span><span></span><span></span></span>';
     fetch(RELAY, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ task: "chat", messages: msgs, page: location.pathname, title: document.title }) })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
         if (res.ok && res.j.text) {
-          msgs.push({ role: "assistant", content: res.j.text }); store(); wait.innerHTML = linkify(res.j.text);
+          msgs.push({ role: "assistant", content: res.j.text }); store(); wait.innerHTML = linkify(res.j.text); addCopy(wait, res.j.text);
           var nu = msgs.filter(function (m) { return m.role === "user"; }).length;
           if (nu >= 2 || /@|email|correo|contact|price|cost|precio|cuesta|start|empez|sign up|hire|contratar/i.test(q)) leadCard();
         }
@@ -151,7 +158,7 @@
     av.style.cssText = "display:flex;align-items:center;justify-content:center;width:48px;height:36px;border-radius:50%;background:#FFFDF9;flex:none"; av.innerHTML = face();
     setTimeout(function () { input.focus(); }, 50);
   }
-  window.OvelChat = { open: open };
+  window.OvelChat = { open: open, ask: function (q) { open(); setTimeout(function () { ask(q); }, 60); } };
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest('a[href$="#ask-ovel"]');
     if (a) { e.preventDefault(); open(); }
@@ -162,4 +169,7 @@
   panel.querySelector(".ovc-x").addEventListener("click", close);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && panel.classList.contains("on")) close(); });
   form.addEventListener("submit", function (e) { e.preventDefault(); ask(input.value); });
+  function grow() { input.style.height = "auto"; input.style.height = Math.min(140, input.scrollHeight) + "px"; }
+  input.addEventListener("input", grow);
+  input.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); ask(input.value); } });
 })();

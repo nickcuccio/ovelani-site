@@ -143,8 +143,8 @@
   .chip{border:1px solid #E0D2BA;background:#F6EFE3;color:var(--ink);border-radius:999px;padding:9px 14px;font:500 14px Inter,system-ui,sans-serif;cursor:pointer;min-height:40px}
   .chip:disabled{opacity:.5}
   .chatbar{position:sticky;bottom:calc(var(--tab) + 8px);display:flex;gap:8px;align-items:center;background:var(--cream);padding:8px 0}
-  .chatbar input{flex:1;min-width:0;height:50px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);padding:0 18px;font:16px Inter,system-ui,sans-serif;color:var(--ink)}
-  .chatbar input:focus{outline:2px solid #6B5F55;border-color:transparent}
+  .chatbar input,.chatbar textarea{flex:1;min-width:0;min-height:50px;max-height:150px;resize:none;line-height:1.4;padding-top:13px!important;border-radius:26px;border:1.5px solid var(--line);background:var(--white);padding:0 18px;font:16px Inter,system-ui,sans-serif;color:var(--ink)}
+  .chatbar input:focus,.chatbar textarea:focus{outline:2px solid #6B5F55;border-color:transparent}
   .chatbar .sendb{height:50px;border:0;border-radius:999px;background:var(--ink);color:var(--cream);padding:0 20px;font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
   .chatbar .ovv-mic.inline{height:50px;width:50px}
   .linkbtn{background:none;border:0;color:var(--burnt);font:600 14px Inter,system-ui,sans-serif;cursor:pointer;padding:6px 0}
@@ -160,6 +160,7 @@
   .toffer b{display:block;margin:0 0 4px}.toffer p{margin:0 0 10px;color:var(--body);font-size:14.5px}
   .toffer .buy{display:inline-block;background:var(--orange);color:var(--ink);font-weight:700;text-decoration:none;padding:10px 18px;border-radius:999px;margin-right:8px}
 </style>
+<style>body.kb nav.tabs,body.kb .foot,body.kb #chatNew,body.kb .ovc-btn{display:none!important}body.kb main,body.kb .wrap,body.kb{padding-bottom:12px!important;margin-bottom:0!important}</style>
 </head>
 <body>
 <header class="top">
@@ -328,11 +329,11 @@
   
   <!-- OVEL CHAT -->
   <section class="view" id="v-ovel" aria-label="Ovel">
-    <div style="display:flex;align-items:center;gap:12px;margin:0 0 4px"><span data-ovel="happy" data-size="64"></span><div><h1 style="margin:0;font-size:28px">Pregúntale a Ovel.</h1></div></div>
-    <p class="lead" style="margin-top:6px">Pregunta sobre IA para tu negocio o tu trabajo. Ovel responde en segundos, en español o inglés.</p>
+    <div style="display:flex;align-items:center;gap:12px;margin:0 0 4px"><span data-ovel="happy" data-size="64"></span><div><h1 style="margin:0;font-size:28px">Pregúntale a Ovel. O Deja que lo Haga.</h1></div></div>
+    <p class="lead" style="margin-top:6px">Pregunta lo que quieras o pídele a Ovel que lo escriba: propuestas, correos, publicaciones, respuestas a reseñas, planes. Pega un sitio web y Ovel lo revisa. En español o inglés.</p>
     <div class="chatlog" id="chatLog" aria-live="polite"></div>
     <div class="chips" id="chatChips"><button type="button" class="chip">¿Qué puede hacer la IA por mi negocio?</button><button type="button" class="chip">Escribe un correo de seguimiento para un cliente</button><button type="button" class="chip">¿Cómo empiezo a usar IA en el trabajo?</button></div>
-    <div class="chatbar"><input id="chatIn" maxlength="1200" placeholder="Pregúntale a Ovel…" aria-label="Pregúntale a Ovel…"><button class="sendb" id="chatSend" type="button">Enviar</button></div>
+    <div class="chatbar"><textarea id="chatIn" rows="1" maxlength="5000" placeholder="Pregúntale a Ovel…" aria-label="Pregúntale a Ovel…"></textarea><button class="sendb" id="chatSend" type="button">Enviar</button></div>
     <button type="button" class="linkbtn" id="chatNew">Nuevo chat</button>
   </section>
 
@@ -369,8 +370,8 @@
 </main>
 
 <nav class="tabs" aria-label="App">
-  <a href="#home" data-v="home"><svg viewBox="0 0 30 20"><ellipse class="s" cx="15" cy="10" rx="13" ry="8" fill="none" stroke="currentColor" stroke-width="2"/><ellipse class="f" cx="15" cy="10" rx="5" ry="3.2" fill="currentColor"/></svg>Inicio</a>
   <a href="#ovel" data-v="ovel"><svg viewBox="0 0 24 24" fill="none"><path class="s" d="M4 5h16v11H9l-5 4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Ovel</a>
+  <a href="#home" data-v="home"><svg viewBox="0 0 30 20"><ellipse class="s" cx="15" cy="10" rx="13" ry="8" fill="none" stroke="currentColor" stroke-width="2"/><ellipse class="f" cx="15" cy="10" rx="5" ry="3.2" fill="currentColor"/></svg>Inicio</a>
   <a href="#tools" data-v="tools"><svg viewBox="0 0 24 24" fill="none"><path class="s" d="M4 20l7-7M14 4l6 6-8 8-6-6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Herram.</a>
   <a href="#guides" data-v="guides"><svg viewBox="0 0 24 24" fill="none"><path class="s" d="M4 5h11a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z" stroke="currentColor" stroke-width="2"/></svg>Guías</a>
   <a href="#snapshot" data-v="snapshot"><svg viewBox="0 0 24 24" fill="none"><path class="s" d="M4 6h16v12H4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path class="s" d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Snapshot</a>
@@ -386,7 +387,7 @@
   /* ---------- routing ---------- */
   var views=["home","ovel","tools","score","savings","guides","snapshot"];
   function route(){
-    var v=(location.hash||"#home").slice(1); if(views.indexOf(v)<0) v="home";
+    var v=(location.hash||"#ovel").slice(1); if(views.indexOf(v)<0) v="ovel";
     views.forEach(function(n){$("v-"+n).classList.toggle("on",n===v)});
     document.querySelectorAll("nav.tabs a").forEach(function(a){a.classList.toggle("on",a.dataset.v===v)});
     window.scrollTo(0,0);
@@ -606,7 +607,7 @@
   route();
 })();
 </script>
-<script src="/ovel-chat.js?v=6" defer></script>
+<script src="/ovel-chat.js?v=7" defer></script>
 <script src="/ovel-voice.js?v=3" defer></script>
 <script>
 (function(){
@@ -625,7 +626,7 @@
   function bubble(role,text,html){var d=document.createElement("div");d.className="msg "+(role==="user"?"u":"a");if(html)d.innerHTML=html;else if(role==="user")d.textContent=text;else d.innerHTML=linkify(text);log.appendChild(d);return d;}
   function draw(){log.innerHTML="";bubble("assistant",C.hi);msgs.forEach(function(m){bubble(m.role,m.content);});$("chatChips").style.display=msgs.length?"none":"";}
   function ask(q){
-    q=(q||"").trim(); if(!q||busy) return; busy=true; inp.value="";
+    q=(q||"").trim(); if(!q||busy) return; busy=true; inp.value=""; inp.style.height="auto";
     msgs.push({role:"user",content:q}); store(KEY,msgs); bubble("user",q); $("chatChips").style.display="none";
     var w=bubble("assistant","",'<span data-ovel="thinking" data-size="44" style="display:inline-block;width:44px"></span>'); if(window.Ovel)Ovel.render(w.firstChild,"thinking");
     w.scrollIntoView({block:"end",behavior:"smooth"});
@@ -636,7 +637,7 @@
       .then(function(){busy=false;w.scrollIntoView({block:"end",behavior:"smooth"});});
   }
   $("chatSend").addEventListener("click",function(){ask(inp.value);});
-  inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();ask(inp.value);}});
+  inp.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();ask(inp.value);}});inp.addEventListener("input",function(){inp.style.height="auto";inp.style.height=Math.min(150,inp.scrollHeight)+"px";});
   [].forEach.call($("chatChips").querySelectorAll(".chip"),function(c){c.addEventListener("click",function(){ask(c.textContent);});});
   $("chatNew").addEventListener("click",function(){msgs=[];store(KEY,msgs);draw();});
   draw();
@@ -676,6 +677,15 @@
 
   /* ----- voice ----- */
   window.addEventListener("load",function(){ if(window.OvelVoice){ try{OvelVoice.attach(inp,{inline:true,onend:function(){ask(inp.value);}}); inp.parentNode.insertBefore(inp.nextSibling,$("chatSend"));}catch(e){} } });
+})();
+</script>
+<script>
+(function(){
+  var t;
+  function isField(el){return el&&(el.tagName==="TEXTAREA"||(el.tagName==="INPUT"&&!/^(checkbox|radio|button|submit|range|file)$/i.test(el.type))||el.isContentEditable);}
+  document.addEventListener("focusin",function(e){ if(!isField(e.target)) return; clearTimeout(t); document.body.classList.add("kb");
+    var el=e.target; setTimeout(function(){ try{ el.scrollIntoView({block:"end",behavior:"smooth"}); }catch(x){} },320); });
+  document.addEventListener("focusout",function(e){ if(!isField(e.target)) return; t=setTimeout(function(){ if(!isField(document.activeElement)) document.body.classList.remove("kb"); },150); });
 })();
 </script>
 </body>
