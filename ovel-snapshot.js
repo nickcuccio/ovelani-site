@@ -30,11 +30,11 @@
     var T = ES ? {
       wait: "Ovel está escribiendo tu Snapshot…", wait2: "Tarda unos 20 segundos.",
       title: "Tu AI Snapshot Gratis", copy: "Copiar", copied: "¡Copiado!", print: "Guardar como PDF", plan: "Ver un Plan de Ejemplo", planHref: "/sample-plan.html",
-      note: "Te enviamos una copia a tu correo."
+      note: "Te enviamos una copia a tu correo.", offerT: "¿Quieres el plan completo, paso a paso?", offerP: "Tu Plan de Negocio con IA: herramientas, costos y un plan de 90 días hecho para tu negocio, listo en 48 horas.", buy: "Obtén Mi Plan, $149", setup: "O deja que lo instalemos por ti ($299) →"
     } : {
       wait: "Ovel is writing your Snapshot…", wait2: "This takes about 20 seconds.",
       title: "Your Free AI Snapshot", copy: "Copy", copied: "Copied!", print: "Save as PDF", plan: "See a Sample Plan", planHref: "/sample-plan.html",
-      note: "A copy is on its way to your inbox."
+      note: "A copy is on its way to your inbox.", offerT: "Want the Full Step-by-Step Plan?", offerP: "Your AI Business Plan: tools, costs and a 90-day plan built for your business, delivered in 48 hours.", buy: "Get My Plan, $149", setup: "Or have us set it up for you ($299) →"
     };
     form.addEventListener("submit", function (e) {
       if (form.botcheck && form.botcheck.checked) return;
@@ -78,7 +78,8 @@
           }
           box.innerHTML = '<span class="ovs-ovel" style="display:block;width:90px"></span><h3>' + T.title + '</h3><div class="ovs-text"></div>' +
             (o.sent ? '<p class="ovs-note">' + T.note + "</p>" : "") +
-            '<div class="ovs-row"><button type="button" class="ovs-p">' + T.copy + '</button><button type="button" class="ovs-d">' + T.print + '</button><a class="ovs-a ovs-g" href="' + T.planHref + '">' + T.plan + "</a></div>";
+            '<div class="ovs-row"><button type="button" class="ovs-p">' + T.copy + '</button><button type="button" class="ovs-d">' + T.print + '</button><a class="ovs-a ovs-g" href="' + T.planHref + '">' + T.plan + "</a></div>"+
+            '<div class="ovs-offer" style="margin-top:18px;padding:18px 20px;border:1px solid #E0D2BA;border-left:6px solid #E8651A;border-radius:18px;background:#FFFDF9"><b style="display:block;font-size:17px;margin-bottom:4px">' + T.offerT + '</b><p style="margin:0 0 12px">' + T.offerP + '</p><a href="https://buy.stripe.com/28E00k3Bp8Wt1fQb3n9IQ00" rel="noopener" style="display:inline-block;background:#E8651A;color:#1F1A17;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:999px">' + T.buy + '</a> <a href="https://buy.stripe.com/00wcN61thegN1fQb3n9IQ01" rel="noopener" style="display:inline-block;margin:10px 0 0 6px;color:#C4520F;font-weight:600">' + T.setup + '</a></div>';
           box.querySelector(".ovs-text").textContent = o.snap;
           if (window.Ovel && Ovel.render) Ovel.render(box.querySelector(".ovs-ovel"), "happy");
           var cb = box.querySelector(".ovs-p");

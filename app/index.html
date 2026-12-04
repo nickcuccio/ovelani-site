@@ -288,7 +288,7 @@
       <h2 id="doneTitle">Thanks! Ovel's On It.</h2>
       <p class="lead" id="doneLead">Ovel is on it. Your free AI Snapshot will land in your inbox within one business day, from hello@ovelani.com.</p>
       <div class="card" id="snapText" hidden style="text-align:left;white-space:pre-wrap;line-height:1.65"></div>
-      <p><button class="btn" type="button" id="snapCopy" hidden style="border:0;cursor:pointer">Copy</button> <a class="btn dark" href="#guides">Read Our Guides</a></p>
+      <p><button class="btn" type="button" id="snapCopy" hidden style="border:0;cursor:pointer">Copy</button> <a class="btn dark" href="#guides">Read Our Guides</a> <a class="btn orange" id="snapBuy" hidden href="https://buy.stripe.com/28E00k3Bp8Wt1fQb3n9IQ00" rel="noopener">Get My Full Plan, $149</a></p>
     </div>
   </section>
 
@@ -521,7 +521,7 @@
         return fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)})})
       .then(function(r){return r.json()}).then(function(j){
         if(!j.success) throw new Error(j.message||"error");
-        if(snap){$("doneTitle").textContent="Your Free AI Snapshot";$("doneLead").textContent="A copy is on its way to your inbox from hello@ovelani.com.";$("snapText").textContent=snap;$("snapText").hidden=false;$("snapCopy").hidden=false;
+        if(snap){$("doneTitle").textContent="Your Free AI Snapshot";$("doneLead").textContent="A copy is on its way to your inbox from hello@ovelani.com.";$("snapText").textContent=snap;$("snapText").hidden=false;$("snapCopy").hidden=false;var sb=$("snapBuy");if(sb)sb.hidden=false;
           $("snapCopy").onclick=function(){var c=this;if(navigator.clipboard)navigator.clipboard.writeText(snap).then(function(){c.textContent="Copied!"})};}
         $("snapForm").hidden=true; $("snapDone").hidden=false; Ovel.render($("doneOvel"),"happy"); window.scrollTo(0,0);
       }).catch(function(){
@@ -533,7 +533,7 @@
   route();
 })();
 </script>
-<script src="/ovel-chat.js?v=3" defer></script>
+<script src="/ovel-chat.js?v=4" defer></script>
 <script src="/ovel-voice.js?v=2" defer></script>
 </body>
 </html>

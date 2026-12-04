@@ -8,7 +8,7 @@
     btn: "Pregúntale a Ovel", title: "Ovel", sub: "La IA de Ovelani", ph: "Escribe tu pregunta…", send: "Enviar",
     hi: "¡Hola! Soy Ovel, la IA de Ovelani. ¿En qué te puedo ayudar con la IA para tu negocio?",
     chips: ["¿Qué hace Ovelani?", "¿Cuánto cuesta?", "¿Cómo me ayuda la IA?"],
-    snap: "Pide tu Snapshot gratis", snapHref: "/es/#contact",
+    snap: "Pide tu Snapshot gratis", snapHref: "/es/#contact", buy: "Pagar de forma segura",
     err: "Ahora no puedo responder. Pide tu Snapshot gratis o escribe a hello@ovelani.com.",
     limit: "Llegaste al límite de mensajes de hoy. Pide tu Snapshot gratis y te respondemos por correo.",
     close: "Cerrar chat", note: "Ovel es una IA y puede equivocarse.",
@@ -18,7 +18,7 @@
     btn: "Ask Ovel", title: "Ovel", sub: "Ovelani's AI", ph: "Ask a question…", send: "Send",
     hi: "Hi! I'm Ovel, Ovelani's AI. What would you like AI to help your business with?",
     chips: ["What does Ovelani do?", "How much does it cost?", "How can AI help my business?"],
-    snap: "Get My Free Snapshot", snapHref: "/#contact",
+    snap: "Get My Free Snapshot", snapHref: "/#contact", buy: "Buy securely",
     err: "I can't answer right now. Get your free Snapshot or email hello@ovelani.com.",
     limit: "You've hit today's message limit. Get your free Snapshot and we'll reply by email.",
     close: "Close chat", note: "Ovel is an AI and can make mistakes.",
@@ -45,6 +45,7 @@
     ".ovc-m{max-width:85%;padding:10px 13px;border-radius:16px;white-space:pre-wrap;word-wrap:break-word}" +
     ".ovc-m.a{background:#F6EFE3;align-self:flex-start;border-bottom-left-radius:6px}.ovc-m.u{background:#E8651A;color:#1F1A17;align-self:flex-end;border-bottom-right-radius:6px}" +
     ".ovc-m a{color:#B8470C;font-weight:600}" +
+    ".ovc-buy{display:inline-block;margin-top:6px;background:#E8651A;color:#1F1A17!important;font-weight:700;text-decoration:none!important;padding:8px 16px;border-radius:999px}" +
     ".ovc-chip:hover{border-color:#6B5F55}.ovc-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 8px}.ovc-chip{border:1px solid #E0D2BA;background:#F6EFE3;border-radius:999px;padding:6px 12px;font:500 13px Inter,sans-serif;cursor:pointer;color:#1F1A17}" +
     ".ovc-form{display:flex;gap:8px;padding:10px;border-top:1px solid #E0D2BA}" +
     ".ovc-form input{flex:1;min-width:0;border:1px solid #E0D2BA;background:#F6EFE3;border-radius:999px;padding:10px 14px;font:15px Inter,sans-serif;color:#1F1A17}" +
@@ -85,6 +86,7 @@
   function linkify(s) {
     return esc(s).replace(/(https?:\/\/[^\s)]+|(?:^|\s)(\/[a-z0-9\-\/.#]*[a-z0-9\/#]))/gi, function (m, full, path) {
       if (path) { var lead = m.slice(0, m.indexOf(path)); return lead + '<a href="' + path + '">' + path + "</a>"; }
+      if (/^https:\/\/buy\.stripe\.com\//.test(full)) return '<a class="ovc-buy" href="' + full + '" rel="noopener">' + (T.buy || "Buy securely") + " →</a>";
       return /^https:\/\/(www\.)?ovelani\.com/.test(full) ? '<a href="' + full + '">' + full + "</a>" : full;
     });
   }
