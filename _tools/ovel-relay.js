@@ -41,6 +41,7 @@ const TASKS = {
   jobpost: `Write a clear, friendly job description from the notes: a one-line summary of the role; About the Company (only what the notes say, otherwise [ABOUT THE COMPANY]); What You'll Do (5-7 bullets); What You'll Bring (4-6 bullets, separating must-haves from nice-to-haves); Pay and Schedule (use [PAY RANGE] / [SCHEDULE] placeholders unless given); How to Apply. Use inclusive, plain language, no age/gender/national-origin preferences, no inflated requirements. Under 450 words.`,
   reply: `Write a reply to the customer message or review in the notes, from the business. Warm, professional, specific to what they said. For a complaint: thank them, acknowledge the issue without arguing or admitting legal fault, say what will be done or invite them to contact the business directly ([PHONE]/[EMAIL] placeholders), keep it short. For praise: thank them and mention something specific. Never offer refunds, discounts or compensation unless the notes say to. Give the main reply (under 120 words), then a shorter alternative version labeled "Shorter version:" (in Spanish: "Respuesta principal:" and "Versión corta:"). Write everything, including labels, in the language of the review or of the instructions.`,
   social: `Write 3 social media posts from the notes about the business: one for Instagram/Facebook (friendly, 2-4 short lines, 3-5 relevant hashtags, a clear call to action), one for LinkedIn (professional, 3-6 short lines, 2-3 hashtags), and one short post for X (under 260 characters). Use only facts from the notes; use [PLACEHOLDERS] for missing details like dates, prices or links. No fake statistics, no fake testimonials. Label each post.`,
+  refine: `The material has an instruction line and then a draft. Rewrite the draft following the instruction. Keep every real fact, name, number and [PLACEHOLDER] from the draft; add no new facts. Keep the same kind of document and structure unless the instruction says otherwise. Output only the rewritten draft.`,
   plan: `From the notes, write a simple 90-day action plan: three phases (Days 1–30, 31–60, 61–90), each with a goal and 3–4 concrete steps, plus 3 numbers to track.`,
 };
 
@@ -49,6 +50,7 @@ function cors(origin) {
     "Access-Control-Allow-Origin": ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0],
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Expose-Headers": "X-Ovel-Stream",
     "Vary": "Origin",
   };
 }
@@ -124,6 +126,7 @@ export default {
       return json({ text: clean((cd.content || []).filter((c) => c.type === "text").map((c) => c.text).join("\n")) }, 200, headers);
     }
     const task = TASKS[body && body.task];
+    const stream = !!(body && body.stream) && body.task !== "snapshot";
     const input = String((body && body.input) || "").slice(0, MAX_INPUT_CHARS).trim();
     const context = String((body && body.context) || "").slice(0, 2000).trim();
     if (!task || input.length < 10) return json({ error: "bad_request" }, 400, headers);
@@ -145,10 +148,33 @@ export default {
         model: env.MODEL || "claude-haiku-5-5",
         max_tokens: 4000,
         system: BASE,
+        stream: stream,
         messages: [{ role: "user", content: userMsg }],
       }),
     });
     if (!r.ok) return json({ error: "upstream", status: r.status }, 502, headers);
+    if (stream) {
+      // Pass only the written words through as plain text, as they arrive.
+      const { readable, writable } = new TransformStream();
+      const w = writable.getWriter(); const enc = new TextEncoder();
+      (async () => {
+        const rd = r.body.getReader(); const dec = new TextDecoder(); let buf = "";
+        try {
+          for (;;) {
+            const { done, value } = await rd.read(); if (done) break;
+            buf += dec.decode(value, { stream: true });
+            let i;
+            while ((i = buf.indexOf("\n")) >= 0) {
+              const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
+              if (!line.startsWith("data:")) continue;
+              try { const ev = JSON.parse(line.slice(5)); if (ev.type === "content_block_delta" && ev.delta && ev.delta.type === "text_delta") await w.write(enc.encode(ev.delta.text)); } catch (e) {}
+            }
+          }
+        } catch (e) {}
+        try { await w.close(); } catch (e) {}
+      })();
+      return new Response(readable, { status: 200, headers: { ...headers, "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", "X-Ovel-Stream": "1" } });
+    }
     const data = await r.json();
     const text = (data.content || []).filter((c) => c.type === "text").map((c) => c.text).join("\n").trim();
     return json({ text: clean(text), stop: data.stop_reason || "", site: site ? 1 : 0 }, 200, headers);

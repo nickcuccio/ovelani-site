@@ -105,6 +105,10 @@
   .ovel-btn::after{animation:none}
   @keyframes ovelpulse{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.28,1.45);opacity:0}}
   .btn.ghost{background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
+  .aitool .tweaks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+  .aitool .chip{border:1px solid #E0D2BA;background:#F6EFE3;color:var(--ink);border-radius:999px;padding:8px 14px;font:500 14px Inter,system-ui,sans-serif;cursor:pointer;min-height:38px}
+  .aitool .chip:hover{border-color:#E8651A}.aitool .chip:disabled{opacity:.5;cursor:default}.aitool .chip.undo{background:transparent}
+  .aitool .exbtn{background:none;border:0;padding:0;margin:0 0 0 10px;font:600 13px Inter,system-ui,sans-serif;color:#C4520F;cursor:pointer;text-decoration:underline}
   @media (max-width:760px){.steps3{grid-template-columns:1fr}}
   @media print{header,footer,.aitool form,.steps3,.tips,.others,.cards,details,h2,.pg-hero p{display:none!important}.aitool{border:0}}
 </style>
@@ -140,7 +144,7 @@
 </div>
 <section class="aitool" aria-label="Generador de Publicaciones para Redes con IA">
   <form id="aiForm">
-    <label for="aiIn">¿Sobre qué quieres publicar? <span class="count" id="aiCount">0 / 12.000</span>
+    <label for="aiIn">¿Sobre qué quieres publicar? <button type="button" class="exbtn" id="aiEx">Ver un Ejemplo</button><span class="count" id="aiCount">0 / 12.000</span>
       <textarea id="aiIn" data-voice maxlength="12000" required placeholder="Nuestra panadería abre los pedidos navideños de bandejas de galletas y pays. Pide antes del 20 de diciembre, recoge el 23 o 24. Pedidos en línea o por teléfono. Negocio familiar en Paterson desde 2009."></textarea></label>
     <label for="aiCtx">Nombre del negocio (opcional)<input id="aiCtx" maxlength="200"></label>
     <div class="row"><button class="ovel-btn" id="aiGo" type="submit"><span class="dot" aria-hidden="true"></span>Escribir Mis Publicaciones</button></div>
@@ -149,6 +153,7 @@
   </form>
   <div class="out" id="aiOut" aria-live="polite">
     <pre id="aiText"></pre>
+    <div class="tweaks" id="aiTweaks" aria-label="Cambiar el borrador"></div>
     <div class="row"><button class="btn dark" type="button" id="aiCopy">Copiar</button><button class="btn" type="button" onclick="window.print()">Guardar como PDF</button><a class="btn ghost" href="/es/workspace/">Guarda Clientes en Ovel</a></div>
     <p class="msg">Primer borrador de Ovel. Revisa nombres, cifras y compromisos antes de enviar.</p>
   </div>
@@ -168,28 +173,49 @@
 <script>
 (function(){
   var ES_NOTE="Responde en español. ";
-  var RELAY="https://ovel.cuccio-nicholas.workers.dev", TASK="social", PROMPT0="Write 3 social posts from my notes: Instagram/Facebook (2-4 lines, 3-5 hashtags, call to action), LinkedIn (3-6 lines, 2-3 hashtags), and X (under 260 characters). Only facts from my notes; placeholders for missing details.";
+  var RELAY="https://ovel.cuccio-nicholas.workers.dev", TASK="social", PROMPT0="Write 3 social posts from my notes: Instagram/Facebook (2-4 lines, 3-5 hashtags, call to action), LinkedIn (3-6 lines, 2-3 hashtags), and X (under 260 characters). Only facts from my notes; placeholders for missing details.", L={"more": "Agrega un poco más de detalle primero.", "limit": "Llegaste al límite gratis de hoy. ", "fail": "Ovel no pudo escribirlo ahora. ", "own": "Ábrelo en tu propio chat de IA</a> (copiamos la solicitud por ti).", "copied": "¡Copiado!", "copy": "Copiar", "count": " / 12.000", "tweaks": [["Más Corto", "Hazlo más corto y directo. Responde en español."], ["Más Amable", "Haz el tono más cálido y amable. Responde en español."], ["Más Profesional", "Haz el tono más pulido y profesional. Responde en español."], ["Más Detalle", "Agrega más detalle útil y estructura, sin inventar datos. Responde en español."], ["En Inglés", "Translate the whole draft into natural American English, including headings and labels."]], "undo": "Deshacer", "restored": "Tu último borrador está guardado abajo."};
   var PROMPT=ES_NOTE+PROMPT0;
-  var f=document.getElementById("aiForm"), ta=document.getElementById("aiIn"), cx=document.getElementById("aiCtx"), out=document.getElementById("aiOut"), pre=document.getElementById("aiText"), busy=document.getElementById("aiBusy"), msg=document.getElementById("aiMsg"), go=document.getElementById("aiGo"), cnt=document.getElementById("aiCount");
-  ta.addEventListener("input",function(){cnt.textContent=ta.value.length.toLocaleString()+" / 12.000";});
+  var f=document.getElementById("aiForm"), ta=document.getElementById("aiIn"), cx=document.getElementById("aiCtx"), out=document.getElementById("aiOut"), pre=document.getElementById("aiText"), busy=document.getElementById("aiBusy"), msg=document.getElementById("aiMsg"), go=document.getElementById("aiGo"), cnt=document.getElementById("aiCount"), tw=document.getElementById("aiTweaks"), ex=document.getElementById("aiEx");
+  var KEY="ovel-tool-"+TASK+"-"+(document.documentElement.lang||"en"), prev=[];
+  function save(){try{localStorage.setItem(KEY,JSON.stringify({i:ta.value,c:cx.value,o:pre.textContent}));}catch(e){}}
+  function count(){cnt.textContent=ta.value.length.toLocaleString()+L.count;}
+  ta.addEventListener("input",count);
+  function tidy(t){return t.replace(/\*\*([^*\n]+)\*\*/g,"$1").replace(/^#{1,6}\s+/gm,"").replace(/^\s*\*\s+/gm,"- ");}
   function chat(){var p=PROMPT+(cx.value.trim()?"\n\n"+cx.value.trim():"")+"\n\nMy notes:\n"+ta.value.trim(); if(navigator.clipboard)navigator.clipboard.writeText(p); window.open("https://claude.ai/new","_blank","noopener");}
-  f.addEventListener("submit",function(e){
-    e.preventDefault(); msg.textContent="";
-    if(ta.value.trim().length<10){msg.textContent="Agrega un poco más de detalle primero.";ta.focus();return;}
-    go.disabled=true; busy.classList.add("on"); out.classList.remove("on");
-    if(window.Ovel&&Ovel.render)Ovel.render(document.getElementById("aiOvel"),"thinking");
-    fetch(RELAY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task:TASK,input:ta.value,context:"Responde en español."+(cx.value?" "+cx.value:"")})})
-      .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j};});})
-      .then(function(res){
-        if(res.ok&&res.j.text){pre.textContent=res.j.text;out.classList.add("on");out.scrollIntoView({behavior:"smooth",block:"start"});return;}
-        var lim=res.j&&res.j.error&&res.j.error.indexOf("limit")===0;
-        msg.innerHTML=(lim?"Llegaste al límite gratis de hoy. ":"Ovel no pudo escribirlo ahora. ")+'<a href="#" id="aiChat">Ábrelo en tu propio chat de IA</a> (copiamos la solicitud por ti).';
-        document.getElementById("aiChat").addEventListener("click",function(ev){ev.preventDefault();chat();});
+  function fail(lim){msg.innerHTML=(lim?L.limit:L.fail)+'<a href="#" id="aiChat">'+L.own; var c=document.getElementById("aiChat"); if(c)c.addEventListener("click",function(ev){ev.preventDefault();chat();});}
+  function setBusy(on){go.disabled=on; busy.classList.toggle("on",on); [].forEach.call(tw.querySelectorAll("button"),function(b){b.disabled=on;}); if(on&&window.Ovel&&Ovel.render)Ovel.render(document.getElementById("aiOvel"),"thinking");}
+  function run(task,input,first){
+    msg.textContent=""; setBusy(true);
+    var keep=pre.textContent, shown=false;
+    fetch(RELAY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task:task,input:input,context:"Responde en español."+(cx.value?" "+cx.value:""),stream:true})})
+      .then(function(r){
+        if(r.ok&&r.headers.get("X-Ovel-Stream")&&r.body&&r.body.getReader){
+          var rd=r.body.getReader(), dec=new TextDecoder(), txt="";
+          function pump(){return rd.read().then(function(x){
+            if(x.done)return;
+            txt+=dec.decode(x.value,{stream:true});
+            if(!shown&&txt.trim()){shown=true;busy.classList.remove("on");out.classList.add("on");if(first)out.scrollIntoView({behavior:"smooth",block:"start"});}
+            pre.textContent=tidy(txt); return pump();});}
+          return pump().then(function(){ if(!txt.trim()){pre.textContent=keep;fail(false);} else {pre.textContent=tidy(txt).trim();save();} });
+        }
+        return r.json().then(function(j){
+          if(r.ok&&j.text){pre.textContent=j.text;out.classList.add("on");if(first)out.scrollIntoView({behavior:"smooth",block:"start"});save();return;}
+          fail(j&&j.error&&j.error.indexOf("limit")===0);
+        });
       })
-      .catch(function(){msg.innerHTML='Ovel no pudo escribirlo ahora. <a href="#" id="aiChat">Ábrelo en tu propio chat de IA</a>.';document.getElementById("aiChat").addEventListener("click",function(ev){ev.preventDefault();chat();});})
-      .then(function(){go.disabled=false;busy.classList.remove("on");});
+      .catch(function(){pre.textContent=keep;fail(false);})
+      .then(function(){setBusy(false);});
+  }
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    if(ta.value.trim().length<10){msg.textContent=L.more;ta.focus();return;}
+    prev=[]; out.classList.remove("on"); pre.textContent=""; run(TASK,ta.value,true);
   });
-  document.getElementById("aiCopy").addEventListener("click",function(){var b=this;if(navigator.clipboard)navigator.clipboard.writeText(pre.textContent).then(function(){b.textContent="¡Copiado!";setTimeout(function(){b.textContent="Copiar"},1800);});});
+  if(ex)ex.addEventListener("click",function(){ta.value=ta.getAttribute("placeholder");count();if(f.requestSubmit)f.requestSubmit();else f.dispatchEvent(new Event("submit",{cancelable:true}));});
+  L.tweaks.forEach(function(t){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=t[0];b.addEventListener("click",function(){if(!pre.textContent.trim())return;prev.push(pre.textContent);undo.hidden=false;run("refine","Instruction: "+t[1]+"\n\nDraft:\n"+pre.textContent,false);});tw.appendChild(b);});
+  var undo=document.createElement("button");undo.type="button";undo.className="chip undo";undo.textContent=L.undo;undo.hidden=true;undo.addEventListener("click",function(){if(prev.length){pre.textContent=prev.pop();save();}undo.hidden=!prev.length;});tw.appendChild(undo);
+  try{var sv=JSON.parse(localStorage.getItem(KEY)||"null");if(sv&&sv.o){ta.value=sv.i||"";cx.value=sv.c||"";pre.textContent=sv.o;out.classList.add("on");count();msg.textContent=L.restored;}}catch(e){}
+  document.getElementById("aiCopy").addEventListener("click",function(){var b=this;if(navigator.clipboard)navigator.clipboard.writeText(pre.textContent).then(function(){b.textContent=L.copied;setTimeout(function(){b.textContent=L.copy},1800);});});
 })();
 </script>
 </main>
