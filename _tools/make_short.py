@@ -99,7 +99,7 @@ def frames(spec, outdir):
     im, d = base(dark=True)
     ovel(d, W // 2, 500, 3.2, "happy")
     block(d, "Want AI that works for your business?", font("InterDisplay-SemiBold.otf", 96), 740, CREAM, 1.12)
-    y = block(d, spec.get("cta", "Ask Ovel for a free AI Snapshot at ovelani.com"), font("Inter-Regular.otf", 56), 1140, (234, 223, 203), 1.3)
+    y = block(d, spec.get("cta", "Ask Ovel for your AI Snapshot at ovelani.com"), font("Inter-Regular.otf", 56), 1140, (234, 223, 203), 1.3)
     d.rounded_rectangle([100, y + 60, W - 100, y + 200], radius=70, fill=ORANGE)
     t, f = "ovelani.com", font("InterDisplay-SemiBold.otf", 64)
     d.text(((W - d.textlength(t, font=f)) / 2, y + 92), t, font=f, fill=INK)
