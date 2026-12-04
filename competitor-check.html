@@ -118,8 +118,8 @@
 <main class="wrap">
   <div class="hero">
     <div class="kicker">AI Consulting</div>
-    <h1>See How You Stack Up.</h1>
-    <p>Paste your website and a competitor's. Ovel reads both like a consultant would and shows where you win, where they win and 5 moves to win more customers. About 30 seconds. <a href="/es/comparar-competencia.html" lang="es" hreflang="es">En español</a></p>
+    <h1>Learn From Your Competition.</h1>
+    <p>Paste your website and a competitor's. Ovel reads both like a consultant would and shows where you win, what you can learn from them and 5 moves to improve and win more customers. About 30 seconds. <a href="/es/comparar-competencia.html" lang="es" hreflang="es">En español</a></p>
     <p class="note"><b>For consultants:</b> run it for a client before a strategy call and bring the comparison with you.</p>
   </div>
   <form class="rv" id="rv" novalidate>
@@ -134,7 +134,7 @@
       <label><span>Email me a copy (optional)</span><input id="em" type="email" autocomplete="email" placeholder="you@business.com"></label>
     </div>
     <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <button class="btn" id="go" type="submit">Compare Us</button>
+    <button class="btn" id="go" type="submit">Show Me How to Improve</button>
     <p class="rvmsg" id="msg" aria-live="polite"></p>
   </form>
   <div id="out" aria-live="polite"></div>
@@ -148,7 +148,7 @@
 (function(){
 var T={"busy": "Ovel is reading both sites and writing your comparison…", "err": "Something went wrong. Check both website addresses and try again, or email hello@ovelani.com.", "limit": "You've hit today's limit for reviews. Please try again tomorrow.", "copied": "Copied!", "sent": "A copy is on its way to your email."},ES=false;
 var f=document.getElementById('rv'),go=document.getElementById('go'),msg=document.getElementById('msg'),out=document.getElementById('out'),bar=document.getElementById('bar');
-var H=/^(\d\)\s*)?(Side by Side|Where You Win|Where They Win|5 Moves to Win More Customers|Where AI Gives You an Edge|Lado a Lado|Donde Ganas Tú|Donde Ganan Ellos|5 Jugadas para Ganar Más Clientes|Donde la IA Te Da Ventaja)\s*:?\s*$/;
+var H=/^(\d\)\s*)?(Side by Side|Where You Win|What You Can Learn From Them|5 Moves to Improve and Win More Customers|Where AI Gives You an Edge|Lado a Lado|Donde Ganas Tú|Lo Que Puedes Aprender de Ellos|5 Jugadas para Mejorar y Ganar Más Clientes|Donde la IA Te Da Ventaja)\s*:?\s*$/;
 function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function show(txt){out.innerHTML=txt.split('\n').map(function(l){return H.test(l.trim())?'<span class="h">'+esc(l.trim().replace(/^\d\)\s*/,'').replace(/:$/,''))+'</span>':esc(l);}).join('\n');}
 var last='';

@@ -126,6 +126,8 @@
           <label>Nombre del cliente o proyecto<input id="fName"></label>
           <label>Empresa<input id="fCompany"></label>
           <label>Correo de contacto<input id="fEmail" type="email"></label>
+          <label>Sitio web del cliente<input id="fSite" inputmode="url" placeholder="negociodelcliente.com"></label>
+          <label>Sitio de un competidor (opcional)<input id="fComp" inputmode="url" placeholder="competidor.com"></label>
           <label>Etapa
             <select id="fStage"><option value="Lead">Prospecto</option><option value="Proposal">Propuesta</option><option value="Active">Activo</option><option value="Done">Terminado</option></select>
           </label>
@@ -142,6 +144,11 @@
           <button class="ovelbtn" type="button" data-task="followup">Correo de Seguimiento</button>
           <button class="ovelbtn" type="button" data-task="brief">Informe de Cliente</button>
           <button class="ovelbtn" type="button" data-task="plan">Plan de 90 Días</button>
+          <button class="ovelbtn" type="button" data-task="report">Reporte para el Cliente</button>
+        </div>
+        <div class="ovelbar" role="group" aria-label="Consultar con Ovel" style="margin-top:8px">
+          <button class="ovelbtn" type="button" data-task="review">Revisar su Sitio Web</button>
+          <button class="ovelbtn" type="button" data-task="compete">Aprender de un Competidor</button>
         </div>
         <div class="thinking" id="thinking"><span data-ovel="thinking" data-size="56"></span><span>Ovel está redactando…</span></div>
         <p class="muted" id="relayNote" style="margin:10px 0 0"></p>
@@ -210,7 +217,7 @@
     $("emptyState").hidden = !!c; $("detail").hidden = !c;
     if (!c) return;
     $("dTitle").textContent = c.name || "Sin título";
-    $("fName").value = c.name || ""; $("fCompany").value = c.company || ""; $("fEmail").value = c.email || ""; $("fStage").value = c.stage || "Lead"; $("fNotes").value = c.notes || "";
+    $("fName").value = c.name || ""; $("fCompany").value = c.company || ""; $("fEmail").value = c.email || ""; $("fStage").value = c.stage || "Lead"; $("fNotes").value = c.notes || ""; $("fSite").value = c.site || ""; $("fComp").value = c.comp || "";
     renderTodos(); renderDrafts();
   }
   function renderTodos(){
@@ -221,7 +228,7 @@
     [].forEach.call($("todos").querySelectorAll("input[type=checkbox]"), function(cb){ cb.addEventListener("change", function(){ c.todos[+cb.getAttribute("data-i")].done = cb.checked; save(); renderTodos(); renderList(); }); });
     [].forEach.call($("todos").querySelectorAll("[data-del]"), function(b){ b.addEventListener("click", function(){ c.todos.splice(+b.getAttribute("data-del"), 1); save(); renderTodos(); renderList(); }); });
   }
-  var LABEL = { meeting:"Resumen de Reunión + Tareas", proposal:"Propuesta", followup:"Correo de Seguimiento", brief:"Informe de Cliente", plan:"Plan de 90 Días" };
+  var LABEL = { meeting:"Resumen de Reunión + Tareas", proposal:"Propuesta", followup:"Correo de Seguimiento", brief:"Informe de Cliente", plan:"Plan de 90 Días", report:"Reporte para el Cliente", review:"Revisión del Sitio Web", compete:"Lecciones de un Competidor" };
   function renderDrafts(){
     var c = cur();
     $("drafts").innerHTML = (c.drafts||[]).map(function(d, i){
@@ -239,7 +246,7 @@
   $("addBtn").addEventListener("click", addItem); $("addBtn2").addEventListener("click", addItem);
   $("search").addEventListener("input", renderList);
   var t;
-  [["fName","name"],["fCompany","company"],["fEmail","email"],["fStage","stage"],["fNotes","notes"]].forEach(function(p){
+  [["fName","name"],["fCompany","company"],["fEmail","email"],["fStage","stage"],["fNotes","notes"],["fSite","site"],["fComp","comp"]].forEach(function(p){
     $(p[0]).addEventListener("input", function(){ var c = cur(); if (!c) return; c[p[1]] = $(p[0]).value; if (p[1] === "name") $("dTitle").textContent = c.name || $("dTitle").getAttribute("data-u"); $("saved").textContent = "Guardando…"; clearTimeout(t); t = setTimeout(function(){ save(); renderList(); }, 300); });
   });
   $("fStage").addEventListener("change", function(){ var c = cur(); c.stage = $("fStage").value; save(); renderList(); });
@@ -273,6 +280,9 @@
     brief: "Draft a one-page research brief on this client: what they do, likely customers, strengths, likely pain points, 3 hypotheses to test, 5 smart first-meeting questions. Label guesses as Hypothesis. Don't invent facts.",
     meeting: "Turn these meeting notes into: a 3–5 sentence summary; action items as lines 'Task — Owner — Due' (TBD if unknown; only tasks mentioned); open questions; and a short warm follow-up email to the client.",
     followup: "Write a short, friendly follow-up email from these notes with a subject line: thanks, recap decisions in bullets, next steps with owners and dates (TBD if unknown). Under 180 words.",
+    report: "Write a short, client-ready progress report in Spanish from my notes and action items: Summary; Done So Far; In Progress; Next Steps; Decisions Needed (only if any). Use only facts given.",
+    review: "Review this client's website like a consultant, in Spanish: what's working, the top 5 fixes ranked by impact, where AI fits, and a 30-day plan. Don't invent facts.",
+    compete: "Compare this client's website with the competitor's, in Spanish: side by side, where the client wins, what they can learn from the competitor, 5 moves to improve, and where AI gives an edge.",
     plan: "From these notes, write a simple 90-day action plan: Days 1–30, 31–60, 61–90, each with a goal and 3–4 concrete steps, plus 3 numbers to track."
   };
   [].forEach.call(document.querySelectorAll(".ovelbtn"), function(b){
@@ -280,8 +290,20 @@
   });
   function draft(task){
     var c = cur(); var notes = (c.notes || "").trim();
-    if (notes.length < 10) { $("relayNote").textContent = "Primero agrega notas y luego pide a Ovel que redacte."; return; }
     var context = [c.name && ("Cliente/proyecto: " + c.name), c.company && ("Empresa: " + c.company), "Etapa: " + (ES[c.stage] || c.stage), "Responde en español."].filter(Boolean).join("\n");
+    if (task === "review" || task === "compete") {
+      var site = (c.site || "").trim(), comp = (c.comp || "").trim();
+      if (!site) { $("relayNote").textContent = "Primero agrega el sitio web del cliente."; $("fSite").focus(); return; }
+      if (task === "compete" && !comp) { $("relayNote").textContent = "Primero agrega el sitio de un competidor."; $("fComp").focus(); return; }
+      context = context + (notes ? "\nNotas del consultor (para entender las metas del cliente):\n" + notes.slice(0, 1500) : "");
+      notes = (task === "compete" ? "Your website: " + site + "\nCompetitor website: " + comp : "Website: " + site) +
+        "\nBusiness type: " + (c.company || c.name || "(not given)") + "\nMain goal: Get more customers or sales (see consultant notes)\nLanguage: Spanish";
+    } else if (task === "report") {
+      var done = (c.todos||[]).filter(function(t){ return t.done; }).map(function(t){ return "- " + t.text + (t.owner ? " (" + t.owner + ")" : ""); });
+      var open = (c.todos||[]).filter(function(t){ return !t.done; }).map(function(t){ return "- " + t.text + (t.owner ? " — " + t.owner : "") + (t.due ? " — vence " + t.due : ""); });
+      if (!c.notes && !(c.todos||[]).length) { $("relayNote").textContent = "Primero agrega notas o tareas y luego pide el reporte."; return; }
+      notes = "Notas:\n" + (notes || "(ninguna)") + "\n\nTareas hechas:\n" + (done.join("\n") || "(ninguna)") + "\n\nTareas abiertas:\n" + (open.join("\n") || "(ninguna)");
+    } else if (notes.length < 10) { $("relayNote").textContent = "Primero agrega notas y luego pide a Ovel que redacte."; return; }
     if (!RELAY_URL) { return openInChat(task, context, notes); }
     setBusy(true);
     fetch(RELAY_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ task: task, input: notes, context: context }) })
