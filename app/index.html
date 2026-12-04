@@ -128,6 +128,35 @@
   .phase ol{margin:10px 0 0;padding-left:20px;color:var(--body)}
   .phase li{margin:6px 0}
   @media print{.top,nav.tabs,.foot,.rm-actions,.rm-cta .btn,#quiz,#quizResult,#quizThinking{display:none!important}body,html{background:#fff}main{padding:0}.card{break-inside:avoid;border-color:#ccc}#v-score{display:block!important}.view:not(#v-score){display:none!important}}
+
+  .ovc-btn{display:none!important}
+  #v-ovel.on{display:flex;flex-direction:column;min-height:calc(100vh - var(--tab) - 140px)}
+  .chatlog{flex:1;display:flex;flex-direction:column;gap:10px;margin:6px 0 12px}
+  .msg{max-width:88%;padding:12px 15px;border-radius:20px;line-height:1.5;font-size:15.5px;white-space:pre-wrap;word-break:break-word}
+  .msg.a{background:var(--white);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:6px}
+  .msg.u{background:var(--orange);color:var(--ink);align-self:flex-end;border-bottom-right-radius:6px}
+  .msg a{color:var(--burnt);font-weight:600}
+  .msg a.buy{display:inline-block;margin-top:6px;background:var(--orange);color:var(--ink);text-decoration:none;padding:8px 16px;border-radius:999px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+  .chip{border:1px solid #E0D2BA;background:#F6EFE3;color:var(--ink);border-radius:999px;padding:9px 14px;font:500 14px Inter,system-ui,sans-serif;cursor:pointer;min-height:40px}
+  .chip:disabled{opacity:.5}
+  .chatbar{position:sticky;bottom:calc(var(--tab) + 8px);display:flex;gap:8px;align-items:center;background:var(--cream);padding:8px 0}
+  .chatbar input{flex:1;min-width:0;height:50px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);padding:0 18px;font:16px Inter,system-ui,sans-serif;color:var(--ink)}
+  .chatbar input:focus{outline:2px solid #6B5F55;border-color:transparent}
+  .chatbar .sendb{height:50px;border:0;border-radius:999px;background:var(--ink);color:var(--cream);padding:0 20px;font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
+  .chatbar .ovv-mic.inline{height:50px;width:50px}
+  .linkbtn{background:none;border:0;color:var(--burnt);font:600 14px Inter,system-ui,sans-serif;cursor:pointer;padding:6px 0}
+  .tgrid2{display:grid;grid-template-columns:1fr;gap:10px}
+  .tpick{display:flex;align-items:center;gap:12px;text-align:left;background:var(--white);border:1px solid var(--line);border-radius:20px;padding:16px 18px;cursor:pointer;font:inherit;color:inherit}
+  .tpick b{display:block;font-size:16px}.tpick small{display:block;color:var(--muted);font-size:13.5px;line-height:1.4;margin-top:2px}
+  .tpick .go{margin-left:auto;color:var(--orange);font-size:22px}
+  .tform label{display:block;font-weight:600;font-size:14px;color:var(--body);margin:0 0 12px}
+  .tform textarea,.tform input{display:block;width:100%;margin-top:6px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--white);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+  .tform textarea{min-height:170px;resize:vertical}
+  .tout{white-space:pre-wrap;word-break:break-word;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:16px;font:15px/1.65 Inter,system-ui,sans-serif;margin:14px 0 10px}
+  .toffer{margin:16px 0 4px;padding:16px 18px;border:1px solid #E0D2BA;border-left:6px solid #E8651A;border-radius:18px;background:var(--white)}
+  .toffer b{display:block;margin:0 0 4px}.toffer p{margin:0 0 10px;color:var(--body);font-size:14.5px}
+  .toffer .buy{display:inline-block;background:var(--orange);color:var(--ink);font-weight:700;text-decoration:none;padding:10px 18px;border-radius:999px;margin-right:8px}
 </style>
 </head>
 <body>
@@ -144,15 +173,17 @@
   <section class="view" id="v-home" aria-label="Home">
     <div style="text-align:center;margin:4px 0 14px"><span data-ovel="listening" data-size="210" id="homeOvel"></span></div>
     <div class="kicker">AI Consulting</div>
-    <h1>AI That Works for Your Business.</h1>
-    <p class="lead">AI tools to see where AI fits your company, from a team of one to a team of thousands.</p>
+    <h1>Your AI, In Your Pocket.</h1>
+    <p class="lead">Chat with Ovel, use 7 AI tools, keep client notes and see where AI fits your business. For your own work, or to help anyone else.</p>
     <div class="ios-tip" id="iosTip"></div>
+    <a class="card tile" href="#ovel"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8651A" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span><h3>Ask Ovel</h3><p>Chat with Ovel about anything AI, for your business or your job.</p></span><span class="go">›</span></a>
+    <a class="card tile" href="#tools"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8651A" stroke-width="2"><path d="M4 20l7-7M14 4l6 6-8 8-6-6z"/></svg></span><span><h3>AI Tools</h3><p>Proposals, follow-ups, meeting notes, job posts, review replies and more.</p></span><span class="go">›</span></a>
     <a class="card tile" href="#score"><span class="ico"><svg width="30" height="20" viewBox="0 0 30 20"><ellipse cx="15" cy="10" rx="13" ry="8" fill="none" stroke="#E8651A" stroke-width="2"/><ellipse cx="15" cy="10" rx="5" ry="3.2" fill="#E8651A"/></svg></span><span><h3>AI Readiness Score</h3><p>10 quick questions. See where you stand and your top 3 opportunities.</p></span><span class="go">›</span></a>
     <a class="card tile" href="#savings"><span class="ico"><b style="font-family:Sora;color:#E8651A;font-size:20px">$</b></span><span><h3>AI Savings Calculator</h3><p>What missed calls and busywork may cost you each year.</p></span><span class="go">›</span></a>
     <a class="card tile" href="#guides"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8651A" stroke-width="2"><path d="M4 5h11a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z"/><path d="M8 9h6M8 13h6"/></svg></span><span><h3>Practical AI Guides</h3><p>Plain-English guides, new every week.</p></span><span class="go">›</span></a>
     <a class="card tile" href="/workspace/"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8651A" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M9 9v11"/></svg></span><span><h3>Ovel Workspace</h3><p>Clients, notes and to-dos. Ovel drafts proposals and follow-ups.</p></span><span class="go">›</span></a>
-    <a class="ovel-btn" href="#snapshot"><span class="dot" aria-hidden="true"></span>Ask Ovel</a>
-    <p class="note">Ovel, our AI, emails you three specific ways AI can help your business within one business day.</p>
+    <a class="ovel-btn" href="#ovel"><span class="dot" aria-hidden="true"></span>Ask Ovel</a>
+    <p class="note">Ovel answers right away. Your AI Snapshot takes about 20 seconds.</p>
   </section>
 
   <!-- SCORE / QUIZ -->
@@ -292,13 +323,53 @@
     </div>
   </section>
 
+  
+  <!-- OVEL CHAT -->
+  <section class="view" id="v-ovel" aria-label="Ovel">
+    <div style="display:flex;align-items:center;gap:12px;margin:0 0 4px"><span data-ovel="happy" data-size="64"></span><div><h1 style="margin:0;font-size:28px">Ask Ovel Anything.</h1></div></div>
+    <p class="lead" style="margin-top:6px">Ask about AI for your business or your work. Ovel answers in seconds, in English or Spanish.</p>
+    <div class="chatlog" id="chatLog" aria-live="polite"></div>
+    <div class="chips" id="chatChips"><button type="button" class="chip">What can AI do for my business?</button><button type="button" class="chip">Write a follow-up email for a client</button><button type="button" class="chip">How do I start using AI at work?</button></div>
+    <div class="chatbar"><input id="chatIn" maxlength="1200" placeholder="Ask Ovel…" aria-label="Ask Ovel…"><button class="sendb" id="chatSend" type="button">Send</button></div>
+    <button type="button" class="linkbtn" id="chatNew">New chat</button>
+  </section>
+
+  <!-- AI TOOLS -->
+  <section class="view" id="v-tools" aria-label="AI Tools.">
+    <div id="toolList">
+      <div class="kicker">Ovel</div>
+      <h1>AI Tools.</h1>
+      <p class="lead">Pick a tool, add your notes (or tap the mic and talk), and Ovel writes it for you.</p>
+      <div class="tgrid2" id="toolGrid"></div>
+    </div>
+    <div id="toolPane" hidden>
+      <button type="button" class="linkbtn" id="toolBack">‹ All Tools</button>
+      <h1 id="toolName" style="margin:6px 0 4px;font-size:28px"></h1>
+      <p class="lead" id="toolLead"></p>
+      <form class="tform" id="toolForm">
+        <label><span id="toolLabel"></span> <button type="button" class="linkbtn" id="toolEx" style="margin-left:8px">Try an Example</button>
+          <textarea id="toolIn" data-voice maxlength="12000"></textarea></label>
+        <label><span id="toolCtxL"></span><input id="toolCtx" maxlength="200"></label>
+        <button class="btn" type="submit" id="toolGo"></button>
+        <p class="note" id="toolMsg" aria-live="polite"></p>
+      </form>
+      <div id="toolOutWrap" hidden>
+        <div class="tout" id="toolOut"></div>
+        <div class="chips" id="toolTweaks"></div>
+        <button class="btn dark" type="button" id="toolCopy">Copy</button>
+        <p class="note">Ovel's first draft. Check names, numbers and promises before you send.</p>
+        <div class="toffer" id="toolOffer"></div>
+      </div>
+    </div>
+  </section>
+
   <p class="foot">© 2026 Ovelani LLC · <a href="/">ovelani.com</a> · <a href="/terms.html">Terms</a> · <a href="/es/app/" lang="es">Español</a></p>
 </main>
 
 <nav class="tabs" aria-label="App">
   <a href="#home" data-v="home"><svg viewBox="0 0 30 20"><ellipse class="s" cx="15" cy="10" rx="13" ry="8" fill="none" stroke="currentColor" stroke-width="2"/><ellipse class="f" cx="15" cy="10" rx="5" ry="3.2" fill="currentColor"/></svg>Home</a>
-  <a href="#score" data-v="score"><svg viewBox="0 0 24 24" fill="none"><path class="s" d="M4 18a8 8 0 1 1 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="s" d="M12 18l4-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Score</a>
-  <a href="#savings" data-v="savings"><svg viewBox="0 0 24 24" fill="none"><path class="s" d="M12 3v18M16.5 7.5c-.8-1.4-2.5-2-4.5-2-2.8 0-4.5 1.4-4.5 3.2 0 4.3 9 2.4 9 6.8 0 1.9-1.9 3.3-4.6 3.3-2.1 0-3.9-.8-4.7-2.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Savings</a>
+  <a href="#ovel" data-v="ovel"><svg viewBox="0 0 24 24" fill="none"><path class="s" d="M4 5h16v11H9l-5 4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Ovel</a>
+  <a href="#tools" data-v="tools"><svg viewBox="0 0 24 24" fill="none"><path class="s" d="M4 20l7-7M14 4l6 6-8 8-6-6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Tools</a>
   <a href="#guides" data-v="guides"><svg viewBox="0 0 24 24" fill="none"><path class="s" d="M4 5h11a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z" stroke="currentColor" stroke-width="2"/></svg>Guides</a>
   <a href="#snapshot" data-v="snapshot"><svg viewBox="0 0 24 24" fill="none"><path class="s" d="M4 6h16v12H4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path class="s" d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Snapshot</a>
 </nav>
@@ -311,7 +382,7 @@
   var store={get:function(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
   /* ---------- routing ---------- */
-  var views=["home","score","savings","guides","snapshot"];
+  var views=["home","ovel","tools","score","savings","guides","snapshot"];
   function route(){
     var v=(location.hash||"#home").slice(1); if(views.indexOf(v)<0) v="home";
     views.forEach(function(n){$("v-"+n).classList.toggle("on",n===v)});
@@ -535,5 +606,75 @@
 </script>
 <script src="/ovel-chat.js?v=6" defer></script>
 <script src="/ovel-voice.js?v=3" defer></script>
+<script>
+(function(){
+  var C={"tools": [{"task": "proposal", "name": "AI Proposal Writer", "label": "Your call notes", "ph": "Call with Dana, owner of Brightside Dental (2 locations). Front desk misses calls at lunch. Wants online booking and reminders by spring. Budget around $3k. Decision by end of month.", "ctx": "Client or company (optional)", "btn": "Write My Proposal", "lead": "Paste your notes from a discovery call. Ovel drafts a clear client proposal in seconds: what you heard, goals, approach, deliverables, timeline and next steps.", "offer": ["Want a Proposal Ready After Every Call?", "Ovelani sets up AI that turns your call notes into a draft proposal automatically, in your voice, inside the tools you already use.", "Set It Up for Me, $299", "https://buy.stripe.com/00wcN61thegN1fQb3n9IQ01"]}, {"task": "meeting", "name": "Meeting Notes to Action Items", "label": "Your meeting notes or transcript", "ph": "Weekly sync with Acme. Jen says the new site launches March 3. Mike to send the product photos by Friday. We still need the shipping rates. Jen wants a quote for email marketing. Next call Tuesday.", "ctx": "Meeting or client name (optional)", "btn": "Turn Into Action Items", "lead": "Paste your notes or a transcript. Ovel turns them into a short summary, action items with owners and due dates, open questions and a ready-to-send follow-up email.", "offer": ["Want Action Items After Every Meeting, Automatically?", "Ovelani connects AI to your meetings so summaries, tasks and follow-up emails show up on their own.", "Set It Up for Me, $299", "https://buy.stripe.com/00wcN61thegN1fQb3n9IQ01"]}, {"task": "followup", "name": "AI Follow-Up Email Writer", "label": "What happened and what's next", "ph": "Met with Carlos from Rivera HVAC about AI phone answering. He liked the idea, wants to see pricing. I'll send the proposal Thursday. He'll check with his partner.", "ctx": "Who it's to (optional)", "btn": "Write My Email", "lead": "Paste a few notes about the meeting, call or proposal. Ovel writes a short, friendly follow-up email with a subject line, a quick recap and clear next steps.", "offer": ["Want Every Lead Followed Up Automatically?", "Ovelani sets up AI that replies to new leads in minutes and follows up until they answer, so no customer slips away.", "Set It Up for Me, $299", "https://buy.stripe.com/00wcN61thegN1fQb3n9IQ01"]}, {"task": "plan", "name": "AI 90-Day Plan Generator", "label": "Your goal and situation", "ph": "Small bakery, 4 staff. We want more catering orders. Right now they come by phone and Instagram DMs and we lose track. Want a simple online order form and follow-ups.", "ctx": "Business or project (optional)", "btn": "Write My 90-Day Plan", "lead": "Describe a goal, a new client project or something you want to fix. Ovel writes a simple 90-day action plan: three phases, concrete steps and three numbers to track.", "offer": ["Want a Full AI Plan for Your Business?", "Your AI Business Plan: the exact tools, costs and a 90-day plan built for your business, delivered in 48 hours.", "Get My Plan, $149", "https://buy.stripe.com/28E00k3Bp8Wt1fQb3n9IQ00"]}, {"task": "jobpost", "name": "AI Job Description Writer", "label": "About the role", "ph": "Front desk / receptionist at our hair salon in Newark. Answer phones, book appointments, greet clients, sell products. Part-time, Tue-Sat. Must be friendly and reliable. Spanish a plus. $17-19/hr.", "ctx": "Business name (optional)", "btn": "Write My Job Post", "lead": "Jot down the role, what the person will do and what they need. Ovel writes a clear, fair job post: summary, duties, must-haves, nice-to-haves, pay and how to apply.", "offer": ["Want AI to Handle Hiring Busywork?", "Ovelani sets up AI that screens applicants, answers their questions and books interviews for you.", "Set It Up for Me, $299", "https://buy.stripe.com/00wcN61thegN1fQb3n9IQ01"]}, {"task": "reply", "name": "AI Review Reply Generator", "label": "The review or customer message", "ph": "2 stars. Food was good but we waited 45 minutes for a table even with a reservation, and nobody told us why. Probably won't come back.", "ctx": "Your business name (optional)", "btn": "Write My Reply", "lead": "Paste a review or a customer message. Ovel writes a warm, professional reply you can post or send, plus a shorter version. Works for great reviews and tough ones.", "offer": ["Want Every Review Answered Automatically?", "Ovelani sets up AI that drafts a reply to every new review in your voice, so you just approve and post.", "Set It Up for Me, $299", "https://buy.stripe.com/00wcN61thegN1fQb3n9IQ01"]}, {"task": "social", "name": "AI Social Media Post Generator", "label": "What do you want to post about?", "ph": "Our bakery is starting holiday pre-orders for cookie trays and pies. Order by Dec 20, pick up Dec 23-24. Order online or call. Family-owned in Hoboken since 2009.", "ctx": "Business name (optional)", "btn": "Write My Posts", "lead": "Tell Ovel what's new: a sale, a new service, an event or a tip. Get three ready-to-post captions, one each for Instagram/Facebook, LinkedIn and X, with hashtags.", "offer": ["Want Posts Written for You Every Week?", "Ovelani sets up AI that drafts your social posts each week in your voice, ready to approve.", "Set It Up for Me, $299", "https://buy.stripe.com/00wcN61thegN1fQb3n9IQ01"]}], "hi": "Hi! I'm Ovel, Ovelani's AI. Ask me anything about using AI in your business or your work.", "err": "Ovel can't answer right now. Try again in a minute.", "limit": "You've hit today's message limit. Try again tomorrow.", "writing": "Ovel is writing…", "copy": "Copy", "copied": "Copied!", "undo": "Undo", "tweaks": [["Shorter", "Make it shorter and tighter."], ["Friendlier", "Make the tone warmer and friendlier."], ["More Professional", "Make the tone more polished and professional."], ["More Detail", "Add more useful detail and structure, without inventing facts."], ["In Spanish", "Translate the whole draft into natural Latin American Spanish, including headings and labels."]], "needmore": "Add a few more details first.", "fail": "Ovel couldn't write that right now. Try again in a minute.", "limitT": "You've hit today's limit. Try again tomorrow.", "more": "See all plans →", "moreh": "/#pricing", "lang": "en"}, RELAY="https://ovel.cuccio-nicholas.workers.dev";
+  function $(i){return document.getElementById(i);}
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function tidy(s){return s.replace(/\*\*([^*\n]+)\*\*/g,"$1").replace(/^#{1,6}\s+/gm,"").replace(/^\s*\*\s+/gm,"- ");}
+  function linkify(s){return esc(s).replace(/(https?:\/\/[^\s)<]+)|(^|\s)(\/[a-z0-9\-\/.#]*[a-z0-9\/#])/gi,function(m,full,lead,path){
+    if(path) return lead+'<a href="'+path+'">'+path+'</a>';
+    if(/^https:\/\/buy\.stripe\.com\//.test(full)) return '<a class="buy" href="'+full+'" rel="noopener">'+(C.lang==="es"?"Pagar de forma segura →":"Buy securely →")+'</a>';
+    return /^https:\/\/(www\.)?ovelani\.com/.test(full)?'<a href="'+full+'">'+full+'</a>':full;});}
+  function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v));}catch(e){return null;}}
+
+  /* ----- Ovel chat ----- */
+  var KEY="ovel-app-chat-"+C.lang, msgs=store(KEY)||[], busy=false, log=$("chatLog"), inp=$("chatIn");
+  function bubble(role,text,html){var d=document.createElement("div");d.className="msg "+(role==="user"?"u":"a");if(html)d.innerHTML=html;else if(role==="user")d.textContent=text;else d.innerHTML=linkify(text);log.appendChild(d);return d;}
+  function draw(){log.innerHTML="";bubble("assistant",C.hi);msgs.forEach(function(m){bubble(m.role,m.content);});$("chatChips").style.display=msgs.length?"none":"";}
+  function ask(q){
+    q=(q||"").trim(); if(!q||busy) return; busy=true; inp.value="";
+    msgs.push({role:"user",content:q}); store(KEY,msgs); bubble("user",q); $("chatChips").style.display="none";
+    var w=bubble("assistant","",'<span data-ovel="thinking" data-size="44" style="display:inline-block;width:44px"></span>'); if(window.Ovel)Ovel.render(w.firstChild,"thinking");
+    w.scrollIntoView({block:"end",behavior:"smooth"});
+    fetch(RELAY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task:"chat",messages:msgs.slice(-12),page:location.pathname+"#ovel",title:"Ovelani App"})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(res){ if(res.ok&&res.j.text){msgs.push({role:"assistant",content:res.j.text});store(KEY,msgs);w.innerHTML=linkify(res.j.text);} else {msgs.pop();store(KEY,msgs);w.textContent=(res.j&&res.j.error==="limit_user")?C.limit:C.err;} })
+      .catch(function(){msgs.pop();store(KEY,msgs);w.textContent=C.err;})
+      .then(function(){busy=false;w.scrollIntoView({block:"end",behavior:"smooth"});});
+  }
+  $("chatSend").addEventListener("click",function(){ask(inp.value);});
+  inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();ask(inp.value);}});
+  [].forEach.call($("chatChips").querySelectorAll(".chip"),function(c){c.addEventListener("click",function(){ask(c.textContent);});});
+  $("chatNew").addEventListener("click",function(){msgs=[];store(KEY,msgs);draw();});
+  draw();
+
+  /* ----- AI tools ----- */
+  var cur=null, prev=[];
+  C.tools.forEach(function(t,i){var b=document.createElement("button");b.type="button";b.className="tpick";b.innerHTML='<span><b>'+esc(t.name)+'</b><small>'+esc(t.lead)+'</small></span><span class="go">›</span>';b.addEventListener("click",function(){openTool(i);});$("toolGrid").appendChild(b);});
+  function tkey(){return "ovel-app-tool-"+C.lang+"-"+cur.task;}
+  function openTool(i){
+    cur=C.tools[i]; prev=[];
+    $("toolList").hidden=true; $("toolPane").hidden=false;
+    $("toolName").textContent=cur.name; $("toolLead").textContent=cur.lead; $("toolLabel").textContent=cur.label; $("toolCtxL").textContent=cur.ctx;
+    $("toolIn").placeholder=cur.ph; $("toolGo").textContent=cur.btn; $("toolMsg").textContent="";
+    var o=cur.offer; $("toolOffer").innerHTML='<b>'+esc(o[0])+'</b><p>'+esc(o[1])+'</p><a class="buy" href="'+o[3]+'" rel="noopener">'+esc(o[2])+'</a> <a href="'+C.moreh+'" style="color:var(--burnt);font-weight:600">'+C.more+'</a>';
+    var sv=store(tkey()); $("toolIn").value=sv&&sv.i||""; $("toolCtx").value=sv&&sv.c||""; $("toolOut").textContent=sv&&sv.o||""; $("toolOutWrap").hidden=!(sv&&sv.o);
+    undo.hidden=true; window.scrollTo(0,0);
+  }
+  $("toolBack").addEventListener("click",function(){$("toolPane").hidden=true;$("toolList").hidden=false;window.scrollTo(0,0);});
+  function setBusy(on){$("toolGo").disabled=on;[].forEach.call($("toolTweaks").querySelectorAll("button"),function(b){b.disabled=on;});$("toolMsg").textContent=on?C.writing:"";}
+  function run(task,input,first){
+    setBusy(true); var keep=$("toolOut").textContent, txt="", shown=false;
+    fetch(RELAY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task:task,input:input,context:(C.lang==="es"?"Responde en español. ":"")+$("toolCtx").value,stream:true})})
+      .then(function(r){
+        if(r.ok&&r.headers.get("X-Ovel-Stream")&&r.body&&r.body.getReader){var rd=r.body.getReader(),dec=new TextDecoder();
+          function pump(){return rd.read().then(function(x){if(x.done)return;txt+=dec.decode(x.value,{stream:true});if(!shown&&txt.trim()){shown=true;$("toolOutWrap").hidden=false;if(first)$("toolOutWrap").scrollIntoView({behavior:"smooth"});}$("toolOut").textContent=tidy(txt);return pump();});}
+          return pump().then(function(){if(!txt.trim()){$("toolOut").textContent=keep;$("toolMsg").textContent=C.fail;}else{$("toolOut").textContent=tidy(txt).trim();store(tkey(),{i:$("toolIn").value,c:$("toolCtx").value,o:$("toolOut").textContent});}});}
+        return r.json().then(function(j){if(r.ok&&j.text){$("toolOut").textContent=j.text;$("toolOutWrap").hidden=false;store(tkey(),{i:$("toolIn").value,c:$("toolCtx").value,o:j.text});}else{throw j;}});
+      })
+      .catch(function(j){$("toolOut").textContent=keep;setBusy(false);$("toolMsg").textContent=(j&&j.error&&String(j.error).indexOf("limit")===0)?C.limitT:C.fail;})
+      .then(function(){ if($("toolMsg").textContent===C.writing) setBusy(false); else {$("toolGo").disabled=false;[].forEach.call($("toolTweaks").querySelectorAll("button"),function(b){b.disabled=false;});} });
+  }
+  $("toolForm").addEventListener("submit",function(e){e.preventDefault();var v=$("toolIn").value.trim();if(v.length<10){$("toolMsg").textContent=C.needmore;return;}prev=[];undo.hidden=true;$("toolOut").textContent="";$("toolOutWrap").hidden=true;run(cur.task,v,true);});
+  $("toolEx").addEventListener("click",function(){$("toolIn").value=cur.ph;$("toolForm").requestSubmit?$("toolForm").requestSubmit():$("toolForm").dispatchEvent(new Event("submit",{cancelable:true}));});
+  C.tweaks.forEach(function(tw){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=tw[0];b.addEventListener("click",function(){var d=$("toolOut").textContent;if(!d.trim())return;prev.push(d);undo.hidden=false;run("refine","Instruction: "+tw[1]+"\n\nDraft:\n"+d,false);});$("toolTweaks").appendChild(b);});
+  var undo=document.createElement("button");undo.type="button";undo.className="chip";undo.textContent=C.undo;undo.hidden=true;undo.addEventListener("click",function(){if(prev.length){$("toolOut").textContent=prev.pop();store(tkey(),{i:$("toolIn").value,c:$("toolCtx").value,o:$("toolOut").textContent});}undo.hidden=!prev.length;});$("toolTweaks").appendChild(undo);
+  $("toolCopy").addEventListener("click",function(){var b=this;if(navigator.clipboard)navigator.clipboard.writeText($("toolOut").textContent).then(function(){b.textContent=C.copied;setTimeout(function(){b.textContent=C.copy;},1600);});});
+
+  /* ----- voice ----- */
+  window.addEventListener("load",function(){ if(window.OvelVoice){ try{OvelVoice.attach(inp,{inline:true,onend:function(){ask(inp.value);}}); inp.parentNode.insertBefore(inp.nextSibling,$("chatSend"));}catch(e){} } });
+})();
+</script>
 </body>
 </html>
