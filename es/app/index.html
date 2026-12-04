@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script src="/ovel-auth.js?v=1" data-require="1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>App de Ovelani: Ovel, 7 Herramientas de IA y Tu AI Snapshot</title>
 <meta name="description" content="Habla con Ovel, escribe propuestas, seguimientos y respuestas a reseñas, y descubre dónde encaja la IA en tu negocio. Agrégala a tu teléfono.">
@@ -352,6 +353,7 @@
     <div style="display:flex;align-items:center;gap:12px;margin:0 0 4px"><span data-ovel="happy" data-size="64"></span><div><h1 style="margin:0;font-size:28px">Pregúntale a Ovel. O Deja que lo Haga.</h1></div></div>
     <p class="lead" style="margin-top:6px">Pregunta lo que quieras o pídele a Ovel que lo escriba: propuestas, correos, publicaciones, respuestas a reseñas, planes. Pega un sitio web y Ovel lo revisa. En español o inglés.</p>
     <div class="acctbar" id="acctBar"></div>
+    <div data-ovel-user style="font-size:13px;color:var(--muted);margin:-8px 0 12px"></div>
     <div class="chatlog" id="chatLog" aria-live="polite"></div>
     <div class="chips" id="chatChips"><button type="button" class="chip">¿Qué puede hacer la IA por mi negocio?</button><button type="button" class="chip">Escribe un correo de seguimiento para un cliente</button><button type="button" class="chip">¿Cómo empiezo a usar IA en el trabajo?</button></div>
     <div class="chatbar"><textarea id="chatIn" rows="1" maxlength="5000" placeholder="Pregúntale a Ovel…" aria-label="Pregúntale a Ovel…"></textarea><button class="sendb" id="chatSend" type="button">Enviar</button></div>

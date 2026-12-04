@@ -111,6 +111,31 @@ const json = (obj, status, headers) => new Response(JSON.stringify(obj), { statu
 
 const clean = (t) => t.replace(/\*\*([^*\n]+)\*\*/g, "$1").replace(/^#{1,6}\s+/gm, "").replace(/^\s*\*\s+/gm, "- ").trim();
 
+
+// ---------- Sign in with Google + account sync ----------
+const GOOGLE_CLIENT_ID = "249384028281-eojq9h3n9i3a93olrs3prt8p2kc3r5bb.apps.googleusercontent.com";
+const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const b64uStr = (str) => b64u(new TextEncoder().encode(str));
+const fromB64u = (s) => decodeURIComponent(escape(atob(s.replace(/-/g, "+").replace(/_/g, "/"))));
+async function hmacKey(env) {
+  const raw = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("ovel-session-v1:" + env.ANTHROPIC_API_KEY));
+  return crypto.subtle.importKey("raw", raw, { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
+}
+async function makeSession(env, user) {
+  const payload = b64uStr(JSON.stringify({ ...user, exp: Date.now() + 1000 * 60 * 60 * 24 * 30 }));
+  const sig = await crypto.subtle.sign("HMAC", await hmacKey(env), new TextEncoder().encode(payload));
+  return payload + "." + b64u(sig);
+}
+async function readSession(env, token) {
+  try {
+    const [payload, sig] = String(token || "").split(".");
+    if (!payload || !sig) return null;
+    const expect = b64u(await crypto.subtle.sign("HMAC", await hmacKey(env), new TextEncoder().encode(payload)));
+    if (expect !== sig) return null;
+    const u = JSON.parse(fromB64u(payload));
+    return u && u.sub && u.exp > Date.now() ? u : null;
+  } catch (e) { return null; }
+}
 async function bump(env, key, cap) {
   // Daily caps. If KV is unavailable or its free write quota runs out, fail open so Ovel keeps working.
   if (!env.LIMITS) return true;
@@ -162,11 +187,36 @@ export default {
 
     const isCuccio = CUCCIO_ORIGINS.includes(origin);
     if (isCuccio && !(body && body.task === "chat")) return json({ error: "bad_request" }, 400, headers);
+    if (!isCuccio && body && body.task === "auth") {
+      const idt = String(body.credential || "");
+      if (!idt || idt.length > 5000) return json({ error: "bad_request" }, 400, headers);
+      const r = await fetch("https://oauth2.googleapis.com/tokeninfo?id_token=" + encodeURIComponent(idt));
+      if (!r.ok) return json({ error: "bad_token" }, 401, headers);
+      const t = await r.json();
+      if (t.aud !== GOOGLE_CLIENT_ID || !["accounts.google.com", "https://accounts.google.com"].includes(t.iss) || String(t.email_verified) !== "true" || Number(t.exp) * 1000 < Date.now()) return json({ error: "bad_token" }, 401, headers);
+      const user = { sub: String(t.sub), email: String(t.email || ""), name: String(t.name || t.given_name || "").slice(0, 80), picture: String(t.picture || "").slice(0, 300) };
+      if (env.LIMITS) { try { const k = "user:" + user.sub; if (!(await env.LIMITS.get(k))) await env.LIMITS.put(k, JSON.stringify({ email: user.email, name: user.name, joined: new Date().toISOString() })); } catch (e) {} }
+      return json({ session: await makeSession(env, user), user: { name: user.name, email: user.email, picture: user.picture } }, 200, headers);
+    }
+    if (!isCuccio && body && (body.task === "sync_get" || body.task === "sync_put")) {
+      const u = await readSession(env, body.session);
+      if (!u) return json({ error: "signed_out" }, 401, headers);
+      if (!env.LIMITS) return json({ error: "no_storage" }, 503, headers);
+      const k = "data:" + u.sub;
+      if (body.task === "sync_get") { let d = null; try { d = await env.LIMITS.get(k); } catch (e) {} return json({ data: d ? JSON.parse(d) : null }, 200, headers); }
+      const data = JSON.stringify(body.data || {});
+      if (data.length > 400000) return json({ error: "too_big" }, 413, headers);
+      if (!(await bump(env, `sync:${day}:${u.sub}`, 300))) return json({ error: "limit_user" }, 429, headers);
+      try { await env.LIMITS.put(k, data); } catch (e) { return json({ error: "storage" }, 503, headers); }
+      return json({ ok: true }, 200, headers);
+    }
+
     if (body && body.task === "chat") {
       const msgs = (Array.isArray(body.messages) ? body.messages : []).slice(-12)
         .filter((m) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
         .map((m) => ({ role: m.role, content: m.content.slice(0, m.role === "user" ? 6000 : 9000) }));
       const isCode = !isCuccio && body.mode === "code";
+      if (isCode && !(await readSession(env, body.session))) return json({ error: "signed_out" }, 401, headers);
       while (msgs.length && msgs[0].role !== "user") msgs.shift();
       if (!msgs.length || msgs[msgs.length - 1].role !== "user") return json({ error: "bad_request" }, 400, headers);
       const screen = isCuccio ? String(body.screen || "").replace(/[<>]/g, " ").slice(0, 2000) : "";

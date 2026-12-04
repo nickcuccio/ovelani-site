@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script src="/ovel-auth.js?v=1" data-require="1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Ovel Code: Asistente de Programación con IA para Consultores | Ovelani</title>
 <meta name="description" content="Chatea con Ovel Code para crear fórmulas, scripts de Google Sheets, macros de Excel, fragmentos web, automatizaciones y herramientas pequeñas para tus clientes, con pasos sencillos. No necesitas saber programar.">
@@ -96,7 +97,7 @@ button{font:inherit;cursor:pointer}
   <button class="newb" id="newB" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nuevo chat</button>
   <h2>Tus chats</h2>
   <nav class="hist" id="hist"></nav>
-  <div class="sfoot"><a href="/es/">Ovelani</a><a href="/code/" lang="en" hreflang="en">English</a></div>
+  <div class="sfoot" style="flex-direction:column;gap:6px"><span data-ovel-user style="font-size:13px"></span><span style="display:flex;gap:12px"><a href="/es/">Ovelani</a><a href="/code/" lang="en" hreflang="en">English</a></span></div>
 </aside>
 <div class="scrim" id="scrim"></div>
 <div class="main">
@@ -157,10 +158,10 @@ function ask(q){
   else{chats=[cur].concat(chats.filter(function(c){return c.id!==cur.id}));}
   cur.msgs.push({role:"user",content:q});save();side();bubble("user",q);
   var w=bubble("assistant",null);down();$("inp").value="";grow();
-  fetch(RELAY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task:"chat",mode:"code",messages:cur.msgs.slice(-12),page:location.pathname,title:"Ovel Code",profile:profile()})})
+  fetch(RELAY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task:"chat",mode:"code",messages:cur.msgs.slice(-12),page:location.pathname,title:"Ovel Code",profile:profile(),session:(window.OvelAuth&&OvelAuth.session())||""})})
    .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
    .then(function(res){if(res.ok&&res.j.text){cur.msgs.push({role:"assistant",content:res.j.text});save();w.querySelector(".b").innerHTML=render(res.j.text);}
-     else{cur.msgs.pop();save();w.querySelector(".b").textContent=(res.j&&String(res.j.error||"").indexOf("limit")===0)?L.limit:L.err;}})
+     else{if(res.j&&res.j.error==="signed_out"&&window.OvelAuth){OvelAuth.signOut();return;}cur.msgs.pop();save();w.querySelector(".b").textContent=(res.j&&String(res.j.error||"").indexOf("limit")===0)?L.limit:L.err;}})
    .catch(function(){cur.msgs.pop();save();w.querySelector(".b").textContent=L.err;})
    .then(function(){busy=false;$("sendB").disabled=false;});
 }
