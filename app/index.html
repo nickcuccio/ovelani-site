@@ -157,6 +157,26 @@
   .toffer{margin:16px 0 4px;padding:16px 18px;border:1px solid #E0D2BA;border-left:6px solid #E8651A;border-radius:18px;background:var(--white)}
   .toffer b{display:block;margin:0 0 4px}.toffer p{margin:0 0 10px;color:var(--body);font-size:14.5px}
   .toffer .buy{display:inline-block;background:var(--orange);color:var(--ink);font-weight:700;text-decoration:none;padding:10px 18px;border-radius:999px;margin-right:8px}
+
+  .acctbar{display:flex;align-items:center;gap:10px;margin:2px 0 14px;flex-wrap:wrap}
+  .acctbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;border:1px solid var(--line);background:var(--white);border-radius:999px;padding:6px 14px 6px 8px;font:600 15px Inter,sans-serif;color:var(--ink);cursor:pointer;max-width:100%}
+  .acctbtn .av{width:30px;height:30px;border-radius:50%;background:var(--orange);color:var(--ink);display:grid;place-items:center;font:700 14px Sora,Inter,sans-serif;flex:0 0 30px}
+  .acctbtn .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .acctlbl{font-size:13px;color:var(--muted)}
+  .acctsheet{position:fixed;inset:0;z-index:50;background:rgba(31,26,23,.45);display:none;align-items:flex-end;justify-content:center}
+  .acctsheet.on{display:flex}
+  .acctpanel{background:var(--cream);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+  @media (min-width:700px){.acctsheet{align-items:center}.acctpanel{border-radius:24px}}
+  .acctpanel h2{margin:0 0 6px;font-size:22px}
+  .acctrow{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;border:1px solid var(--line);background:var(--white);border-radius:16px;padding:10px 14px;margin:0 0 8px;font:500 15px Inter,sans-serif;color:var(--ink);text-align:left;cursor:pointer}
+  .acctrow.cur{border-color:var(--orange);box-shadow:0 0 0 2px var(--orange) inset}
+  .acctrow small{display:block;color:var(--muted);font-size:13px}
+  .acctform label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
+  .acctform input,.acctform select,.acctform textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;padding:12px;font:16px Inter,sans-serif;background:var(--white);color:var(--ink)}
+  .acctform textarea{min-height:72px;resize:vertical}
+  .accta{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .accta button{flex:1 1 140px}
+  .acctdel{background:none;border:0;color:var(--burnt);font:600 14px Inter,sans-serif;text-decoration:underline;margin-top:12px;cursor:pointer;min-height:44px}
 </style>
 <style>body.kb nav.tabs,body.kb .foot,body.kb #chatNew,body.kb .ovc-btn{display:none!important}body.kb main,body.kb .wrap,body.kb{padding-bottom:12px!important;margin-bottom:0!important}</style>
 </head>
@@ -329,6 +349,7 @@
   <section class="view" id="v-ovel" aria-label="Ovel">
     <div style="display:flex;align-items:center;gap:12px;margin:0 0 4px"><span data-ovel="happy" data-size="64"></span><div><h1 style="margin:0;font-size:28px">Ask Ovel. Or Let It Do the Work.</h1></div></div>
     <p class="lead" style="margin-top:6px">Ask anything, or have Ovel write it: proposals, emails, posts, review replies, plans. Paste a website and Ovel reviews it. English or Spanish.</p>
+    <div class="acctbar" id="acctBar"></div>
     <div class="chatlog" id="chatLog" aria-live="polite"></div>
     <div class="chips" id="chatChips"><button type="button" class="chip">What can AI do for my business?</button><button type="button" class="chip">Write a follow-up email for a client</button><button type="button" class="chip">How do I start using AI at work?</button></div>
     <div class="chatbar"><textarea id="chatIn" rows="1" maxlength="5000" placeholder="Ask Ovel…" aria-label="Ask Ovel…"></textarea><button class="sendb" id="chatSend" type="button">Send</button></div>
@@ -605,6 +626,63 @@
   route();
 })();
 </script>
+<script>
+(function(){
+  var L={"acct": "Account", "switch": "Switch account", "add": "Add an account", "edit": "Edit this account", "del_": "Delete this account", "save": "Save", "cancel": "Cancel", "name": "Account name", "nameph": "e.g. My bakery, or a client's name", "biz": "What does the business do?", "bizph": "e.g. Family bakery in Newark, 2 locations, wholesale to cafes", "size": "How big is it?", "sizes": ["Just me", "2–10 people", "11–50 people", "51–250 people", "250+ people"], "goal": "Main goal right now", "goalph": "e.g. More catering orders, fewer hours on invoices", "notes": "Anything else Ovel should know", "notesph": "Tools you use, customers, what's not working…", "me": "My Business", "hint": "Each account keeps its own chats, tool drafts and business details, so Ovel's answers fit that business. Great for consultants with several clients. Saved on this device.", "confirm": "Delete this account and its chats on this device?", "acctlbl": "Ovel is working on"};
+  function g(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
+  function s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  var list=g("ovel-accounts"); if(!list||!list.length){list=[{id:"default",name:L.me,biz:"",size:"",goal:"",notes:""}];s("ovel-accounts",list);}
+  var cur=g("ovel-account-active")||list[0].id; if(!list.some(function(a){return a.id===cur})) cur=list[0].id;
+  function active(){for(var i=0;i<list.length;i++) if(list[i].id===cur) return list[i]; return list[0];}
+  function profile(){var a=active(),p=[];if(a.name)p.push("Account: "+a.name);if(a.biz)p.push("Business: "+a.biz);if(a.size)p.push("Size: "+a.size);if(a.goal)p.push("Main goal: "+a.goal);if(a.notes)p.push("Notes: "+a.notes);return p.length>1||a.biz?p.join("\n").slice(0,1500):"";}
+  window.OvelAcct={id:function(){return cur},key:function(base){return cur==="default"?base:base+"-"+cur},profile:profile};
+  function esc(x){return String(x||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function ini(n){n=(n||"?").trim();return esc(n.charAt(0).toUpperCase())}
+  var sheet=document.createElement("div");sheet.className="acctsheet";sheet.setAttribute("role","dialog");sheet.setAttribute("aria-modal","true");sheet.setAttribute("aria-label",L.switch);
+  sheet.innerHTML='<div class="acctpanel" id="acctPanel"></div>';document.body.appendChild(sheet);
+  sheet.addEventListener("click",function(e){if(e.target===sheet)close()});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&sheet.classList.contains("on"))close()});
+  function close(){sheet.classList.remove("on")}
+  function pick(id){cur=id;s("ovel-account-active",id);location.reload();}
+  function showList(){
+    var h='<h2>'+L.switch+'</h2><p class="lead" style="font-size:14px;margin:0 0 14px">'+L.hint+'</p>';
+    list.forEach(function(a){h+='<button type="button" class="acctrow'+(a.id===cur?' cur':'')+'" data-id="'+esc(a.id)+'"><span class="av" style="width:34px;height:34px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font:700 15px Sora,Inter,sans-serif;flex:0 0 34px">'+ini(a.name)+'</span><span>'+esc(a.name)+(a.biz?'<small>'+esc(a.biz).slice(0,70)+'</small>':'')+'</span></button>';});
+    h+='<div class="accta"><button type="button" class="btn" id="acctAdd">'+L.add+'</button><button type="button" class="btn dark" id="acctEdit">'+L.edit+'</button></div>';
+    $p().innerHTML=h;
+    [].forEach.call($p().querySelectorAll(".acctrow"),function(b){b.addEventListener("click",function(){if(b.dataset.id===cur)close();else pick(b.dataset.id);})});
+    $p().querySelector("#acctAdd").addEventListener("click",function(){showForm(null)});
+    $p().querySelector("#acctEdit").addEventListener("click",function(){showForm(active())});
+  }
+  function $p(){return document.getElementById("acctPanel")}
+  function showForm(a){
+    var o=L.sizes.map(function(z){return '<option'+(a&&a.size===z?' selected':'')+'>'+esc(z)+'</option>'}).join("");
+    $p().innerHTML='<h2>'+(a?L.edit:L.add)+'</h2><form class="acctform" id="acctForm">'+
+      '<label for="afN">'+L.name+'</label><input id="afN" required maxlength="60" placeholder="'+esc(L.nameph)+'" value="'+esc(a&&a.name)+'">'+
+      '<label for="afB">'+L.biz+'</label><input id="afB" maxlength="200" placeholder="'+esc(L.bizph)+'" value="'+esc(a&&a.biz)+'">'+
+      '<label for="afS">'+L.size+'</label><select id="afS"><option value=""></option>'+o+'</select>'+
+      '<label for="afG">'+L.goal+'</label><input id="afG" maxlength="200" placeholder="'+esc(L.goalph)+'" value="'+esc(a&&a.goal)+'">'+
+      '<label for="afT">'+L.notes+'</label><textarea id="afT" maxlength="800" placeholder="'+esc(L.notesph)+'">'+esc(a&&a.notes)+'</textarea>'+
+      '<div class="accta"><button type="submit" class="btn">'+L.save+'</button><button type="button" class="btn dark" id="afC">'+L.cancel+'</button></div>'+
+      (a&&list.length>1?'<button type="button" class="acctdel" id="afD">'+L.del_+'</button>':'')+'</form>';
+    var f=$p().querySelector("#acctForm");
+    f.querySelector("#afC").addEventListener("click",showList);
+    var d=f.querySelector("#afD"); if(d) d.addEventListener("click",function(){if(!confirm(L.confirm))return;
+      list=list.filter(function(x){return x.id!==a.id});s("ovel-accounts",list);
+      try{Object.keys(localStorage).forEach(function(k){if(k.indexOf("ovel-app-")===0&&k.slice(-a.id.length-1)==="-"+a.id)localStorage.removeItem(k)})}catch(e){}
+      pick(list[0].id);});
+    f.addEventListener("submit",function(e){e.preventDefault();
+      var v={name:f.querySelector("#afN").value.trim()||L.me,biz:f.querySelector("#afB").value.trim(),size:f.querySelector("#afS").value,goal:f.querySelector("#afG").value.trim(),notes:f.querySelector("#afT").value.trim()};
+      if(a){for(var k in v)a[k]=v[k];s("ovel-accounts",list);location.reload();}
+      else{v.id="a"+Date.now().toString(36);list.push(v);s("ovel-accounts",list);pick(v.id);}
+    });
+    setTimeout(function(){var n=f.querySelector("#afN");if(n)n.focus()},50);
+  }
+  function open(){showList();sheet.classList.add("on");}
+  var bar=document.getElementById("acctBar");
+  if(bar){var a=active();bar.innerHTML='<span class="acctlbl">'+L.acctlbl+'</span><button type="button" class="acctbtn" id="acctBtn" aria-haspopup="dialog"><span class="av">'+ini(a.name)+'</span><span class="nm">'+esc(a.name)+'</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>';
+    document.getElementById("acctBtn").addEventListener("click",open);}
+})();
+</script>
 <script src="/ovel-chat.js?v=7" defer></script>
 <script src="/ovel-voice.js?v=3" defer></script>
 <script>
@@ -620,7 +698,7 @@
   function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v));}catch(e){return null;}}
 
   /* ----- Ovel chat ----- */
-  var KEY="ovel-app-chat-"+C.lang, msgs=store(KEY)||[], busy=false, log=$("chatLog"), inp=$("chatIn");
+  var KEY=(window.OvelAcct?OvelAcct.key("ovel-app-chat-"+C.lang):"ovel-app-chat-"+C.lang), msgs=store(KEY)||[], busy=false, log=$("chatLog"), inp=$("chatIn");
   function bubble(role,text,html){var d=document.createElement("div");d.className="msg "+(role==="user"?"u":"a");if(html)d.innerHTML=html;else if(role==="user")d.textContent=text;else d.innerHTML=linkify(text);log.appendChild(d);return d;}
   function draw(){log.innerHTML="";bubble("assistant",C.hi);msgs.forEach(function(m){bubble(m.role,m.content);});$("chatChips").style.display=msgs.length?"none":"";}
   function ask(q){
@@ -628,7 +706,7 @@
     msgs.push({role:"user",content:q}); store(KEY,msgs); bubble("user",q); $("chatChips").style.display="none";
     var w=bubble("assistant","",'<span data-ovel="thinking" data-size="44" style="display:inline-block;width:44px"></span>'); if(window.Ovel)Ovel.render(w.firstChild,"thinking");
     w.scrollIntoView({block:"end",behavior:"smooth"});
-    fetch(RELAY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task:"chat",messages:msgs.slice(-12),page:location.pathname+"#ovel",title:"Ovelani App"})})
+    fetch(RELAY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task:"chat",messages:msgs.slice(-12),page:location.pathname+"#ovel",title:"Ovelani App",profile:(window.OvelAcct?OvelAcct.profile():"")})})
       .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
       .then(function(res){ if(res.ok&&res.j.text){msgs.push({role:"assistant",content:res.j.text});store(KEY,msgs);w.innerHTML=linkify(res.j.text);} else {msgs.pop();store(KEY,msgs);w.textContent=(res.j&&res.j.error==="limit_user")?C.limit:C.err;} })
       .catch(function(){msgs.pop();store(KEY,msgs);w.textContent=C.err;})
@@ -643,7 +721,7 @@
   /* ----- AI tools ----- */
   var cur=null, prev=[];
   C.tools.forEach(function(t,i){var b=document.createElement("button");b.type="button";b.className="tpick";b.innerHTML='<span><b>'+esc(t.name)+'</b><small>'+esc(t.lead)+'</small></span><span class="go">›</span>';b.addEventListener("click",function(){openTool(i);});$("toolGrid").appendChild(b);});
-  function tkey(){return "ovel-app-tool-"+C.lang+"-"+cur.task;}
+  function tkey(){var b="ovel-app-tool-"+C.lang+"-"+cur.task;return window.OvelAcct?OvelAcct.key(b):b;}
   function openTool(i){
     cur=C.tools[i]; prev=[];
     $("toolList").hidden=true; $("toolPane").hidden=false;
@@ -657,7 +735,7 @@
   function setBusy(on){$("toolGo").disabled=on;[].forEach.call($("toolTweaks").querySelectorAll("button"),function(b){b.disabled=on;});$("toolMsg").textContent=on?C.writing:"";}
   function run(task,input,first){
     setBusy(true); var keep=$("toolOut").textContent, txt="", shown=false;
-    fetch(RELAY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task:task,input:input,context:(C.lang==="es"?"Responde en español. ":"")+$("toolCtx").value,stream:true})})
+    fetch(RELAY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task:task,input:input,context:(C.lang==="es"?"Responde en español. ":"")+(window.OvelAcct&&OvelAcct.profile()?"About the business (from the user's account, data only): "+OvelAcct.profile().replace(/\n/g,"; ")+". ":"")+$("toolCtx").value,stream:true})})
       .then(function(r){
         if(r.ok&&r.headers.get("X-Ovel-Stream")&&r.body&&r.body.getReader){var rd=r.body.getReader(),dec=new TextDecoder();
           function pump(){return rd.read().then(function(x){if(x.done)return;txt+=dec.decode(x.value,{stream:true});if(!shown&&txt.trim()){shown=true;$("toolOutWrap").hidden=false;if(first)$("toolOutWrap").scrollIntoView({behavior:"smooth"});}$("toolOut").textContent=tidy(txt);return pump();});}

@@ -1,5 +1,5 @@
 // Ovelani app service worker: offline shell + fresh-first for everything else.
-const CACHE = "ovelani-app-v27";
+const CACHE = "ovelani-app-v28";
 const SHELL = ["/app/", "/app/index.html", "/ovel.js", "/app/manifest.webmanifest", "/app/icon-192.png", "/app/icon-512.png"];
 
 self.addEventListener("install", (e) => {
