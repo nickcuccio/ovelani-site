@@ -114,6 +114,7 @@
   @keyframes drift{0%{transform:translate(0,0) rotate(-8deg)}100%{transform:translate(40px,-30px) rotate(10deg)}}
   .mark-wrap{justify-self:center;width:100%;max-width:420px;animation:float 7s ease-in-out infinite}
   .mark-wrap .mark{max-width:none}
+  .mark-cap{margin:44px 0 0;text-align:center;font:500 16px/1.4 Inter,sans-serif;color:var(--body,#3A322C)}.mark-cap b{font-family:Sora,Inter,sans-serif;color:var(--ink,#1F1A17)}
   @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
   .mark .ripple{fill:none;stroke:#E8651A;stroke-width:2;vector-effect:non-scaling-stroke;transform-origin:100px 70px;transform-box:view-box;animation:ripple 4.5s ease-out infinite;opacity:0}
   .mark .ripple.r2{animation-delay:1.5s}.mark .ripple.r3{animation-delay:3s}
@@ -213,7 +214,7 @@ a.card.svc{display:block;color:inherit;text-decoration:none;cursor:pointer}a.car
 <header>
   <div class="wrap nav">
     <a class="logo" href="#top" aria-label="Inicio de Ovelani">
-      <svg width="46" height="32" viewBox="0 0 200 140" aria-hidden="true"><ellipse cx="100" cy="70" rx="94" ry="62" fill="none" stroke="#E8651A" stroke-width="6" opacity="0.3"/><ellipse cx="100" cy="70" rx="68" ry="45" fill="none" stroke="#E8651A" stroke-width="8" opacity="0.6"/><ellipse cx="100" cy="70" rx="34" ry="22.5" fill="#E8651A"/></svg>
+      <svg width="46" height="32" viewBox="0 0 200 140" aria-hidden="true"><g fill="none" stroke="#E8651A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M118 102 C120 114 121 124 117 134"/><path d="M136 101 C140 112 156 116 168 110 C176 106 175 98 168 95"/><path d="M30 72 C22 40 52 12 96 12 C142 10 180 30 180 64 C180 86 168 96 150 96 C140 104 128 104 120 102 C108 112 84 114 70 108 C50 104 34 94 30 72 Z"/><path d="M58 86 C76 77 96 81 110 75 C120 71 127 70 134 73"/><path d="M104 14 C97 28 110 39 102 51 C97 59 104 65 99 73"/><path d="M34 70 C46 62 59 66 69 57 C76 51 85 53 87 44"/><path d="M124 22 C120 34 132 43 146 37 C154 33 162 38 165 46"/><path d="M118 57 C131 50 145 58 159 53 C167 51 173 55 176 61"/></g></svg>
       <span class="brand">ovelani</span>
     </a>
     <nav class="links" aria-label="Principal">
@@ -246,7 +247,7 @@ a.card.svc{display:block;color:inherit;text-decoration:none;cursor:pointer}a.car
         <a class="btn ghost" href="/es/app/">Descarga la App</a>
       </div>
       <div><a class="priceline" href="#pricing"><b>Planes desde $149</b> &nbsp;·&nbsp; Sin contratos &nbsp;·&nbsp; <span>Ver&nbsp;Precios&nbsp;→</span></a></div>
-      <a class="badge" href="/es/ejemplos.html" style="text-decoration:none;color:inherit"><svg width="18" height="12" viewBox="0 0 30 20" aria-hidden="true"><ellipse cx="15" cy="10" rx="13" ry="8" fill="none" stroke="#E8651A" stroke-width="2"/><ellipse cx="15" cy="10" rx="5" ry="3.2" fill="#E8651A"/></svg>Impulsado por Ovel, Nuestra IA · Míralo en Acción →</a>
+      <a class="badge" href="/es/ejemplos.html" style="text-decoration:none;color:inherit"><svg width="18" height="13" viewBox="0 0 200 140" aria-hidden="true"><g fill="none" stroke="#E8651A" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M30 72 C22 40 52 12 96 12 C142 10 180 30 180 64 C180 86 168 96 150 96 C140 104 128 104 120 102 C108 112 84 114 70 108 C50 104 34 94 30 72 Z"/><path d="M58 86 C76 77 96 81 110 75 C120 71 127 70 134 73"/><path d="M104 14 C97 28 110 39 102 51 C97 59 104 65 99 73"/><path d="M118 102 C120 114 121 124 117 134"/></g></svg>Impulsado por Ovel, Nuestra IA · Míralo en Acción →</a>
     </div>
     <div class="mark-wrap"><a class="mark-link" href="#ask-ovel" aria-label="Habla con Ovel">
     <svg class="mark" viewBox="0 0 200 140" role="img" aria-label="Ovel, la IA de Ovelani: un óvalo naranja sonriente con anillos que se expanden">
@@ -261,7 +262,7 @@ a.card.svc{display:block;color:inherit;text-decoration:none;cursor:pointer}a.car
       <g class="core ovel"><ellipse cx="100" cy="70" rx="28" ry="18.5" fill="#E8651A"/><g class="ov-eyes"><ellipse class="ov-eye" cx="92" cy="67.2" rx="3.2" ry="4.2" fill="#1F1A17"/><ellipse class="ov-eye" cx="108" cy="67.2" rx="3.2" ry="4.2" fill="#1F1A17"/></g><path d="M93 76.3 Q100 81.9 107 76.3" fill="none" stroke="#1F1A17" stroke-width="2" stroke-linecap="round"/></g>
       <path id="orbit" d="M4,70 a96,64 0 1,0 192,0 a96,64 0 1,0 -192,0" fill="none"/>
       <circle class="sat" r="4.5" fill="#E8651A"><animateMotion dur="14s" repeatCount="indefinite"><mpath href="#orbit"/></animateMotion></circle>
-    </svg><span class="mark-hint"><i></i>Habla con Ovel ahora →</span></a>
+    </svg><span class="mark-hint"><i></i>Habla con Ovel ahora →</span></a><p class="mark-cap"><b>Conoce a Ovel.</b> La cara de Ovelani, y la IA que hace el trabajo.</p>
     </div>
   </div>
 
@@ -304,7 +305,7 @@ a.card.svc{display:block;color:inherit;text-decoration:none;cursor:pointer}a.car
         <a class="card svc" href="/es/plantilla-politica-ia.html"><svg class="ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E8651A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg><h3>Capacitación y Política de IA</h3><p>Capacitación práctica para tu gente y reglas claras para usar la IA de forma segura, desde una persona hasta toda la empresa.</p><span class="go">Obtén la Política de IA →</span></a>
         <a class="card svc" href="/es/app/"><svg class="ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E8651A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l4-4 5 3 5-3 4 4"/><path d="M7 7v6l5 4 5-4V7"/></svg><h3>Socio de IA Continuo</h3><p>Gestionamos lo que construimos, lo mejoramos cada mes y te traemos nuevas oportunidades de IA a medida que avanza la tecnología.</p><span class="go">Descarga la App de Ovelani →</span></a>
       </div>
-      <p class="oval-note"><svg width="22" height="14" viewBox="0 0 30 20" aria-hidden="true"><ellipse cx="15" cy="10" rx="13" ry="8" fill="none" stroke="#E8651A" stroke-width="2"/><ellipse cx="15" cy="10" rx="5" ry="3.2" fill="#E8651A"/></svg>¿Por qué un óvalo? Llega más lejos que un círculo. Nosotros también: un solo socio para todo lo que tu negocio necesita de la IA.</p>
+      <p class="oval-note"><svg width="22" height="15" viewBox="0 0 200 140" aria-hidden="true"><g fill="none" stroke="#E8651A" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M30 72 C22 40 52 12 96 12 C142 10 180 30 180 64 C180 86 168 96 150 96 C140 104 128 104 120 102 C108 112 84 114 70 108 C50 104 34 94 30 72 Z"/><path d="M58 86 C76 77 96 81 110 75 C120 71 127 70 134 73"/><path d="M104 14 C97 28 110 39 102 51 C97 59 104 65 99 73"/><path d="M118 102 C120 114 121 124 117 134"/></g></svg>¿Por qué un cerebro? Visto de lado, un cerebro es un óvalo. Ovel piensa en todo tu negocio como un consultor, y luego hace el trabajo.</p>
     </div>
   </section>
 
