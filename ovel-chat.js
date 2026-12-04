@@ -32,8 +32,8 @@
 
   var css = document.createElement("style");
   css.textContent =
-    ".ovc-btn{position:fixed;right:18px;bottom:18px;z-index:9990;display:flex;align-items:center;gap:8px;border:0;cursor:pointer;background:#E8651A;color:#1F1A17;font:600 15px/1 Inter,system-ui,sans-serif;padding:12px 20px 12px 12px;border-radius:50%/50%;min-height:52px;box-shadow:0 8px 24px rgba(31,26,23,.22)}" +
-    ".ovc-btn:hover{background:#F07A33}.ovc-btn .ovc-face{width:34px;height:26px;display:block}" +
+    ".ovc-btn{position:fixed;right:18px;bottom:18px;z-index:9990;display:flex;align-items:center;gap:8px;border:0;cursor:pointer;background:#FFFDF9;color:#1F1A17;outline:1px solid #E0D2BA;font:600 15px/1 Inter,system-ui,sans-serif;padding:12px 20px 12px 12px;border-radius:50%/50%;min-height:52px;box-shadow:0 8px 24px rgba(31,26,23,.22)}" +
+    ".ovc-btn:hover{background:#F6EFE3}.ovc-btn .ovc-face{width:42px;height:30px;display:block}" +
     "body.ovc-tabs .ovc-btn{bottom:84px}" +
     "@media (max-width:560px){.ovc-btn{padding:8px;min-height:0;width:56px;height:44px;justify-content:center;right:12px;bottom:12px;opacity:.95}.ovc-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}body.ovc-tabs .ovc-btn{bottom:78px}}" +
     ".ovc-panel{position:fixed;right:18px;bottom:18px;z-index:9991;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 36px));background:#FFFDF9;border:1px solid #E0D2BA;border-radius:22px;box-shadow:0 16px 48px rgba(31,26,23,.28);display:none;flex-direction:column;overflow:hidden;font:15px/1.5 Inter,system-ui,sans-serif;color:#1F1A17}" +
@@ -63,7 +63,7 @@
   document.head.appendChild(css);
 
   function face() {
-    return '<svg class="ovc-face" viewBox="0 0 60 44" aria-hidden="true"><ellipse cx="30" cy="22" rx="28" ry="20" fill="#FFFDF9" opacity=".35"/><ellipse cx="30" cy="22" rx="20" ry="14" fill="#FFFDF9"/><ellipse cx="23" cy="20" rx="2.6" ry="3.4" fill="#1F1A17"/><ellipse cx="37" cy="20" rx="2.6" ry="3.4" fill="#1F1A17"/><path d="M24 27q6 5 12 0" stroke="#1F1A17" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
+    return '<svg class="ovc-face" viewBox="0 0 200 140" aria-hidden="true"><ellipse cx="100" cy="70" rx="94" ry="62" fill="none" stroke="#E8651A" stroke-width="7" opacity=".3"/><ellipse cx="100" cy="70" rx="68" ry="45" fill="none" stroke="#E8651A" stroke-width="9" opacity=".6"/><ellipse cx="100" cy="70" rx="42" ry="28" fill="#E8651A"/><ellipse cx="87" cy="65" rx="4.5" ry="6" fill="#FFFDF9"/><ellipse cx="113" cy="65" rx="4.5" ry="6" fill="#FFFDF9"/><path d="M88 79q12 9 24 0" stroke="#FFFDF9" stroke-width="4.5" fill="none" stroke-linecap="round"/></svg>';
   }
   var btn = document.createElement("button");
   btn.type = "button"; btn.className = "ovc-btn"; btn.setAttribute("aria-label", T.btn); btn.title = T.btn; btn.setAttribute("aria-haspopup", "dialog");
@@ -146,7 +146,7 @@
   function open() {
     panel.classList.add("on"); btn.style.display = "none"; draw();
     var av = panel.querySelector("[data-ovel]");
-    av.style.cssText = "display:flex;align-items:center;justify-content:center;width:48px;height:36px;border-radius:50%;background:#E8651A;flex:none"; av.innerHTML = face();
+    av.style.cssText = "display:flex;align-items:center;justify-content:center;width:48px;height:36px;border-radius:50%;background:#FFFDF9;flex:none"; av.innerHTML = face();
     setTimeout(function () { input.focus(); }, 50);
   }
   window.OvelChat = { open: open };
