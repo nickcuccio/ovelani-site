@@ -109,9 +109,12 @@
   .aitool .tweaks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
   .aitool .chip{border:1px solid #E0D2BA;background:#F6EFE3;color:var(--ink);border-radius:999px;padding:8px 14px;font:500 14px Inter,system-ui,sans-serif;cursor:pointer;min-height:38px}
   .aitool .chip:hover{border-color:#E8651A}.aitool .chip:disabled{opacity:.5;cursor:default}.aitool .chip.undo{background:transparent}
+  .aitool .offer{margin:22px 0 4px;padding:18px 20px;border:1px solid #E0D2BA;border-left:6px solid #E8651A;border-radius:18px;background:#FFFDF9}
+  .aitool .offer b{display:block;font-size:17px;margin:0 0 4px}.aitool .offer p{margin:0 0 12px;color:var(--body)}
+  .aitool .offer .buy{display:inline-block;background:#E8651A;color:#1F1A17;font-weight:700;text-decoration:none;padding:11px 20px;border-radius:999px;margin-right:10px}.aitool .offer .more{color:#C4520F;font-weight:600}
   .aitool .exbtn{background:none;border:0;padding:0;margin:0 0 0 10px;font:600 13px Inter,system-ui,sans-serif;color:#C4520F;cursor:pointer;text-decoration:underline}
   @media (max-width:760px){.steps3{grid-template-columns:1fr}}
-  @media print{header,footer,.aitool form,.steps3,.tips,.others,.cards,details,h2,.pg-hero p{display:none!important}.aitool{border:0}}
+  @media print{.offer,header,footer,.aitool form,.steps3,.tips,.others,.cards,details,h2,.pg-hero p{display:none!important}.aitool{border:0}}
 </style>
 <script src="/ovel.js?v=2" defer></script>
 <script src="/ovel-voice.js?v=2" defer></script>
@@ -159,6 +162,7 @@
     <div class="tweaks" id="aiTweaks" aria-label="Change the draft"></div>
     <div class="row"><button class="btn dark" type="button" id="aiCopy">Copy</button><button class="btn" type="button" onclick="window.print()">Save as PDF</button><a class="btn ghost" href="/workspace/">Save Clients in Ovel Workspace</a></div>
     <p class="msg">Ovel's first draft. Check names, numbers and promises before you send.</p>
+    <div class="offer"><b>Want a Full AI Plan for Your Business?</b><p>Your AI Business Plan: the exact tools, costs and a 90-day plan built for your business, delivered in 48 hours.</p><a class="buy" href="https://buy.stripe.com/28E00k3Bp8Wt1fQb3n9IQ00" rel="noopener">Get My Plan, $149</a> <a class="more" href="/#pricing">See all plans →</a></div>
   </div>
 </section>
 <h2 style="margin:0 0 14px">How It Works</h2>

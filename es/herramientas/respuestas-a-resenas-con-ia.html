@@ -110,9 +110,12 @@
   .aitool .tweaks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
   .aitool .chip{border:1px solid #E0D2BA;background:#F6EFE3;color:var(--ink);border-radius:999px;padding:8px 14px;font:500 14px Inter,system-ui,sans-serif;cursor:pointer;min-height:38px}
   .aitool .chip:hover{border-color:#E8651A}.aitool .chip:disabled{opacity:.5;cursor:default}.aitool .chip.undo{background:transparent}
+  .aitool .offer{margin:22px 0 4px;padding:18px 20px;border:1px solid #E0D2BA;border-left:6px solid #E8651A;border-radius:18px;background:#FFFDF9}
+  .aitool .offer b{display:block;font-size:17px;margin:0 0 4px}.aitool .offer p{margin:0 0 12px;color:var(--body)}
+  .aitool .offer .buy{display:inline-block;background:#E8651A;color:#1F1A17;font-weight:700;text-decoration:none;padding:11px 20px;border-radius:999px;margin-right:10px}.aitool .offer .more{color:#C4520F;font-weight:600}
   .aitool .exbtn{background:none;border:0;padding:0;margin:0 0 0 10px;font:600 13px Inter,system-ui,sans-serif;color:#C4520F;cursor:pointer;text-decoration:underline}
   @media (max-width:760px){.steps3{grid-template-columns:1fr}}
-  @media print{header,footer,.aitool form,.steps3,.tips,.others,.cards,details,h2,.pg-hero p{display:none!important}.aitool{border:0}}
+  @media print{.offer,header,footer,.aitool form,.steps3,.tips,.others,.cards,details,h2,.pg-hero p{display:none!important}.aitool{border:0}}
 </style>
 <script src="/ovel.js?v=2" defer></script>
 <script src="/ovel-voice.js?v=2" defer></script>
@@ -158,6 +161,7 @@
     <div class="tweaks" id="aiTweaks" aria-label="Cambiar el borrador"></div>
     <div class="row"><button class="btn dark" type="button" id="aiCopy">Copiar</button><button class="btn" type="button" onclick="window.print()">Guardar como PDF</button><a class="btn ghost" href="/es/workspace/">Guarda Clientes en Ovel</a></div>
     <p class="msg">Primer borrador de Ovel. Revisa nombres, cifras y compromisos antes de enviar.</p>
+    <div class="offer"><b>¿Quieres Responder Cada Reseña Automáticamente?</b><p>Ovelani instala IA que escribe una respuesta a cada reseña nueva con tu estilo; tú solo apruebas y publicas.</p><a class="buy" href="https://buy.stripe.com/00wcN61thegN1fQb3n9IQ01" rel="noopener">Instálalo por Mí, $299</a> <a class="more" href="/es/#pricing">Ver todos los planes →</a></div>
   </div>
 </section>
 <h2 style="margin:0 0 14px">Cómo Funciona</h2>
