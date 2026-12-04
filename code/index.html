@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script src="/ovel-auth.js?v=3" data-require="1"></script>
+<script src="/ovel-attach.js?v=1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Ovel Code: AI Coding Assistant for Consultants | Ovelani</title>
 <meta name="description" content="Chat with Ovel Code to build formulas, Google Sheets scripts, Excel macros, website snippets, automations and small tools for your clients, with plain step-by-step instructions. No coding experience needed.">
@@ -74,7 +75,7 @@ button{font:inherit;cursor:pointer}
 .dots i{width:7px;height:7px;border-radius:50%;background:var(--orange);animation:p 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
 @keyframes p{0%,100%{opacity:.25}50%{opacity:1}}
 .comp{padding:8px 16px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--cream) 30%)}
-.box{max-width:780px;margin:0 auto;display:flex;align-items:flex-end;gap:8px;background:var(--white);border:1.5px solid var(--ink);border-radius:22px;padding:8px 8px 8px 16px;box-shadow:0 6px 24px rgba(31,26,23,.08)}
+.box{max-width:780px;margin:0 auto;display:flex;align-items:flex-end;gap:8px;background:var(--white);border:1.5px solid var(--ink);border-radius:22px;padding:8px 8px 8px 6px;box-shadow:0 6px 24px rgba(31,26,23,.08)}
 .box textarea{flex:1;border:0;outline:0;resize:none;background:transparent;font:16px/1.5 Inter,sans-serif;color:var(--ink);max-height:200px;min-height:28px;padding:8px 0}
 .sendb{flex:0 0 44px;height:44px;border:0;border-radius:50%;background:var(--orange);color:var(--ink);display:grid;place-items:center}
 .sendb:disabled{opacity:.4}
@@ -153,12 +154,14 @@ function side(){var h="";chats.forEach(function(c){h+='<div class="hrow'+(cur&&c
   [].forEach.call($("hist").querySelectorAll("button.x"),function(b){b.addEventListener("click",function(){chats=chats.filter(function(c){return c.id!==b.dataset.x});if(cur&&cur.id===b.dataset.x)cur=null;save();draw();})});}
 function down(){var s=$("scroll");s.scrollTop=s.scrollHeight}
 function ask(q){
-  q=(q||"").trim();if(!q||busy)return;busy=true;$("sendB").disabled=true;
+  q=(q||"").trim();var nf=AT?AT.count():0;if((!q&&!nf)||busy)return;if(!q)q="Here are my files.";busy=true;$("sendB").disabled=true;
+  var names=nf?AT.names():[],fp=nf?AT.read():Promise.resolve([]);if(nf){AT.clear();}
+  var shown=q+(names.length?"\n\n📎 "+names.join(", "):"");
   if(!cur){cur={id:"c"+Date.now().toString(36),title:q.slice(0,60),msgs:[]};chats.unshift(cur);$("col").innerHTML="";}
   else{chats=[cur].concat(chats.filter(function(c){return c.id!==cur.id}));}
-  cur.msgs.push({role:"user",content:q});save();side();bubble("user",q);
+  cur.msgs.push({role:"user",content:shown});save();side();bubble("user",shown);
   var w=bubble("assistant",null);down();$("inp").value="";grow();
-  fetch(RELAY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task:"chat",mode:"code",messages:cur.msgs.slice(-12),page:location.pathname,title:"Ovel Code",profile:profile(),session:(window.OvelAuth&&OvelAuth.session())||""})})
+  fp.then(function(files){return fetch(RELAY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task:"chat",mode:"code",messages:cur.msgs.slice(-12),files:files,page:location.pathname,title:"Ovel Code",profile:profile(),session:(window.OvelAuth&&OvelAuth.session())||""})})})
    .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
    .then(function(res){if(res.ok&&res.j.text){cur.msgs.push({role:"assistant",content:res.j.text});save();w.querySelector(".b").innerHTML=render(res.j.text);}
      else{if(res.j&&res.j.error==="signed_out"&&window.OvelAuth){OvelAuth.signOut();return;}cur.msgs.pop();save();w.querySelector(".b").textContent=(res.j&&String(res.j.error||"").indexOf("limit")===0)?L.limit:L.err;}})
@@ -168,7 +171,7 @@ function ask(q){
 $("col").addEventListener("click",function(e){var b=e.target.closest("button[data-act]");if(!b)return;var code=b.closest(".cb").querySelector("code").textContent;
   if(b.dataset.act==="copy"){if(navigator.clipboard)navigator.clipboard.writeText(code).then(function(){b.textContent=L.copied;setTimeout(function(){b.textContent=L.copy},1500)});}
   else{var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([code],{type:"text/plain"}));a.download="ovel-code."+b.dataset.ext;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);}});
-var inp=$("inp");function grow(){inp.style.height="auto";inp.style.height=Math.min(200,inp.scrollHeight)+"px"}
+var inp=$("inp");var AT=window.OvelAttach?OvelAttach.mount(document.querySelector("#form .box"),{before:inp,lang:"en"}):null;function grow(){inp.style.height="auto";inp.style.height=Math.min(200,inp.scrollHeight)+"px"}
 inp.addEventListener("input",grow);
 inp.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();ask(inp.value)}});
 $("form").addEventListener("submit",function(e){e.preventDefault();ask(inp.value)});
