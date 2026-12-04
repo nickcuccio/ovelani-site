@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Espacio de Trabajo Ovel: Gratis para Consultores | Ovelani</title>
-<meta name="description" content="Espacio de Trabajo Ovel: gratis para consultores y las empresas que los contratan. Clientes, notas y tareas, y propuestas, informes y seguimientos redactados por Ovel, la IA de Ovelani.">
+<title>Espacio de Trabajo Ovel para Consultores | Ovelani</title>
+<meta name="description" content="Espacio de Trabajo Ovel para consultores y las empresas que los contratan. Clientes, notas y tareas, y propuestas, informes y seguimientos redactados por Ovel, la IA de Ovelani.">
 <link rel="canonical" href="https://ovelani.com/es/workspace/">
 <link rel="alternate" hreflang="en" href="https://ovelani.com/workspace/">
 <link rel="alternate" hreflang="es" href="https://ovelani.com/es/workspace/">
 <meta property="og:site_name" content="Ovelani">
-<meta property="og:title" content="Espacio de Trabajo Ovel: Gratis para Consultores">
+<meta property="og:title" content="Espacio de Trabajo Ovel para Consultores">
 <meta property="og:description" content="Clientes, notas, tareas y propuestas, informes y seguimientos redactados por Ovel.">
 <meta property="og:url" content="https://ovelani.com/es/workspace/">
 <meta property="og:type" content="website">
@@ -180,7 +180,7 @@
   </div>
 </div>
 
-<script src="/ovel.js?v=3"></script>
+<script src="/ovel.js?v=4"></script>
 <script src="/ovel-voice.js?v=3" defer></script>
 <script>
 (function(){
@@ -290,7 +290,7 @@
         setBusy(false);
         if (!res.ok || !res.j.text) {
           var why = res.j && res.j.error;
-          $("relayNote").textContent = why === "limit_user" ? "Llegaste al límite gratis de hoy. Intenta mañana o ábrelo en tu propio chat de IA." : why === "limit_daily" ? "Ovel está ocupado hoy. Lo abrimos en tu propio chat de IA." : "Ovel no pudo redactarlo ahora. Lo abrimos en tu propio chat de IA.";
+          $("relayNote").textContent = why === "limit_user" ? "Llegaste al límite de hoy. Intenta mañana o ábrelo en tu propio chat de IA." : why === "limit_daily" ? "Ovel está ocupado hoy. Lo abrimos en tu propio chat de IA." : "Ovel no pudo redactarlo ahora. Lo abrimos en tu propio chat de IA.";
           if (why !== "limit_user") openInChat(task, context, notes, true);
           return;
         }

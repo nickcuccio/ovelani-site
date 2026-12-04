@@ -95,7 +95,7 @@
     x.font = "600 46px Sora, Inter, Arial, sans-serif"; lw = Math.max(360, x.measureText(level).width + 120);
     x.beginPath(); x.ellipse(540, 900, lw / 2, 52, 0, 0, Math.PI * 2); x.fill();
     x.fillStyle = INK; x.fillText(level, 540, 916);
-    x.fillStyle = "#3A322C"; x.font = "500 34px Inter, Arial, sans-serif"; x.fillText(ES ? "Revisa el tuyo gratis en ovelani.com/es/app" : "Check yours free at ovelani.com/app", 540, 1020);
+    x.fillStyle = "#3A322C"; x.font = "500 34px Inter, Arial, sans-serif"; x.fillText(ES ? "Revisa el tuyo en ovelani.com/es/app" : "Check yours at ovelani.com/app", 540, 1020);
     return new Promise(function (res) { c.toBlob(res, "image/png"); });
   }
 

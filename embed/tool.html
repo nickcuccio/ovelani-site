@@ -46,8 +46,8 @@
   var q=new URLSearchParams(location.search), task=q.get("tool")||"proposal", lang=q.get("lang")==="es"?"es":"en";
   if(!D[task]) task="proposal";
   var t=D[task][lang], ES=lang==="es";
-  var L=ES?{wait:"Ovel está escribiendo…",short:"Agrega un poco más de detalle.",lim:"Llegaste al límite gratis de hoy. Prueba mañana en ",err:"Ovel no pudo escribirlo ahora. Prueba en ",cp:"Copiar",cpd:"¡Copiado!",pw:"Hecho por Ovel, la IA de Ovelani",cta:"Pide tu AI Snapshot gratis →",home:"https://ovelani.com/es/"}
-           :{wait:"Ovel is writing…",short:"Add a few more details first.",lim:"You've hit today's free limit. Try again tomorrow at ",err:"Ovel couldn't write that right now. Try it at ",cp:"Copy",cpd:"Copied!",pw:"Powered by Ovel, Ovelani's AI",cta:"Get a free AI Snapshot →",home:"https://ovelani.com/"};
+  var L=ES?{wait:"Ovel está escribiendo…",short:"Agrega un poco más de detalle.",lim:"Llegaste al límite de hoy. Prueba mañana en ",err:"Ovel no pudo escribirlo ahora. Prueba en ",cp:"Copiar",cpd:"¡Copiado!",pw:"Hecho por Ovel, la IA de Ovelani",cta:"Pide tu AI Snapshot →",home:"https://ovelani.com/es/"}
+           :{wait:"Ovel is writing…",short:"Add a few more details first.",lim:"You've hit today's limit. Try again tomorrow at ",err:"Ovel couldn't write that right now. Try it at ",cp:"Copy",cpd:"Copied!",pw:"Powered by Ovel, Ovelani's AI",cta:"Get an AI Snapshot →",home:"https://ovelani.com/"};
   document.documentElement.lang=lang; document.title=t.title+" | Ovelani";
   var $=function(i){return document.getElementById(i)};
   $("tt").textContent=t.title; $("lb").textContent=t.label; $("in").placeholder=t.ph; $("go").textContent=t.btn; $("cp").textContent=L.cp;

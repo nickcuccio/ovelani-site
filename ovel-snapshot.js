@@ -29,11 +29,11 @@
     var ES = (form.querySelector('input[name="language"]') || {}).value === "Spanish" || (document.documentElement.lang || "").slice(0, 2) === "es";
     var T = ES ? {
       wait: "Ovel está escribiendo tu Snapshot…", wait2: "Tarda unos 20 segundos.",
-      title: "Tu AI Snapshot Gratis", copy: "Copiar", copied: "¡Copiado!", print: "Guardar como PDF", plan: "Ver un Plan de Ejemplo", planHref: "/sample-plan.html",
+      title: "Tu AI Snapshot", copy: "Copiar", copied: "¡Copiado!", print: "Guardar como PDF", plan: "Ver un Plan de Ejemplo", planHref: "/sample-plan.html",
       note: "Te enviamos una copia a tu correo.", offerT: "¿Quieres el plan completo, paso a paso?", offerP: "Tu Plan de Negocio con IA: herramientas, costos y un plan de 90 días hecho para tu negocio, listo en 48 horas.", buy: "Obtén Mi Plan, $149", setup: "O deja que lo instalemos por ti ($299) →"
     } : {
       wait: "Ovel is writing your Snapshot…", wait2: "This takes about 20 seconds.",
-      title: "Your Free AI Snapshot", copy: "Copy", copied: "Copied!", print: "Save as PDF", plan: "See a Sample Plan", planHref: "/sample-plan.html",
+      title: "Your AI Snapshot", copy: "Copy", copied: "Copied!", print: "Save as PDF", plan: "See a Sample Plan", planHref: "/sample-plan.html",
       note: "A copy is on its way to your inbox.", offerT: "Want the Full Step-by-Step Plan?", offerP: "Your AI Business Plan: tools, costs and a 90-day plan built for your business, delivered in 48 hours.", buy: "Get My Plan, $149", setup: "Or have us set it up for you ($299) →"
     };
     form.addEventListener("submit", function (e) {
@@ -61,7 +61,7 @@
       var ctl = window.AbortController ? new AbortController() : null;
       var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 45000);
       fetch(RELAY, { method: "POST", headers: { "Content-Type": "application/json" }, signal: ctl ? ctl.signal : undefined,
-        body: JSON.stringify({ task: "snapshot", input: lines.join("\n"), context: "Free AI Snapshot request from the Ovelani website" }) })
+        body: JSON.stringify({ task: "snapshot", input: lines.join("\n"), context: "AI Snapshot request from the Ovelani website" }) })
         .then(function (r) { return r.json().then(function (j) { return r.ok && j.text ? j.text : ""; }); })
         .catch(function () { return ""; })
         .then(function (snap) {

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ovelani App: AI Tools for Your Business</title>
-<meta name="description" content="The free Ovelani app: get your AI readiness score, estimate what AI could save you, read practical AI guides and request a free AI Snapshot.">
+<meta name="description" content="The Ovelani app: get your AI readiness score, estimate what AI could save you, read practical AI guides and request an AI Snapshot.">
 <link rel="canonical" href="https://ovelani.com/app/">
 <meta property="og:site_name" content="Ovelani">
 <meta property="og:title" content="Ovelani App: AI Tools for Your Business">
-<meta property="og:description" content="Get your AI readiness score, estimate what AI could save you and request a free AI Snapshot.">
+<meta property="og:description" content="Get your AI readiness score, estimate what AI could save you and request an AI Snapshot.">
 <meta property="og:url" content="https://ovelani.com/app/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ovelani.com/app/og-app.png">
@@ -151,7 +151,7 @@
     <a class="card tile" href="#savings"><span class="ico"><b style="font-family:Sora;color:#E8651A;font-size:20px">$</b></span><span><h3>AI Savings Calculator</h3><p>What missed calls and busywork may cost you each year.</p></span><span class="go">›</span></a>
     <a class="card tile" href="#guides"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8651A" stroke-width="2"><path d="M4 5h11a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z"/><path d="M8 9h6M8 13h6"/></svg></span><span><h3>Practical AI Guides</h3><p>Plain-English guides, new every week.</p></span><span class="go">›</span></a>
     <a class="card tile" href="/workspace/"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8651A" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M9 9v11"/></svg></span><span><h3>Ovel Workspace</h3><p>Clients, notes and to-dos. Ovel drafts proposals and follow-ups.</p></span><span class="go">›</span></a>
-    <a class="ovel-btn" href="#snapshot"><span class="dot" aria-hidden="true"></span>Ask Ovel for Free</a>
+    <a class="ovel-btn" href="#snapshot"><span class="dot" aria-hidden="true"></span>Ask Ovel</a>
     <p class="note">Ovel, our AI, emails you three specific ways AI can help your business within one business day.</p>
   </section>
 
@@ -183,7 +183,7 @@
       <div style="text-align:center;margin:22px 0 4px"><span data-ovel="happy" data-size="96" id="resultOvel"></span></div>
       <div class="level"><b id="levelName"></b><span id="levelText" style="color:var(--body)"></span></div>
       <div class="card"><h3 style="margin-bottom:12px">Your Top 3 Opportunities</h3><div id="opps" style="display:grid;gap:14px"></div></div>
-      <button class="btn" type="button" id="roadmapBtn" style="margin-bottom:10px">Get My Free 90-Day AI Roadmap</button>
+      <button class="btn" type="button" id="roadmapBtn" style="margin-bottom:10px">Get My 90-Day AI Roadmap</button>
       <button class="btn dark" type="button" id="badgeBtn" style="margin-bottom:10px">Get My AI Readiness Badge</button>
       <button class="btn ghost" type="button" id="embedBtn" style="margin-bottom:10px">Add a Badge to Your Website</button>
       <div class="card" id="embedBox" hidden>
@@ -193,17 +193,17 @@
         <textarea id="embedCode" readonly style="width:100%;min-height:96px;font:13px/1.5 ui-monospace,Menlo,monospace;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--cream);color:var(--ink)"></textarea>
         <button class="btn dark" type="button" id="copyEmbed" style="margin-top:10px">Copy Code</button>
       </div>
-      <a class="btn ghost" href="#snapshot" id="scoreCta">Get a Free AI Snapshot</a>
+      <a class="btn ghost" href="#snapshot" id="scoreCta">Get an AI Snapshot</a>
       <div class="row" style="margin-top:10px">
         <button class="btn ghost" id="shareScore" type="button">Share</button>
         <button class="btn ghost" id="retake" type="button">Retake</button>
       </div>
-      <p class="note">A quick self-check, not a formal audit. Your free AI Snapshot gives specific next steps.</p>
+      <p class="note">A quick self-check, not a formal audit. Your AI Snapshot gives specific next steps.</p>
     </div>
     <div id="roadmap" hidden>
       <div class="rm-head">
         <span data-ovel="happy" data-size="80"></span>
-        <div><div class="kicker">Your Free Roadmap</div><h2 style="margin:4px 0 0">Your 90-Day AI Roadmap</h2></div>
+        <div><div class="kicker">Your Roadmap</div><h2 style="margin:4px 0 0">Your 90-Day AI Roadmap</h2></div>
       </div>
       <p class="lead" id="rmIntro"></p>
       <div id="rmPhases"></div>
@@ -247,7 +247,7 @@
       <div class="field"><label for="c-share">Share AI could handle <output id="o-share"></output></label><input type="range" id="c-share" min="0" max="80" step="5" value="40"></div>
       <div class="field" style="margin:0"><label for="c-rate">Value of an hour</label><div class="money"><span>$</span><input id="c-rate" type="number" inputmode="decimal" min="0" value="40"></div></div>
     </div>
-    <a class="btn" href="#snapshot">Get a Free AI Snapshot</a>
+    <a class="btn" href="#snapshot">Get an AI Snapshot</a>
     <p class="note">A rough estimate based on your inputs, not a guarantee.</p>
   </section>
 
@@ -260,11 +260,11 @@
   </section>
 
   <!-- SNAPSHOT -->
-  <section class="view" id="v-snapshot" aria-label="Free AI Snapshot">
+  <section class="view" id="v-snapshot" aria-label="AI Snapshot">
     <div id="snapForm">
       <div style="display:flex;align-items:center;gap:12px"><span data-ovel="listening" data-size="72" id="formOvel"></span><div class="kicker">Ask Ovel</div></div>
       <h2>Three Ways AI Can Help You.</h2>
-      <p class="lead">Tell Ovel, Ovelani's AI, about your business. Ovel writes you three specific ideas right here in about 20 seconds, with a copy by email. Free, no obligation.</p>
+      <p class="lead">Tell Ovel, Ovelani's AI, about your business. Ovel writes you three specific ideas right here in about 20 seconds, with a copy by email. No obligation.</p>
       <form id="snap" novalidate>
         <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label>Your name<input name="name" required autocomplete="name"></label>
@@ -286,7 +286,7 @@
     <div id="snapDone" hidden style="text-align:center;padding-top:30px">
       <span data-ovel="happy" data-size="170" id="doneOvel"></span>
       <h2 id="doneTitle">Thanks! Ovel's On It.</h2>
-      <p class="lead" id="doneLead">Ovel is on it. Your free AI Snapshot will land in your inbox within one business day, from hello@ovelani.com.</p>
+      <p class="lead" id="doneLead">Ovel is on it. Your AI Snapshot will land in your inbox within one business day, from hello@ovelani.com.</p>
       <div class="card" id="snapText" hidden style="text-align:left;white-space:pre-wrap;line-height:1.65"></div>
       <p><button class="btn" type="button" id="snapCopy" hidden style="border:0;cursor:pointer">Copy</button> <a class="btn dark" href="#guides">Read Our Guides</a> <a class="btn orange" id="snapBuy" hidden href="https://buy.stripe.com/28E00k3Bp8Wt1fQb3n9IQ00" rel="noopener">Get My Full Plan, $149</a></p>
     </div>
@@ -303,7 +303,7 @@
   <a href="#snapshot" data-v="snapshot"><svg viewBox="0 0 24 24" fill="none"><path class="s" d="M4 6h16v12H4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path class="s" d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Snapshot</a>
 </nav>
 
-<script src="/ovel.js?v=3"></script>
+<script src="/ovel.js?v=4"></script>
 <script>
 (function(){
   "use strict";
@@ -415,7 +415,7 @@
     data:["Choose the 5 numbers that matter most","Put them in one simple weekly report","Use AI to summarize trends and answer questions each week"],
     tools:["List every tool your team uses","Find where information gets typed in twice","Connect the top two with an automation"],
     knowledge:["Collect policies and how-tos in one shared place","Fill the gaps with short written answers","Set up an AI assistant that answers from them"],
-    policy:["Fill in the free AI Use Policy Template (ovelani.com/ai-policy-template.html)","Choose your approved AI tools","Train the team and collect sign-offs"],
+    policy:["Fill in the AI Use Policy Template (ovelani.com/ai-policy-template.html)","Choose your approved AI tools","Train the team and collect sign-offs"],
     marketing:["Write a one-page voice guide for AI","Batch a week of content in one hour with AI","Turn each piece into three formats: post, email, short video"],
     appetite:["Pick one measurable goal for AI this quarter","Estimate the payoff with the AI Savings Calculator","Get a written plan with costs and expected savings"]
   };
@@ -448,7 +448,7 @@
       b.disabled=false;
       var file=new File([blob],"ovelani-ai-readiness-"+lastScore+".png",{type:"image/png"});
       if(navigator.canShare&&navigator.canShare({files:[file]})){
-        navigator.share({files:[file],title:"My AI Readiness Score",text:"My AI Readiness Score is "+lastScore+"/100. Check yours free at ovelani.com/app"}).catch(function(){});
+        navigator.share({files:[file],title:"My AI Readiness Score",text:"My AI Readiness Score is "+lastScore+"/100. Check yours at ovelani.com/app"}).catch(function(){});
       } else {
         var u=URL.createObjectURL(blob), l=document.createElement("a"); l.href=u; l.download=file.name; document.body.appendChild(l); l.click(); l.remove();
         setTimeout(function(){URL.revokeObjectURL(u)},4000); b.textContent="Badge Downloaded";
@@ -457,7 +457,7 @@
   });
   $("retake").addEventListener("click",function(){answers=[];store.set("ov_quiz",answers);qi=0;$("quiz").hidden=false;$("quizResult").hidden=true;$("roadmap").hidden=true;$("embedBox").hidden=true;renderQ()});
   $("shareScore").addEventListener("click",function(){
-    var text="My AI Readiness Score is "+lastScore+"/100. Check yours free:";
+    var text="My AI Readiness Score is "+lastScore+"/100. Check yours:";
     var url="https://ovelani.com/app/#score";
     if(navigator.share){navigator.share({title:"AI Readiness Score",text:text,url:url}).catch(function(){})}
     else if(navigator.clipboard){navigator.clipboard.writeText(text+" "+url).then(function(){$("shareScore").textContent="Link Copied"})}
@@ -499,7 +499,7 @@
     }).catch(function(){guidesLoaded=false;$("guideList").innerHTML='<div class="card"><h3>You\'re offline</h3><p>Connect to the internet to load the latest guides.</p></div>'});
   }
 
-  /* ---------- free AI Snapshot ---------- */
+  /* ---------- AI Snapshot ---------- */
   $("snap").addEventListener("submit",function(e){
     e.preventDefault();
     var f=e.target, err=$("snapErr"); err.hidden=true;
@@ -515,13 +515,13 @@
     if(data.readiness_score) snapIn.push("Readiness score: "+data.readiness_score);
     snapIn.push("language: "+(data.language==="Spanish"?"Spanish":"English"));
     var snap="";
-    fetch("https://ovel.cuccio-nicholas.workers.dev",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task:"snapshot",input:snapIn.join("\n"),context:"Free AI Snapshot request from the Ovelani app"})})
+    fetch("https://ovel.cuccio-nicholas.workers.dev",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task:"snapshot",input:snapIn.join("\n"),context:"AI Snapshot request from the Ovelani app"})})
       .then(function(r){return r.json().then(function(j){return r.ok&&j.text?j.text:""})}).catch(function(){return ""})
       .then(function(t){snap=t; data.instant_snapshot=t||"(not generated: write and email a Snapshot as usual)";
         return fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)})})
       .then(function(r){return r.json()}).then(function(j){
         if(!j.success) throw new Error(j.message||"error");
-        if(snap){$("doneTitle").textContent="Your Free AI Snapshot";$("doneLead").textContent="A copy is on its way to your inbox from hello@ovelani.com.";$("snapText").textContent=snap;$("snapText").hidden=false;$("snapCopy").hidden=false;var sb=$("snapBuy");if(sb)sb.hidden=false;
+        if(snap){$("doneTitle").textContent="Your AI Snapshot";$("doneLead").textContent="A copy is on its way to your inbox from hello@ovelani.com.";$("snapText").textContent=snap;$("snapText").hidden=false;$("snapCopy").hidden=false;var sb=$("snapBuy");if(sb)sb.hidden=false;
           $("snapCopy").onclick=function(){var c=this;if(navigator.clipboard)navigator.clipboard.writeText(snap).then(function(){c.textContent="Copied!"})};}
         $("snapForm").hidden=true; $("snapDone").hidden=false; Ovel.render($("doneOvel"),"happy"); window.scrollTo(0,0);
       }).catch(function(){
@@ -533,7 +533,7 @@
   route();
 })();
 </script>
-<script src="/ovel-chat.js?v=5" defer></script>
+<script src="/ovel-chat.js?v=6" defer></script>
 <script src="/ovel-voice.js?v=3" defer></script>
 </body>
 </html>

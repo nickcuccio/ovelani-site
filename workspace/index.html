@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ovel Workspace: Free AI Workspace for Consultants | Ovelani</title>
-<meta name="description" content="Ovel Workspace: a free workspace for consultants and the businesses that hire them. Track clients and projects, notes and action items, and draft proposals, briefs and follow-ups with Ovel, Ovelani's AI.">
+<title>Ovel Workspace: AI Workspace for Consultants | Ovelani</title>
+<meta name="description" content="Ovel Workspace: a workspace for consultants and the businesses that hire them. Track clients and projects, notes and action items, and draft proposals, briefs and follow-ups with Ovel, Ovelani's AI.">
 <link rel="canonical" href="https://ovelani.com/workspace/">
 <link rel="alternate" hreflang="en" href="https://ovelani.com/workspace/">
 <link rel="alternate" hreflang="es" href="https://ovelani.com/es/workspace/">
 <meta property="og:site_name" content="Ovelani">
-<meta property="og:title" content="Ovel Workspace: Free AI Workspace for Consultants">
+<meta property="og:title" content="Ovel Workspace: AI Workspace for Consultants">
 <meta property="og:description" content="Clients, notes, action items, and proposals, briefs and follow-ups drafted by Ovel.">
 <meta property="og:url" content="https://ovelani.com/workspace/">
 <meta property="og:type" content="website">
@@ -180,7 +180,7 @@
   </div>
 </div>
 
-<script src="/ovel.js?v=3"></script>
+<script src="/ovel.js?v=4"></script>
 <script src="/ovel-voice.js?v=3" defer></script>
 <script>
 (function(){
@@ -289,7 +289,7 @@
         setBusy(false);
         if (!res.ok || !res.j.text) {
           var why = res.j && res.j.error;
-          $("relayNote").textContent = why === "limit_user" ? "You've hit today's free draft limit. Try again tomorrow, or open it in your own AI chat." : why === "limit_daily" ? "Ovel is busy today. Opening it in your own AI chat instead." : "Ovel couldn't draft that right now. Opening it in your own AI chat instead.";
+          $("relayNote").textContent = why === "limit_user" ? "You've hit today's draft limit. Try again tomorrow, or open it in your own AI chat." : why === "limit_daily" ? "Ovel is busy today. Opening it in your own AI chat instead." : "Ovel couldn't draft that right now. Opening it in your own AI chat instead.";
           if (why !== "limit_user") openInChat(task, context, notes, true);
           return;
         }
