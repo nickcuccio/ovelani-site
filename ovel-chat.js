@@ -130,7 +130,7 @@
     q = (q || "").trim(); if (!q || busy) return;
     busy = true; chips.innerHTML = ""; msgs.push({ role: "user", content: q }); store(); bubble("user", q); input.value = "";
     var wait = bubble("assistant", ""); wait.innerHTML = '<span class="ovc-dots"><span></span><span></span><span></span></span>';
-    fetch(RELAY, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ task: "chat", messages: msgs }) })
+    fetch(RELAY, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ task: "chat", messages: msgs, page: location.pathname, title: document.title }) })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
         if (res.ok && res.j.text) {
