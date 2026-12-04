@@ -28,7 +28,8 @@
   ].join("");
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
-  function svg(mood) {
+  function svg(mood, tone) {
+    var BODY = tone === "dark" ? INK : O;
     var rings, face, extra = "";
     if (mood === "thinking") {
       rings = '<ellipse class="ov-spin" cx="60" cy="42" rx="54" ry="37" fill="none" stroke="' + O + '" stroke-width="2.4" stroke-dasharray="12 14" opacity=".6"/>';
@@ -51,7 +52,7 @@
              '<path d="M50 51 Q60 59 70 51" fill="none" stroke="' + FACE + '" stroke-width="2.8" stroke-linecap="round"/>';
     }
     return '<svg viewBox="0 -12 120 100" aria-hidden="true">' + rings + extra +
-      '<g class="ov-body"><ellipse cx="60" cy="42" rx="40" ry="27" fill="' + O + '"/>' + face + '</g></svg>';
+      '<g class="ov-body"><ellipse cx="60" cy="42" rx="40" ry="27" fill="' + BODY + '"/>' + face + '</g></svg>';
   }
 
   function render(el, mood) {
@@ -60,7 +61,7 @@
     el.classList.add("ovel");
     el.classList.toggle("happy", mood === "happy");
     var s = el.getAttribute("data-size"); if (s) el.style.width = s + "px";
-    el.innerHTML = svg(mood);
+    el.innerHTML = svg(mood, el.getAttribute("data-tone"));
     if (!el.hasAttribute("role")) { el.setAttribute("role", "img"); el.setAttribute("aria-label", "Ovel, Ovelani's AI"); }
   }
 

@@ -10,7 +10,7 @@
     var tool = s.getAttribute("data-tool") || "proposal", lang = s.getAttribute("data-lang") === "es" ? "es" : "en";
     var f = document.createElement("iframe");
     f.src = "https://ovelani.com/embed/tool.html?tool=" + encodeURIComponent(tool) + "&lang=" + lang;
-    f.title = lang === "es" ? "Herramienta de IA gratis de Ovelani" : "Free AI tool by Ovelani";
+    f.title = lang === "es" ? "Herramienta de IA de Ovelani" : "AI tool by Ovelani";
     f.loading = "lazy";
     f.style.cssText = "width:100%;max-width:640px;height:420px;border:0;display:block;color-scheme:light";
     s.parentNode.insertBefore(f, s.nextSibling);
