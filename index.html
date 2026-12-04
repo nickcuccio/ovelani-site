@@ -92,7 +92,7 @@
   .contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
   footer{padding:36px 0;font-size:14px;color:var(--muted)}
   footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-  @media (max-width:900px){.hero,.price,.contact{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.mark{max-width:300px}.hero{padding-top:40px}.links a:not(.btn){display:none}}
+  @media (max-width:900px){.hero,.price,.contact{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.mark{max-width:300px}.hero{padding-top:40px}.links a:not(.btn){display:none}.links a.mapp{display:inline-flex;align-items:center;font-weight:600;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px}}
   @media (max-width:560px){.steps,.two{grid-template-columns:1fr}section{padding:60px 0}}
   .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
   .plans .plan{display:flex;flex-direction:column}
@@ -210,7 +210,7 @@ a.card.svc{display:block;color:inherit;text-decoration:none;cursor:pointer}a.car
       <a href="/industries.html">Industries</a>
       <a href="#pricing">Pricing</a>
       <a href="/tools/">AI Tools</a>
-      <a href="/app/">App</a>
+      <a class="mapp" href="/app/">App</a>
       <a href="/guides/">Guides</a>
       <a href="/about.html">About</a>
       <a href="/es/" lang="es" hreflang="es">Español</a>
@@ -231,6 +231,7 @@ a.card.svc{display:block;color:inherit;text-decoration:none;cursor:pointer}a.car
       <div class="cta">
         <a class="btn orange" href="#contact">See What AI Can Do for You</a>
         <a class="btn ghost" href="#try-ovel">Try It Right Now</a>
+        <a class="btn ghost" href="/app/">Get the App</a>
       </div>
       <div><a class="priceline" href="#pricing"><b>Plans from $149</b> &nbsp;·&nbsp; No contracts &nbsp;·&nbsp; <span>See&nbsp;Pricing&nbsp;→</span></a></div>
       <a class="badge" href="/examples.html" style="text-decoration:none;color:inherit"><svg width="18" height="12" viewBox="0 0 30 20" aria-hidden="true"><ellipse cx="15" cy="10" rx="13" ry="8" fill="none" stroke="#E8651A" stroke-width="2"/><ellipse cx="15" cy="10" rx="5" ry="3.2" fill="#E8651A"/></svg>Powered by Ovel, Our AI · See It in Action →</a>
