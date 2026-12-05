@@ -8,10 +8,10 @@
     return list[0];
   }
   function text() {
-    var a = active(); if (!a || !a.biz) return "";
+    var a = active(); if (!a || !(a.biz || a.notes || a.goal)) return "";
     var p = [];
     if (a.name) p.push("Name: " + a.name);
-    p.push("What it does: " + a.biz);
+    if (a.biz) p.push("What it does: " + a.biz);
     if (a.size) p.push("Size: " + a.size);
     if (a.goal) p.push("Main goal: " + a.goal);
     if (a.notes) p.push("Notes: " + a.notes);
@@ -24,7 +24,7 @@
     var row = go.closest(".row") || go.parentNode;
     var es = (document.documentElement.lang || "").slice(0, 2) === "es";
     var app = es ? "/es/app/" : "/app/";
-    var a = active(), has = a && a.biz;
+    var a = active(), has = a && (a.biz || a.notes);
     var el = document.createElement("p"); el.id = "ovelBizChip";
     el.style.cssText = "margin:0 0 12px;font:500 14px/1.4 Inter,sans-serif;color:#6B5F55";
     el.innerHTML = '<span aria-hidden="true" style="width:10px;height:7px;border-radius:50%;background:#E8651A;display:inline-block;margin-right:7px;vertical-align:1px"></span>' + (has
