@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Applications | Ovelani</title>
+<link rel="icon" href="/favicon.svg">
+<script src="/ovel-auth.js?v=4" data-require="1"></script>
+<style>
+  body{margin:0;background:#F6EFE3;color:#1F1A17;font:16px/1.5 Inter,system-ui,sans-serif}
+  .wrap{max-width:960px;margin:0 auto;padding:32px 20px 60px}
+  h1{font:600 28px Sora,Inter,sans-serif;letter-spacing:-.02em;margin:0 0 4px}
+  .sub{color:#6B5F55;margin:0 0 20px}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 18px}
+  .bar button{font:600 14px Inter,sans-serif;border:1px solid #E0D2BA;background:#FFFDF9;color:#1F1A17;border-radius:999px;padding:8px 14px;cursor:pointer}
+  .bar button.on{background:#1F1A17;color:#fff;border-color:#1F1A17}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 22px}
+  .card{background:#FFFDF9;border:1px solid #E0D2BA;border-radius:16px;padding:14px 16px}
+  .card b{display:block;font:600 28px Sora,Inter,sans-serif;color:#E8651A}
+  .card span{font-size:13px;color:#6B5F55}
+  .item{background:#FFFDF9;border:1px solid #E0D2BA;border-radius:16px;padding:14px 16px;margin:0 0 10px}
+  .meta{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:#6B5F55;margin:0 0 6px;align-items:center}
+  .tag{border-radius:999px;padding:1px 9px;font-weight:600;font-size:12px;background:#F1E6D4;color:#1F1A17}
+  .tag.cuccio{background:#edf5ee;color:#0d3f29}
+  .who{font-weight:600;color:#1F1A17}
+  .txt{white-space:pre-wrap;margin:0}
+  .del{margin-left:auto;font:600 12px Inter,sans-serif;border:1px solid #E0D2BA;background:#fff;border-radius:999px;padding:4px 10px;cursor:pointer;color:#B42318}
+  .msg{color:#6B5F55}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Applications</h1>
+  <p class="sub">Careers applications for Ovelani and its clients. Private to the owner. Each one deletes itself after one year. Reply to everyone within 10 business days.</p>
+  <div class="bar" id="filters">
+    <button data-c="" class="on">All</button><button data-c="ovelani">Ovelani</button><button data-c="cuccio">Cuccio &amp; Co.</button>
+    <span style="flex:1"></span>
+    <button id="csv">Download CSV</button>
+  </div>
+  <p class="msg" id="msg">Loading…</p>
+  <div class="cards" id="cards"></div>
+  <div id="list"></div>
+</main>
+<script>
+(function(){
+  var RELAY="https://ovel.cuccio-nicholas.workers.dev/", client="", items=[];
+  var NAMES={ovelani:"Ovelani",cuccio:"Cuccio & Co."};
+  function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function call(task,extra){var s=window.OvelAuth&&OvelAuth.session();var b={task:task,session:s,client:client};for(var k in extra||{})b[k]=extra[k];return fetch(RELAY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j};});});}
+  function draw(){
+    var msg=document.getElementById("msg"),C=document.getElementById("cards"),L=document.getElementById("list");
+    C.innerHTML="";L.innerHTML="";
+    msg.textContent=items.length?"Updated "+new Date().toLocaleString()+".":"No applications yet.";
+    var wk=new Date(Date.now()-7*864e5).toISOString(),old=new Date(Date.now()-14*864e5).toISOString();
+    [["Total",items.length],["Last 7 days",items.filter(function(f){return f.at>=wk;}).length],["Spanish",items.filter(function(f){return f.lang==="es";}).length]].forEach(function(c){var d=document.createElement("div");d.className="card";d.innerHTML="<b>"+esc(c[1])+"</b><span>"+c[0]+"</span>";C.appendChild(d);});
+    items.forEach(function(f){
+      var d=document.createElement("div");d.className="item";
+      d.innerHTML='<div class="meta"><span class="tag '+esc(f.client)+'">'+esc(NAMES[f.client]||f.client)+'</span><span class="tag">'+esc(f.area)+'</span><span class="who">'+esc(f.name)+'</span><a href="mailto:'+esc(f.email)+'">'+esc(f.email)+'</a>'+(f.location?'<span>'+esc(f.location)+'</span>':'')+(f.link?'<a href="'+esc(f.link)+'" target="_blank" rel="noopener noreferrer nofollow">Link</a>':'')+'<span>'+esc(new Date(f.at).toLocaleString())+'</span><span>'+esc((f.lang||"en").toUpperCase())+'</span><button class="del" type="button">Delete</button></div><p class="txt">'+esc(f.note)+'</p>';
+      d.querySelector(".del").onclick=function(){if(!confirm("Delete this application for good?"))return;call("apply_delete",{id:f.id}).then(function(r){if(r.ok){items=items.filter(function(x){return x.id!==f.id;});draw();}else alert("Couldn't delete. Try again.");});};
+      L.appendChild(d);
+    });
+  }
+  function load(){
+    if(!(window.OvelAuth&&OvelAuth.session())){setTimeout(load,500);return;}
+    call("apply_list").then(function(res){
+      if(!res.ok){document.getElementById("msg").textContent=res.j&&res.j.error==="forbidden"?"This page is only for the Ovelani owner account.":"Couldn't load applications. Try again in a minute.";return;}
+      items=res.j.items||[];draw();
+    }).catch(function(){document.getElementById("msg").textContent="Couldn't load applications. Try again in a minute.";});
+  }
+  document.querySelectorAll("#filters [data-c]").forEach(function(b){b.onclick=function(){client=b.getAttribute("data-c");document.querySelectorAll("#filters [data-c]").forEach(function(x){x.classList.toggle("on",x===b);});load();};});
+  document.getElementById("csv").onclick=function(){
+    var cols=["at","client","area","name","email","location","link","note","lang"];
+    var q=function(v){v=String(v==null?"":v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"';};
+    var csv=cols.join(",")+"\n"+items.map(function(f){return cols.map(function(c){return q(f[c]);}).join(",");}).join("\n");
+    var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="applications-"+(client||"all")+"-"+new Date().toISOString().slice(0,10)+".csv";a.click();
+  };
+  load();
+})();
+</script>
+</body>
+</html>
