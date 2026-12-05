@@ -165,7 +165,13 @@ function sys(fixed, extra) {
   return out;
 }
 // Usage counts: one small record per day (counts only, no message text or personal data). Kept 120 days.
-const OWNER_EMAILS = ["cuccio.nicholas@gmail.com", "hello@ovelani.com"];
+// Owner accounts, stored only as SHA-256 hashes of the lowercase email.
+const OWNER_HASHES = ["a49ecf99c13d096b8bc1368d50c507a42d1b5669cf29b99e53f0aa5c3a962333", "84685024f4c647d0797b0abb3262a3486004adc58b9fcc3afef83a4a95dfd5c8"];
+async function isOwner(u) {
+  if (!u || !u.email) return false;
+  const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(u.email).trim().toLowerCase()));
+  return OWNER_HASHES.includes([...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join(""));
+}
 async function track(env, day, names) {
   if (!env.LIMITS) return;
   try {
@@ -238,6 +244,9 @@ async function stats(env) {
   const days = [...Array(7)].map((_, i) => new Date(now - i * 864e5).toISOString().slice(0, 10));
   const sum = async (p) => { let n = 0; for (const d of days) { try { n += parseInt((await env.LIMITS.get(p + d)) || "0", 10); } catch (e) {} } return n; };
   const out = { as_of: new Date(now).toISOString(), accounts_total: total, new_accounts_7d: fresh, new_by_method_7d: via, ovel_tool_runs_7d: await sum("all:"), ovel_chats_7d: await sum("allchat:"), cuccio_assistant_chats_7d: await sum("callchat:") };
+  const byf = {};
+  for (const d of days) { try { const v = JSON.parse((await env.LIMITS.get("stats:" + d)) || "{}"); for (const k in v) byf[k] = (byf[k] || 0) + v[k]; } catch (e) {} }
+  out.by_feature_7d = byf;
   return new Response(JSON.stringify(out), { headers: h });
 }
 
@@ -260,7 +269,7 @@ export default {
     if (isCuccio && !(body && body.task === "chat")) return json({ error: "bad_request" }, 400, headers);
     if (!isCuccio && body && body.task === "stats") {
       const su = await readSession(env, body.session);
-      if (!su || !OWNER_EMAILS.includes(String(su.email || "").toLowerCase())) return json({ error: "forbidden" }, 403, headers);
+      if (!(await isOwner(su))) return json({ error: "forbidden" }, 403, headers);
       const n = Math.min(Math.max(parseInt(body.days || "30", 10) || 30, 1), 120); const out = {};
       for (let i = 0; i < n; i++) { const dd = new Date(Date.now() - i * 864e5).toISOString().slice(0, 10); try { const v = await env.LIMITS.get("stats:" + dd); if (v) out[dd] = JSON.parse(v); } catch (e) {} }
       return json({ days: out }, 200, headers);
