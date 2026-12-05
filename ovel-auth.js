@@ -66,6 +66,7 @@
         if (/^ovel[-_]/.test(k) && typeof d[k] === "string" && localStorage.getItem(k) !== d[k]) { try { localStorage.setItem(k, d[k]); changed = true; } catch (e) {} }
       });
       last = JSON.stringify(snapshot());
+      if (changed) try { window.dispatchEvent(new Event("ovel-synced")); } catch (e) {}
       return changed;
     }).catch(function () { return false; });
   }
