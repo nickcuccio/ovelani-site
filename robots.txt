@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /stats/
 Disallow: /share/
+Disallow: /careers-inbox/
 
 Sitemap: https://ovelani.com/sitemap.xml

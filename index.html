@@ -256,6 +256,17 @@ a.card.svc{display:block;color:inherit;text-decoration:none;cursor:pointer}a.car
  .svc:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(31,26,23,.12)}
 }
 </style>
+<style id="ask-box">
+/* Ask box: one calm input as the focal point (lesson from Claude's own interface) */
+.hero .cta.askbox{display:flex;flex-wrap:nowrap;align-items:flex-end;gap:10px;background:#FFFDF9;border:1px solid #E0D2BA;border-radius:26px;padding:12px 12px 12px 22px;box-shadow:0 1px 2px rgba(31,26,23,.04),0 14px 40px rgba(31,26,23,.08);max-width:620px;margin-top:30px;transition:border-color .2s,box-shadow .2s}
+.hero .cta.askbox:focus-within{border-color:#C9B79C;box-shadow:0 1px 2px rgba(31,26,23,.04),0 18px 48px rgba(31,26,23,.12)}
+.hero .cta.askbox textarea{flex:1;min-width:0;border:0;background:transparent;resize:none;font:400 19px/1.45 Inter,system-ui,sans-serif;color:#1F1A17;padding:10px 0;min-height:30px;max-height:180px;outline:none}
+.hero .cta.askbox textarea::placeholder{color:#8A7E72}
+.hero .cta.askbox .btn.orange{flex:none;min-height:56px;padding:0 28px;font-size:18px;font-weight:700;border-radius:18px;box-shadow:0 8px 22px rgba(232,101,26,.32)}
+.hero p.asknext{margin:14px 0 0 6px;font-size:15px;color:#6B5F55}
+.hero p.asknext a{color:#1F1A17;font-weight:600;text-decoration:none;border-bottom:1px solid #C9B79C}
+@media(max-width:700px){.hero .cta.askbox{flex-direction:column!important;align-items:stretch!important;padding:14px;border-radius:22px}.hero .cta.askbox textarea{min-height:56px;padding:4px 4px}.hero .cta.askbox .btn.orange{width:100%}}
+</style>
 </head>
 <body>
 <header>
@@ -286,10 +297,16 @@ a.card.svc{display:block;color:inherit;text-decoration:none;cursor:pointer}a.car
       <div class="kicker">AI Consulting</div>
       <h1>Ovelani Helps Businesses Put AI to Work.</h1>
       <p>We find where AI fits, plan it and set it up. Plans from $149, no contracts.</p>
-      <div class="cta">
-        <a class="btn orange" href="/app/">Open Ovel</a>
-        <a class="btn ghost" href="#pricing">See Plans</a>
-      </div>
+      <form class="cta askbox" id="heroAsk" action="/app/" method="get" role="search">
+        <label for="heroQ" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Ask Ovel about your business…</label>
+        <textarea id="heroQ" rows="1" maxlength="2000" placeholder="Ask Ovel about your business…"></textarea>
+        <button class="btn orange" type="submit">Ask Ovel →</button>
+      </form>
+      <p class="asknext"><a href="/app/">Open the Ovel app</a> · <a href="#pricing">See Plans</a></p>
+      <script>(function(){var f=document.getElementById('heroAsk'),q=document.getElementById('heroQ');
+q.addEventListener('input',function(){q.style.height='auto';q.style.height=Math.min(q.scrollHeight,180)+'px'});
+q.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();f.requestSubmit?f.requestSubmit():f.submit()}});
+f.addEventListener('submit',function(e){var v=q.value.trim();if(!v){e.preventDefault();location.href=f.getAttribute('action');return}if(window.OvelChat&&OvelChat.ask){e.preventDefault();OvelChat.ask(v);q.value='';q.style.height='auto'}});})();</script>
       <p class="proof">Case study: <a href="/case-study-cuccio.html">how Ovel helps run Cuccio &amp; Co.</a>, the founder's own business.</p>
     </div>
     <div class="mark-wrap"><a class="mark-link" href="#ask-ovel" aria-label="Chat with Ovel">
@@ -591,7 +608,7 @@ a.card.svc{display:block;color:inherit;text-decoration:none;cursor:pointer}a.car
   <div class="wrap">
     <div class="fcols">
       <div><a class="fbrand" href="/">ovelani</a><p>AI that works for your business.</p><p>Ovel runs on Claude, the AI model made by Anthropic. Ovelani is an independent company.</p><p><a href="mailto:hello@ovelani.com">hello@ovelani.com</a></p></div>
-      <div><h4>AI Tools</h4><ul><li><a href="/tools/">See All 14 AI Tools</a></li><li><a href="/workspace/">Ovel Workspace</a></li><li><a href="/app/">Ovelani App</a></li><li><a href="/calculator.html">Savings Calculator</a></li><li><a href="/examples.html">See Ovel in Action</a></li><li><a href="/embed/">Tools for Your Website</a></li></ul></div><div><h4>Company</h4><ul><li><a href="/#services">Services</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/about.html">About</a></li><li><a href="/industries.html">Industries</a></li><li><a href="/consultants.html">For Consultants</a></li><li><a href="/consultants.html#partners">Partner Program</a></li><li><a href="/feedback.html">Send Feedback</a></li></ul></div><div><h4>Resources</h4><ul><li><a href="/guides/">AI Guides</a></li><li><a href="/picks.html">Ovel's AI Picks</a></li><li><a href="/ai-policy-template.html">AI Policy Template</a></li><li><a href="/consultant-toolkit.html">Consultant Toolkit</a></li><li><a href="/es/">Español</a></li></ul></div>
+      <div><h4>AI Tools</h4><ul><li><a href="/tools/">See All 14 AI Tools</a></li><li><a href="/workspace/">Ovel Workspace</a></li><li><a href="/app/">Ovelani App</a></li><li><a href="/calculator.html">Savings Calculator</a></li><li><a href="/examples.html">See Ovel in Action</a></li><li><a href="/embed/">Tools for Your Website</a></li></ul></div><div><h4>Company</h4><ul><li><a href="/#services">Services</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/about.html">About</a></li><li><a href="/industries.html">Industries</a></li><li><a href="/consultants.html">For Consultants</a></li><li><a href="/consultants.html#partners">Partner Program</a></li><li><a href="/feedback.html">Send Feedback</a></li><li><a href="/careers.html">Careers</a></li></ul></div><div><h4>Resources</h4><ul><li><a href="/guides/">AI Guides</a></li><li><a href="/picks.html">Ovel's AI Picks</a></li><li><a href="/ai-policy-template.html">AI Policy Template</a></li><li><a href="/consultant-toolkit.html">Consultant Toolkit</a></li><li><a href="/es/">Español</a></li></ul></div>
     </div>
     <div class="fbottom"><span>© 2026 Ovelani LLC · <a href="/privacy.html" style="margin:0">Privacy</a> · <a href="/terms.html" style="margin:0">Terms</a></span><span><a href="https://www.linkedin.com/company/ovelani/">LinkedIn</a><a href="https://www.instagram.com/ovelani.ai/">Instagram</a><a href="https://www.youtube.com/@ovelaniai">YouTube</a><a href="https://x.com/ovelani_ai">X</a></span></div>
   </div>
