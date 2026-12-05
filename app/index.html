@@ -614,7 +614,7 @@
     if(data.readiness_score) snapIn.push("Readiness score: "+data.readiness_score);
     snapIn.push("language: "+(data.language==="Spanish"?"Spanish":"English"));
     var snap="";
-    fetch("https://ovel.cuccio-nicholas.workers.dev",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task:"snapshot",input:snapIn.join("\n"),context:"AI Snapshot request from the Ovelani app"})})
+    fetch("https://ovel.cuccio-nicholas.workers.dev",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task:"snapshot",session:(window.OvelAuth&&OvelAuth.session())||"",input:snapIn.join("\n"),context:"AI Snapshot request from the Ovelani app"})})
       .then(function(r){return r.json().then(function(j){return r.ok&&j.text?j.text:""})}).catch(function(){return ""})
       .then(function(t){snap=t; data.instant_snapshot=t||"(not generated: write and email a Snapshot as usual)";
         return fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)})})
@@ -690,7 +690,7 @@
   if(location.hash==="#business"){showForm(active());sheet.classList.add("on");try{history.replaceState(null,"",location.pathname)}catch(e){}}
 })();
 </script>
-<script src="/ovel-chat.js?v=8" defer></script>
+<script src="/ovel-chat.js?v=9" defer></script>
 <script src="/ovel-voice.js?v=3" defer></script>
 <script>
 (function(){

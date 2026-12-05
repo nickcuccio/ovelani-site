@@ -4,8 +4,7 @@
 // Setup in the Cloudflare dashboard:
 //   1. Secret  ANTHROPIC_API_KEY  = your Claude API key   (Settings > Variables and Secrets > Add > Secret)
 //   2. KV namespace binding  LIMITS  (Settings > Bindings > KV namespace) — used for daily caps
-// Optional plain variables: DAILY_CAP (default 300 drafts + 300 chat replies a day), PER_IP_CAP (default 25), CHAT_IP_CAP (default 40), MODEL (default claude-haiku-5-5),
-//   TRIAL_DAILY_CAP (default 40 signed-out tool tries a day, site-wide; each IP gets 1 try per 30 days), TRIAL_MODEL (default claude-haiku-5-5)
+// Optional plain variables: DAILY_CAP (default 300 drafts + 300 chat replies a day), PER_IP_CAP (default 25), CHAT_IP_CAP (default 40), MODEL (default claude-haiku-5-5)
 
 const ALLOWED_ORIGINS = ["https://ovelani.com", "https://www.ovelani.com", "https://cuccioandco.com", "https://www.cuccioandco.com"];
 const CUCCIO_ORIGINS = ["https://cuccioandco.com", "https://www.cuccioandco.com"];
@@ -526,7 +525,7 @@ export default {
         .filter((m) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
         .map((m) => ({ role: m.role, content: m.content.slice(0, m.role === "user" ? 6000 : 9000) }));
       const isCode = !isCuccio && body.mode === "code";
-      if (isCode && !(await readSession(env, body.session))) return json({ error: "signed_out" }, 401, headers);
+      if (!isCuccio && !(await readSession(env, body.session))) return json({ error: "signed_out" }, 401, headers);
       while (msgs.length && msgs[0].role !== "user") msgs.shift();
       if (!msgs.length || msgs[msgs.length - 1].role !== "user") return json({ error: "bad_request" }, 400, headers);
       { const pg = String(body.page || ""); await track(env, day, [isCuccio ? "chat_cuccio" : isCode ? "chat_code" : /^\/(es\/)?app\//.test(pg) ? "chat_app" : "chat_site", body.files && body.files.length ? "chat_files" : "", (!isCuccio && body.profile) ? "chat_with_business" : ""]); }
@@ -600,25 +599,11 @@ export default {
     }
     const task = TASKS[body && body.task];
     const stream = !!(body && body.stream) && body.task !== "snapshot" && body.task !== "bizplan";
-    let input = String((body && body.input) || "").slice(0, MAX_INPUT_CHARS).trim();
-    let context = String((body && body.context) || "").slice(0, 2000).trim();
+    const input = String((body && body.input) || "").slice(0, MAX_INPUT_CHARS).trim();
+    const context = String((body && body.context) || "").slice(0, 2000).trim();
     if (!task || input.length < 10) return json({ error: "bad_request" }, 400, headers);
-    if (body && body.trial === true) { input = input.slice(0, 3000); context = context.slice(0, 500); }
-    const GATED = ["proofread", "formula", "sow", "swot", "quote", "onboard", "agenda", "proposal", "meeting", "followup", "plan", "jobpost", "reply", "social", "review", "compete", "report", "refine", "brief"];
-    // Signed-out visitors get ONE short try of a tool (per IP, per 30 days), inside a small site-wide daily cap. Then: sign in to continue.
-    const TRIAL_TASKS = ["proofread", "formula", "sow", "swot", "quote", "onboard", "agenda", "proposal", "meeting", "followup", "plan", "jobpost", "reply", "social"];
-    let trial = false;
-    if (GATED.includes(body.task) && !body.embed && !(await readSession(env, body.session))) {
-      if (!(body.trial === true && TRIAL_TASKS.includes(body.task) && env.LIMITS && ip !== "unknown")) return json({ error: "signed_out" }, 401, headers);
-      const tk = `trialip:${ip}`;
-      let used = null; try { used = await env.LIMITS.get(tk); } catch (e) { return json({ error: "signed_out", trial: "busy" }, 401, headers); }
-      if (used) return json({ error: "signed_out", trial: "used" }, 401, headers);
-      const tcap = parseInt(env.TRIAL_DAILY_CAP || "40", 10);
-      let tn = 0; try { tn = parseInt((await env.LIMITS.get(`trialall:${day}`)) || "0", 10); } catch (e) { tn = tcap; }
-      if (tn >= tcap) { await track(env, day, ["trial_capped"]); return json({ error: "signed_out", trial: "busy" }, 401, headers); }
-      try { await env.LIMITS.put(tk, "1", { expirationTtl: 60 * 60 * 24 * 30 }); await env.LIMITS.put(`trialall:${day}`, String(tn + 1), { expirationTtl: 60 * 60 * 26 }); } catch (e) { return json({ error: "signed_out", trial: "busy" }, 401, headers); }
-      trial = true; await track(env, day, ["trial"]);
-    }
+    const GATED = ["proofread", "formula", "sow", "swot", "quote", "onboard", "agenda", "proposal", "meeting", "followup", "plan", "jobpost", "reply", "social", "review", "compete", "report", "refine", "brief", "snapshot"];
+    if (GATED.includes(body.task) && !(await readSession(env, body.session))) return json({ error: "signed_out" }, 401, headers);
     await track(env, day, ["tool_" + body.task, body.embed ? "embed" : "", /Responde en español/.test(context) ? "spanish" : ""]);
 
     if (!(await bump(env, `ip:${day}:${ip}`, parseInt(env.PER_IP_CAP || "25", 10)))) { await track(env, day, ["limit_hit"]); return json({ error: "limit_user" }, 429, headers); }
@@ -639,8 +624,8 @@ export default {
         "content-type": "application/json",
       },
       body: JSON.stringify({
-        model: trial ? (env.TRIAL_MODEL || "claude-haiku-5-5") : (env.MODEL || "claude-haiku-5-5"),
-        max_tokens: trial ? 1500 : body.task === "bizplan" ? 9000 : 4000,
+        model: env.MODEL || "claude-haiku-5-5",
+        max_tokens: body.task === "bizplan" ? 9000 : 4000,
         system: body.task === "proofread" ? PROOF : sys(BASE, ""),
         stream: stream,
         messages: [{ role: "user", content: body.task === "proofread" ? input : userMsg }],

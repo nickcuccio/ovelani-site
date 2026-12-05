@@ -3,6 +3,7 @@
   "use strict";
   var RELAY = "https://ovel.cuccio-nicholas.workers.dev";
   var W3 = "https://api.web3forms.com/submit";
+  function sess() { try { var s = JSON.parse(localStorage.getItem("ovelauth-session") || "null"); if (!s || typeof s !== "string") return null; var p = JSON.parse(decodeURIComponent(escape(atob(s.split(".")[0].replace(/-/g, "+").replace(/_/g, "/"))))); return p.exp > Date.now() ? s : null; } catch (e) { return null; } }
   function ready(fn) { if (document.readyState !== "loading") fn(); else document.addEventListener("DOMContentLoaded", fn); }
 
   ready(function () {
@@ -28,10 +29,12 @@
   function enhance(form) {
     var ES = (form.querySelector('input[name="language"]') || {}).value === "Spanish" || (document.documentElement.lang || "").slice(0, 2) === "es";
     var T = ES ? {
+      gateT: "Recibimos tus datos.", gateP: "Crea una cuenta para ver tu Snapshot aquí mismo.", gateBtn: "Crear cuenta", gateIn: "Entrar", gateHref: "/es/app/",
       wait: "Ovel está escribiendo tu Snapshot…", wait2: "Tarda unos 20 segundos.",
       title: "Tu AI Snapshot", copy: "Copiar", copied: "¡Copiado!", print: "Guardar como PDF", plan: "Ver un Plan de Ejemplo", planHref: "/sample-plan.html",
       note: "Te enviamos una copia a tu correo.", offerT: "¿Quieres el plan completo, paso a paso?", offerP: "Tu Plan de Negocio con IA: herramientas, costos y un plan de 90 días hecho para tu negocio, listo en 48 horas.", buy: "Obtén Mi Plan, $149", setup: "O deja que lo instalemos por ti ($299) →"
     } : {
+      gateT: "We got your details.", gateP: "Create an account to see your Snapshot right here.", gateBtn: "Create Account", gateIn: "Sign In", gateHref: "/app/",
       wait: "Ovel is writing your Snapshot…", wait2: "This takes about 20 seconds.",
       title: "Your AI Snapshot", copy: "Copy", copied: "Copied!", print: "Save as PDF", plan: "See a Sample Plan", planHref: "/sample-plan.html",
       note: "A copy is on its way to your inbox.", offerT: "Want the Full Step-by-Step Plan?", offerP: "Your AI Business Plan: tools, costs and a 90-day plan built for your business, delivered in 48 hours.", buy: "Get My Plan, $149", setup: "Or have us set it up for you ($299) →"
@@ -58,20 +61,26 @@
       if (data.readiness_score) lines.push("Readiness score: " + data.readiness_score);
       lines.push("language: " + (ES ? "Spanish" : "English"));
 
+      var S = sess();
       var ctl = window.AbortController ? new AbortController() : null;
       var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 45000);
-      fetch(RELAY, { method: "POST", headers: { "Content-Type": "application/json" }, signal: ctl ? ctl.signal : undefined,
-        body: JSON.stringify({ task: "snapshot", input: lines.join("\n"), context: "AI Snapshot request from the Ovelani website" }) })
+      (S ? fetch(RELAY, { method: "POST", headers: { "Content-Type": "application/json" }, signal: ctl ? ctl.signal : undefined,
+        body: JSON.stringify({ task: "snapshot", session: S, input: lines.join("\n"), context: "AI Snapshot request from the Ovelani website" }) })
         .then(function (r) { return r.json().then(function (j) { return r.ok && j.text ? j.text : ""; }); })
-        .catch(function () { return ""; })
+        .catch(function () { return ""; }) : Promise.resolve(""))
         .then(function (snap) {
           clearTimeout(timer);
-          data.instant_snapshot = snap || "(not generated: write and email a Snapshot as usual)";
+          data.instant_snapshot = snap || (S ? "(not generated: write and email a Snapshot as usual)" : "(no account yet: invite them to create an account at ovelani.com/app/)");
           return fetch(W3, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) })
             .then(function (r) { return r.json(); }).catch(function () { return { success: false }; })
             .then(function (res) { return { snap: snap, sent: res && res.success }; });
         })
         .then(function (o) {
+          if (!o.snap && !S) {
+            box.innerHTML = '<span class="ovs-ovel" style="display:block;width:90px"></span><h3>' + T.gateT + '</h3><p style="margin:8px 0 0">' + T.gateP + '</p><div class="ovs-row"><a class="ovs-a ovs-p" href="' + T.gateHref + '">' + T.gateBtn + '</a><a class="ovs-a ovs-g" href="' + T.gateHref + '">' + T.gateIn + "</a></div>";
+            if (window.Ovel && Ovel.render) Ovel.render(box.querySelector(".ovs-ovel"), "happy");
+            return;
+          }
           if (!o.snap) {
             if (o.sent && redirect) { location.href = redirect; return; }
             form.style.display = ""; box.remove(); if (redirect) { var h = document.createElement("input"); h.type = "hidden"; h.name = "redirect"; h.value = redirect; form.appendChild(h); } HTMLFormElement.prototype.submit.call(form); return;
