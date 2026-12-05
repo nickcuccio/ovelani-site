@@ -1,7 +1,7 @@
 /* Ovelani cookie consent + Google Analytics 4 (Consent Mode v2).
    - EEA, UK and Switzerland: analytics off until the visitor accepts.
    - Everywhere else: analytics on, the visitor can decline at any time.
-   - Global Privacy Control (browser "do not sell or share") is always honored as a decline.
+   - Global Privacy Control (browser "do not sell or share") is always honored as Only Necessary.
    - No ads cookies, ever. Choice is kept in localStorage "ovel-consent".
    - Reopen the banner with any element that has [data-cookie-settings] or window.ovelCookieSettings(). */
 (function () {
@@ -37,8 +37,8 @@
   }
 
   var T = {
-    en: { msg: "We use cookies to see which pages help people most. No ads, no selling.", yes: "Accept", no: "Decline", more: "Cookie Policy", url: "/cookies.html", set: "Cookie settings", label: "Cookie choice" },
-    es: { msg: "Usamos cookies para ver qué páginas ayudan más. Sin anuncios, sin vender datos.", yes: "Aceptar", no: "Rechazar", more: "Política de Cookies", url: "/es/cookies.html", set: "Configurar cookies", label: "Preferencia de cookies" }
+    en: { msg: "We use cookies to see which pages help people most. No ads, no selling.", yes: "Accept", no: "Only Necessary", more: "Cookie Policy", url: "/cookies.html", set: "Cookie settings", label: "Cookie choice" },
+    es: { msg: "Usamos cookies para ver qué páginas ayudan más. Sin anuncios, sin vender datos.", yes: "Aceptar", no: "Solo Necesarias", more: "Política de Cookies", url: "/es/cookies.html", set: "Configurar cookies", label: "Preferencia de cookies" }
   };
   function lang() { return (document.documentElement.lang || "en").slice(0, 2) === "es" ? "es" : "en"; }
 
@@ -49,13 +49,13 @@
     st.textContent =
       "#ovck{position:fixed;z-index:9995;left:50%;bottom:18px;transform:translateX(-50%);width:min(620px,calc(100vw - 360px));min-width:420px;background:#1F1A17;color:#F6EFE3;border-radius:18px;padding:12px 14px 12px 18px;display:flex;align-items:center;gap:14px;font:14px/1.45 Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(31,26,23,.28)}" +
       "#ovck p{margin:0;flex:1}#ovck a{color:#F6EFE3;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}" +
-      "#ovck .b{display:flex;gap:8px;flex:none}" +
+      "#ovck .b{display:flex;gap:8px;flex:none}#ovck .b button{min-width:150px}" +
       "#ovck button{font:600 14px Inter,system-ui,sans-serif;border-radius:999px;padding:9px 16px;min-height:40px;cursor:pointer;border:1px solid #F6EFE3}" +
       "#ovck .y{background:#E8651A;border-color:#E8651A;color:#1F1A17}#ovck .n{background:transparent;color:#F6EFE3}" +
       "#ovck button:focus-visible,#ovck a:focus-visible{outline:2px solid #E8651A;outline-offset:2px}" +
       "@media (max-width:1100px) and (min-width:641px){#ovck{bottom:84px;width:min(620px,calc(100vw - 48px));min-width:0}}" +
       /* Phone: slim bar at the top, away from the thumb zone and the chat button. */
-      "@media (max-width:640px){#ovck{top:0;bottom:auto;left:0;right:0;transform:none;width:auto;min-width:0;border-radius:0 0 16px 16px;padding:10px 12px;gap:10px;font-size:13px;flex-wrap:wrap}#ovck p{flex:1 1 100%}#ovck .b{flex:1 1 100%}#ovck .b button{flex:1;min-height:38px;padding:7px 10px;font-size:13px}}" +
+      "@media (max-width:640px){#ovck{top:0;bottom:auto;left:0;right:0;transform:none;width:auto;min-width:0;border-radius:0 0 16px 16px;padding:10px 12px;gap:10px;font-size:13px;flex-wrap:wrap}#ovck p{flex:1 1 100%}#ovck .b{flex:1 1 100%}#ovck .b button{flex:1 1 0;min-width:0;min-height:38px;padding:7px 10px;font-size:13px}}" +
       "@media (prefers-reduced-motion:no-preference){#ovck{animation:ovckIn .25s ease-out}}@keyframes ovckIn{from{opacity:0}to{opacity:1}}" +
       ".ovck-set{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:none}.ovck-set:hover{text-decoration:underline}";
     document.head.appendChild(st);
