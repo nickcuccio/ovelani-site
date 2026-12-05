@@ -182,7 +182,7 @@
   .accta{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
   .accta button{flex:1 1 140px}
   .acctdel{background:none;border:0;color:var(--burnt);font:600 14px Inter,sans-serif;text-decoration:underline;margin-top:12px;cursor:pointer;min-height:44px}
-</style>
+.memnote{display:flex;align-items:center;gap:8px;font-size:13px;color:#6B5F55;margin:-4px 0 10px 4px}.memnote .memdot{width:8px;height:8px;border-radius:50%;background:#E8651A;flex:none}.memnote button{border:0;background:none;color:#E8651A;font:inherit;font-weight:600;cursor:pointer;padding:0}</style>
 <style>body.kb nav.tabs,body.kb .foot,body.kb #chatNew,body.kb .ovc-btn{display:none!important}body.kb main,body.kb .wrap,body.kb{padding-bottom:12px!important;margin-bottom:0!important}</style>
 </head>
 <body>
@@ -642,7 +642,7 @@
   var cur=g("ovel-account-active")||list[0].id; if(!list.some(function(a){return a.id===cur})) cur=list[0].id;
   function active(){for(var i=0;i<list.length;i++) if(list[i].id===cur) return list[i]; return list[0];}
   function profile(){var a=active(),p=[];if(a.name)p.push("Account: "+a.name);if(a.biz)p.push("Business: "+a.biz);if(a.size)p.push("Size: "+a.size);if(a.goal)p.push("Main goal: "+a.goal);if(a.notes)p.push("Notes: "+a.notes);return p.length>1||a.biz?p.join("\n").slice(0,1500):"";}
-  window.OvelAcct={id:function(){return cur},key:function(base){return cur==="default"?base:base+"-"+cur},profile:profile};
+  window.OvelAcct={id:function(){return cur},key:function(base){return cur==="default"?base:base+"-"+cur},profile:profile,notes:function(v){var a=active();if(v===undefined)return a.notes||"";a.notes=String(v).slice(0,800);s("ovel-accounts",list);}};
   function esc(x){return String(x||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
   function ini(n){n=(n||"?").trim();return esc(n.charAt(0).toUpperCase())}
   var sheet=document.createElement("div");sheet.className="acctsheet";sheet.setAttribute("role","dialog");sheet.setAttribute("aria-modal","true");sheet.setAttribute("aria-label",L.switch);
@@ -709,6 +709,19 @@
   var KEY=(window.OvelAcct?OvelAcct.key("ovel-app-chat-"+C.lang):"ovel-app-chat-"+C.lang), msgs=store(KEY)||[], busy=false, log=$("chatLog"), inp=$("chatIn"); if(window.OvelSpell)OvelSpell.mount(inp,{lang:"es",into:document.querySelector(".chatbar")}); var AT=window.OvelAttach?OvelAttach.mount(document.querySelector(".chatbar"),{flow:true,before:inp,lang:"es"}):null;
   function bubble(role,text,html){var d=document.createElement("div");d.className="msg "+(role==="user"?"u":"a");if(html)d.innerHTML=html;else if(role==="user")d.textContent=text;else d.innerHTML=linkify(text);log.appendChild(d);return d;}
   function draw(){log.innerHTML="";bubble("assistant",C.hi);msgs.forEach(function(m){bubble(m.role,m.content);});$("chatChips").style.display=msgs.length?"none":"";}
+  function remember(said,after){
+    if(!window.OvelAcct||!OvelAcct.notes||!(window.OvelAuth&&OvelAuth.session()))return;
+    var before=OvelAcct.notes();
+    fetch(RELAY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task:"remember",session:OvelAuth.session(),notes:before,said:said})})
+      .then(function(r){return r.json();}).then(function(j){
+        var t=j&&j.text; if(!t||t==="NONE"||t===before)return;
+        OvelAcct.notes(t);
+        var nb=document.createElement("div");nb.className="memnote";
+        nb.innerHTML='<span class="memdot"></span><span>Ovel lo recordará. <a href="?#business">Ver notas</a></span> <button type="button">Deshacer</button>';
+        nb.querySelector("button").addEventListener("click",function(){OvelAcct.notes(before);nb.remove();});
+        after.parentNode.insertBefore(nb,after.nextSibling);
+      }).catch(function(){});
+  }
   function ask(q){
     q=(q||"").trim(); var nf=AT?AT.count():0; if((!q&&!nf)||busy) return; if(!q)q="Aquí están mis archivos."; busy=true; inp.value=""; inp.style.height="auto";
     var names=nf?AT.names():[], fp=nf?AT.read():Promise.resolve([]); if(nf)AT.clear(); var shown=q+(names.length?"\n\n📎 "+names.join(", "):"");
@@ -717,7 +730,7 @@
     w.scrollIntoView({block:"end",behavior:"smooth"});
     fp.then(function(files){return fetch(RELAY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task:"chat",messages:msgs.slice(-12),files:files,session:(window.OvelAuth&&OvelAuth.session())||"",page:location.pathname+"#ovel",title:"Ovelani App",profile:(window.OvelAcct?OvelAcct.profile():"")})});})
       .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
-      .then(function(res){ if(res.ok&&res.j.text){msgs.push({role:"assistant",content:res.j.text});store(KEY,msgs);w.innerHTML=linkify(res.j.text);} else {msgs.pop();store(KEY,msgs);w.textContent=(res.j&&res.j.error==="limit_user")?C.limit:C.err;} })
+      .then(function(res){ if(res.ok&&res.j.text){msgs.push({role:"assistant",content:res.j.text});store(KEY,msgs);w.innerHTML=linkify(res.j.text);remember(q,w);} else {msgs.pop();store(KEY,msgs);w.textContent=(res.j&&res.j.error==="limit_user")?C.limit:C.err;} })
       .catch(function(){msgs.pop();store(KEY,msgs);w.textContent=C.err;})
       .then(function(){busy=false;w.scrollIntoView({block:"end",behavior:"smooth"});});
   }
