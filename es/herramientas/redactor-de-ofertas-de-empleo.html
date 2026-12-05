@@ -195,7 +195,7 @@
   function run(task,input,first){
     msg.textContent=""; setBusy(true);
     var keep=pre.textContent, shown=false;
-    fetch(RELAY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({session:(window.OvelAuth&&OvelAuth.session())||"",task:task,input:input,context:"Responde en español."+(cx.value?" "+cx.value:"")+(window.OvelProfile?OvelProfile.text():""),stream:true})})
+    fetch(RELAY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({session:(window.OvelAuth&&OvelAuth.session())||"",task:task,input:input,context:"Responde en español. Escribe todo en español, incluidos los títulos, encabezados y etiquetas de cada sección."+(cx.value?" "+cx.value:"")+(window.OvelProfile?OvelProfile.text():""),stream:true})})
       .then(function(r){
         if(r.ok&&r.headers.get("X-Ovel-Stream")&&r.body&&r.body.getReader){
           var rd=r.body.getReader(), dec=new TextDecoder(), txt="";
