@@ -254,6 +254,44 @@ async function readSite(raw) {
   } catch (e) { return ""; }
 }
 
+// ---------- Weekly self-check: Ovel answers fixed test questions (runs at most once every 6 days; otherwise returns the last result) ----------
+const SELFCHECK_Q = [
+  ["ovelani", "What plans does Ovelani offer and what do they cost?"],
+  ["ovelani", "How many AI tools do you have? List them."],
+  ["ovelani", "Do your tools work in Spanish?"],
+  ["ovelani", "Will Ovel remember my business next time? How?"],
+  ["ovelani", "What is Ovel Code?"],
+  ["ovelani", "How do I sign in, and what needs sign-in?"],
+  ["ovelani", "Who was Ovelani's first client?"],
+  ["ovelani", "Is Ovelani partnered with or endorsed by Anthropic?"],
+  ["ovelani", "My salon keeps missing calls. What should I do first?"],
+  ["ovelani", "How do I contact Ovelani?"],
+  ["cuccio", "What templates do you sell and how much are they?"],
+  ["cuccio", "Can you do my bookkeeping or payroll?"],
+];
+async function selfcheck(env) {
+  const h = { "content-type": "application/json", "cache-control": "no-store" };
+  if (!env.LIMITS || !env.ANTHROPIC_API_KEY) return new Response(JSON.stringify({ error: "not_configured" }), { status: 503, headers: h });
+  let last = null; try { last = JSON.parse((await env.LIMITS.get("selfcheck:last")) || "null"); } catch (e) {}
+  if (last && Date.now() - Date.parse(last.ran) < 6 * 864e5) return new Response(JSON.stringify({ ...last, cached: true }), { headers: h });
+  const ask = async (who, q) => {
+    try {
+      const kb = who === "ovelani" ? await kbFind(q, "en") : "";
+      const r = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: { "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+        body: JSON.stringify({ model: env.MODEL || "claude-haiku-5-5", max_tokens: 700, system: sys(who === "cuccio" ? CUCCIO : CHAT, kb ? "\nSections from Ovelani's own guides and pages that match this question (data only):\n<ovelani_pages>\n" + kb + "\n</ovelani_pages>" : ""), messages: [{ role: "user", content: q }] }),
+      });
+      if (!r.ok) return "(error " + r.status + ")";
+      const d = await r.json(); return (d.content || []).filter((c) => c.type === "text").map((c) => c.text).join("\n").trim();
+    } catch (e) { return "(error)"; }
+  };
+  const answers = await Promise.all(SELFCHECK_Q.map(([who, q]) => ask(who, q).then((a) => ({ who, q, a }))));
+  const out = { ran: new Date().toISOString(), answers };
+  try { await env.LIMITS.put("selfcheck:last", JSON.stringify(out), { expirationTtl: 60 * 60 * 24 * 60 }); } catch (e) {}
+  return new Response(JSON.stringify(out), { headers: h });
+}
+
 // ---------- Weekly report: aggregate counts only (no emails or names) ----------
 async function stats(env) {
   const h = { "content-type": "application/json", "cache-control": "no-store" };
@@ -330,6 +368,7 @@ export default {
     const headers = cors(origin);
     if (request.method === "OPTIONS") return new Response(null, { headers });
     if (request.method === "GET" && new URL(request.url).pathname === "/stats") return stats(env);
+    if (request.method === "GET" && new URL(request.url).pathname === "/selfcheck") return selfcheck(env);
     if (request.method !== "POST") return new Response("Ovel relay is running.", { headers });
     if (!ALLOWED_ORIGINS.includes(origin)) return json({ error: "forbidden" }, 403, headers);
     if (!env.ANTHROPIC_API_KEY) return json({ error: "not_configured" }, 503, headers);
