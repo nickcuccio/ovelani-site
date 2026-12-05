@@ -60,6 +60,7 @@
   $("f").addEventListener("submit",function(e){
     e.preventDefault(); var v=$("in").value.trim(); $("msg").textContent="";
     if(v.length<10){$("msg").textContent=L.short;return}
+    var u="https://ovelani.com"+(ES?"/es/app/":"/app/"); $("msg").textContent=(ES?"Crea una cuenta para usar Ovel: ":"Create an account to use Ovel: "); var l=document.createElement("a"); l.href=u; l.target="_blank"; l.rel="noopener"; l.textContent=ES?"Crear cuenta":"Create Account"; $("msg").appendChild(l); size(); return;
     $("go").disabled=true; $("go").textContent=L.wait; $("out").classList.remove("on");
     fetch("https://ovel.cuccio-nicholas.workers.dev",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({embed:true,task:task,input:v,context:(ES?"Responde en español. ":"")+"Embedded tool"+(site?" on "+site:"")})})
       .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})

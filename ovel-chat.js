@@ -24,7 +24,7 @@ function ovelBiz() {
     limit: "Llegaste al límite de mensajes de hoy. Pide tu Snapshot y te respondemos por correo.",
     close: "Cerrar chat", note: "Ovel es una IA y puede equivocarse.",
     lead: "¿Quieres que te contactemos? Deja tu correo y te escribimos con ideas para tu negocio.", name: "Tu nombre", email: "Tu correo", leadBtn: "Que Me Contacten", later: "Ahora no",
-    copy: "Copiar", copied: "¡Copiado!", thanks: "¡Listo! Te escribiremos pronto a ", leadErr: "No se pudo enviar. Escríbenos a hello@ovelani.com.", emailMe: "Que me contacten"
+    copy: "Copiar", copied: "¡Copiado!", gate: "Crea una cuenta para usar Ovel.", gateBtn: "Crear cuenta", gateIn: "Entrar", gateHref: "/es/app/", sq: "Escribe un correo de seguimiento después de una cotización.", sa: "Asunto: Su cotización para el lunes\n\nHola Ana, gracias por su tiempo hoy. Le adjunto la cotización de $1,850 que hablamos. Si le parece bien, puedo empezar el lunes. ¿Le queda bien una llamada corta el jueves para revisar detalles?\n\nSaludos,\nCarlos", thanks: "¡Listo! Te escribiremos pronto a ", leadErr: "No se pudo enviar. Escríbenos a hello@ovelani.com.", emailMe: "Que me contacten"
   } : {
     btn: "Ask Ovel", title: "Ovel", sub: "Ovelani's AI", ph: "Ask Ovel to do something…", send: "Send",
     hi: "Hi! I'm Ovel, Ovelani's AI. Ask me anything, or have me do the work: a proposal, an email, social posts, a review reply or a review of your website (paste the link).",
@@ -34,8 +34,9 @@ function ovelBiz() {
     limit: "You've hit today's message limit. Get your Snapshot and we'll reply by email.",
     close: "Close chat", note: "Ovel is an AI and can make mistakes.",
     lead: "Want us to follow up? Leave your email and we'll send ideas for your business.", name: "Your name", email: "Your email", leadBtn: "Email Me", later: "Not now",
-    copy: "Copy", copied: "Copied!", thanks: "Got it! We'll email you soon at ", leadErr: "Couldn't send that. Email hello@ovelani.com instead.", emailMe: "Email me"
+    copy: "Copy", copied: "Copied!", gate: "Create an account to use Ovel.", gateBtn: "Create Account", gateIn: "Sign In", gateHref: "/app/", sq: "Write a follow-up email after a quote.", sa: "Subject: Your quote for Monday\n\nHi Ana, thanks for your time today. Attached is the $1,850 quote we talked about. If it looks good, I can start Monday. Does a quick call Thursday work to go over details?\n\nBest,\nCarlos", thanks: "Got it! We'll email you soon at ", leadErr: "Couldn't send that. Email hello@ovelani.com instead.", emailMe: "Email me"
   };
+  function sess() { try { var s = JSON.parse(localStorage.getItem("ovelauth-session") || "null"); if (!s || typeof s !== "string") return null; var p = JSON.parse(decodeURIComponent(escape(atob(s.split(".")[0].replace(/-/g, "+").replace(/_/g, "/"))))); return p.exp > Date.now() ? s : null; } catch (e) { return null; } }
   var KEY = ES ? "ovel_chat_es" : "ovel_chat";
   var msgs = [];
   try { msgs = JSON.parse(sessionStorage.getItem(KEY)) || []; } catch (e) {}
@@ -72,6 +73,7 @@ function ovelBiz() {
     ".ovc-lead input:focus{outline:2px solid #6B5F55;border-color:transparent}.ovc-lead .r{display:flex;gap:8px;flex-wrap:wrap}" +
     ".ovc-lead button{border:0;border-radius:999px;padding:9px 16px;font:600 14px Inter,sans-serif;cursor:pointer;min-height:40px}.ovc-lead .go{background:#E8651A;color:#1F1A17}.ovc-lead .no{background:transparent;color:#6B5F55}" +
     ".ovc-foot .ovc-em{border:0;background:none;padding:0;color:#B8470C;font:600 12px Inter,sans-serif;cursor:pointer}" +
+    ".ovc-gate{align-self:stretch;background:#FFFDF9;border:1px solid #E0D2BA;border-left:6px solid #E8651A;border-radius:16px;padding:12px;display:grid;gap:10px}.ovc-gate p{margin:0;font-weight:600}.ovc-gate .r{display:flex;gap:8px;flex-wrap:wrap}.ovc-gate a{border-radius:999px;padding:9px 16px;font:600 14px Inter,sans-serif;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}.ovc-gate .go{background:#E8651A;color:#1F1A17}.ovc-gate .in{border:1.5px solid #1F1A17;color:#1F1A17}" +
     "@media print{.ovc-btn,.ovc-panel{display:none!important}}";
   document.head.appendChild(css);
 
@@ -112,8 +114,15 @@ function ovelBiz() {
     var d = document.createElement("div"); d.className = "ovc-m " + (role === "user" ? "u" : "a");
     d.innerHTML = role === "user" ? esc(text) : linkify(text); if (role !== "user") addCopy(d, text); log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
   }
+  function gate() {
+    if (log.lastElementChild && log.lastElementChild.classList.contains("ovc-gate")) { log.scrollTop = log.scrollHeight; return; }
+    var g = document.createElement("div"); g.className = "ovc-gate";
+    g.innerHTML = "<p>" + esc(T.gate) + '</p><div class="r"><a class="go" href="' + T.gateHref + '">' + esc(T.gateBtn) + '</a><a class="in" href="' + T.gateHref + '">' + esc(T.gateIn) + "</a></div>";
+    log.appendChild(g); log.scrollTop = log.scrollHeight;
+  }
   function draw() {
     log.innerHTML = ""; leadShown = false; bubble("assistant", T.hi);
+    if (!sess()) { bubble("user", T.sq); bubble("assistant", T.sa); gate(); chips.innerHTML = ""; return; }
     msgs.forEach(function (m) { bubble(m.role, m.content); });
     chips.innerHTML = msgs.length ? "" : T.chips.map(function (c) { return '<button type="button" class="ovc-chip">' + esc(c) + "</button>"; }).join("");
     [].forEach.call(chips.querySelectorAll(".ovc-chip"), function (c) { c.addEventListener("click", function () { ask(c.textContent); }); });
@@ -148,9 +157,10 @@ function ovelBiz() {
   var busy = false;
   function ask(q) {
     q = (q || "").trim(); if (!q || busy) return;
+    if (!sess()) { input.value = ""; gate(); return; }
     busy = true; chips.innerHTML = ""; msgs.push({ role: "user", content: q }); store(); bubble("user", q); input.value = ""; input.style.height = "auto";
     var wait = bubble("assistant", ""); wait.innerHTML = '<span class="ovc-dots"><span></span><span></span><span></span></span>';
-    fetch(RELAY, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ task: "chat", messages: msgs, page: location.pathname, title: document.title, profile: ovelBiz() }) })
+    fetch(RELAY, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ task: "chat", session: sess(), messages: msgs, page: location.pathname, title: document.title, profile: ovelBiz() }) })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
         if (res.ok && res.j.text) {
@@ -158,7 +168,7 @@ function ovelBiz() {
           var nu = msgs.filter(function (m) { return m.role === "user"; }).length;
           if (nu >= 2 || /@|email|correo|contact|price|cost|precio|cuesta|start|empez|sign up|hire|contratar/i.test(q)) leadCard();
         }
-        else { msgs.pop(); store(); wait.innerHTML = linkify(res.j && res.j.error === "limit_user" ? T.limit : T.err); }
+        else { msgs.pop(); store(); if (res.j && res.j.error === "signed_out") { wait.remove(); gate(); } else wait.innerHTML = linkify(res.j && res.j.error === "limit_user" ? T.limit : T.err); }
       })
       .catch(function () { msgs.pop(); store(); wait.innerHTML = linkify(T.err); })
       .then(function () { busy = false; log.scrollTop = log.scrollHeight; input.focus(); });

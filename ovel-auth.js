@@ -188,58 +188,11 @@
       // Signed in: refresh from the account once per page load, then show the page.
       pull().then(function (changed) { if (changed && !sessionStorage.getItem("ovelauth-pulled")) { sessionStorage.setItem("ovelauth-pulled", "1"); location.reload(); } else { sessionStorage.removeItem("ovelauth-pulled"); } });
     } else {
-      var lock = function () {
-        if (document.getElementById("ovelAuth")) return;
-        document.documentElement.classList.add("ovel-locked");
-        var css = document.createElement("style"); css.textContent = "html.ovel-locked body>*:not(#ovelAuth){visibility:hidden!important}html.ovel-locked body{overflow:hidden!important}";
-        document.head.appendChild(css);
-        var startGate = function () { showGate(); onEmailLink(); };
-        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startGate); else startGate();
-      };
-      var TKEY = "ovtrial-used", tried = false; try { tried = !!localStorage.getItem(TKEY); } catch (e) { tried = true; }
-      if (script.getAttribute("data-trial") === "1" && !tried && !/[?&](oobCode|mode)=/.test(location.search)) trialMode(lock, TKEY); else lock();
+      document.documentElement.classList.add("ovel-locked");
+      var css = document.createElement("style"); css.textContent = "html.ovel-locked body>*:not(#ovelAuth){visibility:hidden!important}html.ovel-locked body{overflow:hidden!important}";
+      document.head.appendChild(css);
+      var startGate = function () { showGate(); onEmailLink(); };
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startGate); else startGate();
     }
-  }
-
-  /* One try without an account (tool pages with data-trial="1"): the first run goes through as a trial; anything after asks to sign in. */
-  function trialMode(lock, TKEY) {
-    var TT = es ? { top: "Pruébalo una vez sin cuenta.", topb: "Inicia sesión para guardar, compartir y seguir usando Ovel.", done: "Ese fue tu intento sin cuenta. Inicia sesión para seguir: más resultados, cambios, guardar y compartir.", busy: "Ovel tiene muchas pruebas hoy. Inicia sesión para usarlo ahora.", btn: "Iniciar sesión" }
-                  : { top: "Try it once, no account needed.", topb: "Sign in to save, share and keep using Ovel.", done: "That was your try without an account. Sign in to keep going: more results, changes, saving and sharing.", busy: "Ovel has a lot of tries today. Sign in to use it now.", btn: "Sign In" };
-    var bar = null;
-    function banner(msg, strong) {
-      if (!bar) {
-        var st = document.createElement("style");
-        st.textContent = "#ovelTrial{position:sticky;top:0;z-index:60;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;padding:10px 16px;background:#1F1A17;color:#FBF5EA;font:14px/1.4 Inter,system-ui,sans-serif;text-align:center}#ovelTrial b{color:#F6B27A}#ovelTrial button{min-height:36px;border:0;border-radius:999px;background:#E8651A;color:#1F1A17;font:600 14px Inter,sans-serif;padding:0 16px;cursor:pointer}";
-        document.head.appendChild(st);
-        bar = document.createElement("div"); bar.id = "ovelTrial"; bar.setAttribute("role", "status");
-        document.body.insertBefore(bar, document.body.firstChild);
-      }
-      bar.innerHTML = "<span>" + (strong ? "<b>" + strong + "</b> " : "") + msg + '</span><button type="button">' + TT.btn + "</button>";
-      bar.querySelector("button").addEventListener("click", lock);
-    }
-    function mark() { try { localStorage.setItem(TKEY, String(Date.now())); } catch (e) {} }
-    var TASKS = ["proofread", "formula", "sow", "swot", "quote", "onboard", "agenda", "proposal", "meeting", "followup", "plan", "jobpost", "reply", "social"];
-    var nf = window.fetch;
-    window.fetch = function (url, opt) {
-      var u = String(url && url.url || url || "");
-      if (u.indexOf(RELAY) === 0 && opt && typeof opt.body === "string" && !session()) {
-        var b = null; try { b = JSON.parse(opt.body); } catch (e) {}
-        if (b && b.task && TASKS.indexOf(b.task) >= 0) {
-          var used = false; try { used = !!localStorage.getItem(TKEY); } catch (e) { used = true; }
-          if (used) { lock(); return Promise.reject(new Error("signed_out")); }
-          b.trial = true; mark();
-          opt = Object.assign({}, opt, { body: JSON.stringify(b) });
-          return nf.call(window, url, opt).then(function (r) {
-            if (r.status === 401) { r.clone().json().then(function (j) { if (j && j.trial === "busy") { banner(TT.busy); try { localStorage.removeItem(TKEY); } catch (e) {} } lock(); }).catch(lock); }
-            else if (r.ok) setTimeout(function () { banner(TT.done); }, 400);
-            return r;
-          });
-        }
-        if (b && b.task && b.session === "" && /^(refine|share_create|sync_put|remember)$/.test(b.task)) { lock(); return Promise.reject(new Error("signed_out")); }
-      }
-      return nf.apply(window, arguments);
-    };
-    var go = function () { banner(TT.topb, TT.top); };
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
   }
 })();
