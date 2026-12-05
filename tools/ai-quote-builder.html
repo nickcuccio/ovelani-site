@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="/ovel-auth.js?v=3" data-require="1"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Quote Builder: Turn Notes Into a Client Quote | Ovelani</title>
+<meta name="description" content="Describe the job and your prices. Ovel builds a clean client quote with line items, totals, what&#x27;s included, payment terms and an expiry date.">
+<link rel="canonical" href="https://ovelani.com/tools/ai-quote-builder.html">
+<meta property="og:site_name" content="Ovelani">
+<meta property="og:title" content="AI Quote Builder: Turn Notes Into a Client Quote | Ovelani">
+<meta property="og:description" content="Describe the job and your prices. Ovel builds a clean client quote with line items, totals, what&#x27;s included, payment terms and an expiry date.">
+<meta property="og:url" content="https://ovelani.com/tools/ai-quote-builder.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ovelani.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ovelani_ai">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#F6EFE3;--cream2:#EADFCB;--line:#E0D2BA;--orange:#E8651A;--burnt:#B8470C;--ink:#1F1A17;--muted:#6B5F55;--body:#3A322C;--white:#FFFDF9}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.65}
+  h1,h2,h3,.brand{font-family:Sora,Inter,sans-serif;letter-spacing:-0.02em;font-weight:600}
+  a{color:var(--burnt)}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  header{border-bottom:1px solid var(--line)}
+  .nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:12px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+  .logo .brand{font-size:24px;letter-spacing:-0.035em}
+  .btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:600;border-radius:999px;padding:12px 22px;background:var(--orange);color:var(--ink);text-decoration:none;min-height:46px}
+  .btn.dark{background:var(--ink);color:var(--cream)}
+  .kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--burnt)}
+  .kicker::before{content:"";width:16px;height:10px;border-radius:50%;background:var(--orange)}
+  .pg-hero{padding:56px 0 28px;max-width:720px}
+  .pg-hero h1{font-size:clamp(34px,5vw,54px);line-height:1.05;margin:12px 0 14px}
+  .pg-hero p{font-size:19px;color:var(--body);margin:0}
+  .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:24px 0 56px}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:28px;position:relative;overflow:hidden}
+  .card::after{content:none}
+  .card h2,.card h3{font-size:22px;margin:0 0 6px}
+  .card p{color:var(--body);margin:0 0 12px}
+  .card ul{margin:0;padding-left:20px;color:var(--body)}
+  .card li{margin:5px 0}
+  .card .lbl{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+  .card a.more{font-weight:600;text-decoration:none}
+  .band{background:var(--ink);color:var(--cream);border-radius:28px;padding:40px;margin:0 0 64px;position:relative;overflow:hidden;text-align:center}
+  .band::before{content:"";position:absolute;width:300px;height:196px;top:-110px;right:-90px;border-radius:50%;border:2px solid var(--orange);opacity:.35}
+  .band h2{font-size:clamp(26px,4vw,36px);margin:0 0 10px;color:var(--cream)}
+  .band p{margin:0 auto 22px;max-width:560px;opacity:.85}
+  .article{max-width:720px;padding:56px 0 40px}
+  .article h1{font-size:clamp(32px,5vw,48px);line-height:1.08;margin:12px 0 12px}
+  .article .meta{color:var(--muted);margin:0 0 28px;font-size:15px}
+  .article h2{font-size:24px;margin:36px 0 8px}
+  .article p,.article li{color:var(--body);font-size:17px}
+  .article ul,.article ol{padding-left:22px}
+  .article li{margin:8px 0}
+  .tip{background:var(--white);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:16px;padding:16px 20px;margin:22px 0}
+  .tip p{margin:0}
+  @media (max-width:760px){.cards{grid-template-columns:1fr}.band{padding:30px 22px}}
+</style>
+<style>
+  .nav{flex-wrap:wrap}
+  header .wrap.nav{padding:16px 24px;max-width:1140px}
+  .navlinks{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .navlinks a:not(.btn){color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+  .navlinks a:not(.btn):hover{color:var(--burnt)}
+  .site-foot{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--muted)}
+  .site-foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  @media (max-width:760px){.navlinks a:not(.btn){display:none}}
+</style>
+<style>
+  .aitool{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:24px;margin:0 0 24px}
+  .aitool label{display:block;font-weight:600;font-size:14px;color:var(--body);margin:0 0 12px}
+  .aitool textarea,.aitool input{display:block;width:100%;margin-top:6px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--cream);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+  .aitool textarea{min-height:190px;resize:vertical}
+  .aitool textarea:focus,.aitool input:focus{outline:2px solid #6B5F55;border-color:transparent}
+  .aitool .count{font-weight:400;color:var(--muted);font-size:13px;float:right}
+  .aitool .out{display:none;margin-top:18px;border-top:1px solid var(--line);padding-top:18px}
+  .aitool .out.on{display:block}
+  .aitool .out pre{white-space:pre-wrap;word-break:break-word;background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:18px;font:15px/1.65 Inter,system-ui,sans-serif;color:var(--ink);margin:0 0 12px}
+  .aitool .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .aitool .msg{color:var(--body);margin:12px 0 0}
+  .aitool .busy{display:none;align-items:center;gap:12px;margin-top:14px}.aitool .busy.on{display:flex}
+  .aitool button.btn{border:0;cursor:pointer;min-height:44px;padding:10px 20px}
+  .steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 24px;padding:0;list-style:none;counter-reset:s}
+  .steps3 li{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:20px;counter-increment:s}
+  .steps3 li::before{content:counter(s);display:inline-grid;place-items:center;width:34px;height:24px;border-radius:50%;background:var(--orange);font-weight:700;margin:0 0 10px}
+  .tips{margin:0 0 24px;padding-left:20px}.tips li{margin:0 0 8px}
+  .others{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 24px}
+  .others a{padding:8px 14px;border-radius:999px;background:var(--cream2);color:var(--ink);text-decoration:none;font-weight:500;font-size:14px}.others a:hover{background:var(--orange)}
+  details.faq{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:0 0 10px}
+  details.faq summary{font-weight:600;cursor:pointer}
+  .ovel-btn{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;background:var(--orange);color:var(--ink);font-family:Sora,Inter,sans-serif;font-weight:600;font-size:17px;letter-spacing:-0.01em;text-decoration:none;border-radius:50%;min-height:84px;padding:20px 56px;margin:16px auto;width:calc(100% - 40px);max-width:400px;isolation:isolate;transition:transform .2s ease}
+  .ovel-btn::before,.ovel-btn::after{content:"";position:absolute;inset:-9px -16px;border-radius:50%;border:2px solid var(--orange);opacity:.35;z-index:-1;pointer-events:none}
+  .ovel-btn::after{inset:0;opacity:.5;animation:ovelpulse 2.8s ease-out infinite}
+  .ovel-btn:hover{transform:scale(1.03)}
+  .ovel-btn:disabled{opacity:.6;cursor:default}
+  .ovel-btn .dot{width:18px;height:12px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px rgba(31,26,23,.18);flex:0 0 auto}
+  .ovel-btn::after{animation:none}
+  @keyframes ovelpulse{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.28,1.45);opacity:0}}
+  .btn.ghost{background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
+  .aitool .tweaks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+  .aitool .chip{border:1px solid #E0D2BA;background:#F6EFE3;color:var(--ink);border-radius:999px;padding:8px 14px;font:500 14px Inter,system-ui,sans-serif;cursor:pointer;min-height:38px}
+  .aitool .chip:hover{border-color:#E8651A}.aitool .chip:disabled{opacity:.5;cursor:default}.aitool .chip.undo{background:transparent}
+  .aitool .offer{margin:22px 0 4px;padding:18px 20px;border:1px solid #E0D2BA;border-left:6px solid #E8651A;border-radius:18px;background:#FFFDF9}
+  .aitool .offer b{display:block;font-size:17px;margin:0 0 4px}.aitool .offer p{margin:0 0 12px;color:var(--body)}
+  .aitool .offer .buy{display:inline-block;background:#E8651A;color:#1F1A17;font-weight:700;text-decoration:none;padding:11px 20px;border-radius:999px;margin-right:10px}.aitool .offer .more{color:#C4520F;font-weight:600}
+  .aitool .exbtn{background:none;border:0;padding:0;margin:0 0 0 10px;font:600 13px Inter,system-ui,sans-serif;color:#C4520F;cursor:pointer;text-decoration:underline}
+  @media (max-width:760px){.steps3{grid-template-columns:1fr}}
+  @media print{.offer,header,footer,.aitool form,.steps3,.tips,.others,.cards,details,h2,.pg-hero p{display:none!important}.aitool{border:0}}
+</style>
+<script src="/ovel.js?v=4" defer></script>
+<script src="/ovel-voice.js?v=3" defer></script>
+<script src="/ovel-spell.js?v=1" defer></script>
+
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "AI Quote Builder", "url": "https://ovelani.com/tools/ai-quote-builder.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "description": "Describe the job and your prices. Ovel builds a clean client quote with line items, totals, what's included, payment terms and an expiry date.", "publisher": {"@type": "Organization", "name": "Ovelani LLC", "url": "https://ovelani.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will Ovel make up prices?", "acceptedAnswer": {"@type": "Answer", "text": "No. Ovel only uses the prices you give it. Anything missing shows as [PRICE]."}}, {"@type": "Question", "name": "Does it do the math?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Ovel adds up line items and totals and shows the math. Always double-check the numbers before you send."}}, {"@type": "Question", "name": "Can I send it as a PDF or Word file?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Use Download Word or Save as PDF under the result."}}, {"@type": "Question", "name": "Is it in Spanish?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Write your notes in Spanish and Ovel builds the quote in Spanish."}}]}</script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/" aria-label="Ovelani home">
+      <svg width="42" height="30" viewBox="0 0 200 140" aria-hidden="true"><ellipse cx="100" cy="70" rx="94" ry="62" fill="none" stroke="#E8651A" stroke-width="6" opacity="0.3"/><ellipse cx="100" cy="70" rx="68" ry="45" fill="none" stroke="#E8651A" stroke-width="8" opacity="0.6"/><ellipse cx="100" cy="70" rx="34" ry="22.5" fill="#E8651A"/></svg>
+      <span class="brand">ovelani</span>
+    </a>
+    <nav class="navlinks" aria-label="Main">
+      <a href="/industries.html">Industries</a>
+      <a href="/tools/">AI Tools</a>
+      <a href="/app/">App</a>
+      <a href="/guides/">Guides</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/about.html">About</a>
+      <a href="/es/" lang="es" hreflang="es">Español</a>
+      <a class="btn" href="/#contact">Get Your AI Snapshot</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="pg-hero">
+  <span data-ovel="happy" data-size="96" style="display:block;margin:0 0 10px -6px"></span>
+  <div class="kicker">AI Tool</div>
+  <h1>AI Quote Builder.</h1>
+  <p>Describe the job and your prices. Ovel builds a clean client quote: line items with the math done, totals, what&#x27;s included and not, payment terms and when the quote expires. Sign in with Google or email.</p>
+</div>
+<section class="aitool" aria-label="AI Quote Builder">
+  <form id="aiForm">
+    <label for="aiIn">The job and your prices <button type="button" class="exbtn" id="aiEx">Try an Example</button><span class="count" id="aiCount">0 / 12,000</span>
+      <textarea id="aiIn" data-voice maxlength="12000" required placeholder="Brightside Dental. Website refresh, 5 pages at $250 each. Online booking setup $400. Logo cleanup $150. Monthly care plan $49/month, first 3 months. 50% up front, rest on launch. Quote good for 30 days."></textarea></label>
+    <label for="aiCtx">Client name (optional)<input id="aiCtx" maxlength="200"></label>
+    <div class="row"><button class="ovel-btn" id="aiGo" type="submit"><span class="dot" aria-hidden="true"></span>Build My Quote</button></div>
+    <p class="msg" id="aiMsg" aria-live="polite"></p>
+    <div class="busy" id="aiBusy"><span id="aiOvel" style="display:block;width:64px"></span><span>Ovel is writing…</span></div>
+  </form>
+  <div class="out" id="aiOut" aria-live="polite">
+    <pre id="aiText"></pre>
+    <div class="tweaks" id="aiTweaks" aria-label="Change the draft"></div>
+    <div class="row"><button class="btn dark" type="button" id="aiCopy">Copy</button><button class="btn" type="button" onclick="window.print()">Save as PDF</button><a class="btn ghost" href="/workspace/">Save Clients in Ovel Workspace</a></div>
+    <p class="msg">Ovel's first draft. Check names, numbers and promises before you send.</p>
+    <div class="offer"><b>Want This Done Automatically for Every Client?</b><p>Ovelani sets up AI that drafts your quotes, onboarding and meeting prep from your notes, in your voice.</p><a class="buy" href="https://buy.stripe.com/00wcN61thegN1fQb3n9IQ01" rel="noopener">Set It Up for Me, $299</a> <a class="more" href="/#pricing">See all plans →</a></div>
+  </div>
+</section>
+<h2 style="margin:0 0 14px">How It Works</h2>
+<ol class="steps3"><li>List each item with a price and quantity, plus payment terms if you have them.</li><li>Ovel lays out the quote and does the math. Missing prices show as [PRICE].</li><li>Check every number, then download it as Word or save it as a PDF.</li></ol>
+<h2 style="margin:0 0 10px">Tips</h2>
+<ul class="tips"><li>Give two or three options (Basic, Standard, Plus) so the client picks how, not whether.</li><li>Always add an expiry date so the quote doesn&#x27;t hang open forever.</li><li>Put what&#x27;s not included in writing. It saves arguments later.</li></ul>
+<h2 style="margin:0 0 10px">More AI Tools</h2>
+<div class="others"><a href="/tools/excel-formula-generator.html">AI Excel Formula Generator</a><a href="/tools/ai-spell-checker.html">AI Spell &amp; Grammar Checker</a><a href="/tools/statement-of-work-generator.html">AI Statement of Work Generator</a><a href="/tools/swot-analysis-generator.html">AI SWOT Analysis Generator</a><a href="/tools/ai-proposal-writer.html">AI Proposal Writer</a><a href="/tools/follow-up-email-writer.html">AI Follow-Up Email Writer</a><a href="/tools/meeting-notes-to-action-items.html">Meeting Notes to Action Items</a><a href="/code/">Ovel Code</a></div>
+<h2 style="margin:0 0 12px">Questions</h2>
+<details class="faq"><summary>Will Ovel make up prices?</summary><p>No. Ovel only uses the prices you give it. Anything missing shows as [PRICE].</p></details><details class="faq"><summary>Does it do the math?</summary><p>Yes. Ovel adds up line items and totals and shows the math. Always double-check the numbers before you send.</p></details><details class="faq"><summary>Can I send it as a PDF or Word file?</summary><p>Yes. Use Download Word or Save as PDF under the result.</p></details><details class="faq"><summary>Is it in Spanish?</summary><p>Yes. Write your notes in Spanish and Ovel builds the quote in Spanish.</p></details>
+<div class="cards" style="margin-top:24px">
+  <div class="card"><h2>Want AI Doing This Automatically?</h2><p>Ovelani sets up AI that works inside your business every day. Get three specific ideas from Ovel in about 20 seconds.</p><a class="more" href="/#contact">Get my AI Snapshot →</a></div>
+  <div class="card"><h2>Run a Consulting Practice?</h2><p>See how Ovel helps consultants write proposals, run client work and win more clients.</p><a class="more" href="/consultants.html">Ovelani for consultants →</a></div>
+</div>
+<script>
+(function(){
+  var RELAY="https://ovel.cuccio-nicholas.workers.dev", TASK="quote", PROMPT="Build a client quote from my notes with line items, exact totals, what's included and not, payment terms and an expiry date.", L={"more": "Add a few more details first.", "limit": "You've hit today's limit. ", "fail": "Ovel couldn't write that right now. ", "own": "Open it in your own AI chat instead</a> (we copy the request for you).", "copied": "Copied!", "copy": "Copy", "count": " / 12,000", "tweaks": [["Add Options", "Rewrite it as three options (Basic, Standard, Plus) using only the items and prices given."], ["Shorter", "Make it shorter and tighter, keeping every price."], ["Friendlier", "Make the wording warmer, keeping every price and term."], ["In Spanish", "Translate the whole quote into natural Latin American Spanish, including headings and labels."]], "undo": "Undo", "restored": "Your last draft is saved below."};
+  var f=document.getElementById("aiForm"), ta=document.getElementById("aiIn"), cx=document.getElementById("aiCtx"), out=document.getElementById("aiOut"), pre=document.getElementById("aiText"), busy=document.getElementById("aiBusy"), msg=document.getElementById("aiMsg"), go=document.getElementById("aiGo"), cnt=document.getElementById("aiCount"), tw=document.getElementById("aiTweaks"), ex=document.getElementById("aiEx");
+  var KEY="ovel-tool-"+TASK+"-"+(document.documentElement.lang||"en"), prev=[];
+  function save(){try{localStorage.setItem(KEY,JSON.stringify({i:ta.value,c:cx.value,o:pre.textContent}));}catch(e){}}
+  function count(){cnt.textContent=ta.value.length.toLocaleString()+L.count;}
+  ta.addEventListener("input",count);
+  function tidy(t){return t.replace(/\*\*([^*\n]+)\*\*/g,"$1").replace(/^#{1,6}\s+/gm,"").replace(/^\s*\*\s+/gm,"- ");}
+  function chat(){var p=PROMPT+(cx.value.trim()?"\n\n"+cx.value.trim():"")+"\n\nMy notes:\n"+ta.value.trim(); if(navigator.clipboard)navigator.clipboard.writeText(p); window.open("https://claude.ai/new","_blank","noopener");}
+  function fail(lim){msg.innerHTML=(lim?L.limit:L.fail)+'<a href="#" id="aiChat">'+L.own; var c=document.getElementById("aiChat"); if(c)c.addEventListener("click",function(ev){ev.preventDefault();chat();});}
+  function setBusy(on){go.disabled=on; busy.classList.toggle("on",on); [].forEach.call(tw.querySelectorAll("button"),function(b){b.disabled=on;}); if(on&&window.Ovel&&Ovel.render)Ovel.render(document.getElementById("aiOvel"),"thinking");}
+  function run(task,input,first){
+    msg.textContent=""; setBusy(true);
+    var keep=pre.textContent, shown=false;
+    fetch(RELAY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({session:(window.OvelAuth&&OvelAuth.session())||"",task:task,input:input,context:cx.value+(window.OvelProfile?OvelProfile.text():""),stream:true})})
+      .then(function(r){
+        if(r.ok&&r.headers.get("X-Ovel-Stream")&&r.body&&r.body.getReader){
+          var rd=r.body.getReader(), dec=new TextDecoder(), txt="";
+          function pump(){return rd.read().then(function(x){
+            if(x.done)return;
+            txt+=dec.decode(x.value,{stream:true});
+            if(!shown&&txt.trim()){shown=true;busy.classList.remove("on");out.classList.add("on");if(first)out.scrollIntoView({behavior:"smooth",block:"start"});}
+            pre.textContent=tidy(txt); return pump();});}
+          return pump().then(function(){ if(!txt.trim()){pre.textContent=keep;fail(false);} else {pre.textContent=tidy(txt).trim();save();} });
+        }
+        return r.json().then(function(j){
+          if(r.ok&&j.text){pre.textContent=j.text;out.classList.add("on");if(first)out.scrollIntoView({behavior:"smooth",block:"start"});save();return;}
+          fail(j&&j.error&&j.error.indexOf("limit")===0);
+        });
+      })
+      .catch(function(){pre.textContent=keep;fail(false);})
+      .then(function(){setBusy(false);});
+  }
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    if(ta.value.trim().length<10){msg.textContent=L.more;ta.focus();return;}
+    prev=[]; out.classList.remove("on"); pre.textContent=""; run(TASK,ta.value,true);
+  });
+  if(ex)ex.addEventListener("click",function(){ta.value=ta.getAttribute("placeholder");count();if(f.requestSubmit)f.requestSubmit();else f.dispatchEvent(new Event("submit",{cancelable:true}));});
+  L.tweaks.forEach(function(t){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=t[0];b.addEventListener("click",function(){if(!pre.textContent.trim())return;prev.push(pre.textContent);undo.hidden=false;run("refine","Instruction: "+t[1]+"\n\nDraft:\n"+pre.textContent,false);});tw.appendChild(b);});
+  var undo=document.createElement("button");undo.type="button";undo.className="chip undo";undo.textContent=L.undo;undo.hidden=true;undo.addEventListener("click",function(){if(prev.length){pre.textContent=prev.pop();save();}undo.hidden=!prev.length;});tw.appendChild(undo);
+  try{var sv=JSON.parse(localStorage.getItem(KEY)||"null");if(sv&&sv.o){ta.value=sv.i||"";cx.value=sv.c||"";pre.textContent=sv.o;out.classList.add("on");count();msg.textContent=L.restored;}}catch(e){}
+  document.getElementById("aiCopy").addEventListener("click",function(){var b=this;if(navigator.clipboard)navigator.clipboard.writeText(pre.textContent).then(function(){b.textContent=L.copied;setTimeout(function(){b.textContent=L.copy},1800);});});
+})();
+</script>
+</main>
+
+<footer class="site-foot ofoot">
+<style>
+  .ofoot{border-top:1px solid var(--line,#E0D2BA);padding:44px 0 28px;font-size:14px;color:var(--muted,#6B5F55);background:var(--cream,#F6EFE3)}
+  .ofoot .wrap{display:block!important}
+  .ofoot .fcols{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:28px}
+  .ofoot h4{font:600 13px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink,#1F1A17);margin:0 0 12px}
+  .ofoot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .ofoot a{color:var(--muted,#6B5F55);text-decoration:none}.ofoot a:hover{color:var(--ink,#1F1A17);text-decoration:underline}
+  .ofoot .fbrand{font:600 20px Sora,Inter,sans-serif;letter-spacing:-.03em;color:var(--ink,#1F1A17);display:block;margin:0 0 6px}
+  .ofoot .fbrand:hover{text-decoration:none}
+  .ofoot p{margin:0 0 10px;max-width:260px}
+  .ofoot .fbottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line,#E0D2BA);margin-top:32px;padding-top:18px;font-size:13px}
+  .ofoot .fbottom span a{margin-left:14px}
+  @media (max-width:760px){.ofoot .fcols{grid-template-columns:1fr 1fr}.ofoot .fcols>div:first-child{grid-column:1/-1}}
+</style>
+  <div class="wrap">
+    <div class="fcols">
+      <div><a class="fbrand" href="/">ovelani</a><p>AI that works for your business. Full-service AI consulting for companies of every size.</p><p>Ovel runs on Claude, the AI model made by Anthropic. Ovelani is an independent company.</p><p><a href="mailto:hello@ovelani.com">hello@ovelani.com</a></p></div>
+      <div><h4>AI Tools</h4><ul><li><a href="/tools/">All AI Tools</a></li><li><a href="/code/">Ovel Code</a></li><li><a href="/workspace/">Ovel Workspace</a></li><li><a href="/app/">Ovelani App</a></li><li><a href="/calculator.html">Savings Calculator</a></li><li><a href="/examples.html">See Ovel in Action</a></li><li><a href="/embed/">Tools for Your Website</a></li></ul></div><div><h4>Company</h4><ul><li><a href="/#services">Services</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/about.html">About</a></li><li><a href="/industries.html">Industries</a></li><li><a href="/consultants.html">For Consultants</a></li><li><a href="/consultants.html#partners">Partner Program</a></li></ul></div><div><h4>Resources</h4><ul><li><a href="/guides/">AI Guides</a></li><li><a href="/picks.html">Ovel's AI Picks</a></li><li><a href="/ai-policy-template.html">AI Policy Template</a></li><li><a href="/consultant-toolkit.html">Consultant Toolkit</a></li><li><a href="/es/">Español</a></li></ul></div>
+    </div>
+    <div class="fbottom"><span>© 2026 Ovelani LLC · <a href="/privacy.html" style="margin:0">Privacy</a> · <a href="/terms.html" style="margin:0">Terms</a></span><span><a href="https://www.linkedin.com/company/ovelani/">LinkedIn</a><a href="https://www.instagram.com/ovelani.ai/">Instagram</a><a href="https://www.youtube.com/@ovelaniai">YouTube</a><a href="https://x.com/ovelani_ai">X</a></span></div>
+  </div>
+</footer>
+<script src="/ovel-chat.js?v=7" defer></script>
+<script src="/ovel-profile.js" defer></script>
+<script src="/ovel-export.js" defer></script>
+</body>
+</html>
