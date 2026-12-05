@@ -359,7 +359,8 @@
     <div class="chatlog" id="chatLog" aria-live="polite"></div>
     <div class="chips" id="chatChips"><button type="button" class="chip">¿Qué puede hacer la IA por mi negocio?</button><button type="button" class="chip">Escribe un correo de seguimiento para un cliente</button><button type="button" class="chip">¿Cómo empiezo a usar IA en el trabajo?</button></div>
     <div class="chatbar"><textarea id="chatIn" rows="1" maxlength="5000" placeholder="Pregúntale a Ovel…" aria-label="Pregúntale a Ovel…"></textarea><button class="sendb" id="chatSend" type="button">Enviar</button></div>
-    <button type="button" class="linkbtn" id="chatNew">Nuevo chat</button>
+    <button type="button" class="linkbtn" id="chatNew">Nuevo chat</button> <button type="button" class="linkbtn" id="chatPast" style="margin-left:14px" aria-expanded="false">Chats Anteriores</button>
+    <div id="pastBox" hidden><input id="pastQ" type="search" placeholder="Busca en tus chats anteriores…" aria-label="Busca en tus chats anteriores…" maxlength="100"><div id="pastList"></div></div>
   </section>
 
   <!-- AI TOOLS -->
@@ -737,7 +738,36 @@
   $("chatSend").addEventListener("click",function(){ask(inp.value);});
   inp.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();ask(inp.value);}});inp.addEventListener("input",function(){inp.style.height="auto";inp.style.height=Math.min(150,inp.scrollHeight)+"px";});
   [].forEach.call($("chatChips").querySelectorAll(".chip"),function(c){c.addEventListener("click",function(){ask(c.textContent);});});
-  $("chatNew").addEventListener("click",function(){msgs=[];store(KEY,msgs);draw();});
+  /* Past chats: "New chat" saves the old chat; search and reopen it. Kept small so account sync stays under its size limit. */
+  var PKEY=(window.OvelAcct?OvelAcct.key("ovel-app-past-"+C.lang):"ovel-app-past-"+C.lang), PL=["Chats Anteriores", "Busca en tus chats anteriores…", "Aún no hay chats anteriores. Cuando empieces un chat nuevo, el anterior se guarda aquí.", "Nada coincide con tu búsqueda.", "Abrir", "Borrar", "mensajes"];
+  function pastAll(){return store(PKEY)||[];}
+  function totalSize(){var n=0;try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^ovel[-_]/.test(k))n+=k.length+(localStorage.getItem(k)||"").length;}}catch(e){}return n;}
+  function pastSave(list){list=list.slice(0,25);store(PKEY,list);while(list.length>1&&totalSize()>300000){list.pop();store(PKEY,list);}}
+  function archive(){
+    if(!msgs.length)return;
+    var first=(msgs.filter(function(m){return m.role==="user";})[0]||msgs[0]).content||"";
+    var item={t:Date.now(),title:first.replace(/\s+/g," ").slice(0,90),m:msgs.slice(-40).map(function(x){return {role:x.role,content:String(x.content||"").slice(0,4000)};})};
+    var list=pastAll().filter(function(p){return JSON.stringify(p.m)!==JSON.stringify(item.m);});list.unshift(item);pastSave(list);
+  }
+  function pastDraw(){
+    var q=($("pastQ").value||"").trim().toLowerCase(), list=pastAll(), box=$("pastList");
+    var hits=list.map(function(p,i){return {p:p,i:i};}).filter(function(x){return !q||x.p.m.some(function(m){return String(m.content).toLowerCase().indexOf(q)>=0;});});
+    if(!list.length){box.innerHTML='<p class="pastnone">'+esc(PL[2])+'</p>';return;}
+    if(!hits.length){box.innerHTML='<p class="pastnone">'+esc(PL[3])+'</p>';return;}
+    box.innerHTML=hits.map(function(x){
+      var snip="";if(q){var m=x.p.m.filter(function(m){return String(m.content).toLowerCase().indexOf(q)>=0;})[0];if(m){var c=String(m.content),j=c.toLowerCase().indexOf(q);snip=(j>40?"…":"")+c.slice(Math.max(0,j-40),j+80)+"…";}}
+      return '<div class="pastit"><button type="button" class="pastopen" data-i="'+x.i+'"><b>'+esc(x.p.title||"…")+'</b><small>'+esc(new Date(x.p.t).toLocaleDateString(C.lang==="es"?"es":"en-US",{month:"short",day:"numeric",year:"numeric"}))+' · '+x.p.m.length+' '+PL[6]+'</small>'+(snip?'<span>'+esc(snip)+'</span>':'')+'</button><button type="button" class="pastdel" data-i="'+x.i+'" aria-label="'+esc(PL[5])+'">'+esc(PL[5])+'</button></div>';
+    }).join("");
+  }
+  $("chatNew").addEventListener("click",function(){archive();msgs=[];store(KEY,msgs);draw();if(!$("pastBox").hidden)pastDraw();});
+  $("chatPast").addEventListener("click",function(){var b=$("pastBox");b.hidden=!b.hidden;this.setAttribute("aria-expanded",String(!b.hidden));if(!b.hidden){pastDraw();$("pastQ").focus();}});
+  $("pastQ").addEventListener("input",pastDraw);
+  $("pastList").addEventListener("click",function(e){
+    var o=e.target.closest(".pastopen"),d=e.target.closest(".pastdel"),list=pastAll();
+    if(d){list.splice(+d.getAttribute("data-i"),1);pastSave(list);pastDraw();return;}
+    if(o&&!busy){var p=list[+o.getAttribute("data-i")];if(!p)return;list.splice(+o.getAttribute("data-i"),1);pastSave(list);archive();msgs=p.m.slice();store(KEY,msgs);draw();$("pastBox").hidden=true;$("chatPast").setAttribute("aria-expanded","false");log.scrollIntoView({block:"start",behavior:"smooth"});}
+  });
+  (function(){var st=document.createElement("style");st.textContent="#pastBox{margin:8px 0 4px;border:1px solid var(--line,#E0D2BA);border-radius:16px;padding:12px;background:#fff}#pastQ{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line,#E0D2BA);border-radius:12px;font:15px Inter,system-ui,sans-serif;background:var(--cream,#FBF5EA)}#pastList{margin-top:8px;max-height:360px;overflow:auto}.pastit{display:flex;gap:6px;align-items:stretch;border-top:1px solid var(--line,#E0D2BA)}.pastit:first-child{border-top:0}.pastopen{flex:1;text-align:left;background:none;border:0;padding:10px 4px;cursor:pointer;font:14px Inter,system-ui,sans-serif;color:inherit}.pastopen b{display:block;font-weight:600}.pastopen small{display:block;color:var(--muted,#6B5F55);font-size:12px}.pastopen span{display:block;color:var(--muted,#6B5F55);font-size:13px;margin-top:2px}.pastdel{background:none;border:0;color:var(--burnt,#B85A1B);font:600 12px Inter,system-ui,sans-serif;cursor:pointer;padding:0 6px}.pastnone{color:var(--muted,#6B5F55);font-size:14px;margin:8px 4px}";document.head.appendChild(st);})();
   draw();
 
   /* ----- AI tools ----- */
