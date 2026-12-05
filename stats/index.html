@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Ovel Usage | Ovelani</title>
+<link rel="icon" href="/favicon.svg">
+<script src="/ovel-auth.js?v=4" data-require="1"></script>
+<style>
+  body{margin:0;background:#F6EFE3;color:#1F1A17;font:16px/1.5 Inter,system-ui,sans-serif}
+  .wrap{max-width:860px;margin:0 auto;padding:32px 20px 60px}
+  h1{font:600 28px Sora,Inter,sans-serif;letter-spacing:-.02em;margin:0 0 4px}
+  .sub{color:#6B5F55;margin:0 0 24px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 28px}
+  .card{background:#FFFDF9;border:1px solid #E0D2BA;border-radius:16px;padding:14px 16px}
+  .card b{display:block;font:600 28px Sora,Inter,sans-serif;color:#E8651A}
+  .card span{font-size:13px;color:#6B5F55}
+  h2{font:600 18px Sora,Inter,sans-serif;margin:28px 0 10px}
+  table{width:100%;border-collapse:collapse;background:#FFFDF9;border:1px solid #E0D2BA;border-radius:16px;overflow:hidden;font-size:14px}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid #EFE4D2}
+  th{background:#F1E6D4;font-weight:600}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+  .msg{color:#6B5F55}
+  .bar{height:8px;background:#E8651A;border-radius:6px;opacity:.8}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Ovel Usage</h1>
+  <p class="sub">Counts only, no messages or personal details. Private to the owner.</p>
+  <p class="msg" id="msg">Loading…</p>
+  <div class="cards" id="cards"></div>
+  <h2>What People Use (Last 30 Days)</h2>
+  <table id="top"><thead><tr><th>What</th><th class="n">7 days</th><th class="n">30 days</th><th style="width:30%"></th></tr></thead><tbody></tbody></table>
+  <h2>By Day</h2>
+  <table id="daily"><thead><tr><th>Day</th><th class="n">Chats</th><th class="n">Tool runs</th><th class="n">Sign-ins</th><th class="n">New users</th></tr></thead><tbody></tbody></table>
+</main>
+<script>
+(function(){
+  var RELAY="https://ovel.cuccio-nicholas.workers.dev/";
+  var NAMES={chat_site:"Chat on ovelani.com",chat_app:"Chat in the app",chat_code:"Ovel Code",chat_cuccio:"Cuccio & Co. site assistant",chat_files:"Chats with files",chat_with_business:"Chats using saved business details",signin:"Sign-ins",new_user:"New users",remembered:"Facts Ovel remembered",limit_hit:"Hit a daily limit",embed:"Embedded tool runs",spanish:"Spanish tool runs",
+    tool_proposal:"Proposal Writer",tool_meeting:"Meeting Notes to Action Items",tool_followup:"Follow-Up Email Writer",tool_plan:"90-Day Plan",tool_jobpost:"Job Description Writer",tool_reply:"Review Replies",tool_social:"Social Posts",tool_quote:"Quote Builder",tool_onboard:"Onboarding Checklist",tool_agenda:"Meeting Agenda Maker",tool_formula:"Excel Formula Generator",tool_proofread:"Spell & Grammar Checker",tool_sow:"Statement of Work",tool_swot:"SWOT Analysis",tool_refine:"Draft tweaks (Shorter, Friendlier…)",tool_snapshot:"AI Snapshot",tool_bizplan:"AI Business Plan",tool_review:"Website Review",tool_compete:"Competitor Check",tool_report:"Reports",tool_brief:"Briefs"};
+  function el(t,h){var e=document.createElement(t);e.innerHTML=h;return e;}
+  function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function go(){
+    var s=window.OvelAuth&&OvelAuth.session(); if(!s){setTimeout(go,500);return;}
+    fetch(RELAY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task:"stats",session:s,days:30})})
+      .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j};});})
+      .then(function(res){
+        var msg=document.getElementById("msg");
+        if(!res.ok){msg.textContent=res.j&&res.j.error==="forbidden"?"This page is only for the Ovelani owner account.":"Couldn't load the numbers. Try again in a minute.";return;}
+        var days=res.j.days||{}, keys=Object.keys(days).sort().reverse(), cut=new Date(Date.now()-6*864e5).toISOString().slice(0,10);
+        var t7={},t30={};
+        keys.forEach(function(d){var v=days[d];for(var k in v){t30[k]=(t30[k]||0)+v[k];if(d>=cut)t7[k]=(t7[k]||0)+v[k];}});
+        function sum(o,pre){var n=0;for(var k in o)if(k.indexOf(pre)===0)n+=o[k];return n;}
+        msg.textContent=keys.length?"Updated "+new Date().toLocaleString()+".":"No usage recorded yet. Counting started Dec 5, 2026.";
+        var C=document.getElementById("cards");
+        [["Chats (7 days)",sum(t7,"chat_")-(t7.chat_files||0)-(t7.chat_with_business||0)],["Tool runs (7 days)",sum(t7,"tool_")],["Sign-ins (7 days)",t7.signin||0],["New users (30 days)",t30.new_user||0],["Facts remembered (30 days)",t30.remembered||0]].forEach(function(c){C.appendChild(el("div",'<b>'+c[1]+'</b><span>'+c[0]+'</span>')).className="card";});
+        var rows=Object.keys(t30).sort(function(a,b){return t30[b]-t30[a];}), max=t30[rows[0]]||1, tb=document.querySelector("#top tbody");
+        rows.forEach(function(k){tb.appendChild(el("tr",'<td>'+esc(NAMES[k]||k)+'</td><td class="n">'+(t7[k]||0)+'</td><td class="n">'+t30[k]+'</td><td><div class="bar" style="width:'+Math.max(4,Math.round(100*t30[k]/max))+'%"></div></td>'));});
+        var db=document.querySelector("#daily tbody");
+        keys.forEach(function(d){var v=days[d];db.appendChild(el("tr",'<td>'+d+'</td><td class="n">'+(sum(v,"chat_")-(v.chat_files||0)-(v.chat_with_business||0))+'</td><td class="n">'+sum(v,"tool_")+'</td><td class="n">'+(v.signin||0)+'</td><td class="n">'+(v.new_user||0)+'</td>'));});
+      }).catch(function(){document.getElementById("msg").textContent="Couldn't load the numbers. Try again in a minute.";});
+  }
+  go();
+})();
+</script>
+</body>
+</html>

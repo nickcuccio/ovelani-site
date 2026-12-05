@@ -164,6 +164,17 @@ function sys(fixed, extra) {
   if (extra && extra.trim()) out.push({ type: "text", text: extra });
   return out;
 }
+// Usage counts: one small record per day (counts only, no message text or personal data). Kept 120 days.
+const OWNER_EMAILS = ["cuccio.nicholas@gmail.com"];
+async function track(env, day, names) {
+  if (!env.LIMITS) return;
+  try {
+    const k = "stats:" + day;
+    const d = JSON.parse((await env.LIMITS.get(k)) || "{}");
+    names.forEach((n) => { if (n) d[n] = (d[n] || 0) + 1; });
+    await env.LIMITS.put(k, JSON.stringify(d), { expirationTtl: 60 * 60 * 24 * 120 });
+  } catch (e) {}
+}
 async function readSession(env, token) {
   try {
     const [payload, sig] = String(token || "").split(".");
@@ -247,6 +258,13 @@ export default {
 
     const isCuccio = CUCCIO_ORIGINS.includes(origin);
     if (isCuccio && !(body && body.task === "chat")) return json({ error: "bad_request" }, 400, headers);
+    if (!isCuccio && body && body.task === "stats") {
+      const su = await readSession(env, body.session);
+      if (!su || !OWNER_EMAILS.includes(String(su.email || "").toLowerCase())) return json({ error: "forbidden" }, 403, headers);
+      const n = Math.min(Math.max(parseInt(body.days || "30", 10) || 30, 1), 120); const out = {};
+      for (let i = 0; i < n; i++) { const dd = new Date(Date.now() - i * 864e5).toISOString().slice(0, 10); try { const v = await env.LIMITS.get("stats:" + dd); if (v) out[dd] = JSON.parse(v); } catch (e) {} }
+      return json({ days: out }, 200, headers);
+    }
     if (!isCuccio && body && body.task === "auth") {
       const idt = String(body.credential || "");
       if (!idt || idt.length > 5000) return json({ error: "bad_request" }, 400, headers);
@@ -255,15 +273,15 @@ export default {
       const t = await r.json();
       if (t.aud !== GOOGLE_CLIENT_ID || !["accounts.google.com", "https://accounts.google.com"].includes(t.iss) || String(t.email_verified) !== "true" || Number(t.exp) * 1000 < Date.now()) return json({ error: "bad_token" }, 401, headers);
       const user = { sub: "e:" + String(t.email || "").toLowerCase(), email: String(t.email || "").toLowerCase(), name: String(t.name || t.given_name || "").slice(0, 80), picture: String(t.picture || "").slice(0, 300) };
-      if (env.LIMITS) { try { const k = "user:" + user.sub; if (!(await env.LIMITS.get(k))) await env.LIMITS.put(k, JSON.stringify({ email: user.email, name: user.name, joined: new Date().toISOString() })); } catch (e) {} }
-      return json({ session: await makeSession(env, user), user: { name: user.name, email: user.email, picture: user.picture } }, 200, headers);
+      if (env.LIMITS) { try { const k = "user:" + user.sub; if (!(await env.LIMITS.get(k))) { await env.LIMITS.put(k, JSON.stringify({ email: user.email, name: user.name, joined: new Date().toISOString() })); await track(env, day, ["new_user"]); } } catch (e) {} }
+      await track(env, day, ["signin"]); return json({ session: await makeSession(env, user), user: { name: user.name, email: user.email, picture: user.picture } }, 200, headers);
     }
     if (!isCuccio && body && body.task === "auth_config") return json({ google: true, email: !!env.FIREBASE_API_KEY }, 200, headers);
     if (!isCuccio && body && body.task === "email_start") {
       if (!env.FIREBASE_API_KEY) return json({ error: "not_configured" }, 503, headers);
       const email = String(body.email || "").trim().toLowerCase();
       if (!/^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/.test(email)) return json({ error: "bad_email" }, 400, headers);
-      if (!(await bump(env, `mail:${day}:${ip}`, 8)) || !(await bump(env, `mailto:${day}:${email}`, 4))) return json({ error: "limit_user" }, 429, headers);
+      if (!(await bump(env, `mail:${day}:${ip}`, 8)) || !(await bump(env, `mailto:${day}:${email}`, 4))) { await track(env, day, ["limit_hit"]); return json({ error: "limit_user" }, 429, headers); }
       let back = String(body.back || "/app/");
       if (!/^\/[a-zA-Z0-9\/._-]{0,120}$/.test(back)) back = "/app/";
       const r = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key=" + env.FIREBASE_API_KEY, {
@@ -277,11 +295,11 @@ export default {
       if (!env.FIREBASE_API_KEY) return json({ error: "not_configured" }, 503, headers);
       const email = String(body.email || "").trim().toLowerCase(), pw = String(body.password || ""), mode = body.mode;
       if (!/^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/.test(email)) return json({ error: "bad_email" }, 400, headers);
-      if (!(await bump(env, `pw:${day}:${ip}`, 30))) return json({ error: "limit_user" }, 429, headers);
+      if (!(await bump(env, `pw:${day}:${ip}`, 30))) { await track(env, day, ["limit_hit"]); return json({ error: "limit_user" }, 429, headers); }
       const IT = "https://identitytoolkit.googleapis.com/v1/accounts:";
       const call = (path, data) => fetch(IT + path + "?key=" + env.FIREBASE_API_KEY, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) }).then(async (r) => ({ ok: r.ok, j: await r.json().catch(() => ({})) }));
       if (mode === "reset") {
-        if (!(await bump(env, `mailto:${day}:${email}`, 4))) return json({ error: "limit_user" }, 429, headers);
+        if (!(await bump(env, `mailto:${day}:${email}`, 4))) { await track(env, day, ["limit_hit"]); return json({ error: "limit_user" }, 429, headers); }
         await call("sendOobCode", { requestType: "PASSWORD_RESET", email });
         return json({ ok: true }, 200, headers);
       }
@@ -300,7 +318,7 @@ export default {
       }
       const user = { sub: "e:" + email, email, name: email.split("@")[0], picture: "" };
       if (env.LIMITS) { try { const k = "user:" + user.sub; if (!(await env.LIMITS.get(k))) await env.LIMITS.put(k, JSON.stringify({ email, joined: new Date().toISOString(), via: "password" })); } catch (e) {} }
-      return json({ session: await makeSession(env, user), user: { name: user.name, email, picture: "" } }, 200, headers);
+      await track(env, day, ["signin"]); return json({ session: await makeSession(env, user), user: { name: user.name, email, picture: "" } }, 200, headers);
     }
     if (!isCuccio && body && body.task === "email_finish") {
       if (!env.FIREBASE_API_KEY) return json({ error: "not_configured" }, 503, headers);
@@ -313,7 +331,7 @@ export default {
       if (!r.ok || !t.localId || String(t.email || "").toLowerCase() !== email) return json({ error: "bad_link" }, 401, headers);
       const user = { sub: "e:" + email, email, name: email.split("@")[0], picture: "" };
       if (env.LIMITS) { try { const k = "user:" + user.sub; if (!(await env.LIMITS.get(k))) await env.LIMITS.put(k, JSON.stringify({ email, joined: new Date().toISOString(), via: "email" })); } catch (e) {} }
-      return json({ session: await makeSession(env, user), user: { name: user.name, email: user.email, picture: "" } }, 200, headers);
+      await track(env, day, ["signin"]); return json({ session: await makeSession(env, user), user: { name: user.name, email: user.email, picture: "" } }, 200, headers);
     }
     if (!isCuccio && body && (body.task === "sync_get" || body.task === "sync_put")) {
       const u = await readSession(env, body.session);
@@ -323,7 +341,7 @@ export default {
       if (body.task === "sync_get") { let d = null; try { d = await env.LIMITS.get(k); } catch (e) {} return json({ data: d ? JSON.parse(d) : null }, 200, headers); }
       const data = JSON.stringify(body.data || {});
       if (data.length > 400000) return json({ error: "too_big" }, 413, headers);
-      if (!(await bump(env, `sync:${day}:${u.sub}`, 300))) return json({ error: "limit_user" }, 429, headers);
+      if (!(await bump(env, `sync:${day}:${u.sub}`, 300))) { await track(env, day, ["limit_hit"]); return json({ error: "limit_user" }, 429, headers); }
       try { await env.LIMITS.put(k, data); } catch (e) { return json({ error: "storage" }, 503, headers); }
       return json({ ok: true }, 200, headers);
     }
@@ -336,6 +354,7 @@ export default {
       if (isCode && !(await readSession(env, body.session))) return json({ error: "signed_out" }, 401, headers);
       while (msgs.length && msgs[0].role !== "user") msgs.shift();
       if (!msgs.length || msgs[msgs.length - 1].role !== "user") return json({ error: "bad_request" }, 400, headers);
+      { const pg = String(body.page || ""); await track(env, day, [isCuccio ? "chat_cuccio" : isCode ? "chat_code" : /^\/(es\/)?app\//.test(pg) ? "chat_app" : "chat_site", body.files && body.files.length ? "chat_files" : "", (!isCuccio && body.profile) ? "chat_with_business" : ""]); }
       const screen = isCuccio ? String(body.screen || "").replace(/[<>]/g, " ").slice(0, 2000) : "";
       const profile = isCuccio ? "" : String(body.profile || "").replace(/[<>]/g, "").slice(0, 1500);
       const page = String(body.page || "").replace(/[^a-zA-Z0-9\/._#-]/g, "").slice(0, 120) + (body.title ? " (" + String(body.title).replace(/[^\p{L}\p{N} |&.,:'-]/gu, "").slice(0, 100) + ")" : "");
@@ -343,7 +362,7 @@ export default {
       if (rawFiles.length) {
         const fu = await readSession(env, body.session);
         if (!fu) return json({ error: "signed_out" }, 401, headers);
-        if (!(await bump(env, `files:${day}:${fu.sub}`, parseInt(env.FILES_USER_CAP || "30", 10)))) return json({ error: "limit_user" }, 429, headers);
+        if (!(await bump(env, `files:${day}:${fu.sub}`, parseInt(env.FILES_USER_CAP || "30", 10)))) { await track(env, day, ["limit_hit"]); return json({ error: "limit_user" }, 429, headers); }
         const blocks = []; let textBudget = 80000;
         for (const f of rawFiles) {
           const name = String((f && f.name) || "file").replace(/[<>"\n\r]/g, "").slice(0, 120);
@@ -359,7 +378,7 @@ export default {
         const last = msgs[msgs.length - 1];
         last.content = blocks.concat([{ type: "text", text: last.content }]);
       }
-      if (!(await bump(env, (isCuccio ? "c" : "") + `chat:${day}:${ip}`, parseInt(env.CHAT_IP_CAP || "40", 10)))) return json({ error: "limit_user" }, 429, headers);
+      if (!(await bump(env, (isCuccio ? "c" : "") + `chat:${day}:${ip}`, parseInt(env.CHAT_IP_CAP || "40", 10)))) { await track(env, day, ["limit_hit"]); return json({ error: "limit_user" }, 429, headers); }
       if (!(await bump(env, (isCuccio ? "c" : "") + `allchat:${day}`, parseInt(env.DAILY_CAP || "300", 10)))) return json({ error: "limit_daily" }, 429, headers);
       let sites = "";
       if (!isCuccio && !isCode) {
@@ -400,6 +419,7 @@ export default {
       const md = await mr.json();
       let mt = (md.content || []).filter((c) => c.type === "text").map((c) => c.text).join("\n").trim();
       if (!mt || /^NONE\.?$/i.test(mt)) mt = "NONE";
+      if (mt !== "NONE") await track(env, day, ["remembered"]);
       return json({ text: mt.slice(0, 800) }, 200, headers);
     }
     const task = TASKS[body && body.task];
@@ -409,8 +429,9 @@ export default {
     if (!task || input.length < 10) return json({ error: "bad_request" }, 400, headers);
     const GATED = ["proofread", "formula", "sow", "swot", "quote", "onboard", "agenda", "proposal", "meeting", "followup", "plan", "jobpost", "reply", "social", "review", "compete", "report", "refine", "brief"];
     if (GATED.includes(body.task) && !body.embed && !(await readSession(env, body.session))) return json({ error: "signed_out" }, 401, headers);
+    await track(env, day, ["tool_" + body.task, body.embed ? "embed" : "", /Responde en español/.test(context) ? "spanish" : ""]);
 
-    if (!(await bump(env, `ip:${day}:${ip}`, parseInt(env.PER_IP_CAP || "25", 10)))) return json({ error: "limit_user" }, 429, headers);
+    if (!(await bump(env, `ip:${day}:${ip}`, parseInt(env.PER_IP_CAP || "25", 10)))) { await track(env, day, ["limit_hit"]); return json({ error: "limit_user" }, 429, headers); }
     if (!(await bump(env, `all:${day}`, parseInt(env.DAILY_CAP || "300", 10)))) return json({ error: "limit_daily" }, 429, headers);
 
     let site = "";
