@@ -370,6 +370,12 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { headers });
     if (request.method === "GET" && new URL(request.url).pathname === "/stats") return stats(env);
     if (request.method === "GET" && new URL(request.url).pathname === "/selfcheck") return selfcheck(env);
+    if (request.method === "GET" && /^\/share\/[A-Za-z0-9_-]{10,40}$/.test(new URL(request.url).pathname)) {
+      const sh = { "content-type": "application/json", "cache-control": "no-store", "Access-Control-Allow-Origin": "https://ovelani.com", "X-Robots-Tag": "noindex" };
+      let v = null; try { v = JSON.parse((await env.LIMITS.get("share:" + new URL(request.url).pathname.slice(7))) || "null"); } catch (e) {}
+      if (!v) return new Response(JSON.stringify({ error: "not_found" }), { status: 404, headers: sh });
+      return new Response(JSON.stringify({ t: v.t, x: v.x, l: v.l, c: v.c }), { headers: sh });
+    }
     if (request.method !== "POST") return new Response("Ovel relay is running.", { headers });
     if (!ALLOWED_ORIGINS.includes(origin)) return json({ error: "forbidden" }, 403, headers);
     if (!env.ANTHROPIC_API_KEY) return json({ error: "not_configured" }, 503, headers);
@@ -481,6 +487,25 @@ export default {
       const user = { sub: "e:" + email, email, name: email.split("@")[0], picture: "" };
       if (env.LIMITS) { try { const k = "user:" + user.sub; if (!(await env.LIMITS.get(k))) await env.LIMITS.put(k, JSON.stringify({ email, joined: new Date().toISOString(), via: "email" })); } catch (e) {} }
       await track(env, day, ["signin"]); return json({ session: await makeSession(env, user), user: { name: user.name, email: user.email, picture: "" } }, 200, headers);
+    }
+    if (!isCuccio && body && (body.task === "share_create" || body.task === "share_delete")) {
+      // Shared links: a read-only copy of a finished draft at ovelani.com/share/#<id>, kept 90 days.
+      const u = await readSession(env, body.session);
+      if (!u) return json({ error: "signed_out" }, 401, headers);
+      if (!env.LIMITS) return json({ error: "storage" }, 503, headers);
+      if (body.task === "share_delete") {
+        const id = String(body.id || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40);
+        let v = null; try { v = JSON.parse((await env.LIMITS.get("share:" + id)) || "null"); } catch (e) {}
+        if (v && v.o === u.sub) { try { await env.LIMITS.delete("share:" + id); } catch (e) {} }
+        return json({ ok: true }, 200, headers);
+      }
+      const x = String(body.text || "").slice(0, 20000).trim(), t = String(body.title || "").replace(/[<>]/g, "").slice(0, 120).trim();
+      if (x.length < 20) return json({ error: "bad_request" }, 400, headers);
+      if (!(await bump(env, `share:${day}:${u.sub}`, 30))) { await track(env, day, ["limit_hit"]); return json({ error: "limit_user" }, 429, headers); }
+      const id = b64u(crypto.getRandomValues(new Uint8Array(12)));
+      try { await env.LIMITS.put("share:" + id, JSON.stringify({ t, x, l: body.lang === "es" ? "es" : "en", c: new Date().toISOString(), o: u.sub }), { expirationTtl: 60 * 60 * 24 * 90 }); } catch (e) { return json({ error: "storage" }, 503, headers); }
+      await track(env, day, ["shared"]);
+      return json({ id, url: "https://ovelani.com/share/#" + id }, 200, headers);
     }
     if (!isCuccio && body && (body.task === "sync_get" || body.task === "sync_put")) {
       const u = await readSession(env, body.session);

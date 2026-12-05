@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /stats/
+Disallow: /share/
 
 Sitemap: https://ovelani.com/sitemap.xml
