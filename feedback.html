@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send Feedback | Ovelani</title>
+<meta name="description" content="Tell Ovelani what works, what doesn't and what you'd like next on the website, the app, Ovel and the AI tools.">
+<link rel="canonical" href="https://ovelani.com/feedback.html">
+<link rel="alternate" hreflang="en" href="https://ovelani.com/feedback.html">
+<link rel="alternate" hreflang="es" href="https://ovelani.com/es/opinion.html">
+<meta property="og:site_name" content="Ovelani">
+<meta property="og:title" content="Send Feedback | Ovelani">
+<meta property="og:description" content="Tell Ovelani what works, what doesn't and what you'd like next on the website, the app, Ovel and the AI tools.">
+<meta property="og:url" content="https://ovelani.com/feedback.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ovelani.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ovelani_ai">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#F6EFE3;--line:#E0D2BA;--orange:#E8651A;--burnt:#B8470C;--ink:#1F1A17;--muted:#6B5F55;--body:#3A322C;--white:#FFFDF9}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.65}
+  h1,h2,h3,.brand{font-family:Sora,Inter,sans-serif;letter-spacing:-0.02em;font-weight:600}
+  a{color:var(--burnt)}
+  .wrap{max-width:860px;margin:0 auto;padding:0 24px}
+  header{border-bottom:1px solid var(--line)}
+  .nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:12px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+  .logo .brand{font-size:24px;letter-spacing:-0.035em}
+  .btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:600;border-radius:999px;padding:12px 22px;background:var(--orange);color:var(--ink);text-decoration:none;min-height:46px}
+  .btn.dark{background:var(--ink);color:var(--cream)}
+  .kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--burnt)}
+  .kicker::before{content:"";width:16px;height:10px;border-radius:50%;background:var(--orange)}
+  .hero{padding:56px 0 24px}
+  .hero h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:12px 0 14px}
+  .hero p{font-size:18px;color:var(--body);margin:0}
+  .note{margin:22px 0 0;padding:14px 18px;border:1px dashed var(--orange);border-radius:16px;font-size:15px;color:var(--body);background:var(--white)}
+  .doc{background:var(--white);border:1px solid var(--line);border-radius:28px;padding:40px;margin:32px 0 48px;position:relative;overflow:hidden}
+  .doc::before{content:"";position:absolute;width:300px;height:196px;top:-110px;right:-110px;border-radius:50%;border:2px solid var(--orange);opacity:.25}
+  .doc h2{font-size:24px;margin:36px 0 10px;display:flex;gap:12px;align-items:center}
+  .doc h2:first-of-type{margin-top:8px}
+  .doc h2 .n{flex:none;display:inline-grid;place-items:center;width:38px;height:26px;border-radius:50%;background:var(--orange);color:var(--ink);font-size:14px}
+  .doc h3{font-size:17px;margin:20px 0 6px}
+  .doc p,.doc li{color:var(--body)}
+  .doc ul,.doc ol{padding-left:22px}
+  .doc li{margin:6px 0}
+  .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+  .fact{background:var(--cream);border-radius:16px;padding:14px}
+  .fact b{display:block;font-family:Sora,sans-serif;font-size:20px}
+  .fact span{font-size:13px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-family:Sora,sans-serif;font-weight:600;font-size:14px;background:var(--cream)}
+  .callout{background:var(--ink);color:var(--cream);border-radius:20px;padding:22px 24px;margin:18px 0}
+  .callout p{color:var(--cream);margin:0}
+  .phase{border-left:4px solid var(--orange);padding:4px 0 4px 18px;margin:16px 0}
+  .cta{text-align:center;padding:8px 0 64px}
+  .cta h2{font-size:clamp(26px,4vw,36px);margin:0 0 10px}
+  .cta p{color:var(--body);margin:0 0 22px}
+  .cta .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  footer{border-top:1px solid var(--line);padding:24px 0;font-size:14px;color:var(--muted)}
+  @media (max-width:640px){.doc{padding:26px 20px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:14px}}
+</style>
+<style>
+  .nav{flex-wrap:wrap}
+  header .wrap.nav{padding:16px 24px;max-width:1140px}
+  .navlinks{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .navlinks a:not(.btn){color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+  .navlinks a:not(.btn):hover{color:var(--burnt)}
+  .site-foot{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--muted)}
+  .site-foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  @media (max-width:760px){.navlinks a:not(.btn){display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/" aria-label="Ovelani home">
+      <svg width="42" height="30" viewBox="0 0 200 140" aria-hidden="true"><ellipse cx="100" cy="70" rx="94" ry="62" fill="none" stroke="#E8651A" stroke-width="6" opacity="0.3"/><ellipse cx="100" cy="70" rx="68" ry="45" fill="none" stroke="#E8651A" stroke-width="8" opacity="0.6"/><ellipse cx="100" cy="70" rx="34" ry="22.5" fill="#E8651A"/></svg>
+      <span class="brand">ovelani</span>
+    </a>
+    <nav class="navlinks" aria-label="Main">
+      <a href="/industries.html">Industries</a>
+      <a href="/tools/">AI Tools</a>
+      <a href="/app/">App</a>
+      <a href="/guides/">Guides</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/about.html">About</a>
+      <a href="/es/opinion.html" lang="es" hreflang="es">Español</a>
+      <a class="btn" href="/#contact">Get Your AI Snapshot</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero" style="padding:64px 0 24px;text-align:center">
+    <div class="kicker">Feedback</div>
+    <h1>Help Us Make Ovelani Better.</h1>
+    <p>The website, the app, Ovel, Ovel Code or any AI tool: tell us what works, what's broken and what you'd like next. Every note is read and helps decide what we build.</p>
+  </div>
+  <div id="feedback-form" style="margin:8px 0 72px"></div>
+</main>
+<footer class="site-foot ofoot">
+<style>
+  .ofoot{border-top:1px solid var(--line,#E0D2BA);padding:44px 0 28px;font-size:14px;color:var(--muted,#6B5F55);background:var(--cream,#F6EFE3)}
+  .ofoot .wrap{display:block!important}
+  .ofoot .fcols{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:28px}
+  .ofoot h4{font:600 13px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink,#1F1A17);margin:0 0 12px}
+  .ofoot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .ofoot a{color:var(--muted,#6B5F55);text-decoration:none}.ofoot a:hover{color:var(--ink,#1F1A17);text-decoration:underline}
+  .ofoot .fbrand{font:600 20px Sora,Inter,sans-serif;letter-spacing:-.03em;color:var(--ink,#1F1A17);display:block;margin:0 0 6px}
+  .ofoot .fbrand:hover{text-decoration:none}
+  .ofoot p{margin:0 0 10px;max-width:260px}
+  .ofoot .fbottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line,#E0D2BA);margin-top:32px;padding-top:18px;font-size:13px}
+  .ofoot .fbottom span a{margin-left:14px}
+  @media (max-width:760px){.ofoot .fcols{grid-template-columns:1fr 1fr}.ofoot .fcols>div:first-child{grid-column:1/-1}}
+</style>
+  <div class="wrap">
+    <div class="fcols">
+      <div><a class="fbrand" href="/">ovelani</a><p>AI that works for your business. Full-service AI consulting for companies of every size.</p><p>Ovel runs on Claude, the AI model made by Anthropic. Ovelani is an independent company.</p><p><a href="mailto:hello@ovelani.com">hello@ovelani.com</a></p></div>
+      <div><h4>AI Tools</h4><ul><li><a href="/tools/">All AI Tools</a></li><li><a href="/code/">Ovel Code</a></li><li><a href="/workspace/">Ovel Workspace</a></li><li><a href="/app/">Ovelani App</a></li><li><a href="/calculator.html">Savings Calculator</a></li><li><a href="/examples.html">See Ovel in Action</a></li><li><a href="/embed/">Tools for Your Website</a></li></ul></div><div><h4>Company</h4><ul><li><a href="/#services">Services</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/about.html">About</a></li><li><a href="/industries.html">Industries</a></li><li><a href="/consultants.html">For Consultants</a></li><li><a href="/consultants.html#partners">Partner Program</a></li><li><a href="/feedback.html">Send Feedback</a></li></ul></div><div><h4>Resources</h4><ul><li><a href="/guides/">AI Guides</a></li><li><a href="/picks.html">Ovel's AI Picks</a></li><li><a href="/ai-policy-template.html">AI Policy Template</a></li><li><a href="/consultant-toolkit.html">Consultant Toolkit</a></li><li><a href="/es/">Español</a></li></ul></div>
+    </div>
+    <div class="fbottom"><span>© 2026 Ovelani LLC · <a href="/privacy.html" style="margin:0">Privacy</a> · <a href="/terms.html" style="margin:0">Terms</a></span><span><a href="https://www.linkedin.com/company/ovelani/">LinkedIn</a><a href="https://www.instagram.com/ovelani.ai/">Instagram</a><a href="https://www.youtube.com/@ovelaniai">YouTube</a><a href="https://x.com/ovelani_ai">X</a></span></div>
+  </div>
+</footer>
+<script src="/ovel-chat.js?v=8" defer></script>
+<script src="/ovel.js?v=4" defer></script>
+<script src="/feedback.js?v=1" data-inline="#feedback-form" data-button="0" defer></script>
+</body>
+</html>

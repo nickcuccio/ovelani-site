@@ -28,7 +28,7 @@
 <body>
 <main class="wrap">
   <h1>Ovel Usage</h1>
-  <p class="sub">Counts only, no messages or personal details. Private to the owner.</p>
+  <p class="sub">Counts only, no messages or personal details. Private to the owner. Read customer feedback in the <a href="/feedback-inbox/" style="color:#B8470C">Feedback Inbox</a>.</p>
   <p class="msg" id="msg">Loading…</p>
   <div class="cards" id="cards"></div>
   <h2>What People Use (Last 30 Days)</h2>
@@ -39,7 +39,7 @@
 <script>
 (function(){
   var RELAY="https://ovel.cuccio-nicholas.workers.dev/";
-  var NAMES={chat_site:"Chat on ovelani.com",chat_app:"Chat in the app",chat_code:"Ovel Code",chat_cuccio:"Cuccio & Co. site assistant",chat_files:"Chats with files",chat_with_business:"Chats using saved business details",signin:"Sign-ins",new_user:"New users",remembered:"Facts Ovel remembered",limit_hit:"Hit a daily limit",embed:"Embedded tool runs",spanish:"Spanish tool runs",
+  var NAMES={chat_site:"Chat on ovelani.com",chat_app:"Chat in the app",chat_code:"Ovel Code",chat_cuccio:"Cuccio & Co. site assistant",chat_files:"Chats with files",chat_with_business:"Chats using saved business details",signin:"Sign-ins",new_user:"New users",remembered:"Facts Ovel remembered",limit_hit:"Hit a daily limit",embed:"Embedded tool runs",spanish:"Spanish tool runs",feedback_ovelani:"Feedback sent (Ovelani)",feedback_cuccio:"Feedback sent (Cuccio & Co.)",
     tool_proposal:"Proposal Writer",tool_meeting:"Meeting Notes to Action Items",tool_followup:"Follow-Up Email Writer",tool_plan:"90-Day Plan",tool_jobpost:"Job Description Writer",tool_reply:"Review Replies",tool_social:"Social Posts",tool_quote:"Quote Builder",tool_onboard:"Onboarding Checklist",tool_agenda:"Meeting Agenda Maker",tool_formula:"Excel Formula Generator",tool_proofread:"Spell & Grammar Checker",tool_sow:"Statement of Work",tool_swot:"SWOT Analysis",tool_refine:"Draft tweaks (Shorter, Friendlier…)",tool_snapshot:"AI Snapshot",tool_bizplan:"AI Business Plan",tool_review:"Website Review",tool_compete:"Competitor Check",tool_report:"Reports",tool_brief:"Briefs"};
   function el(t,h){var e=document.createElement(t);e.innerHTML=h;return e;}
   function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
