@@ -165,7 +165,7 @@ function sys(fixed, extra) {
   return out;
 }
 // Usage counts: one small record per day (counts only, no message text or personal data). Kept 120 days.
-const OWNER_EMAILS = ["cuccio.nicholas@gmail.com"];
+const OWNER_EMAILS = ["cuccio.nicholas@gmail.com", "hello@ovelani.com"];
 async function track(env, day, names) {
   if (!env.LIMITS) return;
   try {
