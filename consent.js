@@ -11,7 +11,7 @@
   var EU = ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"];
   var path = location.pathname;
   /* Owner-only and embed pages stay untracked. */
-  var skip = /^\/(stats|feedback-inbox)(\/|$)|^\/embed\/tool/.test(path);
+  var skip = /^\/(stats|feedback-inbox|careers-inbox)(\/|$)|^\/embed\/tool/.test(path);
 
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
