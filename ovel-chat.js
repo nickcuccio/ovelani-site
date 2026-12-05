@@ -3,10 +3,12 @@ function ovelBiz() {
     var list = JSON.parse(localStorage.getItem("ovel-accounts") || "null"); if (!list || !list.length) return "";
     var cur = JSON.parse(localStorage.getItem("ovel-account-active") || "null") || list[0].id, a = list[0];
     for (var i = 0; i < list.length; i++) if (list[i].id === cur) a = list[i];
-    if (!a.biz) return "";
-    return ["Account: " + a.name, "Business: " + a.biz, a.size ? "Size: " + a.size : "", a.goal ? "Main goal: " + a.goal : "", a.notes ? "Notes: " + a.notes : ""].filter(Boolean).join("\n").slice(0, 1500);
+    if (!a.biz && !a.notes && !a.goal) return "";
+    return ["Account: " + a.name, a.biz ? "Business: " + a.biz : "", a.size ? "Size: " + a.size : "", a.goal ? "Main goal: " + a.goal : "", a.notes ? "Notes: " + a.notes : ""].filter(Boolean).join("\n").slice(0, 1500);
   } catch (e) { return ""; }
 }
+/* Load Ovel memory (saves lasting business facts for signed-in users). */
+(function () { if (window.OvelMemory || document.querySelector('script[src^="/ovel-memory.js"]')) return; var m = document.createElement("script"); m.src = "/ovel-memory.js"; m.defer = true; document.head.appendChild(m); })();
 /* Ask Ovel: site chat. Talks to the Ovel relay; falls back to the Snapshot form if it's down. */
 (function () {
   "use strict";
@@ -152,7 +154,7 @@ function ovelBiz() {
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
         if (res.ok && res.j.text) {
-          msgs.push({ role: "assistant", content: res.j.text }); store(); wait.innerHTML = linkify(res.j.text); addCopy(wait, res.j.text);
+          msgs.push({ role: "assistant", content: res.j.text }); store(); wait.innerHTML = linkify(res.j.text); addCopy(wait, res.j.text); if (window.OvelMemory) OvelMemory.learn(q, wait);
           var nu = msgs.filter(function (m) { return m.role === "user"; }).length;
           if (nu >= 2 || /@|email|correo|contact|price|cost|precio|cuesta|start|empez|sign up|hire|contratar/i.test(q)) leadCard();
         }
