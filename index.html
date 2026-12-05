@@ -212,7 +212,7 @@ a.card.svc{display:block;color:inherit;text-decoration:none;cursor:pointer}a.car
 .asklabel{display:block;font:700 13px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--burnt,#B8470C);margin:0 0 2px 10px}
 @media(max-width:560px){.askbox form{flex-direction:column;align-items:stretch}.askbox button.go{width:100%}}
 </style>
-<style>.mark-wrap.vw{max-width:440px}.mark.venn{max-width:none}.mark.venn .vcore{transform-origin:160px 92px;transform-box:view-box;animation:pulse 4.5s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.mark.venn .vcore{animation:none}}</style>
+<style>#where-ovel{padding:24px 0 8px}#where-ovel .venn{display:block;width:100%;max-width:520px;margin:18px auto 0}#where-ovel .venn .vcore{transform-origin:160px 92px;transform-box:view-box;animation:pulse 4.5s ease-in-out infinite}@media(prefers-reduced-motion:reduce){#where-ovel .venn .vcore{animation:none}}#where-ovel .vcap{margin:14px auto 0;max-width:560px;text-align:center}</style>
 </head>
 <body>
 <header>
@@ -249,17 +249,38 @@ a.card.svc{display:block;color:inherit;text-decoration:none;cursor:pointer}a.car
       </div>
       <p class="proof">Case study: <a href="/case-study-cuccio.html">how Ovel helps run Cuccio &amp; Co.</a>, the founder's own business.</p>
     </div>
-    <div class="mark-wrap vw"><a class="mark-link" href="#ask-ovel" aria-label="Chat with Ovel">
-    <svg class="mark venn" viewBox="0 0 320 200" role="img" aria-label="Venn diagram: Business on the left, Consulting on the right, and Ovel in the middle where they overlap">
+    <div class="mark-wrap"><a class="mark-link" href="#ask-ovel" aria-label="Chat with Ovel">
+    <svg class="mark" viewBox="0 0 200 140" role="img" aria-label="Ovel, Ovelani's AI: a smiling orange oval with rings expanding outward">
+      <g class="ripples" aria-hidden="true">
+        <ellipse class="ripple" cx="100" cy="70" rx="28" ry="18.5"/>
+        <ellipse class="ripple r2" cx="100" cy="70" rx="28" ry="18.5"/>
+        <ellipse class="ripple r3" cx="100" cy="70" rx="28" ry="18.5"/>
+      </g>
+      <ellipse class="ring a" cx="100" cy="70" rx="96" ry="64" fill="none" stroke="#E8651A" stroke-width="1.6" opacity="0.28"/>
+      <ellipse class="ring b" cx="100" cy="70" rx="74" ry="49" fill="none" stroke="#E8651A" stroke-width="2.2" opacity="0.5"/>
+      <ellipse class="ring c" cx="100" cy="70" rx="52" ry="34.5" fill="none" stroke="#E8651A" stroke-width="3" opacity="0.8"/>
+      <g class="core ovel"><ellipse cx="100" cy="70" rx="28" ry="18.5" fill="#E8651A"/><g class="ov-eyes"><ellipse class="ov-eye" cx="92" cy="67.2" rx="3.2" ry="4.2" fill="#1F1A17"/><ellipse class="ov-eye" cx="108" cy="67.2" rx="3.2" ry="4.2" fill="#1F1A17"/></g><path d="M93 76.3 Q100 81.9 107 76.3" fill="none" stroke="#1F1A17" stroke-width="2" stroke-linecap="round"/></g>
+      <path id="orbit" d="M4,70 a96,64 0 1,0 192,0 a96,64 0 1,0 -192,0" fill="none"/>
+      <circle class="sat" r="4.5" fill="#E8651A"><animateMotion dur="14s" repeatCount="indefinite"><mpath href="#orbit"/></animateMotion></circle>
+    </svg><span class="mark-hint"><i></i>Chat with Ovel now →</span></a><p class="mark-cap"><b>Meet Ovel.</b> The face of Ovelani, and the AI that does the work.</p>
+    </div>
+  </div>
+
+  <section id="where-ovel">
+    <div class="wrap" style="text-align:center">
+      <div class="kicker">Where Ovel Fits</div>
+      <h2 style="font-size:clamp(26px,3.6vw,38px);margin:10px 0 0">Your Business + Consulting = Ovel</h2>
+      <svg class="venn" viewBox="0 0 320 200" role="img" aria-label="Venn diagram: Business on the left, Consulting on the right, and Ovel in the middle where they overlap">
       <ellipse class="vl" cx="112" cy="100" rx="98" ry="80" fill="#E8651A" fill-opacity=".07" stroke="#E8651A" stroke-width="2" stroke-opacity=".5"/>
       <ellipse class="vr" cx="208" cy="100" rx="98" ry="80" fill="#E8651A" fill-opacity=".13" stroke="#E8651A" stroke-width="2" stroke-opacity=".85"/>
       <text x="60" y="105" text-anchor="middle" style="font:600 15px Sora,Inter,sans-serif;fill:#1F1A17">Business</text>
       <text x="260" y="105" text-anchor="middle" style="font:600 15px Sora,Inter,sans-serif;fill:#1F1A17">Consulting</text>
       <g class="vcore"><ellipse cx="160" cy="92" rx="27" ry="18" fill="#E8651A"/><g class="ov-eyes"><ellipse class="ov-eye" cx="152.3" cy="89.3" rx="3.1" ry="4.1" fill="#1F1A17"/><ellipse class="ov-eye" cx="167.7" cy="89.3" rx="3.1" ry="4.1" fill="#1F1A17"/></g><path d="M153.3 98 Q160 103.4 166.7 98" fill="none" stroke="#1F1A17" stroke-width="2" stroke-linecap="round"/></g>
       <text x="160" y="132" text-anchor="middle" style="font:700 14px Sora,Inter,sans-serif;fill:#C24E0E">Ovel</text>
-    </svg><span class="mark-hint"><i></i>Chat with Ovel now →</span></a><p class="mark-cap"><b>Meet Ovel.</b> Where your business and expert consulting meet.</p>
+    </svg>
+      <p class="vcap">You know your business. We know AI. Ovel sits in the middle and does the work.</p>
     </div>
-  </div>
+  </section>
 
   <section id="try-ovel">
     <div class="wrap" style="text-align:center">
