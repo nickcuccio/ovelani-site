@@ -363,6 +363,49 @@ async function listFeedback(env, body, headers) {
   return json({ items }, 200, headers);
 }
 
+// ---------- Careers applications (any client site) ----------
+// Private: only the owner can list or delete. Each application expires on its own after one year (retention rule in the People & HR kits).
+const JOB_AREAS = ["consulting", "engineering", "sales", "design", "writing", "spanish", "excel", "video", "other"];
+const JOB_TTL = 365 * 864e2;
+async function saveApplication(env, body, origin, ip, day, headers) {
+  const client = FEEDBACK_CLIENTS[origin];
+  if (!client) return json({ error: "forbidden" }, 403, headers);
+  if (body.website) return json({ ok: true }, 200, headers); // honeypot
+  const clean = (v, n) => String(v || "").replace(/[\u0000-\u0008\u000b-\u001f]/g, "").trim().slice(0, n);
+  const email = clean(body.email, 200).toLowerCase();
+  const rec = {
+    client, at: new Date().toISOString(),
+    name: clean(body.name, 100),
+    email: /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/.test(email) ? email : "",
+    area: JOB_AREAS.includes(body.area) ? body.area : "other",
+    location: clean(body.location, 100),
+    link: /^https:\/\/[^\s<>"]{3,300}$/.test(clean(body.link, 300)) ? clean(body.link, 300) : "",
+    note: clean(body.note, 2000),
+    lang: body.lang === "es" ? "es" : "en",
+  };
+  if (!rec.name || !rec.email || rec.note.length < 20 || body.consent !== true) return json({ error: "bad_request" }, 400, headers);
+  if (!(await bump(env, `jobip:${day}:${ip}`, 3))) return json({ error: "limit_user" }, 429, headers);
+  if (!(await bump(env, `joball:${day}`, 200))) return json({ error: "limit_daily" }, 429, headers);
+  if (!env.LIMITS) return json({ error: "no_storage" }, 503, headers);
+  const key = `job:${client}:${String(9999999999999 - Date.now()).padStart(13, "0")}:${Math.random().toString(36).slice(2, 8)}`;
+  rec.id = key;
+  try { await env.LIMITS.put(key, JSON.stringify(rec), { expirationTtl: JOB_TTL }); } catch (e) { return json({ error: "save_failed" }, 502, headers); }
+  await track(env, day, ["apply_" + client]);
+  return json({ ok: true }, 200, headers);
+}
+async function listApplications(env, body, headers) {
+  if (!env.LIMITS) return json({ error: "no_storage" }, 503, headers);
+  const want = Object.values(FEEDBACK_CLIENTS).includes(body.client) ? body.client : "";
+  const items = []; let cursor, pages = 0;
+  do {
+    const l = await env.LIMITS.list({ prefix: want ? `job:${want}:` : "job:", cursor, limit: 200 });
+    for (const k of l.keys) { if (items.length >= 300) break; try { const v = JSON.parse((await env.LIMITS.get(k.name)) || "null"); if (v) { v.id = k.name; items.push(v); } } catch (e) {} }
+    cursor = l.list_complete ? null : l.cursor; pages++;
+  } while (cursor && pages < 5 && items.length < 300);
+  items.sort((a, b) => (a.at < b.at ? 1 : -1));
+  return json({ items }, 200, headers);
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
@@ -387,11 +430,21 @@ export default {
 
     const isCuccio = CUCCIO_ORIGINS.includes(origin);
     if (body && body.task === "feedback") return saveFeedback(env, body, origin, ip, day, headers);
+    if (body && body.task === "apply") return saveApplication(env, body, origin, ip, day, headers);
     if (isCuccio && !(body && body.task === "chat")) return json({ error: "bad_request" }, 400, headers);
     if (!isCuccio && body && body.task === "feedback_list") {
       const su = await readSession(env, body.session);
       if (!(await isOwner(su))) return json({ error: "forbidden" }, 403, headers);
       return listFeedback(env, body, headers);
+    }
+    if (!isCuccio && body && (body.task === "apply_list" || body.task === "apply_delete")) {
+      const su = await readSession(env, body.session);
+      if (!(await isOwner(su))) return json({ error: "forbidden" }, 403, headers);
+      if (body.task === "apply_list") return listApplications(env, body, headers);
+      const id = String(body.id || "");
+      if (!/^job:(ovelani|cuccio):\d{13}:[a-z0-9]{1,8}$/.test(id)) return json({ error: "bad_request" }, 400, headers);
+      try { await env.LIMITS.delete(id); } catch (e) { return json({ error: "delete_failed" }, 502, headers); }
+      return json({ ok: true }, 200, headers);
     }
     if (!isCuccio && body && body.task === "feedback_summary") {
       const su = await readSession(env, body.session);
