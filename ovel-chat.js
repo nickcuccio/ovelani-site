@@ -1,3 +1,12 @@
+function ovelBiz() {
+  try {
+    var list = JSON.parse(localStorage.getItem("ovel-accounts") || "null"); if (!list || !list.length) return "";
+    var cur = JSON.parse(localStorage.getItem("ovel-account-active") || "null") || list[0].id, a = list[0];
+    for (var i = 0; i < list.length; i++) if (list[i].id === cur) a = list[i];
+    if (!a.biz) return "";
+    return ["Account: " + a.name, "Business: " + a.biz, a.size ? "Size: " + a.size : "", a.goal ? "Main goal: " + a.goal : "", a.notes ? "Notes: " + a.notes : ""].filter(Boolean).join("\n").slice(0, 1500);
+  } catch (e) { return ""; }
+}
 /* Ask Ovel: site chat. Talks to the Ovel relay; falls back to the Snapshot form if it's down. */
 (function () {
   "use strict";
@@ -139,7 +148,7 @@
     q = (q || "").trim(); if (!q || busy) return;
     busy = true; chips.innerHTML = ""; msgs.push({ role: "user", content: q }); store(); bubble("user", q); input.value = ""; input.style.height = "auto";
     var wait = bubble("assistant", ""); wait.innerHTML = '<span class="ovc-dots"><span></span><span></span><span></span></span>';
-    fetch(RELAY, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ task: "chat", messages: msgs, page: location.pathname, title: document.title }) })
+    fetch(RELAY, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ task: "chat", messages: msgs, page: location.pathname, title: document.title, profile: ovelBiz() }) })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
         if (res.ok && res.j.text) {

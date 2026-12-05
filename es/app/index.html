@@ -635,7 +635,7 @@
 </script>
 <script>
 (function(){
-  var L={"acct": "Cuenta", "switch": "Cambiar de cuenta", "add": "Agregar una cuenta", "edit": "Editar esta cuenta", "del_": "Eliminar esta cuenta", "save": "Guardar", "cancel": "Cancelar", "name": "Nombre de la cuenta", "nameph": "p. ej. Mi panadería, o el nombre de un cliente", "biz": "¿Qué hace el negocio?", "bizph": "p. ej. Panadería familiar en Newark, 2 locales, venta a cafés", "size": "¿De qué tamaño es?", "sizes": ["Solo yo", "2–10 personas", "11–50 personas", "51–250 personas", "Más de 250 personas"], "goal": "Meta principal ahora", "goalph": "p. ej. Más pedidos de catering, menos horas en facturas", "notes": "Algo más que Ovel deba saber", "notesph": "Herramientas que usas, clientes, qué no funciona…", "me": "Mi Negocio", "hint": "Cada cuenta guarda sus propios chats, borradores y datos del negocio, para que Ovel responda a la medida. Ideal para consultores con varios clientes. Se guarda en este dispositivo.", "confirm": "¿Eliminar esta cuenta y sus chats en este dispositivo?", "acctlbl": "Ovel está trabajando en"};
+  var L={"acct": "Cuenta", "switch": "Cambiar de cuenta", "add": "Agregar una cuenta", "edit": "Editar esta cuenta", "del_": "Eliminar esta cuenta", "save": "Guardar", "cancel": "Cancelar", "name": "Nombre de la cuenta", "nameph": "p. ej. Mi panadería, o el nombre de un cliente", "biz": "¿Qué hace el negocio?", "bizph": "p. ej. Panadería familiar en Newark, 2 locales, venta a cafés", "size": "¿De qué tamaño es?", "sizes": ["Solo yo", "2–10 personas", "11–50 personas", "51–250 personas", "Más de 250 personas"], "goal": "Meta principal ahora", "goalph": "p. ej. Más pedidos de catering, menos horas en facturas", "notes": "Algo más que Ovel deba saber", "notesph": "Herramientas que usas, clientes, qué no funciona…", "me": "Mi Negocio", "hint": "Cada cuenta guarda sus propios chats, borradores y datos del negocio, para que Ovel responda a la medida. Ideal para consultores con varios clientes. Se guarda en tu cuenta de Ovel, así te sigue en todos tus dispositivos, y todas las herramientas de Ovel la usan.", "confirm": "¿Eliminar esta cuenta y sus chats en este dispositivo?", "acctlbl": "Ovel está trabajando en"};
   function g(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
   function s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
   var list=g("ovel-accounts"); if(!list||!list.length){list=[{id:"default",name:L.me,biz:"",size:"",goal:"",notes:""}];s("ovel-accounts",list);}
@@ -688,6 +688,7 @@
   var bar=document.getElementById("acctBar");
   if(bar){var a=active();bar.innerHTML='<span class="acctlbl">'+L.acctlbl+'</span><button type="button" class="acctbtn" id="acctBtn" aria-haspopup="dialog"><span class="av">'+ini(a.name)+'</span><span class="nm">'+esc(a.name)+'</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>';
     document.getElementById("acctBtn").addEventListener("click",open);}
+  if(location.hash==="#business"){showForm(active());sheet.classList.add("on");try{history.replaceState(null,"",location.pathname)}catch(e){}}
 })();
 </script>
 <script src="/ovel-chat.js?v=7" defer></script>

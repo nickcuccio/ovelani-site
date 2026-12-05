@@ -633,7 +633,7 @@
 </script>
 <script>
 (function(){
-  var L={"acct": "Account", "switch": "Switch account", "add": "Add an account", "edit": "Edit this account", "del_": "Delete this account", "save": "Save", "cancel": "Cancel", "name": "Account name", "nameph": "e.g. My bakery, or a client's name", "biz": "What does the business do?", "bizph": "e.g. Family bakery in Newark, 2 locations, wholesale to cafes", "size": "How big is it?", "sizes": ["Just me", "2–10 people", "11–50 people", "51–250 people", "250+ people"], "goal": "Main goal right now", "goalph": "e.g. More catering orders, fewer hours on invoices", "notes": "Anything else Ovel should know", "notesph": "Tools you use, customers, what's not working…", "me": "My Business", "hint": "Each account keeps its own chats, tool drafts and business details, so Ovel's answers fit that business. Great for consultants with several clients. Saved on this device.", "confirm": "Delete this account and its chats on this device?", "acctlbl": "Ovel is working on"};
+  var L={"acct": "Account", "switch": "Switch account", "add": "Add an account", "edit": "Edit this account", "del_": "Delete this account", "save": "Save", "cancel": "Cancel", "name": "Account name", "nameph": "e.g. My bakery, or a client's name", "biz": "What does the business do?", "bizph": "e.g. Family bakery in Newark, 2 locations, wholesale to cafes", "size": "How big is it?", "sizes": ["Just me", "2–10 people", "11–50 people", "51–250 people", "250+ people"], "goal": "Main goal right now", "goalph": "e.g. More catering orders, fewer hours on invoices", "notes": "Anything else Ovel should know", "notesph": "Tools you use, customers, what's not working…", "me": "My Business", "hint": "Each account keeps its own chats, tool drafts and business details, so Ovel's answers fit that business. Great for consultants with several clients. Saved to your Ovel account, so it follows you to every device, and every Ovel tool uses it.", "confirm": "Delete this account and its chats on this device?", "acctlbl": "Ovel is working on"};
   function g(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
   function s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
   var list=g("ovel-accounts"); if(!list||!list.length){list=[{id:"default",name:L.me,biz:"",size:"",goal:"",notes:""}];s("ovel-accounts",list);}
@@ -686,6 +686,7 @@
   var bar=document.getElementById("acctBar");
   if(bar){var a=active();bar.innerHTML='<span class="acctlbl">'+L.acctlbl+'</span><button type="button" class="acctbtn" id="acctBtn" aria-haspopup="dialog"><span class="av">'+ini(a.name)+'</span><span class="nm">'+esc(a.name)+'</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>';
     document.getElementById("acctBtn").addEventListener("click",open);}
+  if(location.hash==="#business"){showForm(active());sheet.classList.add("on");try{history.replaceState(null,"",location.pathname)}catch(e){}}
 })();
 </script>
 <script src="/ovel-chat.js?v=7" defer></script>

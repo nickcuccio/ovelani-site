@@ -194,7 +194,7 @@
   function run(task,input,first){
     msg.textContent=""; setBusy(true);
     var keep=pre.textContent, shown=false;
-    fetch(RELAY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({session:(window.OvelAuth&&OvelAuth.session())||"",task:task,input:input,context:cx.value,stream:true})})
+    fetch(RELAY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({session:(window.OvelAuth&&OvelAuth.session())||"",task:task,input:input,context:cx.value+(window.OvelProfile?OvelProfile.text():""),stream:true})})
       .then(function(r){
         if(r.ok&&r.headers.get("X-Ovel-Stream")&&r.body&&r.body.getReader){
           var rd=r.body.getReader(), dec=new TextDecoder(), txt="";
@@ -251,5 +251,6 @@
   </div>
 </footer>
 <script src="/ovel-chat.js?v=7" defer></script>
+<script src="/ovel-profile.js" defer></script>
 </body>
 </html>
