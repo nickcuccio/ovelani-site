@@ -103,6 +103,16 @@
       var t = e.target.closest && e.target.closest("[data-cookie-settings]");
       if (t) { e.preventDefault(); show(); }
     });
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[href]");
+      if (!a || skip || !window.gtag) return;
+      var host = ""; try { host = new URL(a.href, location.href).hostname.toLowerCase(); } catch (err) {}
+      if (host === "calendly.com" || /\.calendly\.com$/.test(host)) {
+        gtag("event", "booking_link_click", { page_path: path });
+      } else if (host === "buy.stripe.com" || host === "checkout.stripe.com") {
+        gtag("event", "checkout_link_click", { page_path: path });
+      }
+    });
     if (!skip && saved !== "granted" && saved !== "denied" && !gpc) show();
     new MutationObserver(function () { render(); var b = document.querySelector(".ovck-set"); if (b) b.textContent = T[lang()].set; })
       .observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
