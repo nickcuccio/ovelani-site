@@ -12,6 +12,9 @@
     accent: "#E8651A", accentDark: "#B8470C", ink: "#1F1A17", muted: "#6B5F55", bg: "#FFFDF9", soft: "#F6EFE3", line: "#E0D2BA",
     font: "Inter,system-ui,sans-serif", head: "Sora,Inter,sans-serif",
     zBase: 9980,
+    // Links can say where the person came from (?from=brief) and prefill an answer (&pick=...) or a star rating (&r=1-5).
+    // Nothing sends until the person taps Send, so email link scanners never file feedback.
+    src: {"call": {"en": {"title": "How Was Your Call?", "sub": "A rating and one line help us make the next call better. What was useful, and what was missing?", "ph": "Useful... missing..."}, "es": {"title": "¿Cómo Estuvo la Llamada?", "sub": "Una calificación y una línea nos ayudan a mejorar la próxima llamada. ¿Qué fue útil y qué faltó?", "ph": "Útil... faltó..."}}, "workshop": {"en": {"title": "How Was the Workshop?", "sub": "What will you use first, and what should we change for the next group?", "ph": "I'll use... change..."}, "es": {"title": "¿Cómo Estuvo el Taller?", "sub": "¿Qué usará primero y qué deberíamos cambiar para el próximo grupo?", "ph": "Usaré... cambiaría..."}}, "client": {"en": {"title": "How Is Our Work for You?", "sub": "Tell us what's working, what isn't and what you'd like next. We read every note.", "ph": "What should we keep, fix or add?"}, "es": {"title": "¿Cómo Va Nuestro Trabajo?", "sub": "Cuéntenos qué funciona, qué no y qué le gustaría después. Leemos cada mensaje.", "ph": "¿Qué mantenemos, arreglamos o agregamos?"}}},
     t: {
       en: { btn: "Feedback", title: "How Are We Doing?", sub: "Tell us what works, what doesn't and what you'd like next. We read every note.", rate: "Your rating", kinds: { idea: "Idea", problem: "Problem", praise: "Praise", general: "Other" }, msg: "Your feedback", ph: "What should we know?", name: "Name (optional)", email: "Email (optional)", contact: "You may email me about this", quote: "You may quote my words on the site, with my first name", send: "Send Feedback", sending: "Sending…", thanks: "Thank You!", thanksSub: "Your feedback is in. It helps us decide what to build and fix next.", review: "Want to tell others too? You can leave a public review here:", reviewBtn: "Leave a Review", close: "Close", err: "Couldn't send. Please try again in a minute.", need: "Add a rating or a few words first.", limit: "Thanks, we already got several notes from you today." },
       es: { btn: "Opinión", title: "¿Cómo Lo Estamos Haciendo?", sub: "Cuéntenos qué funciona, qué no y qué le gustaría ver. Leemos cada mensaje.", rate: "Su calificación", kinds: { idea: "Idea", problem: "Problema", praise: "Elogio", general: "Otro" }, msg: "Su opinión", ph: "¿Qué debemos saber?", name: "Nombre (opcional)", email: "Correo (opcional)", contact: "Pueden escribirme sobre esto", quote: "Pueden citar mis palabras en el sitio, con mi nombre de pila", send: "Enviar Opinión", sending: "Enviando…", thanks: "¡Gracias!", thanksSub: "Recibimos su opinión. Nos ayuda a decidir qué crear y mejorar.", review: "¿Quiere contarlo a otros? Puede dejar una reseña pública aquí:", reviewBtn: "Dejar una Reseña", close: "Cerrar", err: "No se pudo enviar. Inténtelo de nuevo en un minuto.", need: "Primero agregue una calificación o unas palabras.", limit: "Gracias, ya recibimos varios mensajes suyos hoy." }
@@ -22,6 +25,10 @@
   var curLang = function () { return (document.documentElement.lang || "en").slice(0, 2) === "es" ? "es" : "en"; };
   var L = CFG.t[curLang()];
   var C = CFG, P = "fbw";
+  var U = new URLSearchParams(location.search);
+  var FROM = (U.get("from") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 20);
+  var PICK = (U.get("pick") || "").replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, 120);
+  var R0 = Math.round(+U.get("r") || 0); if (!(R0 >= 1 && R0 <= 5)) R0 = 0;
 
   var css = "." + P + "-btn{position:fixed;right:0;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;z-index:" + C.zBase + ";background:" + C.ink + ";color:#fff;border:0;border-radius:0 10px 10px 0;padding:14px 8px;font:600 13px " + C.font + ";letter-spacing:.02em;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer;display:flex;align-items:center;gap:6px}" +
     "." + P + "-btn:hover{background:" + C.accentDark + "}" +
@@ -61,7 +68,7 @@
 
   function build(host, inline, onClose) {
     var lang = curLang(); L = CFG.t[lang];
-    var rating = 0, kind = "general";
+    var rating = 0, kind = "general", S = (CFG.src[FROM] || {})[lang] || {};
     var card = document.createElement("div");
     card.className = P + "-card" + (inline ? " " + P + "-in" : "");
     card.setAttribute("role", inline ? "region" : "dialog");
@@ -69,10 +76,10 @@
     var kinds = ["idea", "problem", "praise", "general"].map(function (k) { return '<button type="button" data-k="' + k + '"' + (k === kind ? ' class="on"' : "") + ">" + esc(L.kinds[k]) + "</button>"; }).join("");
     var stars = [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" data-n="' + n + '" aria-label="' + n + ' / 5">★</button>'; }).join("");
     card.innerHTML = (inline ? "" : '<button type="button" class="' + P + '-x" aria-label="' + esc(L.close) + '">×</button>') +
-      '<form novalidate><h2>' + esc(L.title) + "</h2><p>" + esc(L.sub) + "</p>" +
+      '<form novalidate><h2>' + esc(S.title || L.title) + "</h2><p>" + esc(S.sub || L.sub) + "</p>" +
       '<span class="' + P + '-lab">' + esc(L.rate) + '</span><div class="' + P + '-stars">' + stars + "</div>" +
       '<div class="' + P + '-kinds" style="margin-top:12px">' + kinds + "</div>" +
-      '<label class="' + P + '-lab" for="' + P + '-m">' + esc(L.msg) + '</label><textarea id="' + P + '-m" maxlength="2000" placeholder="' + esc(L.ph) + '"></textarea>' +
+      '<label class="' + P + '-lab" for="' + P + '-m">' + esc(L.msg) + '</label><textarea id="' + P + '-m" maxlength="2000" placeholder="' + esc(S.ph || L.ph) + '"></textarea>' +
       '<div class="' + P + '-row"><input type="text" maxlength="80" autocomplete="given-name" placeholder="' + esc(L.name) + '" aria-label="' + esc(L.name) + '"><input type="email" maxlength="200" autocomplete="email" placeholder="' + esc(L.email) + '" aria-label="' + esc(L.email) + '"></div>' +
       '<input class="' + P + '-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<label class="' + P + '-chk"><input type="checkbox" data-c="contact"> <span>' + esc(L.contact) + "</span></label>" +
@@ -86,6 +93,8 @@
     card.querySelectorAll("." + P + "-kinds button").forEach(function (b) {
       b.onclick = function () { kind = b.getAttribute("data-k"); card.querySelectorAll("." + P + "-kinds button").forEach(function (x) { x.classList.toggle("on", x === b); }); };
     });
+    if (PICK) card.querySelector("textarea").value = PICK;
+    if (R0) card.querySelector('[data-n="' + R0 + '"]').click();
     var x = card.querySelector("." + P + "-x"); if (x) x.onclick = onClose;
     form.onsubmit = function (e) {
       e.preventDefault();
@@ -94,7 +103,7 @@
       err.textContent = ""; go.disabled = true; go.textContent = L.sending;
       var ins = card.querySelectorAll("input");
       fetch(C.endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
-        task: "feedback", rating: rating, kind: kind, message: msg, page: location.pathname, lang: lang,
+        task: "feedback", rating: rating, kind: kind, message: msg, page: location.pathname + (FROM ? "?from=" + FROM : ""), lang: lang,
         name: ins[0].value, email: ins[1].value, website: ins[2].value,
         contact_ok: card.querySelector('[data-c="contact"]').checked, quote_ok: card.querySelector('[data-c="quote"]').checked
       }) }).then(function (r) {
