@@ -102,8 +102,10 @@
   .story p{margin:8px 0 0}
   .links{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:24px}
   @media(max-width:640px){.who{flex-direction:column;align-items:flex-start;gap:14px}.mono{width:84px;height:58px;font-size:20px}.links .btn{width:100%}}
+  .mono.ph{width:112px;height:112px;object-fit:cover;background:var(--line)}
+  @media(max-width:640px){.mono.ph{width:88px;height:88px}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Nicholas Cuccio","jobTitle":"Founder","worksFor":{"@type":"Organization","name":"Ovelani","legalName":"Ovelani LLC","url":"https://ovelani.com/"},"knowsLanguage":["en","es"],"alumniOf":{"@type":"CollegeOrUniversity","name":"Rutgers University–New Brunswick"},"sameAs":["https://www.linkedin.com/in/nicholas-cuccio/"]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Nicholas Cuccio","image":"https://ovelani.com/brand/nick-cuccio.jpg","jobTitle":"Founder","worksFor":{"@type":"Organization","name":"Ovelani","legalName":"Ovelani LLC","url":"https://ovelani.com/"},"knowsLanguage":["en","es"],"alumniOf":{"@type":"CollegeOrUniversity","name":"Rutgers University–New Brunswick"},"sameAs":["https://www.linkedin.com/in/nicholas-cuccio/"]}}</script>
 <script src="/consent.js?v=2" defer></script>
 </head>
 <body>
@@ -128,7 +130,7 @@
 
 <main class="wrap legal">
 <div class="who">
-<div class="mono" aria-hidden="true">NC</div>
+<img class="mono ph" src="/brand/nick-cuccio.jpg" alt="Nicholas Cuccio" width="112" height="112">
 <div><div class="kicker">Founder</div>
 <h1>Nicholas Cuccio</h1>
 <p class="upd">Founder, Ovelani. New Jersey.</p></div>
