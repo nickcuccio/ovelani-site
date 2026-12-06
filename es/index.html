@@ -640,7 +640,7 @@ t.addEventListener('input',function(){t.style.height='auto';t.style.height=Math.
 [].forEach.call(document.querySelectorAll('.askchips button'),function(b){b.addEventListener('click',function(){var p=b.getAttribute('data-p');if(p.slice(-1)===' '){t.value=p;t.focus();}else go(p);});});
 })();
 </script>
-<script src="/feedback.js?v=1" defer></script><script src="/tap.js" defer></script>
+<script src="/feedback.js?v=1" defer></script><script src="/tap.js?v=2" defer></script>
 <div class="osheet" id="osheet" aria-label="Menu"></div>
 <div class="obar"><a class="o1" href="/es/app/">Abrir Ovel</a><button type="button" class="o2" id="obMenu" aria-expanded="false" aria-controls="osheet">☰ Menú</button><button type="button" class="o2" id="obAsk">Pregúntele</button></div>
 <script>(function(){var sh=document.getElementById('osheet'),mb=document.getElementById('obMenu');document.querySelectorAll('nav.links a').forEach(function(a){var c=a.cloneNode(true);c.removeAttribute('class');c.removeAttribute('style');sh.appendChild(c)});
