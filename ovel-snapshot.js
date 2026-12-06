@@ -73,7 +73,7 @@
           data.instant_snapshot = snap || (S ? "(not generated: write and email a Snapshot as usual)" : "(no account yet: invite them to create an account at ovelani.com/app/)");
           return fetch(W3, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) })
             .then(function (r) { return r.json(); }).catch(function () { return { success: false }; })
-            .then(function (res) { return { snap: snap, sent: res && res.success }; });
+            .then(function (res) { if (res && res.success && window.gtag) window.gtag("event", "generate_lead", { lead_type: "ai_snapshot" }); return { snap: snap, sent: res && res.success }; });
         })
         .then(function (o) {
           if (!o.snap && !S) {
