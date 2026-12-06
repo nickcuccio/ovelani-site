@@ -15,7 +15,7 @@
   }
   function notes(v) {
     var x = acct(); if (v === undefined) return x.a.notes || "";
-    x.a.notes = String(v).slice(0, 800); set("ovel-accounts", x.list);
+    x.a.notes = String(v).slice(0, 2000); set("ovel-accounts", x.list);
   }
   function css() {
     if (document.getElementById("ovelMemCss")) return;
