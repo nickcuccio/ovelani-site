@@ -107,7 +107,8 @@
       var a = e.target.closest && e.target.closest("a[href]");
       if (!a || skip || !window.gtag) return;
       var host = ""; try { host = new URL(a.href, location.href).hostname.toLowerCase(); } catch (err) {}
-      if (host === "calendly.com" || /\.calendly\.com$/.test(host)) {
+      var bp = ""; try { bp = new URL(a.href, location.href).pathname; } catch (err) {}
+      if (host === "calendly.com" || /\.calendly\.com$/.test(host) || (host === location.hostname && /^\/(book|es\/reservar)(\.html)?$/.test(bp))) {
         gtag("event", "booking_link_click", { page_path: path });
       } else if (host === "buy.stripe.com" || host === "checkout.stripe.com") {
         gtag("event", "checkout_link_click", { page_path: path });
