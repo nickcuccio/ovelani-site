@@ -188,6 +188,7 @@
   var p=new URLSearchParams(location.search).get("paid"); if(!p) return;
   var map={plan:"AI Business Plan ($149)",setup:"AI Setup ($299)",partner:"AI Partner ($199/month)"};
   var sel=document.querySelector('select[name="plan"]'); if(sel&&map[p]) sel.value=map[p];
+var rd=document.querySelector('input[name="redirect"]'); if(rd&&map[p]) rd.value="https://ovelani.com/welcome.html?sent=1&for="+p;
   var form=sel&&sel.closest("form"); if(!form) return;
   var b=document.createElement("div");
   b.style.cssText="background:#FFFDF9;border:1px solid #E0D2BA;border-left:6px solid #E8651A;border-radius:16px;padding:16px 18px;margin:0 0 20px;font-weight:600";
