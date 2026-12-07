@@ -128,7 +128,6 @@
       <a class="btn" id="intake" href="/get-started.html">Fill In Your Details</a>
       <p class="msg" id="onbmsg" role="status" hidden>Details received. Thank you.</p>
     </li>
-    <li><h2>Book Your Kickoff Call</h2><p>20 minutes with the Ovelani team to agree on goals, access and dates.</p><a class="btn dark" href="/book">Pick a Time</a></li>
     <li><h2>Open the Ovel App</h2><p>Create your account with the same email, so your plan, notes and drafts live in one place.</p><a class="btn" href="/app/">Open Ovel</a></li>
   </ol>
   <div class="nx"><h2>What Happens Next</h2><p id="nexttext">We reply within one business day from hello@ovelani.com with your start date and anything we need from you.</p></div>
@@ -169,7 +168,7 @@
    After the intake form (/get-started.html) the buyer comes back as /welcome.html?sent=1&for=<plan>.
    Sends one GA4 "purchase" per checkout (consent.js decides what GA may store), then drops the query from the address bar. */
 (function(){
-  var P={"plan": {"name": "AI Business Plan", "value": 149, "next": "Your AI Business Plan lands in your inbox within 48 hours of your form: where AI saves time and money, the tools and costs, and a 90-day plan."}, "setup": {"name": "AI Setup", "value": 299, "next": "We reply within one business day with the build plan. We build it, connect it to your tools, then test and tune it until it’s right."}, "partner": {"name": "AI Partner", "value": 199, "next": "After kickoff we set up and manage your AI, send a monthly report with improvements, and answer questions by email. Cancel anytime."}}, ok="Got it. We'll reply from hello@ovelani.com within one business day.", err="That didn’t send. Email hello@ovelani.com instead.", subj="New Ovelani client onboarding";
+  var P={"plan": {"name": "AI Business Plan", "value": 149, "next": "Your AI Business Plan lands in your inbox within 48 hours of your form: where AI saves time and money, the tools and costs, and a 90-day plan."}, "setup": {"name": "AI Setup", "value": 299, "next": "We reply within one business day with the build plan. We build it, connect it to your tools, then test and tune it until it’s right."}, "partner": {"name": "AI Partner", "value": 199, "next": "Once your details are in, we set up and manage your AI, send a monthly report with improvements, and answer questions by email. Cancel anytime."}}, ok="Got it. We'll reply from hello@ovelani.com within one business day.", err="That didn’t send. Email hello@ovelani.com instead.", subj="New Ovelani client onboarding";
   var q=new URLSearchParams(location.search), key=(q.get("plan")||"").toLowerCase(), p=P[key], sid=(q.get("session_id")||"").slice(0,80);
   try{var k=new URLSearchParams();q.forEach(function(v,n){if(/^utm_/.test(n))k.set(n,v)});history.replaceState(null,"",location.pathname+(k.toString()?"?"+k:""))}catch(e){}
   if(p){var pn=document.getElementById("planname");pn.firstChild.textContent=p.name;pn.hidden=false;document.getElementById("nexttext").textContent=p.next;}
