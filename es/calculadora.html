@@ -181,7 +181,8 @@
       <div><span>Tiempo que podrías recuperar</span><b id="r-time">0 hrs</b></div>
       <div><span>Valor de ese tiempo</span><b id="r-timeval">$0</b></div>
     </div>
-    <a class="btn" href="/es/#contact">Quiero Mi AI Snapshot</a>
+    <p class="per" id="vsplan" style="font-weight:600"></p>
+    <a class="btn" href="/es/#pricing">Ver Planes</a> <a href="/es/#contact" style="margin-left:12px;font-weight:600;color:inherit">O pide tu AI Snapshot →</a>
     <p class="fine">Un estimado aproximado según tus datos, no una garantía. Tu AI Snapshot muestra qué soluciones encajan con tu negocio.</p>
   </div>
 </div>
@@ -217,7 +218,7 @@
     $("r-time").textContent=Math.round(hrs).toLocaleString("en-US")+" h/año";
     $("r-timeval").textContent=fmt(tv);
     $("total").textContent=fmt(rev+tv);
-    $("permonth").textContent="unos "+fmt((rev+tv)/12)+" al mes";
+    $("permonth").textContent="unos "+fmt((rev+tv)/12)+" al mes";var x=(rev+tv)/2388;$("vsplan").textContent="El plan Socio de IA cuesta $2,388 al año ($199 al mes; cada configuración, $299 una vez)."+(x>=1.5?" Eso es unas "+(x>=10?Math.round(x):Math.round(x*10)/10)+" veces su costo.":"");
   }
   ["missed","newpct","bookpct","sale","hours","share","rate"].forEach(function(id){$(id).addEventListener("input",calc)});
   calc();

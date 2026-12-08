@@ -181,7 +181,8 @@
       <div><span>Time you could get back</span><b id="r-time">0 hrs</b></div>
       <div><span>Value of that time</span><b id="r-timeval">$0</b></div>
     </div>
-    <a class="btn" href="/#contact">Get My AI Snapshot</a>
+    <p class="per" id="vsplan" style="font-weight:600"></p>
+    <a class="btn" href="/#pricing">See Plans</a> <a href="/#contact" style="margin-left:12px;font-weight:600;color:inherit">Or get your AI Snapshot →</a>
     <p class="fine">A rough estimate based on your inputs, not a guarantee. Your AI Snapshot shows which fixes fit your business.</p>
   </div>
 </div>
@@ -217,7 +218,7 @@
     $("r-time").textContent=Math.round(hrs).toLocaleString("en-US")+" hrs/yr";
     $("r-timeval").textContent=fmt(tv);
     $("total").textContent=fmt(rev+tv);
-    $("permonth").textContent="about "+fmt((rev+tv)/12)+" a month";
+    $("permonth").textContent="about "+fmt((rev+tv)/12)+" a month";var x=(rev+tv)/2388;$("vsplan").textContent="The AI Partner plan is $2,388 a year ($199 a month; each setup is $299 once)."+(x>=1.5?" That's about "+(x>=10?Math.round(x):Math.round(x*10)/10)+"x what it costs.":"");
   }
   ["missed","newpct","bookpct","sale","hours","share","rate"].forEach(function(id){$(id).addEventListener("input",calc)});
   calc();
