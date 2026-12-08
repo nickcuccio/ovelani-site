@@ -16,6 +16,10 @@ function ovelBiz() {
   var RELAY = "https://ovel.cuccio-nicholas.workers.dev";
   var ES = (document.documentElement.lang || "").slice(0, 2) === "es";
   var T = ES ? {
+    samples: [
+      ["Pon precio a un proyecto web de $5,000 de tres formas.", "Tres opciones que puedes enviar:\n\nEsencial, $3,800: sitio de 5 páginas, una ronda de cambios, listo en 3 semanas.\nEstándar, $5,000: 8 páginas, formulario de reservas, dos rondas de cambios, listo en 4 semanas.\nPremium, $7,200: todo lo de Estándar más textos, SEO y 30 días de soporte.\n\nLa mayoría elige la del medio. Presenta Estándar primero, con las otras dos al lado."],
+      ["Un cliente dice que mi precio es muy alto. ¿Qué respondo?", "Prueba: \"Le entiendo. ¿Con qué lo está comparando?\" Y escucha.\n\nSi es presupuesto: ofrece una primera fase más pequeña, no un descuento.\nSi es valor: une el precio a su resultado, por ejemplo \"Esto le ahorra a su equipo unas 10 horas a la semana.\"\nSi es otra cotización más baja: pregunta qué incluye.\n\nMantén tu precio. Recorta alcance, no tarifa."]
+    ],
     btn: "Pregúntale a Ovel", title: "Ovel", sub: "La IA de Ovelani", ph: "Pídele algo a Ovel…", send: "Enviar",
     hi: "¡Hola! Soy Ovel, la IA de Ovelani. Pregúntame lo que quieras o pídeme que haga el trabajo: una propuesta, un correo, publicaciones, la respuesta a una reseña o una revisión de tu sitio web (pega el enlace).",
     chips: ["Revisa mi sitio web", "Escribe una propuesta", "Responde a una reseña", "¿Cómo me ayuda la IA?"],
@@ -24,8 +28,12 @@ function ovelBiz() {
     limit: "Llegaste al límite de mensajes de hoy. Pide tu Snapshot y te respondemos por correo.",
     close: "Cerrar chat", note: "Ovel es una IA y puede equivocarse.",
     lead: "¿Quieres que te contactemos? Deja tu correo y te escribimos con ideas para tu negocio.", name: "Tu nombre", email: "Tu correo", leadBtn: "Que Me Contacten", later: "Ahora no",
-    copy: "Copiar", copied: "¡Copiado!", gate: "Crea una cuenta para usar Ovel.", gateBtn: "Crear cuenta", gateIn: "Entrar", gateHref: "/es/app/", sq: "Escribe un correo de seguimiento después de una cotización.", sa: "Asunto: Su cotización para el lunes\n\nHola Ana, gracias por su tiempo hoy. Le adjunto la cotización de $1,850 que hablamos. Si le parece bien, puedo empezar el lunes. ¿Le queda bien una llamada corta el jueves para revisar detalles?\n\nSaludos,\nCarlos", thanks: "¡Listo! Te escribiremos pronto a ", leadErr: "No se pudo enviar. Escríbenos a hello@ovelani.com.", emailMe: "Que me contacten"
+    copy: "Copiar", copied: "¡Copiado!", gate: "Ovel hace esto para tu propio negocio. Crea una cuenta para empezar.", gateBtn: "Crear cuenta", gateIn: "Entrar", gateHref: "/es/app/", plans: "Ver planes", plansHref: "/es/#pricing", more: "Mira otra respuesta de muestra:", sq: "Escribe un correo de seguimiento después de una cotización.", sa: "Asunto: Su cotización para el lunes\n\nHola Ana, gracias por su tiempo hoy. Le adjunto la cotización de $1,850 que hablamos. Si le parece bien, puedo empezar el lunes. Si tiene preguntas, solo responda a este correo.\n\nSaludos,\nCarlos", thanks: "¡Listo! Te escribiremos pronto a ", leadErr: "No se pudo enviar. Escríbenos a hello@ovelani.com.", emailMe: "Que me contacten"
   } : {
+    samples: [
+      ["Price a $5,000 website project three ways.", "Here are 3 options you can send:\n\nEssential, $3,800: 5-page site, one round of edits, live in 3 weeks.\nStandard, $5,000: 8 pages, booking form, two rounds of edits, live in 4 weeks.\nPremium, $7,200: everything in Standard plus copywriting, SEO setup and 30 days of support.\n\nMost clients pick the middle. Lead with Standard and show the other two beside it."],
+      ["A client says my price is too high. What do I say?", "Try: \"I hear you. Can I ask what you're comparing it to?\" Then listen.\n\nIf it's budget: offer a smaller first phase, not a discount.\nIf it's value: tie the price to their result, like \"This saves your team about 10 hours a week.\"\nIf it's a cheaper quote: ask what theirs includes.\n\nHold your price. Cut scope, not rate."]
+    ],
     btn: "Ask Ovel", title: "Ovel", sub: "Ovelani's AI", ph: "Ask Ovel to do something…", send: "Send",
     hi: "Hi! I'm Ovel, Ovelani's AI. Ask me anything, or have me do the work: a proposal, an email, social posts, a review reply or a review of your website (paste the link).",
     chips: ["Review my website", "Write a proposal", "Reply to a review", "How can AI help my business?"],
@@ -34,7 +42,7 @@ function ovelBiz() {
     limit: "You've hit today's message limit. Get your Snapshot and we'll reply by email.",
     close: "Close chat", note: "Ovel is an AI and can make mistakes.",
     lead: "Want us to follow up? Leave your email and we'll send ideas for your business.", name: "Your name", email: "Your email", leadBtn: "Email Me", later: "Not now",
-    copy: "Copy", copied: "Copied!", gate: "Create an account to use Ovel.", gateBtn: "Create Account", gateIn: "Sign In", gateHref: "/app/", sq: "Write a follow-up email after a quote.", sa: "Subject: Your quote for Monday\n\nHi Ana, thanks for your time today. Attached is the $1,850 quote we talked about. If it looks good, I can start Monday. Does a quick call Thursday work to go over details?\n\nBest,\nCarlos", thanks: "Got it! We'll email you soon at ", leadErr: "Couldn't send that. Email hello@ovelani.com instead.", emailMe: "Email me"
+    copy: "Copy", copied: "Copied!", gate: "Ovel does this for your own business. Create an account to start.", gateBtn: "Create Account", gateIn: "Sign In", gateHref: "/app/", plans: "See Plans", plansHref: "/#pricing", more: "See another sample answer:", sq: "Write a follow-up email after a quote.", sa: "Subject: Your quote for Monday\n\nHi Ana, thanks for your time today. Attached is the $1,850 quote we talked about. If it looks good, I can start Monday. Any questions, just reply to this email.\n\nBest,\nCarlos", thanks: "Got it! We'll email you soon at ", leadErr: "Couldn't send that. Email hello@ovelani.com instead.", emailMe: "Email me"
   };
   function sess() { try { var s = JSON.parse(localStorage.getItem("ovelauth-session") || "null"); if (!s || typeof s !== "string") return null; var p = JSON.parse(decodeURIComponent(escape(atob(s.split(".")[0].replace(/-/g, "+").replace(/_/g, "/"))))); return p.exp > Date.now() ? s : null; } catch (e) { return null; } }
   var KEY = ES ? "ovel_chat_es" : "ovel_chat";
@@ -73,7 +81,7 @@ function ovelBiz() {
     ".ovc-lead input:focus{outline:2px solid #6B5F55;border-color:transparent}.ovc-lead .r{display:flex;gap:8px;flex-wrap:wrap}" +
     ".ovc-lead button{border:0;border-radius:999px;padding:9px 16px;font:600 14px Inter,sans-serif;cursor:pointer;min-height:40px}.ovc-lead .go{background:#E8651A;color:#1F1A17}.ovc-lead .no{background:transparent;color:#6B5F55}" +
     ".ovc-foot .ovc-em{border:0;background:none;padding:0;color:#B8470C;font:600 12px Inter,sans-serif;cursor:pointer}" +
-    ".ovc-gate{align-self:stretch;background:#FFFDF9;border:1px solid #E0D2BA;border-left:6px solid #E8651A;border-radius:16px;padding:12px;display:grid;gap:10px}.ovc-gate p{margin:0;font-weight:600}.ovc-gate .r{display:flex;gap:8px;flex-wrap:wrap}.ovc-gate a{border-radius:999px;padding:9px 16px;font:600 14px Inter,sans-serif;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}.ovc-gate .go{background:#E8651A;color:#1F1A17}.ovc-gate .in{border:1.5px solid #1F1A17;color:#1F1A17}" +
+    ".ovc-gate{align-self:stretch;background:#FFFDF9;border:1px solid #E0D2BA;border-left:6px solid #E8651A;border-radius:16px;padding:12px;display:grid;gap:10px}.ovc-gate p{margin:0;font-weight:600}.ovc-gate .r{display:flex;gap:8px;flex-wrap:wrap}.ovc-gate a{border-radius:999px;padding:9px 16px;font:600 14px Inter,sans-serif;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}.ovc-gate .go{background:#E8651A;color:#1F1A17}.ovc-gate .in{border:1.5px solid #1F1A17;color:#1F1A17}.ovc-gate .sm{padding:9px 6px;color:#6B5F55;text-decoration:underline}.ovc-more{width:100%;font:600 12px Inter,sans-serif;color:#6B5F55}" +
     "@media print{.ovc-btn,.ovc-panel{display:none!important}}";
   document.head.appendChild(css);
 
@@ -96,7 +104,7 @@ function ovelBiz() {
   function mic() { if (window.OvelVoice) OvelVoice.attach(input, { inline: true, onend: function (v) { if (v.trim()) ask(v); } }); }
   if (window.OvelVoice) mic(); else { var vs = document.createElement("script"); vs.src = "/ovel-voice.js?v=3"; vs.onload = mic; document.head.appendChild(vs); }
   function spk() { if (window.OvelSpeak && OvelSpeak.ok && !panel.querySelector(".ovs-ctl")) panel.querySelector(".ovc-head").insertBefore(OvelSpeak.control(), panel.querySelector(".ovc-x")); }
-  if (window.OvelSpeak) spk(); else { var ss = document.createElement("script"); ss.src = "/ovel-speak.js?v=1"; ss.onload = spk; document.head.appendChild(ss); }
+  if (window.OvelSpeak) spk(); else { var ss = document.createElement("script"); ss.src = "/ovel-speak.js?v=2"; ss.onload = spk; document.head.appendChild(ss); }
 
   function esc(s) { var d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
   function linkify(s) {
@@ -119,12 +127,20 @@ function ovelBiz() {
   function gate() {
     if (log.lastElementChild && log.lastElementChild.classList.contains("ovc-gate")) { log.scrollTop = log.scrollHeight; return; }
     var g = document.createElement("div"); g.className = "ovc-gate";
-    g.innerHTML = "<p>" + esc(T.gate) + '</p><div class="r"><a class="go" href="' + T.gateHref + '">' + esc(T.gateBtn) + '</a><a class="in" href="' + T.gateHref + '">' + esc(T.gateIn) + "</a></div>";
+    g.innerHTML = "<p>" + esc(T.gate) + '</p><div class="r"><a class="go" href="' + T.gateHref + '">' + esc(T.gateBtn) + '</a><a class="in" href="' + T.plansHref + '">' + esc(T.plans) + '</a><a class="sm" href="' + T.gateHref + '">' + esc(T.gateIn) + "</a></div>";
     log.appendChild(g); log.scrollTop = log.scrollHeight;
+  }
+  var seen = {};
+  function sample(q, a) {
+    var g = log.querySelector(".ovc-gate"); if (g) g.remove();
+    seen[q] = 1; bubble("user", q); var d = bubble("assistant", a); if (window.OvelSpeak && OvelSpeak.ok) d.appendChild(OvelSpeak.listen(a)); gate();
+    var left = T.samples.filter(function (x) { return !seen[x[0]]; });
+    chips.innerHTML = left.length ? '<span class="ovc-more">' + esc(T.more) + "</span>" + left.map(function (x, k) { return '<button type="button" class="ovc-chip" data-s="' + T.samples.indexOf(x) + '">' + esc(x[0]) + "</button>"; }).join("") : "";
+    [].forEach.call(chips.querySelectorAll(".ovc-chip"), function (c) { c.addEventListener("click", function () { var x = T.samples[+c.getAttribute("data-s")]; sample(x[0], x[1]); }); });
   }
   function draw() {
     log.innerHTML = ""; leadShown = false; bubble("assistant", T.hi);
-    if (!sess()) { bubble("user", T.sq); bubble("assistant", T.sa); gate(); chips.innerHTML = ""; return; }
+    if (!sess()) { sample(T.sq, T.sa); return; }
     msgs.forEach(function (m) { bubble(m.role, m.content); });
     chips.innerHTML = msgs.length ? "" : T.chips.map(function (c) { return '<button type="button" class="ovc-chip">' + esc(c) + "</button>"; }).join("");
     [].forEach.call(chips.querySelectorAll(".ovc-chip"), function (c) { c.addEventListener("click", function () { ask(c.textContent); }); });

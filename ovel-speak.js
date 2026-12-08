@@ -87,7 +87,7 @@
   function listenBtn(text) {
     var b = document.createElement("button"); b.type = "button"; b.className = "ovs-btn";
     b.innerHTML = ICON + "<span>" + t("listen") + "</span>";
-    b.addEventListener("click", function () { if (playing === b) stop(); else speak(text, b); });
+    b.addEventListener("click", function () { if (playing === b) stop(); else speak(typeof text === "function" ? text() : text, b); });
     return b;
   }
   function reply(el, text) {
