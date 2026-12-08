@@ -12,7 +12,7 @@
     stages: [["lead", "Prospecto"], ["proposal", "Propuesta enviada"], ["negotiating", "Negociando"], ["active", "Activo"], ["renewal", "Renovación"], ["done", "Terminado"], ["lost", "Perdido"]],
     step: { lead: ["discovery", "Preparar la llamada de descubrimiento"], proposal: ["followup", "Escribir el seguimiento"], negotiating: ["objection", "Responder la objeción"], active: ["report", "Escribir el reporte de avance"], renewal: ["roi", "Mostrar el retorno para renovar"], done: ["casestudy", "Escribir el caso de éxito"], lost: ["followup", "Escribir un mensaje para retomar"] },
     fu: "Seguimiento", ctxl: "Cliente", invTitle: "Factura", billTo: "Facturar a", from: "De", item: "Concepto", amt: "Monto", total: "Total", invNo: "Factura n.º", date: "Fecha", dueD: "Vence", print: "Imprimir o guardar PDF", addLine: "Agregar línea", retainer: "Honorarios mensuales", terms: "Pago a 15 días. Gracias por su confianza.",
-    eng: "Proyecto", engT: "Pasos del proyecto", openS: "Abrir", redo: "Rehacer", view: "Ver", hide: "Ocultar", mark: "Marcar hecho", unmark: "Desmarcar", saveTo: "Guardar en", saved: "Guardado en", lastStep: "Resultado del paso anterior", nextUp: "Sigue", fileB: "Expediente del cliente", sumB: "Resumen con Ovel", fileT: "Expediente", fileNone: "Aún no hay pasos guardados.", nextSet: "Próximo paso", act: ["tarea", "tareas", "acción", "acciones", "pendiente", "pendientes", "próximos pasos", "siguientes pasos"], savedWork: "Trabajo guardado",
+    eng: "Proyecto", engT: "Pasos del proyecto", openS: "Abrir", redo: "Rehacer", view: "Ver", hide: "Ocultar", mark: "Marcar hecho", unmark: "Desmarcar", saveTo: "Guardar en", saved: "Guardado en", lastStep: "Resultado del paso anterior", nextUp: "Sigue", fileB: "Expediente del cliente", sumB: "Resumen con Ovel", fileT: "Expediente", fileNone: "Aún no hay pasos guardados.", nextSet: "Próximo paso", time: "Horas", timeT: "Horas facturables", start: "Iniciar reloj", stop: "Detener", running: "Reloj corriendo", hrs: "Horas", rateL: "Tarifa ($ por hora)", what: "Qué hiciste", logB: "Registrar", unb: "sin facturar", billB: "Facturar horas pendientes", billed: "Facturado", noRate: "Pon tu tarifa por hora para calcular montos.", hShort: "h", act: ["tarea", "tareas", "acción", "acciones", "pendiente", "pendientes", "próximos pasos", "siguientes pasos"], savedWork: "Trabajo guardado",
     steps: [["discovery", "discovery", "Llamada de descubrimiento"], ["proposal", "proposal", "Propuesta"], ["sow", "sow", "Alcance del trabajo"], ["quote", "quote", "Cotización"], ["onboard", "onboard", "Bienvenida del cliente"], ["kickoff", "agenda", "Agenda de arranque"], ["meeting", "meeting", "Notas y tareas de reuniones"], ["report", "report", "Reporte de avance"], ["casestudy", "casestudy", "Caso de éxito"], ["renew", "roi", "Retorno para renovar"]]
   } : {
     title: "Your Clients", add: "Add a client", name: "Client", stage: "Stage", value: "Value ($ a month)", next: "Next step", due: "Due", email: "Email (optional)", notes: "Notes",
@@ -22,7 +22,7 @@
     stages: [["lead", "Lead"], ["proposal", "Proposal sent"], ["negotiating", "Negotiating"], ["active", "Active"], ["renewal", "Renewal"], ["done", "Done"], ["lost", "Lost"]],
     step: { lead: ["discovery", "Prep the discovery call"], proposal: ["followup", "Write the follow-up"], negotiating: ["objection", "Answer the objection"], active: ["report", "Write the progress report"], renewal: ["roi", "Show the ROI for renewal"], done: ["casestudy", "Write the case study"], lost: ["followup", "Write a win-back note"] },
     fu: "Follow-up", ctxl: "Client", invTitle: "Invoice", billTo: "Bill to", from: "From", item: "Item", amt: "Amount", total: "Total", invNo: "Invoice #", date: "Date", dueD: "Due", print: "Print or save PDF", addLine: "Add line", retainer: "Monthly retainer", terms: "Payment due in 15 days. Thank you for your business.",
-    eng: "Engagement", engT: "Engagement steps", openS: "Open", redo: "Redo", view: "View", hide: "Hide", mark: "Mark done", unmark: "Undo", saveTo: "Save to", saved: "Saved to", lastStep: "Result of the last step", nextUp: "Next up", fileB: "Client file", sumB: "Summary with Ovel", fileT: "Client file", fileNone: "No saved steps yet.", nextSet: "Next step", act: ["action item", "action items", "next step", "next steps", "to do", "to-do", "todo", "follow-up"], savedWork: "Saved work",
+    eng: "Engagement", engT: "Engagement steps", openS: "Open", redo: "Redo", view: "View", hide: "Hide", mark: "Mark done", unmark: "Undo", saveTo: "Save to", saved: "Saved to", lastStep: "Result of the last step", nextUp: "Next up", fileB: "Client file", sumB: "Summary with Ovel", fileT: "Client file", fileNone: "No saved steps yet.", nextSet: "Next step", time: "Time", timeT: "Billable hours", start: "Start timer", stop: "Stop", running: "Timer running", hrs: "Hours", rateL: "Rate ($ an hour)", what: "What you did", logB: "Log", unb: "unbilled", billB: "Invoice unbilled hours", billed: "Billed", noRate: "Add your hourly rate to price the hours.", hShort: "h", act: ["action item", "action items", "next step", "next steps", "to do", "to-do", "todo", "follow-up"], savedWork: "Saved work",
     steps: [["discovery", "discovery", "Discovery call"], ["proposal", "proposal", "Proposal"], ["sow", "sow", "Statement of work"], ["quote", "quote", "Quote"], ["onboard", "onboard", "Client onboarding"], ["kickoff", "agenda", "Kickoff agenda"], ["meeting", "meeting", "Meeting notes and action items"], ["report", "report", "Progress report"], ["casestudy", "casestudy", "Case study"], ["renew", "roi", "ROI for renewal"]]
   };
   var SN = {}; T.stages.forEach(function (s) { SN[s[0]] = s[1]; });
@@ -30,12 +30,12 @@
   function save(l) { try { localStorage.setItem(K, JSON.stringify(l)); } catch (e) {} if (window.OvelAuth && OvelAuth.push) try { OvelAuth.push(); } catch (e) {} }
   function esc(x) { return String(x == null ? "" : x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function today() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
-  function money(n) { n = +n || 0; return "$" + n.toLocaleString(es ? "es-US" : "en-US", { maximumFractionDigits: 2 }); }
+  function money(n) { n = +n || 0; return "$" + n.toLocaleString(es ? "es-US" : "en-US", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
   function isOpen(c) { return c.stage !== "done" && c.stage !== "lost"; }
   function dueState(c) { if (!c.due || !isOpen(c)) return ""; var t = today(); return c.due < t ? "over" : c.due === t ? "today" : ""; }
   function brief(c) { return T.ctxl + ": " + c.name + ". " + T.stage + ": " + SN[c.stage] + (c.value ? ". " + T.value + ": " + c.value : "") + (c.next ? ". " + T.next + ": " + c.next : "") + (c.notes ? ". " + T.notes + ": " + c.notes : ""); }
 
-  var css = "#clients .cl-sum{color:#6B5F55;font-size:14px;margin:4px 0 10px}#clients .cl-row{border-top:1px solid #E0D2BA;padding:10px 0}#clients .cl-row:first-child{border-top:0}#clients .cl-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}#clients .cl-top b{font-family:Sora,Inter,sans-serif}#clients .cl-meta{font-size:13px;color:#6B5F55}#clients .cl-due{font-size:13px;font-weight:600}#clients .cl-due.over{color:#B3261E}#clients .cl-due.today{color:#B8470C}#clients .cl-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#clients .cl-btns button{font:600 13px Inter,sans-serif;border:1px solid #E0D2BA;background:#FFFDF9;border-radius:999px;padding:6px 12px;cursor:pointer;color:#1F1A17}#clients .cl-btns button.pri{background:#E8651A;border-color:#E8651A}#clients form{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}#clients form .full{grid-column:1/-1}#clients form label{font-size:13px;font-weight:600;display:block}#clients form input,#clients form select,#clients form textarea{width:100%;box-sizing:border-box;font:15px Inter,sans-serif;padding:8px 10px;border:1px solid #E0D2BA;border-radius:10px;background:#fff}#clients .cl-add{font:600 14px Inter,sans-serif;border:0;background:#1F1A17;color:#F6EFE3;border-radius:999px;padding:8px 16px;cursor:pointer}#clients .cl-csv{font:600 13px Inter,sans-serif;background:none;border:0;color:#B8470C;cursor:pointer;margin-left:10px}#clients summary .cl-badge{background:#B3261E;color:#fff;border-radius:999px;font-size:12px;padding:1px 8px;margin-left:8px;vertical-align:2px}#clients .cl-eng{background:#FBF6EE;border:1px solid #E0D2BA;border-radius:12px;padding:8px 12px;margin-top:8px}#clients .cl-eng ol{margin:4px 0;padding-left:22px}#clients .cl-eng li{padding:5px 0;border-top:1px dashed #E0D2BA}#clients .cl-eng li:first-child{border-top:0}#clients .cl-eng li.done>span{color:#6B5F55}#clients .cl-eng li.done>span:before{content:'\\2713  ';color:#2E7D32;font-weight:700}#clients .cl-eng li>span{display:block;margin-bottom:4px}#clients .cl-eng li button:first-of-type{margin-left:0}#clients .cl-eng li.nx>span{font-weight:700}#clients .cl-eng li button{font:600 12px Inter,sans-serif;border:1px solid #E0D2BA;background:#FFFDF9;border-radius:999px;padding:3px 10px;cursor:pointer;margin-left:6px}#clients .cl-eng li button.pri{background:#E8651A;border-color:#E8651A}#clients .cl-eng pre{white-space:pre-wrap;font:13px/1.45 Inter,sans-serif;background:#fff;border:1px solid #E0D2BA;border-radius:8px;padding:8px;max-height:260px;overflow:auto;margin:6px 0 0}#clients .cl-bar{height:6px;background:#EFE4D2;border-radius:9px;overflow:hidden;margin:4px 0 6px}#clients .cl-bar i{display:block;height:100%;background:#E8651A}#clSaveStep{margin:10px 0 0}#clSaveStep button{font:600 14px Inter,sans-serif;border:0;background:#E8651A;color:#1F1A17;border-radius:999px;padding:8px 16px;cursor:pointer}#clSaveStep span{font-size:13px;color:#2E7D32;font-weight:600;margin-left:8px}@media(max-width:520px){#clients form{grid-template-columns:1fr}}";
+  var css = "#clients .cl-sum{color:#6B5F55;font-size:14px;margin:4px 0 10px}#clients .cl-row{border-top:1px solid #E0D2BA;padding:10px 0}#clients .cl-row:first-child{border-top:0}#clients .cl-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}#clients .cl-top b{font-family:Sora,Inter,sans-serif}#clients .cl-meta{font-size:13px;color:#6B5F55}#clients .cl-due{font-size:13px;font-weight:600}#clients .cl-due.over{color:#B3261E}#clients .cl-due.today{color:#B8470C}#clients .cl-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#clients .cl-btns button{font:600 13px Inter,sans-serif;border:1px solid #E0D2BA;background:#FFFDF9;border-radius:999px;padding:6px 12px;cursor:pointer;color:#1F1A17}#clients .cl-btns button.pri{background:#E8651A;border-color:#E8651A}#clients form{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}#clients form .full{grid-column:1/-1}#clients form label{font-size:13px;font-weight:600;display:block}#clients form input,#clients form select,#clients form textarea{width:100%;box-sizing:border-box;font:15px Inter,sans-serif;padding:8px 10px;border:1px solid #E0D2BA;border-radius:10px;background:#fff}#clients .cl-add{font:600 14px Inter,sans-serif;border:0;background:#1F1A17;color:#F6EFE3;border-radius:999px;padding:8px 16px;cursor:pointer}#clients .cl-csv{font:600 13px Inter,sans-serif;background:none;border:0;color:#B8470C;cursor:pointer;margin-left:10px}#clients summary .cl-badge{background:#B3261E;color:#fff;border-radius:999px;font-size:12px;padding:1px 8px;margin-left:8px;vertical-align:2px}#clients .cl-eng{background:#FBF6EE;border:1px solid #E0D2BA;border-radius:12px;padding:8px 12px;margin-top:8px}#clients .cl-eng ol{margin:4px 0;padding-left:22px}#clients .cl-eng li{padding:5px 0;border-top:1px dashed #E0D2BA}#clients .cl-eng li:first-child{border-top:0}#clients .cl-eng li.done>span{color:#6B5F55}#clients .cl-eng li.done>span:before{content:'\\2713  ';color:#2E7D32;font-weight:700}#clients .cl-eng li>span{display:block;margin-bottom:4px}#clients .cl-eng li button:first-of-type{margin-left:0}#clients .cl-eng li.nx>span{font-weight:700}#clients .cl-eng li button{font:600 12px Inter,sans-serif;border:1px solid #E0D2BA;background:#FFFDF9;border-radius:999px;padding:3px 10px;cursor:pointer;margin-left:6px}#clients .cl-eng li button.pri{background:#E8651A;border-color:#E8651A}#clients .cl-eng pre{white-space:pre-wrap;font:13px/1.45 Inter,sans-serif;background:#fff;border:1px solid #E0D2BA;border-radius:8px;padding:8px;max-height:260px;overflow:auto;margin:6px 0 0}#clients .cl-bar{height:6px;background:#EFE4D2;border-radius:9px;overflow:hidden;margin:4px 0 6px}#clients .cl-bar i{display:block;height:100%;background:#E8651A}#clients .cl-time{background:#FBF6EE;border:1px solid #E0D2BA;border-radius:12px;padding:8px 12px;margin-top:8px;font-size:14px}#clients .cl-time .g{display:grid;grid-template-columns:80px 110px 1fr auto;gap:6px;margin:8px 0;align-items:end}#clients .cl-time input{width:100%;box-sizing:border-box;font:14px Inter,sans-serif;padding:6px 8px;border:1px solid #E0D2BA;border-radius:8px;background:#fff}#clients .cl-time label{font-size:12px;font-weight:600}#clients .cl-time ul{list-style:none;padding:0;margin:6px 0}#clients .cl-time li{display:flex;gap:8px;justify-content:space-between;border-top:1px dashed #E0D2BA;padding:4px 0}#clients .cl-time li.b{color:#8A7E73}#clients .cl-time li button{border:0;background:none;color:#B3261E;cursor:pointer;font-size:14px}#clients .cl-run{color:#B8470C;font-weight:700}@media(max-width:520px){#clients .cl-time .g{grid-template-columns:1fr 1fr}}#clSaveStep{margin:10px 0 0}#clSaveStep button{font:600 14px Inter,sans-serif;border:0;background:#E8651A;color:#1F1A17;border-radius:999px;padding:8px 16px;cursor:pointer}#clSaveStep span{font-size:13px;color:#2E7D32;font-weight:600;margin-left:8px}@media(max-width:520px){#clients form{grid-template-columns:1fr}}";
   var engOpen = {}, viewOpen = {};
   function stepsOf(c) { return c.steps || {}; }
   function doneN(c) { var s = stepsOf(c), n = 0; T.steps.forEach(function (x) { if (s[x[0]] && s[x[0]].done) n++; }); return n; }
@@ -65,10 +65,30 @@
       return '<div class="cl-row" data-id="' + esc(c.id) + '"><div class="cl-top"><span><b>' + esc(c.name) + '</b> <span class="cl-meta">· ' + esc(SN[c.stage] || "") + (c.value ? " · " + money(c.value) + (es ? "/mes" : "/mo") : "") + '</span></span>' +
         (c.due && isOpen(c) ? '<span class="cl-due ' + ds + '">' + (ds === "over" ? T.overdue + ": " : ds === "today" ? T.today + ": " : T.due + ": ") + esc(c.due) + '</span>' : "") + '</div>' +
         (c.next ? '<div class="cl-meta">' + T.next + ": " + esc(c.next) + '</div>' : "") +
-        '<div class="cl-btns"><button type="button" class="pri" data-a="step">' + esc(st[1]) + ' →</button>' + '<button type="button" data-a="eng">' + T.eng + ' ' + doneN(c) + '/' + T.steps.length + '</button>' + (st[0] !== "followup" ? '<button type="button" data-a="fu">' + T.fu + '</button>' : "") + '<button type="button" data-a="inv">' + T.inv + '</button><button type="button" data-a="edit">' + T.edit + '</button><button type="button" data-a="del">' + T.del + '</button></div>' + (engOpen[c.id] ? engPanel(c) : "") + '</div>';
+        '<div class="cl-btns"><button type="button" class="pri" data-a="step">' + esc(st[1]) + ' →</button>' + '<button type="button" data-a="time">' + (timer() && timer().cid === c.id ? "● " : "") + T.time + (hSum(unbilled(c)) ? " " + hSum(unbilled(c)) + T.hShort : "") + '</button>' + '<button type="button" data-a="eng">' + T.eng + ' ' + doneN(c) + '/' + T.steps.length + '</button>' + (st[0] !== "followup" ? '<button type="button" data-a="fu">' + T.fu + '</button>' : "") + '<button type="button" data-a="inv">' + T.inv + '</button><button type="button" data-a="edit">' + T.edit + '</button><button type="button" data-a="del">' + T.del + '</button></div>' + (timeOpen[c.id] ? timePanel(c) : "") + (engOpen[c.id] ? engPanel(c) : "") + '</div>';
     }).join("");
   }
 
+  var timeOpen = {}, TK = "ovel-timer";
+  function timer() { try { return JSON.parse(localStorage.getItem(TK) || "null"); } catch (e) { return null; } }
+  function defRate() { var pr = {}; try { pr = JSON.parse(localStorage.getItem("ovel-practice") || "{}") || {}; } catch (e) {} var m = String(pr.rate || "").replace(/,/g, "").match(/\d+(?:\.\d+)?/); return m ? +m[0] : 0; }
+  function rateOf(c) { return +c.rate || defRate(); }
+  function unbilled(c) { return (c.time || []).filter(function (t) { return !t.billed; }); }
+  function hSum(a) { return Math.round(a.reduce(function (s, t) { return s + (+t.h || 0); }, 0) * 100) / 100; }
+  function addTime(id, h, note, d) {
+    h = Math.round(Math.max(0, +h || 0) * 100) / 100; if (!h) return;
+    var l = load(); for (var i = 0; i < l.length; i++) if (l[i].id === id) { l[i].time = l[i].time || []; l[i].time.push({ id: "t" + Date.now().toString(36), d: d || today(), h: h, note: String(note || "").slice(0, 160), billed: 0 }); l[i].updated = today(); save(l); return; }
+  }
+  function timePanel(c) {
+    var tm = timer(), run = tm && tm.cid === c.id, u = unbilled(c), r = rateOf(c), uh = hSum(u);
+    var list = (c.time || []).slice().sort(function (x, y) { return x.d < y.d ? 1 : x.d > y.d ? -1 : 0; }).slice(0, 12);
+    return '<div class="cl-time"><b>' + T.timeT + '</b> <span class="cl-meta">' + uh + " " + T.hShort + " " + T.unb + (r ? " · " + money(uh * r) : "") + '</span>' +
+      '<div class="cl-btns"><button type="button" class="pri" data-a="' + (run ? "tstop" : "tstart") + '">' + (run ? "■ " + T.stop : "▶ " + T.start) + '</button>' + (u.length ? '<button type="button" data-a="tbill">' + T.billB + '</button>' : "") + '</div>' +
+      (run ? '<p class="cl-run">' + T.running + " · " + esc(new Date(tm.start).toLocaleTimeString(es ? "es-US" : "en-US", { hour: "numeric", minute: "2-digit" })) + '</p>' : "") +
+      '<div class="g"><div><label>' + T.hrs + '<input type="number" min="0" step="0.25" class="tH"></label></div><div><label>' + T.rateL + '<input type="number" min="0" step="1" class="tR" value="' + (c.rate || "") + '" placeholder="' + (defRate() || "") + '"></label></div><div><label>' + T.what + '<input class="tN" maxlength="160"></label></div><div><button type="button" class="cl-add" data-a="tlog">' + T.logB + '</button></div></div>' +
+      (r ? "" : '<p class="cl-meta">' + T.noRate + '</p>') +
+      (list.length ? '<ul>' + list.map(function (t) { return '<li class="' + (t.billed ? "b" : "") + '"><span>' + esc(t.d) + " · " + t.h + " " + T.hShort + (t.note ? " · " + esc(t.note) : "") + (t.billed ? " · " + T.billed : "") + '</span>' + (t.billed ? "" : '<button type="button" data-a="tdel" data-t="' + esc(t.id) + '" aria-label="' + T.del + '">×</button>') + '</li>'; }).join("") + '</ul>' : "") + '</div>';
+  }
   function engPanel(c) {
     var s = stepsOf(c), nx = nextStep(c), n = doneN(c);
     return '<div class="cl-eng"><b>' + T.engT + '</b> <span class="cl-meta">' + n + '/' + T.steps.length + '</span><div class="cl-bar"><i style="width:' + Math.round(n * 100 / T.steps.length) + '%"></i></div><ol>' + T.steps.map(function (x, i) {
@@ -119,6 +139,12 @@
     for (var i = 0; i < l.length; i++) if (l[i].id === c.id) { l[i].next = nx; l[i].due = due; save(l); return { next: nx, due: due }; }
     return null;
   }
+  function stopTimer() {
+    var tm = timer(); if (!tm) return;
+    var h = Math.max(0.25, Math.round((Date.now() - tm.start) / 9e5) / 4);
+    addTime(tm.cid, h, "", new Date(tm.start).getFullYear() + "-" + ("0" + (new Date(tm.start).getMonth() + 1)).slice(-2) + "-" + ("0" + new Date(tm.start).getDate()).slice(-2));
+    try { localStorage.removeItem(TK); } catch (e) {}
+  }
   function setStep(id, sid, patch) {
     var l = load();
     for (var i = 0; i < l.length; i++) if (l[i].id === id) { var c = l[i]; c.steps = c.steps || {}; var r = c.steps[sid] || {}; for (var k in patch) r[k] = patch[k]; c.steps[sid] = r; c.updated = today(); save(l); return c; }
@@ -162,6 +188,21 @@
     if (a === "inv") return invoice(c);
     if (a === "eng") { engOpen[c.id] = !engOpen[c.id]; return draw(); }
     if (a === "file") return clientFile(c);
+    if (a === "time") { timeOpen[c.id] = !timeOpen[c.id]; return draw(); }
+    if (a === "tstart") { var o = timer(); if (o && o.cid !== c.id) stopTimer(); try { localStorage.setItem(TK, JSON.stringify({ cid: c.id, start: Date.now() })); } catch (e) {} return draw(); }
+    if (a === "tstop") { stopTimer(); return draw(); }
+    if (a === "tlog") {
+      var row = b.closest(".cl-time"), rv = row.querySelector(".tR").value, hv = row.querySelector(".tH").value, nv = row.querySelector(".tN").value;
+      if (rv !== String(c.rate || "")) { l[i].rate = Math.max(0, +rv || 0) || ""; save(l); }
+      addTime(c.id, hv, nv); return draw();
+    }
+    if (a === "tdel") { var tid = b.getAttribute("data-t"); l[i].time = (l[i].time || []).filter(function (t) { return t.id !== tid; }); save(l); return draw(); }
+    if (a === "tbill") {
+      var u = unbilled(c), r = rateOf(c); if (!u.length) return;
+      var lines = u.map(function (t) { return [t.d + " · " + (t.note || T.hrs) + " (" + t.h + " " + T.hShort + (r ? " × " + money(r) : "") + ")", Math.round(t.h * r * 100) / 100]; });
+      if (invoice(c, lines)) { l[i].time.forEach(function (t) { if (!t.billed) t.billed = 1; }); save(l); draw(); }
+      return;
+    }
     if (a === "sum") return summary(c);
     var sid = b.getAttribute("data-s");
     if (a === "run") return runStep(c, sid);
@@ -185,7 +226,7 @@
     document.getElementById("clCancel").onclick = function () { w.innerHTML = ""; };
     document.getElementById("clForm").onsubmit = function (e) {
       e.preventDefault();
-      var v = { id: x.id || ("c" + Date.now().toString(36)), name: document.getElementById("clN").value.trim(), stage: document.getElementById("clS").value, value: Math.max(0, +document.getElementById("clV").value || 0) || "", next: document.getElementById("clX").value.trim(), due: document.getElementById("clD").value, email: document.getElementById("clE").value.trim(), notes: document.getElementById("clT").value.trim(), lines: x.lines, steps: x.steps, updated: today() };
+      var v = { id: x.id || ("c" + Date.now().toString(36)), name: document.getElementById("clN").value.trim(), stage: document.getElementById("clS").value, value: Math.max(0, +document.getElementById("clV").value || 0) || "", next: document.getElementById("clX").value.trim(), due: document.getElementById("clD").value, email: document.getElementById("clE").value.trim(), notes: document.getElementById("clT").value.trim(), lines: x.lines, steps: x.steps, time: x.time, rate: x.rate, updated: today() };
       if (!v.name) return;
       var l = load(), f = false; for (var i = 0; i < l.length; i++) if (l[i].id === v.id) { l[i] = v; f = true; }
       if (!f) l.push(v);
@@ -200,12 +241,12 @@
     var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + s], { type: "text/csv" })); a.download = (es ? "clientes" : "clients") + "-" + today() + ".csv"; document.body.appendChild(a); a.click(); a.remove();
   }
 
-  function invoice(c) {
+  function invoice(c, extra) {
     var me = (window.OvelProfile && OvelProfile.active && OvelProfile.active()) || {};
     var n = +(localStorage.getItem("ovel-invoice-n") || "0") + 1;
-    var lines = (c.lines && c.lines.length) ? c.lines : [[T.retainer, c.value || 0]];
+    var lines = extra || ((c.lines && c.lines.length) ? c.lines : [[T.retainer, c.value || 0]]);
     var due = new Date(Date.now() + 15 * 864e5).toISOString().slice(0, 10);
-    var w = window.open("", "_blank"); if (!w) return;
+    var w = window.open("", "_blank"); if (!w) return false;
     var no = "INV-" + new Date().getFullYear() + "-" + ("00" + n).slice(-3);
     var html = '<!DOCTYPE html><html lang="' + (es ? "es" : "en") + '"><head><meta charset="utf-8"><title>' + T.invTitle + " " + no + '</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:15px/1.5 Inter,system-ui,sans-serif;color:#1F1A17;max-width:760px;margin:32px auto;padding:0 20px}h1{font-size:30px;margin:0 0 4px}table{width:100%;border-collapse:collapse;margin:18px 0}td,th{padding:8px;border-bottom:1px solid #ddd;text-align:left}td.n,th.n{text-align:right;width:140px}input{font:inherit;border:1px solid transparent;width:100%;padding:4px;box-sizing:border-box}input:hover,input:focus{border-color:#ccc}.g{display:grid;grid-template-columns:1fr 1fr;gap:16px}.tools{margin:18px 0}.tools button{font:600 14px Inter,sans-serif;padding:8px 14px;border-radius:999px;border:1px solid #ccc;background:#fff;cursor:pointer;margin-right:6px}.tot{font-size:18px;font-weight:700;text-align:right}@media print{.tools,.x{display:none}input{border:0}}</style></head><body>' +
       '<div class="tools"><button onclick="window.print()">' + T.print + '</button><button onclick="add()">' + T.addLine + '</button></div>' +
@@ -215,6 +256,7 @@
       '<script>var L=' + JSON.stringify(lines).replace(/</g, "\\u003c") + ';function r(){var b=document.getElementById("b");b.innerHTML="";var s=0;L.forEach(function(x,i){var tr=document.createElement("tr");tr.innerHTML=\'<td><input></td><td class="n"><input type="number" min="0" step="0.01" style="text-align:right"></td><td class="x"><button>×</button></td>\';var a=tr.querySelectorAll("input");a[0].value=x[0];a[1].value=x[1];a[0].oninput=function(){x[0]=this.value};a[1].oninput=function(){x[1]=Math.max(0,+this.value||0);tot()};tr.querySelector("button").onclick=function(){L.splice(i,1);r()};b.appendChild(tr);});tot()}function tot(){var s=0;L.forEach(function(x){s+=+x[1]||0});document.getElementById("t").textContent="$"+s.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}function add(){L.push(["",0]);r()}r();<\/script></body></html>';
     w.document.open(); w.document.write(html); w.document.close();
     try { localStorage.setItem("ovel-invoice-n", String(n)); } catch (e) {}
+    return true;
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
