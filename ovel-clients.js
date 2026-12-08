@@ -12,7 +12,7 @@
     stages: [["lead", "Prospecto"], ["proposal", "Propuesta enviada"], ["negotiating", "Negociando"], ["active", "Activo"], ["renewal", "Renovación"], ["done", "Terminado"], ["lost", "Perdido"]],
     step: { lead: ["discovery", "Preparar la llamada de descubrimiento"], proposal: ["followup", "Escribir el seguimiento"], negotiating: ["objection", "Responder la objeción"], active: ["report", "Escribir el reporte de avance"], renewal: ["roi", "Mostrar el retorno para renovar"], done: ["casestudy", "Escribir el caso de éxito"], lost: ["followup", "Escribir un mensaje para retomar"] },
     fu: "Seguimiento", ctxl: "Cliente", invTitle: "Factura", billTo: "Facturar a", from: "De", item: "Concepto", amt: "Monto", total: "Total", invNo: "Factura n.º", date: "Fecha", dueD: "Vence", print: "Imprimir o guardar PDF", addLine: "Agregar línea", retainer: "Honorarios mensuales", terms: "Pago a 15 días. Gracias por su confianza.",
-    eng: "Proyecto", engT: "Pasos del proyecto", openS: "Abrir", redo: "Rehacer", view: "Ver", hide: "Ocultar", mark: "Marcar hecho", unmark: "Desmarcar", saveTo: "Guardar en", saved: "Guardado en", lastStep: "Resultado del paso anterior", nextUp: "Sigue", fileB: "Expediente del cliente", sumB: "Resumen con Ovel", fileT: "Expediente", fileNone: "Aún no hay pasos guardados.", savedWork: "Trabajo guardado",
+    eng: "Proyecto", engT: "Pasos del proyecto", openS: "Abrir", redo: "Rehacer", view: "Ver", hide: "Ocultar", mark: "Marcar hecho", unmark: "Desmarcar", saveTo: "Guardar en", saved: "Guardado en", lastStep: "Resultado del paso anterior", nextUp: "Sigue", fileB: "Expediente del cliente", sumB: "Resumen con Ovel", fileT: "Expediente", fileNone: "Aún no hay pasos guardados.", nextSet: "Próximo paso", act: ["tarea", "tareas", "acción", "acciones", "pendiente", "pendientes", "próximos pasos", "siguientes pasos"], savedWork: "Trabajo guardado",
     steps: [["discovery", "discovery", "Llamada de descubrimiento"], ["proposal", "proposal", "Propuesta"], ["sow", "sow", "Alcance del trabajo"], ["quote", "quote", "Cotización"], ["onboard", "onboard", "Bienvenida del cliente"], ["kickoff", "agenda", "Agenda de arranque"], ["meeting", "meeting", "Notas y tareas de reuniones"], ["report", "report", "Reporte de avance"], ["casestudy", "casestudy", "Caso de éxito"], ["renew", "roi", "Retorno para renovar"]]
   } : {
     title: "Your Clients", add: "Add a client", name: "Client", stage: "Stage", value: "Value ($ a month)", next: "Next step", due: "Due", email: "Email (optional)", notes: "Notes",
@@ -22,7 +22,7 @@
     stages: [["lead", "Lead"], ["proposal", "Proposal sent"], ["negotiating", "Negotiating"], ["active", "Active"], ["renewal", "Renewal"], ["done", "Done"], ["lost", "Lost"]],
     step: { lead: ["discovery", "Prep the discovery call"], proposal: ["followup", "Write the follow-up"], negotiating: ["objection", "Answer the objection"], active: ["report", "Write the progress report"], renewal: ["roi", "Show the ROI for renewal"], done: ["casestudy", "Write the case study"], lost: ["followup", "Write a win-back note"] },
     fu: "Follow-up", ctxl: "Client", invTitle: "Invoice", billTo: "Bill to", from: "From", item: "Item", amt: "Amount", total: "Total", invNo: "Invoice #", date: "Date", dueD: "Due", print: "Print or save PDF", addLine: "Add line", retainer: "Monthly retainer", terms: "Payment due in 15 days. Thank you for your business.",
-    eng: "Engagement", engT: "Engagement steps", openS: "Open", redo: "Redo", view: "View", hide: "Hide", mark: "Mark done", unmark: "Undo", saveTo: "Save to", saved: "Saved to", lastStep: "Result of the last step", nextUp: "Next up", fileB: "Client file", sumB: "Summary with Ovel", fileT: "Client file", fileNone: "No saved steps yet.", savedWork: "Saved work",
+    eng: "Engagement", engT: "Engagement steps", openS: "Open", redo: "Redo", view: "View", hide: "Hide", mark: "Mark done", unmark: "Undo", saveTo: "Save to", saved: "Saved to", lastStep: "Result of the last step", nextUp: "Next up", fileB: "Client file", sumB: "Summary with Ovel", fileT: "Client file", fileNone: "No saved steps yet.", nextSet: "Next step", act: ["action item", "action items", "next step", "next steps", "to do", "to-do", "todo", "follow-up"], savedWork: "Saved work",
     steps: [["discovery", "discovery", "Discovery call"], ["proposal", "proposal", "Proposal"], ["sow", "sow", "Statement of work"], ["quote", "quote", "Quote"], ["onboard", "onboard", "Client onboarding"], ["kickoff", "agenda", "Kickoff agenda"], ["meeting", "meeting", "Meeting notes and action items"], ["report", "report", "Progress report"], ["casestudy", "casestudy", "Case study"], ["renew", "roi", "ROI for renewal"]]
   };
   var SN = {}; T.stages.forEach(function (s) { SN[s[0]] = s[1]; });
@@ -98,6 +98,27 @@
       (items.length ? items.map(function (x) { return '<h2>' + esc(x.label) + (x.at ? ' <span class="m">' + esc(x.at) + '</span>' : "") + '</h2><div class="t">' + esc(x.out) + '</div>'; }).join("") : '<p>' + T.fileNone + '</p>') + '</div></body></html>';
     w.document.open(); w.document.write(html); w.document.close();
   }
+  function plusDays(n) { var d = new Date(Date.now() + n * 864e5); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  // First action item in meeting notes: the first list line after a heading that names action items.
+  function firstAction(out) {
+    var ls = out.split(/\r?\n/), on = false;
+    for (var i = 0; i < ls.length; i++) {
+      var t = ls[i].trim(), low = t.toLowerCase().replace(/[#*:_]/g, "").trim().replace(/^\d+[.)]\s*/, "");
+      if (!t || /^[-|=\s]+$/.test(t)) continue;
+      if (!on && T.act.some(function (w) { return low === w || low.indexOf(w) === 0 && low.length < w.length + 25; })) { on = true; continue; }
+      if (on) { t = t.replace(/^(?:[-*•]|\d+[.)]|\[ ?\])\s*/, "").replace(/\*\*/g, "").replace(/^\|\s*|\s*\|$/g, "").trim(); if (/^(task|tarea)\b/i.test(t) && /owner|responsable/i.test(t)) continue; if (t) return t.slice(0, 160); }
+    }
+    return "";
+  }
+  // After a step is saved: set the client's next step (first action item from meeting notes, else the next engagement step) and a due date if none is open.
+  function autoNext(c, sid, out) {
+    var nx = sid === "meeting" ? firstAction(out) : "";
+    if (!nx) { var k = nextStep(c); if (k < 0) return null; nx = T.steps[k][2]; }
+    var due = c.due && c.due >= today() ? c.due : plusDays(3);
+    var l = load();
+    for (var i = 0; i < l.length; i++) if (l[i].id === c.id) { l[i].next = nx; l[i].due = due; save(l); return { next: nx, due: due }; }
+    return null;
+  }
   function setStep(id, sid, patch) {
     var l = load();
     for (var i = 0; i < l.length; i++) if (l[i].id === id) { var c = l[i]; c.steps = c.steps || {}; var r = c.steps[sid] || {}; for (var k in patch) r[k] = patch[k]; c.steps[sid] = r; c.updated = today(); save(l); return c; }
@@ -124,8 +145,8 @@
     b.innerHTML = '<button type="button">' + esc(T.saveTo + " " + active.name + " · " + active.label) + ' ✓</button><span aria-live="polite"></span>';
     b.firstChild.onclick = function () {
       var out = (document.getElementById("toolOut").innerText || "").trim(); if (!out || !active) return;
-      setStep(active.id, active.sid, { done: 1, out: out.slice(0, 6000), at: today() });
-      b.lastChild.textContent = T.saved + " " + active.name; engOpen[active.id] = 1; draw();
+      var cl = setStep(active.id, active.sid, { done: 1, out: out.slice(0, 6000), at: today() }), nx = cl ? autoNext(cl, active.sid, out) : null;
+      b.lastChild.textContent = T.saved + " " + active.name + (nx ? " · " + T.nextSet + ": " + nx.next + " (" + nx.due + ")" : ""); engOpen[active.id] = 1; draw();
     };
   }
   document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("#toolBack")) { active = null; var b = document.getElementById("clSaveStep"); if (b) b.hidden = true; } }, true);
