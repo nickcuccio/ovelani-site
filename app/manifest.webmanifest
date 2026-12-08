@@ -1,18 +1,82 @@
 {
   "name": "Ovelani — AI That Works for Your Business",
   "short_name": "Ovelani",
-  "description": "Free AI tools for your business from Ovelani: AI readiness score, savings calculator, guides and a free AI Snapshot.",
+  "description": "Ovel, the AI that works for your business: chat, 19 business tools, voice, and your saved business details, in English and Spanish.",
   "id": "/app/",
   "start_url": "/app/",
   "scope": "/app/",
   "display": "standalone",
   "background_color": "#F6EFE3",
   "theme_color": "#F6EFE3",
-  "orientation": "portrait",
-  "categories": ["business", "productivity"],
+  "categories": [
+    "business",
+    "productivity"
+  ],
   "icons": [
-    { "src": "/app/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/app/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "/app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "/app/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/app/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "lang": "en",
+  "shortcuts": [
+    {
+      "name": "Ask Ovel",
+      "url": "/app/#ovel",
+      "icons": [
+        {
+          "src": "/app/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "AI Tools",
+      "url": "/app/#tools",
+      "icons": [
+        {
+          "src": "/app/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Guides",
+      "url": "/app/#guides",
+      "icons": [
+        {
+          "src": "/app/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/app/screenshot-wide.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Ovel answering in the chat"
+    },
+    {
+      "src": "/app/screenshot-narrow.png",
+      "sizes": "400x800",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Ovel on a phone"
+    }
   ]
 }

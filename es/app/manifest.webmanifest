@@ -1,14 +1,13 @@
 {
   "name": "Ovelani — IA Que Trabaja para Tu Negocio",
   "short_name": "Ovelani",
-  "description": "Herramientas de IA gratis de Ovelani: puntaje de preparación, calculadora de ahorro, guías y un AI Snapshot gratis.",
+  "description": "Ovel, la IA que trabaja para tu negocio: chat, 19 herramientas de negocio, voz y los datos de tu negocio guardados, en español e inglés.",
   "id": "/es/app/",
   "start_url": "/es/app/",
   "scope": "/es/app/",
   "display": "standalone",
   "background_color": "#F6EFE3",
   "theme_color": "#F6EFE3",
-  "orientation": "portrait",
   "categories": [
     "business",
     "productivity"
@@ -31,5 +30,53 @@
       "purpose": "maskable"
     }
   ],
-  "lang": "es"
+  "lang": "es",
+  "shortcuts": [
+    {
+      "name": "Pregúntale a Ovel",
+      "url": "/es/app/#ovel",
+      "icons": [
+        {
+          "src": "/app/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Herramientas de IA",
+      "url": "/es/app/#tools",
+      "icons": [
+        {
+          "src": "/app/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Guías",
+      "url": "/es/app/#guides",
+      "icons": [
+        {
+          "src": "/app/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/app/screenshot-wide.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Ovel respondiendo en el chat"
+    },
+    {
+      "src": "/app/screenshot-narrow.png",
+      "sizes": "400x800",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Ovel en el teléfono"
+    }
+  ]
 }
