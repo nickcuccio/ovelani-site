@@ -49,6 +49,7 @@
   .kicker::before{content:"";width:14px;height:9px;border-radius:50%;background:var(--orange)}
   h1{font-size:34px;line-height:1.08;margin:10px 0 10px}
   h2{font-size:24px;line-height:1.15;margin:8px 0 8px}
+  h2.vh{font-size:34px;line-height:1.08;margin:10px 0 10px}
   p.lead{font-size:17px;color:var(--body);margin:0 0 18px}
   .card{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:20px;margin:0 0 14px;position:relative;overflow:hidden}
   .card::after{content:none}
@@ -354,7 +355,7 @@
   
   <!-- OVEL CHAT -->
   <section class="view" id="v-ovel" aria-label="Ovel">
-    <div style="display:flex;align-items:center;gap:12px;margin:0 0 4px"><span data-ovel="happy" data-size="64"></span><div><h1 style="margin:0;font-size:28px">Pregúntale a Ovel. O Deja que lo Haga.</h1></div></div>
+    <div style="display:flex;align-items:center;gap:12px;margin:0 0 4px"><span data-ovel="happy" data-size="64"></span><div><h2 class="vh" style="margin:0;font-size:28px">Pregúntale a Ovel. O Deja que lo Haga.</h2></div></div>
     <p class="lead" style="margin-top:6px">Pregunta lo que quieras o pídele a Ovel que lo escriba: propuestas, correos, publicaciones, respuestas a reseñas, planes. Pega un sitio web y Ovel lo revisa. En español o inglés.</p>
     <div class="acctbar" id="acctBar"></div>
     <div data-ovel-user style="font-size:13px;color:var(--muted);margin:-8px 0 12px"></div>
@@ -369,7 +370,7 @@
   <section class="view" id="v-tools" aria-label="Herramientas de IA.">
     <div id="toolList">
       <div class="kicker">Ovel</div>
-      <h1>Herramientas de IA.</h1>
+      <h2 class="vh">Herramientas de IA.</h2>
       <p class="lead">Elige una herramienta, agrega tus notas (o toca el micrófono y habla) y Ovel lo escribe por ti.</p>
       <a href="/es/code/" style="display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);background:var(--ink);border-radius:20px;padding:16px 18px;margin:0 0 16px;min-height:72px"><span style="flex:0 0 56px;height:56px;border-radius:16px;background:var(--cream);display:grid;place-items:center"><svg width="44" height="31" viewBox="0 0 200 140" aria-hidden="true"><g fill="none" stroke="#E8651A" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M118 102 C120 114 121 124 117 134"/><path d="M136 101 C140 112 156 116 168 110 C176 106 175 98 168 95"/><path d="M142 106 C150 109 160 108 166 104"/><path d="M30 72 C22 40 52 12 96 12 C142 10 180 30 180 64 C180 86 168 96 150 96 C140 104 128 104 120 102 C108 112 84 114 70 108 C50 104 34 94 30 72 Z"/><path d="M58 86 C76 77 96 81 110 75 C120 71 127 70 134 73"/><path d="M104 14 C97 28 110 39 102 51 C97 59 104 65 99 73"/><path d="M42 48 C52 39 63 42 70 33"/><path d="M34 70 C46 62 59 66 69 57 C76 51 85 53 87 44"/><path d="M124 22 C120 34 132 43 146 37 C154 33 162 38 165 46"/><path d="M118 57 C131 50 145 58 159 53 C167 51 173 55 176 61"/><path d="M76 99 C90 92 104 98 118 92"/></g></svg></span><span style="flex:1;color:var(--cream)"><b style="font-family:Sora,Inter,sans-serif;font-size:18px;display:block">Ovel Code</b><small style="color:#EADFCB;font-size:14px">Chatea con Ovel para crear fórmulas, scripts, fragmentos web y automatizaciones para tus clientes.</small></span><span style="color:var(--orange);font-size:22px" aria-hidden="true">›</span></a>
       <details class="practice" id="practice"><summary>Tu Práctica</summary><form id="prForm"><label for="prS">A quién atiendes</label><input id="prS" maxlength="200" placeholder="p. ej. Consultorios dentales y médicos en Nueva Jersey"><label for="prO">Qué vendes</label><input id="prO" maxlength="200" placeholder="p. ej. Recepción con IA, luego soporte mensual"><label for="prR">Tus tarifas</label><input id="prR" maxlength="200" placeholder="p. ej. $150/h, proyectos desde $3,000, $500/mes"><button type="submit" class="btn" id="prGo">Guardar</button></form></details>
@@ -377,7 +378,7 @@
     </div>
     <div id="toolPane" hidden>
       <button type="button" class="linkbtn" id="toolBack">‹ Todas las Herramientas</button>
-      <h1 id="toolName" style="margin:6px 0 4px;font-size:28px"></h1>
+      <h2 class="vh" id="toolName" style="margin:6px 0 4px;font-size:28px"></h2>
       <p class="lead" id="toolLead"></p>
       <form class="tform" id="toolForm">
         <label><span id="toolLabel"></span> <button type="button" class="linkbtn" id="toolEx" style="margin-left:8px">Ver un Ejemplo</button>
