@@ -31,6 +31,10 @@
   <p class="sub">Counts only, no messages or personal details. Private to the owner. Read customer feedback in the <a href="/feedback-inbox/" style="color:#B8470C">Feedback Inbox</a>.</p>
   <p class="msg" id="msg">Loading…</p>
   <div class="cards" id="cards"></div>
+  <h2>Ovel Operator: Cuccio &amp; Co. Site</h2>
+  <p class="sub" id="opsMsg">Ovel checks every page of cuccioandco.com in batches every 30 minutes, and checks that the Morning Brief, Live Now and Market Recap went up on time. No AI calls, no cost. <button id="opsRun" type="button" style="font:inherit;font-weight:600;border:1px solid #E0D2BA;background:#FFFDF9;border-radius:999px;padding:4px 14px;cursor:pointer">Check now</button></p>
+  <table id="opsJobs"><thead><tr><th>Daily job</th><th>Last published</th><th>Due</th><th>Status</th></tr></thead><tbody></tbody></table>
+  <table id="opsPages" style="margin-top:14px"><thead><tr><th>Page problem</th><th>What</th><th class="n">Checked</th></tr></thead><tbody></tbody></table>
   <h2>What People Use (Last 30 Days)</h2>
   <table id="top"><thead><tr><th>What</th><th class="n">7 days</th><th class="n">30 days</th><th style="width:30%"></th></tr></thead><tbody></tbody></table>
   <h2>By Day</h2>
@@ -64,6 +68,24 @@
       }).catch(function(){document.getElementById("msg").textContent="Couldn't load the numbers. Try again in a minute.";});
   }
   go();
+  var JN={morning_brief:"Morning Brief",live_now:"Live Now",market_recap:"Market Recap"};
+  function ops(run){
+    var s=window.OvelAuth&&OvelAuth.session(); if(!s){setTimeout(function(){ops(run);},500);return;}
+    var m=document.getElementById("opsMsg"), b=document.getElementById("opsRun"); if(run){b.disabled=true;b.textContent="Checking…";}
+    fetch(RELAY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task:"ops",session:s,run:!!run})})
+      .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j};});})
+      .then(function(res){
+        b.disabled=false;b.textContent="Check now";
+        if(!res.ok)return;
+        var o=res.j, jb=document.querySelector("#opsJobs tbody"), pb=document.querySelector("#opsPages tbody"); jb.innerHTML="";pb.innerHTML="";
+        Object.keys(JN).forEach(function(k){var j=o.jobs[k]; if(!j)return; jb.appendChild(el("tr",'<td>'+JN[k]+'</td><td>'+esc(j.last||"?")+'</td><td>'+esc(j.due)+'</td><td>'+(j.ok?'<span style="color:#2E7D32;font-weight:600">On time</span>':'<span style="color:#B8470C;font-weight:600">Late</span>')+'</td>'));});
+        if(!o.problems.length)pb.appendChild(el("tr",'<td colspan="3">No problems found on '+o.checked+' of '+o.total+' pages'+(o.medianMs?' (typical load '+(o.medianMs/1000).toFixed(1)+'s)':'')+'.</td>'));
+        o.problems.forEach(function(p){pb.appendChild(el("tr",'<td><a href="'+esc(p.url)+'" style="color:#B8470C">'+esc(p.url.replace("https://",""))+'</a></td><td>'+esc(p.f.join(", "))+'</td><td class="n">'+esc(new Date(p.at).toLocaleString())+'</td>'));});
+        var lr=o.lastRun?new Date(o.lastRun).toLocaleString():"not yet";
+        m.firstChild.nodeValue="Last check: "+lr+". "+o.checked+" of "+o.total+" pages checked. ";
+      }).catch(function(){b.disabled=false;b.textContent="Check now";});
+  }
+  ops(false); document.getElementById("opsRun").onclick=function(){ops(true);};
 })();
 </script>
 </body>
