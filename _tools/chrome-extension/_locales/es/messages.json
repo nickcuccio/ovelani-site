@@ -1,0 +1,20 @@
+{
+  "name": {
+    "message": "Ovel de Ovelani"
+  },
+  "desc": {
+    "message": "Ovel, la IA que hace el trabajo: propuestas, cotizaciones, respuestas a reseñas y seguimientos, en el panel lateral de tu navegador."
+  },
+  "open": {
+    "message": "Abrir Ovel"
+  },
+  "ask": {
+    "message": "Preguntarle a Ovel sobre \"%s\""
+  },
+  "fallback": {
+    "message": "Ovel no cargó. Ábrelo en una pestaña"
+  },
+  "tab": {
+    "message": "Abrir Ovel en una pestaña ↗"
+  }
+}
