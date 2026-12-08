@@ -9,8 +9,6 @@
 <link rel="alternate" hreflang="en" href="https://ovelani.com/chrome-extension.html">
 <link rel="alternate" hreflang="es" href="https://ovelani.com/es/extension-chrome.html">
 <link rel="alternate" hreflang="x-default" href="https://ovelani.com/chrome-extension.html">
-<!-- STORE: remove the noindex line below once the Chrome Web Store listing is live -->
-<meta name="robots" content="noindex">
 <meta property="og:site_name" content="Ovelani">
 <meta property="og:locale" content="es_US">
 <meta property="og:title" content="Ovel para Chrome | Ovelani">
@@ -118,7 +116,7 @@
 </header>
 
 <main class="wrap ind"><div class="pg-hero"><div class="kicker">Extensión de Chrome</div><h1>Ovel, Dentro de Tu Navegador.</h1><p>Abre a Ovel en el panel lateral de Chrome, al lado de lo que estás haciendo. Selecciona un texto, haz clic derecho y Ovel se encarga.</p>
-<p class="hero-cta" id="ext-cta" data-store=""><a class="btn" id="ext-btn" href="/es/app/">Añadir a Chrome</a> <span id="ext-soon" style="margin-left:12px;font-weight:600;color:var(--muted)">Llega pronto a la Chrome Web Store. Mientras tanto, abre a Ovel en la app.</span></p></div>
+<p class="hero-cta" id="ext-cta" data-store="https://chromewebstore.google.com/detail/ovel-by-ovelani/fnclhijjclnigplkmliphlfcckhdpjmf"><a class="btn" id="ext-btn" href="https://chromewebstore.google.com/detail/ovel-by-ovelani/fnclhijjclnigplkmliphlfcckhdpjmf" target="_blank" rel="noopener">Añadir a Chrome</a> <a href="/es/app/" style="margin-left:12px;font-weight:600">O abre a Ovel en la app →</a></p></div>
 <h2>Lo Que Hace</h2><ul class="plain">
 <li>Un clic en la barra abre a Ovel en el panel lateral, en cualquier sitio.</li>
 <li>Selecciona un correo, una reseña o notas, haz clic derecho y elige “Preguntarle a Ovel sobre…”. El texto llega a Ovel, listo para enviar.</li>
@@ -126,7 +124,7 @@
 <li>Usa tu cuenta de Ovelani. La extensión no recoge ningún dato.</li></ul>
 <div class="cta-box"><h2>¿Quieres que Ovel Haga Más del Trabajo?</h2><p>Elige un plan. Ovel y el equipo de Ovelani se encargan del resto.</p><a class="btn" href="/es/#pricing">Ver Planes</a></div>
 </main>
-<script>/* STORE: set data-store on #ext-cta to the Web Store URL to switch the button on. */(function(){var c=document.getElementById("ext-cta"),u=c&&c.getAttribute("data-store");if(u){document.getElementById("ext-btn").href=u;document.getElementById("ext-btn").target="_blank";document.getElementById("ext-soon").remove();}})();</script>
+<script>/* STORE: set data-store on #ext-cta to the Web Store URL to switch the button on. */(function(){var c=document.getElementById("ext-cta"),u=c&&c.getAttribute("data-store");if(u){document.getElementById("ext-btn").href=u;document.getElementById("ext-btn").target="_blank";var s=document.getElementById("ext-soon");if(s)s.remove();}})();</script>
 
 <footer class="site-foot ofoot">
 <style>
@@ -146,7 +144,7 @@
   <div class="wrap">
     <div class="fcols">
       <div><a class="fbrand" href="/es/">ovelani</a><p>IA que trabaja para tu negocio.</p><p>Ovel funciona con Claude, el modelo de IA creado por Anthropic. Ovelani es una empresa independiente.</p><p><a href="mailto:hello@ovelani.com">hello@ovelani.com</a></p></div>
-      <div><h4>Herramientas de IA</h4><ul><li><a href="/es/herramientas/">Todas las Herramientas de IA</a></li><li><a href="/es/pregunta-a-ovel.html">Pregúntale a Ovel</a></li><li><a href="/es/code/">Ovel Code</a></li><li><a href="/es/workspace/">Espacio de Trabajo Ovel</a></li><li><a href="/es/app/">App de Ovelani</a></li><li><a href="/es/calculadora.html">Calculadora de Ahorro</a></li><li><a href="/es/ejemplos.html">Ovel en Acción</a></li></ul></div><div><h4>Empresa</h4><ul><li><a href="/es/#services">Servicios</a></li><li><a href="/es/#pricing">Precios</a></li><li><a href="/about.html">Nosotros</a></li><li><a href="/about.html#ovel">Conozca a Ovel</a></li><li><a href="/es/prensa.html">Prensa</a></li><li><a href="/es/industrias.html">Industrias</a></li><li><a href="/es/#contact">AI Snapshot</a></li><li><a href="/es/opinion.html">Enviar Opinión</a></li><li><a href="/es/empleos.html">Empleos</a></li><li><a href="/es/referidos.html">Programa de Referidos</a></li></ul></div><div><h4>Recursos</h4><ul><li><a href="/es/guias/">Guías de IA</a></li><li><a href="/es/manual-ia.html">El Manual de IA</a></li><li><a href="/ai-policy-template.html">Plantilla de Política de IA</a></li><li><a href="/embed/">Herramientas para Tu Sitio</a></li><li><a href="/tools/" lang="en">English</a></li></ul></div>
+      <div><h4>Herramientas de IA</h4><ul><li><a href="/es/herramientas/">Todas las Herramientas de IA</a></li><li><a href="/es/pregunta-a-ovel.html">Pregúntale a Ovel</a></li><li><a href="/es/extension-chrome.html">Ovel para Chrome</a></li><li><a href="/es/code/">Ovel Code</a></li><li><a href="/es/workspace/">Espacio de Trabajo Ovel</a></li><li><a href="/es/app/">App de Ovelani</a></li><li><a href="/es/calculadora.html">Calculadora de Ahorro</a></li><li><a href="/es/ejemplos.html">Ovel en Acción</a></li></ul></div><div><h4>Empresa</h4><ul><li><a href="/es/#services">Servicios</a></li><li><a href="/es/#pricing">Precios</a></li><li><a href="/about.html">Nosotros</a></li><li><a href="/about.html#ovel">Conozca a Ovel</a></li><li><a href="/es/prensa.html">Prensa</a></li><li><a href="/es/industrias.html">Industrias</a></li><li><a href="/es/#contact">AI Snapshot</a></li><li><a href="/es/opinion.html">Enviar Opinión</a></li><li><a href="/es/empleos.html">Empleos</a></li><li><a href="/es/referidos.html">Programa de Referidos</a></li></ul></div><div><h4>Recursos</h4><ul><li><a href="/es/guias/">Guías de IA</a></li><li><a href="/es/manual-ia.html">El Manual de IA</a></li><li><a href="/ai-policy-template.html">Plantilla de Política de IA</a></li><li><a href="/embed/">Herramientas para Tu Sitio</a></li><li><a href="/tools/" lang="en">English</a></li></ul></div>
     </div>
     <div class="fbottom"><span>© 2026 Ovelani LLC · <a href="/privacy.html" style="margin:0">Privacidad</a> · <a href="/terms.html" style="margin:0">Términos</a> · <a href="/es/cookies.html" style="margin:0">Cookies</a></span><span><a href="https://www.linkedin.com/company/ovelani/">LinkedIn</a><a href="https://www.instagram.com/ovelani.ai/">Instagram</a><a href="https://www.youtube.com/@ovelaniai">YouTube</a><a href="https://x.com/ovelani_ai">X</a></span></div>
   </div>
