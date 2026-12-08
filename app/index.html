@@ -826,5 +826,6 @@
 </script>
 <script src="/feedback.js?v=1" defer></script><script src="/tap.js?v=2" defer></script>
 <script>document.addEventListener("DOMContentLoaded",function(){var x=document.getElementById("ovsSlot");if(x&&window.OvelSpeak&&OvelSpeak.ok)x.appendChild(OvelSpeak.control());});</script>
+<script>/* Chrome extension: right-click text -> fills Ovel chat (never sends on its own). */window.addEventListener("message",function(e){if(!/^chrome-extension:\/\//.test(e.origin)||!e.data||e.data.ovel!=="ask")return;var t=String(e.data.text||"").slice(0,4000);if(location.hash!=="#ovel")location.hash="#ovel";var i=document.getElementById("chatIn");if(i){i.value=t;i.dispatchEvent(new Event("input",{bubbles:true}));i.focus();}});</script>
 </body>
 </html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Ovel</title>
+<style>
+  html,body{margin:0;height:100%;background:#F6EFE3;font:15px Inter,system-ui,sans-serif;color:#1F1A17}
+  iframe{border:0;width:100%;height:calc(100% - 30px);display:block}
+  #tab{display:block;height:30px;line-height:30px;text-align:center;font-size:12px;color:#6B5F55;border-top:1px solid #E0D2BA;text-decoration:none}
+  #fb{display:none;padding:24px;text-align:center}
+  #fb a{display:inline-block;margin-top:12px;background:#E8651A;color:#1F1A17;font-weight:600;border-radius:999px;padding:10px 18px;text-decoration:none}
+</style>
+</head>
+<body>
+<iframe id="ovel" title="Ovel" allow="microphone; clipboard-write"></iframe>
+<a id="tab" target="_blank" rel="noopener"></a>
+<div id="fb"><p id="fbt"></p><a id="fba" target="_blank" rel="noopener">Ovel</a></div>
+<script src="panel.js"></script>
+</body>
+</html>

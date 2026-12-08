@@ -1,0 +1,20 @@
+{
+  "name": {
+    "message": "Ovel by Ovelani"
+  },
+  "desc": {
+    "message": "Ovel, the AI that does the work: proposals, quotes, review replies and follow-ups, right in your browser's side panel."
+  },
+  "open": {
+    "message": "Open Ovel"
+  },
+  "ask": {
+    "message": "Ask Ovel about \"%s\""
+  },
+  "fallback": {
+    "message": "Ovel didn't load. Open it in a tab"
+  },
+  "tab": {
+    "message": "Open Ovel in a tab ↗"
+  }
+}
