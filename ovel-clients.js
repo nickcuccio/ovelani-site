@@ -58,7 +58,7 @@
     l.sort(function (a, b) { var ao = isOpen(a) ? 0 : 1, bo = isOpen(b) ? 0 : 1; if (ao !== bo) return ao - bo; return (a.due || "9999") < (b.due || "9999") ? -1 : (a.due || "9999") > (b.due || "9999") ? 1 : 0; });
     var openN = 0, val = 0, dueN = 0;
     l.forEach(function (c) { if (isOpen(c)) { openN++; val += +c.value || 0; if (dueState(c)) dueN++; } });
-    document.getElementById("clSum").textContent = l.length ? openN + " " + T.open + " · " + money(val) + " " + T.pipe + " · " + dueN + " " + T.due_n : T.empty;
+    document.getElementById("clSum").textContent = l.length ? openN + " " + (es && openN === 1 ? "abierto" : T.open) + " · " + money(val) + " " + T.pipe + " · " + dueN + " " + T.due_n : T.empty;
     var bd = document.getElementById("clBadge"); bd.hidden = !dueN; bd.textContent = dueN;
     box.innerHTML = l.map(function (c) {
       var ds = dueState(c), st = T.step[c.stage] || T.step.lead;
