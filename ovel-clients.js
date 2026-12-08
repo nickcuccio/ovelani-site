@@ -11,7 +11,9 @@
     open: "abiertos", pipe: "al mes en juego", due_n: "para hoy o atrasados", csv: "Descargar CSV", inv: "Factura",
     stages: [["lead", "Prospecto"], ["proposal", "Propuesta enviada"], ["negotiating", "Negociando"], ["active", "Activo"], ["renewal", "Renovación"], ["done", "Terminado"], ["lost", "Perdido"]],
     step: { lead: ["discovery", "Preparar la llamada de descubrimiento"], proposal: ["followup", "Escribir el seguimiento"], negotiating: ["objection", "Responder la objeción"], active: ["report", "Escribir el reporte de avance"], renewal: ["roi", "Mostrar el retorno para renovar"], done: ["casestudy", "Escribir el caso de éxito"], lost: ["followup", "Escribir un mensaje para retomar"] },
-    fu: "Seguimiento", ctxl: "Cliente", invTitle: "Factura", billTo: "Facturar a", from: "De", item: "Concepto", amt: "Monto", total: "Total", invNo: "Factura n.º", date: "Fecha", dueD: "Vence", print: "Imprimir o guardar PDF", addLine: "Agregar línea", retainer: "Honorarios mensuales", terms: "Pago a 15 días. Gracias por su confianza."
+    fu: "Seguimiento", ctxl: "Cliente", invTitle: "Factura", billTo: "Facturar a", from: "De", item: "Concepto", amt: "Monto", total: "Total", invNo: "Factura n.º", date: "Fecha", dueD: "Vence", print: "Imprimir o guardar PDF", addLine: "Agregar línea", retainer: "Honorarios mensuales", terms: "Pago a 15 días. Gracias por su confianza.",
+    eng: "Proyecto", engT: "Pasos del proyecto", openS: "Abrir", redo: "Rehacer", view: "Ver", hide: "Ocultar", mark: "Marcar hecho", unmark: "Desmarcar", saveTo: "Guardar en", saved: "Guardado en", lastStep: "Resultado del paso anterior", nextUp: "Sigue",
+    steps: [["discovery", "discovery", "Llamada de descubrimiento"], ["proposal", "proposal", "Propuesta"], ["sow", "sow", "Alcance del trabajo"], ["quote", "quote", "Cotización"], ["onboard", "onboard", "Bienvenida del cliente"], ["kickoff", "agenda", "Agenda de arranque"], ["meeting", "meeting", "Notas y tareas de reuniones"], ["report", "report", "Reporte de avance"], ["casestudy", "casestudy", "Caso de éxito"], ["renew", "roi", "Retorno para renovar"]]
   } : {
     title: "Your Clients", add: "Add a client", name: "Client", stage: "Stage", value: "Value ($ a month)", next: "Next step", due: "Due", email: "Email (optional)", notes: "Notes",
     save: "Save", cancel: "Cancel", edit: "Edit", del: "Delete", delq: "Delete this client?", overdue: "Overdue", today: "Today",
@@ -19,7 +21,9 @@
     open: "open", pipe: "a month in play", due_n: "due today or overdue", csv: "Download CSV", inv: "Invoice",
     stages: [["lead", "Lead"], ["proposal", "Proposal sent"], ["negotiating", "Negotiating"], ["active", "Active"], ["renewal", "Renewal"], ["done", "Done"], ["lost", "Lost"]],
     step: { lead: ["discovery", "Prep the discovery call"], proposal: ["followup", "Write the follow-up"], negotiating: ["objection", "Answer the objection"], active: ["report", "Write the progress report"], renewal: ["roi", "Show the ROI for renewal"], done: ["casestudy", "Write the case study"], lost: ["followup", "Write a win-back note"] },
-    fu: "Follow-up", ctxl: "Client", invTitle: "Invoice", billTo: "Bill to", from: "From", item: "Item", amt: "Amount", total: "Total", invNo: "Invoice #", date: "Date", dueD: "Due", print: "Print or save PDF", addLine: "Add line", retainer: "Monthly retainer", terms: "Payment due in 15 days. Thank you for your business."
+    fu: "Follow-up", ctxl: "Client", invTitle: "Invoice", billTo: "Bill to", from: "From", item: "Item", amt: "Amount", total: "Total", invNo: "Invoice #", date: "Date", dueD: "Due", print: "Print or save PDF", addLine: "Add line", retainer: "Monthly retainer", terms: "Payment due in 15 days. Thank you for your business.",
+    eng: "Engagement", engT: "Engagement steps", openS: "Open", redo: "Redo", view: "View", hide: "Hide", mark: "Mark done", unmark: "Undo", saveTo: "Save to", saved: "Saved to", lastStep: "Result of the last step", nextUp: "Next up",
+    steps: [["discovery", "discovery", "Discovery call"], ["proposal", "proposal", "Proposal"], ["sow", "sow", "Statement of work"], ["quote", "quote", "Quote"], ["onboard", "onboard", "Client onboarding"], ["kickoff", "agenda", "Kickoff agenda"], ["meeting", "meeting", "Meeting notes and action items"], ["report", "report", "Progress report"], ["casestudy", "casestudy", "Case study"], ["renew", "roi", "ROI for renewal"]]
   };
   var SN = {}; T.stages.forEach(function (s) { SN[s[0]] = s[1]; });
   function load() { try { return JSON.parse(localStorage.getItem(K) || "[]") || []; } catch (e) { return []; } }
@@ -31,7 +35,11 @@
   function dueState(c) { if (!c.due || !isOpen(c)) return ""; var t = today(); return c.due < t ? "over" : c.due === t ? "today" : ""; }
   function brief(c) { return T.ctxl + ": " + c.name + ". " + T.stage + ": " + SN[c.stage] + (c.value ? ". " + T.value + ": " + c.value : "") + (c.next ? ". " + T.next + ": " + c.next : "") + (c.notes ? ". " + T.notes + ": " + c.notes : ""); }
 
-  var css = "#clients .cl-sum{color:#6B5F55;font-size:14px;margin:4px 0 10px}#clients .cl-row{border-top:1px solid #E0D2BA;padding:10px 0}#clients .cl-row:first-child{border-top:0}#clients .cl-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}#clients .cl-top b{font-family:Sora,Inter,sans-serif}#clients .cl-meta{font-size:13px;color:#6B5F55}#clients .cl-due{font-size:13px;font-weight:600}#clients .cl-due.over{color:#B3261E}#clients .cl-due.today{color:#B8470C}#clients .cl-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#clients .cl-btns button{font:600 13px Inter,sans-serif;border:1px solid #E0D2BA;background:#FFFDF9;border-radius:999px;padding:6px 12px;cursor:pointer;color:#1F1A17}#clients .cl-btns button.pri{background:#E8651A;border-color:#E8651A}#clients form{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}#clients form .full{grid-column:1/-1}#clients form label{font-size:13px;font-weight:600;display:block}#clients form input,#clients form select,#clients form textarea{width:100%;box-sizing:border-box;font:15px Inter,sans-serif;padding:8px 10px;border:1px solid #E0D2BA;border-radius:10px;background:#fff}#clients .cl-add{font:600 14px Inter,sans-serif;border:0;background:#1F1A17;color:#F6EFE3;border-radius:999px;padding:8px 16px;cursor:pointer}#clients .cl-csv{font:600 13px Inter,sans-serif;background:none;border:0;color:#B8470C;cursor:pointer;margin-left:10px}#clients summary .cl-badge{background:#B3261E;color:#fff;border-radius:999px;font-size:12px;padding:1px 8px;margin-left:8px;vertical-align:2px}@media(max-width:520px){#clients form{grid-template-columns:1fr}}";
+  var css = "#clients .cl-sum{color:#6B5F55;font-size:14px;margin:4px 0 10px}#clients .cl-row{border-top:1px solid #E0D2BA;padding:10px 0}#clients .cl-row:first-child{border-top:0}#clients .cl-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}#clients .cl-top b{font-family:Sora,Inter,sans-serif}#clients .cl-meta{font-size:13px;color:#6B5F55}#clients .cl-due{font-size:13px;font-weight:600}#clients .cl-due.over{color:#B3261E}#clients .cl-due.today{color:#B8470C}#clients .cl-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#clients .cl-btns button{font:600 13px Inter,sans-serif;border:1px solid #E0D2BA;background:#FFFDF9;border-radius:999px;padding:6px 12px;cursor:pointer;color:#1F1A17}#clients .cl-btns button.pri{background:#E8651A;border-color:#E8651A}#clients form{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}#clients form .full{grid-column:1/-1}#clients form label{font-size:13px;font-weight:600;display:block}#clients form input,#clients form select,#clients form textarea{width:100%;box-sizing:border-box;font:15px Inter,sans-serif;padding:8px 10px;border:1px solid #E0D2BA;border-radius:10px;background:#fff}#clients .cl-add{font:600 14px Inter,sans-serif;border:0;background:#1F1A17;color:#F6EFE3;border-radius:999px;padding:8px 16px;cursor:pointer}#clients .cl-csv{font:600 13px Inter,sans-serif;background:none;border:0;color:#B8470C;cursor:pointer;margin-left:10px}#clients summary .cl-badge{background:#B3261E;color:#fff;border-radius:999px;font-size:12px;padding:1px 8px;margin-left:8px;vertical-align:2px}#clients .cl-eng{background:#FBF6EE;border:1px solid #E0D2BA;border-radius:12px;padding:8px 12px;margin-top:8px}#clients .cl-eng ol{margin:4px 0;padding-left:22px}#clients .cl-eng li{padding:5px 0;border-top:1px dashed #E0D2BA}#clients .cl-eng li:first-child{border-top:0}#clients .cl-eng li.done>span{color:#6B5F55}#clients .cl-eng li.done>span:before{content:'\\2713  ';color:#2E7D32;font-weight:700}#clients .cl-eng li>span{display:block;margin-bottom:4px}#clients .cl-eng li button:first-of-type{margin-left:0}#clients .cl-eng li.nx>span{font-weight:700}#clients .cl-eng li button{font:600 12px Inter,sans-serif;border:1px solid #E0D2BA;background:#FFFDF9;border-radius:999px;padding:3px 10px;cursor:pointer;margin-left:6px}#clients .cl-eng li button.pri{background:#E8651A;border-color:#E8651A}#clients .cl-eng pre{white-space:pre-wrap;font:13px/1.45 Inter,sans-serif;background:#fff;border:1px solid #E0D2BA;border-radius:8px;padding:8px;max-height:260px;overflow:auto;margin:6px 0 0}#clients .cl-bar{height:6px;background:#EFE4D2;border-radius:9px;overflow:hidden;margin:4px 0 6px}#clients .cl-bar i{display:block;height:100%;background:#E8651A}#clSaveStep{margin:10px 0 0}#clSaveStep button{font:600 14px Inter,sans-serif;border:0;background:#E8651A;color:#1F1A17;border-radius:999px;padding:8px 16px;cursor:pointer}#clSaveStep span{font-size:13px;color:#2E7D32;font-weight:600;margin-left:8px}@media(max-width:520px){#clients form{grid-template-columns:1fr}}";
+  var engOpen = {}, viewOpen = {};
+  function stepsOf(c) { return c.steps || {}; }
+  function doneN(c) { var s = stepsOf(c), n = 0; T.steps.forEach(function (x) { if (s[x[0]] && s[x[0]].done) n++; }); return n; }
+  function nextStep(c) { var s = stepsOf(c); for (var i = 0; i < T.steps.length; i++) if (!(s[T.steps[i][0]] && s[T.steps[i][0]].done)) return i; return -1; }
 
   function mount() {
     var m = document.getElementById("clientsMount"); if (!m || document.getElementById("clients")) return;
@@ -57,9 +65,52 @@
       return '<div class="cl-row" data-id="' + esc(c.id) + '"><div class="cl-top"><span><b>' + esc(c.name) + '</b> <span class="cl-meta">· ' + esc(SN[c.stage] || "") + (c.value ? " · " + money(c.value) + (es ? "/mes" : "/mo") : "") + '</span></span>' +
         (c.due && isOpen(c) ? '<span class="cl-due ' + ds + '">' + (ds === "over" ? T.overdue + ": " : ds === "today" ? T.today + ": " : T.due + ": ") + esc(c.due) + '</span>' : "") + '</div>' +
         (c.next ? '<div class="cl-meta">' + T.next + ": " + esc(c.next) + '</div>' : "") +
-        '<div class="cl-btns"><button type="button" class="pri" data-a="step">' + esc(st[1]) + ' →</button>' + (st[0] !== "followup" ? '<button type="button" data-a="fu">' + T.fu + '</button>' : "") + '<button type="button" data-a="inv">' + T.inv + '</button><button type="button" data-a="edit">' + T.edit + '</button><button type="button" data-a="del">' + T.del + '</button></div></div>';
+        '<div class="cl-btns"><button type="button" class="pri" data-a="step">' + esc(st[1]) + ' →</button>' + '<button type="button" data-a="eng">' + T.eng + ' ' + doneN(c) + '/' + T.steps.length + '</button>' + (st[0] !== "followup" ? '<button type="button" data-a="fu">' + T.fu + '</button>' : "") + '<button type="button" data-a="inv">' + T.inv + '</button><button type="button" data-a="edit">' + T.edit + '</button><button type="button" data-a="del">' + T.del + '</button></div>' + (engOpen[c.id] ? engPanel(c) : "") + '</div>';
     }).join("");
   }
+
+  function engPanel(c) {
+    var s = stepsOf(c), nx = nextStep(c), n = doneN(c);
+    return '<div class="cl-eng"><b>' + T.engT + '</b> <span class="cl-meta">' + n + '/' + T.steps.length + '</span><div class="cl-bar"><i style="width:' + Math.round(n * 100 / T.steps.length) + '%"></i></div><ol>' + T.steps.map(function (x, i) {
+      var r = s[x[0]] || {}, k = c.id + ":" + x[0];
+      return '<li class="' + (r.done ? "done" : "") + (i === nx ? " nx" : "") + '"><span>' + esc(x[2]) + (i === nx ? ' <span class="cl-meta">(' + T.nextUp + ')</span>' : "") + (r.at ? ' <span class="cl-meta">· ' + esc(r.at) + '</span>' : "") + '</span>' +
+        '<button type="button" data-a="run" data-s="' + x[0] + '"' + (i === nx ? ' class="pri"' : "") + '>' + (r.done ? T.redo : T.openS) + ' →</button>' +
+        (r.out ? '<button type="button" data-a="view" data-s="' + x[0] + '">' + (viewOpen[k] ? T.hide : T.view) + '</button>' : "") +
+        '<button type="button" data-a="tog" data-s="' + x[0] + '">' + (r.done ? T.unmark : T.mark) + '</button>' +
+        (r.out && viewOpen[k] ? '<pre>' + esc(r.out) + '</pre>' : "") + '</li>';
+    }).join("") + '</ol></div>';
+  }
+  function setStep(id, sid, patch) {
+    var l = load();
+    for (var i = 0; i < l.length; i++) if (l[i].id === id) { var c = l[i]; c.steps = c.steps || {}; var r = c.steps[sid] || {}; for (var k in patch) r[k] = patch[k]; c.steps[sid] = r; c.updated = today(); save(l); return c; }
+    return null;
+  }
+  // Run a step: open its tool filled with the client brief plus the newest earlier result, then offer "Save to <client>".
+  var active = null;
+  function runStep(c, sid) {
+    var idx = -1; T.steps.forEach(function (x, i) { if (x[0] === sid) idx = i; }); if (idx < 0) return;
+    var s = stepsOf(c), prevOut = "", prevName = "";
+    for (var j = idx - 1; j >= 0; j--) { var r = s[T.steps[j][0]]; if (r && r.out) { prevOut = r.out; prevName = T.steps[j][2]; break; } }
+    var input = brief(c) + (prevOut ? "\n\n" + T.lastStep + " (" + prevName + "):\n" + prevOut.slice(0, 2000) : "");
+    if (!window.OvelOpenTool || !OvelOpenTool(T.steps[idx][1], input, "")) return;
+    active = { id: c.id, sid: sid, name: c.name, label: T.steps[idx][2], tool: "" };
+    setTimeout(function () { var tn = document.getElementById("toolName"); if (active) active.tool = tn ? tn.textContent : ""; saveBox(); }, 200);
+  }
+  function saveBox() {
+    var w = document.getElementById("toolOutWrap"); if (!w) return;
+    var b = document.getElementById("clSaveStep");
+    if (!b) { b = document.createElement("div"); b.id = "clSaveStep"; var cp = document.getElementById("toolCopy"); if (cp && cp.parentNode === w) w.insertBefore(b, cp.nextSibling); else w.appendChild(b); }
+    var tn = document.getElementById("toolName");
+    if (!active || (tn && active.tool && tn.textContent !== active.tool)) { b.hidden = true; return; }
+    b.hidden = false;
+    b.innerHTML = '<button type="button">' + esc(T.saveTo + " " + active.name + " · " + active.label) + ' ✓</button><span aria-live="polite"></span>';
+    b.firstChild.onclick = function () {
+      var out = (document.getElementById("toolOut").innerText || "").trim(); if (!out || !active) return;
+      setStep(active.id, active.sid, { done: 1, out: out.slice(0, 6000), at: today() });
+      b.lastChild.textContent = T.saved + " " + active.name; engOpen[active.id] = 1; draw();
+    };
+  }
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("#toolBack")) { active = null; var b = document.getElementById("clSaveStep"); if (b) b.hidden = true; } }, true);
 
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("#clList button[data-a]"); if (!b) return;
@@ -70,6 +121,11 @@
     if (a === "edit") return form(c);
     if (a === "del") { if (confirm(T.delq)) { l.splice(i, 1); save(l); draw(); } return; }
     if (a === "inv") return invoice(c);
+    if (a === "eng") { engOpen[c.id] = !engOpen[c.id]; return draw(); }
+    var sid = b.getAttribute("data-s");
+    if (a === "run") return runStep(c, sid);
+    if (a === "view") { var k = c.id + ":" + sid; viewOpen[k] = !viewOpen[k]; return draw(); }
+    if (a === "tog") { var r = stepsOf(c)[sid] || {}; setStep(c.id, sid, { done: r.done ? 0 : 1, at: r.done ? r.at : today() }); return draw(); }
     var task = a === "fu" ? "followup" : (T.step[c.stage] || T.step.lead)[0];
     if (window.OvelOpenTool) OvelOpenTool(task, brief(c), "");
   });
@@ -88,7 +144,7 @@
     document.getElementById("clCancel").onclick = function () { w.innerHTML = ""; };
     document.getElementById("clForm").onsubmit = function (e) {
       e.preventDefault();
-      var v = { id: x.id || ("c" + Date.now().toString(36)), name: document.getElementById("clN").value.trim(), stage: document.getElementById("clS").value, value: Math.max(0, +document.getElementById("clV").value || 0) || "", next: document.getElementById("clX").value.trim(), due: document.getElementById("clD").value, email: document.getElementById("clE").value.trim(), notes: document.getElementById("clT").value.trim(), lines: x.lines, updated: today() };
+      var v = { id: x.id || ("c" + Date.now().toString(36)), name: document.getElementById("clN").value.trim(), stage: document.getElementById("clS").value, value: Math.max(0, +document.getElementById("clV").value || 0) || "", next: document.getElementById("clX").value.trim(), due: document.getElementById("clD").value, email: document.getElementById("clE").value.trim(), notes: document.getElementById("clT").value.trim(), lines: x.lines, steps: x.steps, updated: today() };
       if (!v.name) return;
       var l = load(), f = false; for (var i = 0; i < l.length; i++) if (l[i].id === v.id) { l[i] = v; f = true; }
       if (!f) l.push(v);
