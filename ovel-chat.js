@@ -95,6 +95,8 @@ function ovelBiz() {
   var log = panel.querySelector(".ovc-log"), chips = panel.querySelector(".ovc-chips"), form = panel.querySelector("form"), input = form.querySelector("textarea");
   function mic() { if (window.OvelVoice) OvelVoice.attach(input, { inline: true, onend: function (v) { if (v.trim()) ask(v); } }); }
   if (window.OvelVoice) mic(); else { var vs = document.createElement("script"); vs.src = "/ovel-voice.js?v=3"; vs.onload = mic; document.head.appendChild(vs); }
+  function spk() { if (window.OvelSpeak && OvelSpeak.ok && !panel.querySelector(".ovs-ctl")) panel.querySelector(".ovc-head").insertBefore(OvelSpeak.control(), panel.querySelector(".ovc-x")); }
+  if (window.OvelSpeak) spk(); else { var ss = document.createElement("script"); ss.src = "/ovel-speak.js?v=1"; ss.onload = spk; document.head.appendChild(ss); }
 
   function esc(s) { var d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
   function linkify(s) {
@@ -164,7 +166,7 @@ function ovelBiz() {
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
         if (res.ok && res.j.text) {
-          msgs.push({ role: "assistant", content: res.j.text }); store(); wait.innerHTML = linkify(res.j.text); addCopy(wait, res.j.text); if (window.OvelMemory) OvelMemory.learn(q, wait);
+          msgs.push({ role: "assistant", content: res.j.text }); store(); wait.innerHTML = linkify(res.j.text); addCopy(wait, res.j.text); if (window.OvelMemory) OvelMemory.learn(q, wait); if (window.OvelSpeak) OvelSpeak.reply(wait, res.j.text);
           var nu = msgs.filter(function (m) { return m.role === "user"; }).length;
           if (nu >= 2 || /@|email|correo|contact|price|cost|precio|cuesta|start|empez|sign up|hire|contratar/i.test(q)) leadCard();
         }
