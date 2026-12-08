@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask Ovel: Answers to Common Business AI Questions | Ovelani</title>
+<meta name="description" content="Straight answers from Ovel to the questions businesses search most about AI: cost, ROI, data safety, jobs and where to start.">
+<link rel="alternate" hreflang="en" href="https://ovelani.com/ask-ovel.html">
+<link rel="alternate" hreflang="es" href="https://ovelani.com/es/pregunta-a-ovel.html">
+<link rel="alternate" hreflang="x-default" href="https://ovelani.com/ask-ovel.html">
+<link rel="canonical" href="https://ovelani.com/ask-ovel.html">
+<meta property="og:site_name" content="Ovelani">
+<meta property="og:title" content="Ask Ovel: Answers to Common Business AI Questions | Ovelani">
+<meta property="og:description" content="Straight answers from Ovel to the questions businesses search most about AI: cost, ROI, data safety, jobs and where to start.">
+<meta property="og:url" content="https://ovelani.com/ask-ovel.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ovelani.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ovelani_ai">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#F6EFE3;--cream2:#EADFCB;--line:#E0D2BA;--orange:#E8651A;--burnt:#B8470C;--ink:#1F1A17;--muted:#6B5F55;--body:#3A322C;--white:#FFFDF9}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.65}
+  h1,h2,h3,.brand{font-family:Sora,Inter,sans-serif;letter-spacing:-0.02em;font-weight:600}
+  a{color:var(--burnt)}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  header{border-bottom:1px solid var(--line)}
+  .nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:12px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+  .logo .brand{font-size:24px;letter-spacing:-0.035em}
+  .btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:600;border-radius:999px;padding:12px 22px;background:var(--orange);color:var(--ink);text-decoration:none;min-height:46px}
+  .btn.dark{background:var(--ink);color:var(--cream)}
+  .kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--burnt)}
+  .kicker::before{content:"";width:16px;height:10px;border-radius:50%;background:var(--orange)}
+  .pg-hero{padding:56px 0 28px;max-width:720px}
+  .pg-hero h1{font-size:clamp(34px,5vw,54px);line-height:1.05;margin:12px 0 14px}
+  .pg-hero p{font-size:19px;color:var(--body);margin:0}
+  .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:24px 0 56px}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:28px;position:relative;overflow:hidden}
+  .card::after{content:none}
+  .card h2,.card h3{font-size:22px;margin:0 0 6px}
+  .card p{color:var(--body);margin:0 0 12px}
+  .card ul{margin:0;padding-left:20px;color:var(--body)}
+  .card li{margin:5px 0}
+  .card .lbl{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+  .card a.more{font-weight:600;text-decoration:none}
+  .band{background:var(--ink);color:var(--cream);border-radius:28px;padding:40px;margin:0 0 64px;position:relative;overflow:hidden;text-align:center}
+  .band::before{content:"";position:absolute;width:300px;height:196px;top:-110px;right:-90px;border-radius:50%;border:2px solid var(--orange);opacity:.35}
+  .band h2{font-size:clamp(26px,4vw,36px);margin:0 0 10px;color:var(--cream)}
+  .band p{margin:0 auto 22px;max-width:560px;opacity:.85}
+  .article{max-width:720px;padding:56px 0 40px}
+  .article h1{font-size:clamp(32px,5vw,48px);line-height:1.08;margin:12px 0 12px}
+  .article .meta{color:var(--muted);margin:0 0 28px;font-size:15px}
+  .article h2{font-size:24px;margin:36px 0 8px}
+  .article p,.article li{color:var(--body);font-size:17px}
+  .article ul,.article ol{padding-left:22px}
+  .article li{margin:8px 0}
+  .tip{background:var(--white);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:16px;padding:16px 20px;margin:22px 0}
+  .tip p{margin:0}
+  @media (max-width:760px){.cards{grid-template-columns:1fr}.band{padding:30px 22px}}
+</style>
+<style>
+  .nav{flex-wrap:wrap}
+  header .wrap.nav{padding:16px 24px;max-width:1140px}
+  .navlinks{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .navlinks a:not(.btn){color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+  .navlinks a:not(.btn):hover{color:var(--burnt)}
+  .site-foot{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--muted)}
+  .site-foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  @media (max-width:760px){.navlinks a:not(.btn){display:none}}
+</style>
+<style>
+.ind h2{font-size:clamp(22px,3vw,28px);margin:36px 0 10px}
+.ind ul.plain{padding-left:20px;margin:0}.ind ul.plain li{margin:6px 0}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:12px 0}
+.tcard{display:block;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:18px;text-decoration:none;color:var(--ink)}
+.tcard:hover{border-color:var(--orange)}
+.tcard b{display:block;font-family:Sora,Inter,sans-serif;font-size:16px;margin-bottom:4px}
+.tcard span{color:var(--muted);font-size:15px}
+.asks{display:grid;gap:10px;margin:12px 0}
+.asks q{display:block;background:var(--white);border:1px dashed var(--line);border-radius:14px;padding:12px 16px;quotes:none;font-style:italic}
+.cta-box{background:var(--ink);color:var(--cream);border-radius:24px;padding:28px;margin:40px 0 56px}
+.cta-box h2{color:var(--cream);margin-top:0}
+.cta-box a.btn{margin:8px 10px 0 0}
+.cta-box .sec{color:var(--cream)}
+.proof{display:block;background:var(--white);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:18px;padding:18px 20px;margin:36px 0 0;text-decoration:none;color:var(--ink)}.proof:hover{border-color:var(--orange)}.proof b{display:block;font-family:Sora,Inter,sans-serif;font-size:17px;margin-bottom:4px}.proof span{display:block;color:var(--body);font-size:15px}.proof em{display:block;font-style:normal;font-weight:600;color:var(--burnt);margin-top:8px;font-size:15px}
+.cta-box .sec{display:inline-block;margin-top:14px}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where should my business start with AI?", "acceptedAnswer": {"@type": "Answer", "text": "Start with one task your team repeats every week and dislikes, like answering the same customer questions, writing follow-ups or turning meeting notes into to-dos. Measure how long it takes today, hand it to AI for two weeks, and compare. One clear win teaches more than ten pilots. The AI Playbook walks through it step by step."}}, {"@type": "Question", "name": "How much does AI cost for a business?", "acceptedAnswer": {"@type": "Answer", "text": "Less than most people expect to start, and it scales with use. Everyday AI tools run from a few dollars to about $30 per person a month. A custom setup, like an AI receptionist or automated follow-ups, is usually a one-time build plus a monthly fee. At Ovelani: AI Business Plan $149 once, AI Setup $299 per setup, AI Partner $199 a month."}}, {"@type": "Question", "name": "How fast will we see a return on AI?", "acceptedAnswer": {"@type": "Answer", "text": "On writing and admin work, often in the first month, because the time saved shows up right away. Bigger changes, like new workflows across a department, take one to three months to prove. Track hours saved and revenue touched, not \"AI usage.\" Try the savings calculator with your own numbers."}}, {"@type": "Question", "name": "Is our data safe with AI?", "acceptedAnswer": {"@type": "Answer", "text": "It can be, if you choose tools that don't train on your data, limit who can use what, and keep sensitive details like card numbers and health records out of prompts. Business plans from major AI providers offer these controls. Write the rules down before you scale. Use our AI policy template."}}, {"@type": "Question", "name": "Will AI replace our employees?", "acceptedAnswer": {"@type": "Answer", "text": "In most companies it replaces tasks, not people. The repetitive parts of a job shrink, and people spend more time on customers, judgment and selling. Teams that use AI well usually grow output without growing headcount as fast. Be open with your team about what changes."}}, {"@type": "Question", "name": "Should we build our own AI or use existing tools?", "acceptedAnswer": {"@type": "Answer", "text": "Use existing tools first. Today's AI models are strong enough that most companies get 80% of the value from well-set-up off-the-shelf tools and good instructions. Build custom only when a process is core to how you make money and nothing on the market fits."}}, {"@type": "Question", "name": "What if AI gets something wrong?", "acceptedAnswer": {"@type": "Answer", "text": "It will, sometimes. AI can state wrong facts with confidence. Keep a person on anything that goes to a customer, involves money or carries legal weight, and give the AI your real facts (prices, policies, hours) instead of letting it guess. Accuracy goes up sharply when it works from your own information."}}, {"@type": "Question", "name": "How long does it take to set up AI in a business?", "acceptedAnswer": {"@type": "Answer", "text": "A single setup, like review replies or lead follow-ups, usually takes days, not months. A company-wide rollout takes a few weeks to a quarter, mostly for training and habits. The tech is rarely the slow part. Getting people to use it is."}}, {"@type": "Question", "name": "Which AI model should we use?", "acceptedAnswer": {"@type": "Answer", "text": "For most business writing and analysis, any of the leading models works well. Pick based on privacy terms, the tools your team already uses, and cost. Ovel runs on Claude by Anthropic. What matters more than the model is clear instructions and good examples of your work."}}, {"@type": "Question", "name": "How do we get our team to actually use AI?", "acceptedAnswer": {"@type": "Answer", "text": "Give them one use that saves them time this week, show it in their own work, and make it easy to find. Name an owner, share wins in team meetings, and set simple rules so people feel safe trying it. Mandates without training rarely stick."}}, {"@type": "Question", "name": "What business tasks can AI automate today?", "acceptedAnswer": {"@type": "Answer", "text": "Answering common customer questions, drafting emails and follow-ups, writing proposals and quotes, replying to reviews, summarizing meetings, writing social posts and job descriptions, and pulling numbers into reports. See what fits your field on our industry pages."}}, {"@type": "Question", "name": "Do I need technical skills to use AI?", "acceptedAnswer": {"@type": "Answer", "text": "No. You write to it in plain words, like you'd brief a coworker. The skill that matters is being clear: say who it's for, what you want, and give an example. Try one of Ovel's tools to see how it works."}}, {"@type": "Question", "name": "Can AI work in Spanish?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Leading AI models write and understand Spanish well, including Latin American Spanish. Ovel works in English and Spanish, so bilingual teams can use the same tools for both audiences."}}, {"@type": "Question", "name": "Does my company need an AI policy?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, once more than one person uses AI at work. A one-page policy covers which tools are approved, what data never goes in, and who checks AI work before it goes out. Start from our template."}}]}</script>
+<script src="/consent.js?v=3" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/" aria-label="Ovelani home">
+      <svg width="42" height="30" viewBox="0 0 200 140" aria-hidden="true"><ellipse cx="100" cy="70" rx="94" ry="62" fill="none" stroke="#E8651A" stroke-width="6" opacity="0.3"/><ellipse cx="100" cy="70" rx="68" ry="45" fill="none" stroke="#E8651A" stroke-width="8" opacity="0.6"/><ellipse cx="100" cy="70" rx="34" ry="22.5" fill="#E8651A"/></svg>
+      <span class="brand">ovelani</span>
+    </a>
+    <nav class="navlinks" aria-label="Main">
+      <a href="/industries.html">Industries</a>
+      <a href="/tools/">AI Tools</a>
+      <a href="/app/">App</a>
+      <a href="/guides/">Guides</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/about.html">About</a>
+      <a href="/es/" lang="es" hreflang="es">Español</a>
+      <a class="btn" href="/#contact">Get Your AI Snapshot</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap ind"><style>.qa{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:0;margin:10px 0}.qa summary{cursor:pointer;font:600 18px Sora,Inter,sans-serif;padding:16px 20px;list-style:none;display:flex;justify-content:space-between;gap:12px}.qa summary::after{content:"+";color:var(--orange);font-size:22px;line-height:1}.qa[open] summary::after{content:"–"}.qa .ans{padding:0 20px 16px}.qa .ans p{margin:0;color:var(--body)}.qa .ans p::before{content:"Ovel";display:inline-block;font:700 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--burnt);margin-right:8px}</style>
+<div class="pg-hero"><div class="kicker">Ask Ovel</div><h1>Straight Answers About AI at Work.</h1><p>The questions companies ask most about AI, answered by Ovel in a few lines each.</p><p class="hero-cta"><a class="btn" href="/#pricing">See Plans</a> <a href="/app/" style="margin-left:12px;font-weight:600">Ask Ovel your own question →</a></p></div>
+<details class="qa" open><summary>Where should my business start with AI?</summary><div class="ans"><p>Start with one task your team repeats every week and dislikes, like answering the same customer questions, writing follow-ups or turning meeting notes into to-dos. Measure how long it takes today, hand it to AI for two weeks, and compare. One clear win teaches more than ten pilots. <a href="/playbook.html">The AI Playbook</a> walks through it step by step.</p></div></details><details class="qa" open><summary>How much does AI cost for a business?</summary><div class="ans"><p>Less than most people expect to start, and it scales with use. Everyday AI tools run from a few dollars to about $30 per person a month. A custom setup, like an AI receptionist or automated follow-ups, is usually a one-time build plus a monthly fee. At Ovelani: AI Business Plan $149 once, AI Setup $299 per setup, AI Partner $199 a month.</p></div></details><details class="qa"><summary>How fast will we see a return on AI?</summary><div class="ans"><p>On writing and admin work, often in the first month, because the time saved shows up right away. Bigger changes, like new workflows across a department, take one to three months to prove. Track hours saved and revenue touched, not "AI usage." <a href="/calculator.html">Try the savings calculator</a> with your own numbers.</p></div></details><details class="qa"><summary>Is our data safe with AI?</summary><div class="ans"><p>It can be, if you choose tools that don't train on your data, limit who can use what, and keep sensitive details like card numbers and health records out of prompts. Business plans from major AI providers offer these controls. Write the rules down before you scale. <a href="/ai-policy-template.html">Use our AI policy template</a>.</p></div></details><details class="qa"><summary>Will AI replace our employees?</summary><div class="ans"><p>In most companies it replaces tasks, not people. The repetitive parts of a job shrink, and people spend more time on customers, judgment and selling. Teams that use AI well usually grow output without growing headcount as fast. Be open with your team about what changes.</p></div></details><details class="qa"><summary>Should we build our own AI or use existing tools?</summary><div class="ans"><p>Use existing tools first. Today's AI models are strong enough that most companies get 80% of the value from well-set-up off-the-shelf tools and good instructions. Build custom only when a process is core to how you make money and nothing on the market fits.</p></div></details><details class="qa"><summary>What if AI gets something wrong?</summary><div class="ans"><p>It will, sometimes. AI can state wrong facts with confidence. Keep a person on anything that goes to a customer, involves money or carries legal weight, and give the AI your real facts (prices, policies, hours) instead of letting it guess. Accuracy goes up sharply when it works from your own information.</p></div></details><details class="qa"><summary>How long does it take to set up AI in a business?</summary><div class="ans"><p>A single setup, like review replies or lead follow-ups, usually takes days, not months. A company-wide rollout takes a few weeks to a quarter, mostly for training and habits. The tech is rarely the slow part. Getting people to use it is.</p></div></details><details class="qa"><summary>Which AI model should we use?</summary><div class="ans"><p>For most business writing and analysis, any of the leading models works well. Pick based on privacy terms, the tools your team already uses, and cost. Ovel runs on Claude by Anthropic. What matters more than the model is clear instructions and good examples of your work.</p></div></details><details class="qa"><summary>How do we get our team to actually use AI?</summary><div class="ans"><p>Give them one use that saves them time this week, show it in their own work, and make it easy to find. Name an owner, share wins in team meetings, and set simple rules so people feel safe trying it. Mandates without training rarely stick.</p></div></details><details class="qa"><summary>What business tasks can AI automate today?</summary><div class="ans"><p>Answering common customer questions, drafting emails and follow-ups, writing proposals and quotes, replying to reviews, summarizing meetings, writing social posts and job descriptions, and pulling numbers into reports. See what fits your field on our <a href="/industries.html">industry pages</a>.</p></div></details><details class="qa"><summary>Do I need technical skills to use AI?</summary><div class="ans"><p>No. You write to it in plain words, like you'd brief a coworker. The skill that matters is being clear: say who it's for, what you want, and give an example. <a href="/tools/">Try one of Ovel's tools</a> to see how it works.</p></div></details><details class="qa"><summary>Can AI work in Spanish?</summary><div class="ans"><p>Yes. Leading AI models write and understand Spanish well, including Latin American Spanish. Ovel works in English and Spanish, so bilingual teams can use the same tools for both audiences.</p></div></details><details class="qa"><summary>Does my company need an AI policy?</summary><div class="ans"><p>Yes, once more than one person uses AI at work. A one-page policy covers which tools are approved, what data never goes in, and who checks AI work before it goes out. <a href="/ai-policy-template.html">Start from our template</a>.</p></div></details>
+<div class="cta-box"><h2>Have a Question That's Not Here?</h2><p>Ask Ovel in the app, or pick a plan and the Ovelani team will put AI to work on it.</p><a class="btn" href="/#pricing">See Plans</a> <a class="sec" href="/app/">Open Ovel →</a></div>
+<p style="margin:-30px 0 48px"><a href="/es/pregunta-a-ovel.html" lang="es" hreflang="es">Español</a></p>
+</main>
+
+<footer class="site-foot ofoot">
+<style>
+  .ofoot{border-top:1px solid var(--line,#E0D2BA);padding:44px 0 28px;font-size:14px;color:var(--muted,#6B5F55);background:var(--cream,#F6EFE3)}
+  .ofoot .wrap{display:block!important}
+  .ofoot .fcols{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:28px}
+  .ofoot h4{font:600 13px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink,#1F1A17);margin:0 0 12px}
+  .ofoot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .ofoot a{color:var(--muted,#6B5F55);text-decoration:none}.ofoot a:hover{color:var(--ink,#1F1A17);text-decoration:underline}
+  .ofoot .fbrand{font:600 20px Sora,Inter,sans-serif;letter-spacing:-.03em;color:var(--ink,#1F1A17);display:block;margin:0 0 6px}
+  .ofoot .fbrand:hover{text-decoration:none}
+  .ofoot p{margin:0 0 10px;max-width:260px}
+  .ofoot .fbottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line,#E0D2BA);margin-top:32px;padding-top:18px;font-size:13px}
+  .ofoot .fbottom span a{margin-left:14px}
+  @media (max-width:760px){.ofoot .fcols{grid-template-columns:1fr 1fr}.ofoot .fcols>div:first-child{grid-column:1/-1}}
+</style>
+  <div class="wrap">
+    <div class="fcols">
+      <div><a class="fbrand" href="/">ovelani</a><p>AI that works for your business.</p><p>Ovel runs on Claude, the AI model made by Anthropic. Ovelani is an independent company.</p><p><a href="mailto:hello@ovelani.com">hello@ovelani.com</a></p></div>
+      <div><h4>AI Tools</h4><ul><li><a href="/tools/">All AI Tools</a></li><li><a href="/ask-ovel.html">Ask Ovel: AI Answers</a></li><li><a href="/code/">Ovel Code</a></li><li><a href="/workspace/">Ovel Workspace</a></li><li><a href="/app/">Ovelani App</a></li><li><a href="/calculator.html">Savings Calculator</a></li><li><a href="/examples.html">See Ovel in Action</a></li><li><a href="/embed/">Tools for Your Website</a></li></ul></div><div><h4>Company</h4><ul><li><a href="/#services">Services</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/about.html">About</a></li><li><a href="/about.html#ovel">Meet Ovel</a></li><li><a href="/press.html">Press</a></li><li><a href="/industries.html">Industries</a></li><li><a href="/consultants.html">For Consultants</a></li><li><a href="/partners.html">Referral Partners</a></li><li><a href="/feedback.html">Send Feedback</a></li><li><a href="/careers.html">Careers</a></li></ul></div><div><h4>Resources</h4><ul><li><a href="/guides/">AI Guides</a></li><li><a href="/picks.html">Ovel's AI Picks</a></li><li><a href="/playbook.html">The AI Playbook</a></li><li><a href="/ai-policy-template.html">AI Policy Template</a></li><li><a href="/consultant-toolkit.html">Consultant Toolkit</a></li><li><a href="/es/">Español</a></li></ul></div>
+    </div>
+    <div class="fbottom"><span>© 2026 Ovelani LLC · <a href="/privacy.html" style="margin:0">Privacy</a> · <a href="/terms.html" style="margin:0">Terms</a> · <a href="/cookies.html" style="margin:0">Cookies</a></span><span><a href="https://www.linkedin.com/company/ovelani/">LinkedIn</a><a href="https://www.instagram.com/ovelani.ai/">Instagram</a><a href="https://www.youtube.com/@ovelaniai">YouTube</a><a href="https://x.com/ovelani_ai">X</a></span></div>
+  </div>
+</footer>
+<script src="/ovel-chat.js?v=11" defer></script>
+<script src="/feedback.js?v=1" defer></script><script src="/tap.js?v=2" defer></script>
+</body>
+</html>
