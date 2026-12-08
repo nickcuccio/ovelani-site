@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnóstico de IA | Ovelani</title>
+<meta name="description" content="Ocho preguntas, dos minutos: un puntaje de 0 a 100 de preparación para la IA, tus áreas más fuertes y más débiles, y tus próximos tres pasos.">
+<link rel="alternate" hreflang="en" href="https://ovelani.com/ai-readiness.html">
+<link rel="alternate" hreflang="es" href="https://ovelani.com/es/diagnostico-ia.html">
+<link rel="alternate" hreflang="x-default" href="https://ovelani.com/ai-readiness.html">
+<link rel="canonical" href="https://ovelani.com/es/diagnostico-ia.html">
+<meta property="og:site_name" content="Ovelani">
+<meta property="og:title" content="Diagnóstico de IA">
+<meta property="og:description" content="Ocho preguntas, dos minutos: un puntaje de 0 a 100 de preparación para la IA, tus áreas más fuertes y más débiles, y tus próximos tres pasos.">
+<meta property="og:url" content="https://ovelani.com/es/diagnostico-ia.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ovelani.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ovelani_ai">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#F6EFE3;--cream2:#EADFCB;--line:#E0D2BA;--orange:#E8651A;--burnt:#B8470C;--ink:#1F1A17;--muted:#6B5F55;--body:#3A322C;--white:#FFFDF9}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.65}
+  h1,h2,h3,.brand{font-family:Sora,Inter,sans-serif;letter-spacing:-0.02em;font-weight:600}
+  a{color:var(--burnt)}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  header{border-bottom:1px solid var(--line)}
+  .nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:12px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+  .logo .brand{font-size:24px;letter-spacing:-0.035em}
+  .btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:600;border-radius:999px;padding:12px 22px;background:var(--orange);color:var(--ink);text-decoration:none;min-height:46px}
+  .btn.dark{background:var(--ink);color:var(--cream)}
+  .kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--burnt)}
+  .kicker::before{content:"";width:16px;height:10px;border-radius:50%;background:var(--orange)}
+  .pg-hero{padding:56px 0 28px;max-width:720px}
+  .pg-hero h1{font-size:clamp(34px,5vw,54px);line-height:1.05;margin:12px 0 14px}
+  .pg-hero p{font-size:19px;color:var(--body);margin:0}
+  .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:24px 0 56px}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:28px;position:relative;overflow:hidden}
+  .card::after{content:none}
+  .card h2,.card h3{font-size:22px;margin:0 0 6px}
+  .card p{color:var(--body);margin:0 0 12px}
+  .card ul{margin:0;padding-left:20px;color:var(--body)}
+  .card li{margin:5px 0}
+  .card .lbl{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+  .card a.more{font-weight:600;text-decoration:none}
+  .band{background:var(--ink);color:var(--cream);border-radius:28px;padding:40px;margin:0 0 64px;position:relative;overflow:hidden;text-align:center}
+  .band::before{content:"";position:absolute;width:300px;height:196px;top:-110px;right:-90px;border-radius:50%;border:2px solid var(--orange);opacity:.35}
+  .band h2{font-size:clamp(26px,4vw,36px);margin:0 0 10px;color:var(--cream)}
+  .band p{margin:0 auto 22px;max-width:560px;opacity:.85}
+  .article{max-width:720px;padding:56px 0 40px}
+  .article h1{font-size:clamp(32px,5vw,48px);line-height:1.08;margin:12px 0 12px}
+  .article .meta{color:var(--muted);margin:0 0 28px;font-size:15px}
+  .article h2{font-size:24px;margin:36px 0 8px}
+  .article p,.article li{color:var(--body);font-size:17px}
+  .article ul,.article ol{padding-left:22px}
+  .article li{margin:8px 0}
+  .tip{background:var(--white);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:16px;padding:16px 20px;margin:22px 0}
+  .tip p{margin:0}
+  @media (max-width:760px){.cards{grid-template-columns:1fr}.band{padding:30px 22px}}
+</style>
+<style>
+  .nav{flex-wrap:wrap}
+  header .wrap.nav{padding:16px 24px;max-width:1140px}
+  .navlinks{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .navlinks a:not(.btn){color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+  .navlinks a:not(.btn):hover{color:var(--burnt)}
+  .site-foot{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--muted)}
+  .site-foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  @media (max-width:760px){.navlinks a:not(.btn){display:none}}
+</style>
+<style id="readiness">
+  .rq{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;padding:64px 0 72px;align-items:start;min-height:62vh}
+  .rq h1{font-size:clamp(38px,5.6vw,64px);line-height:1.02;margin:14px 0 14px;max-width:640px}
+  .rq .meta{color:var(--muted);font-size:16px;margin:0 0 30px}
+  .rq .go{font:600 18px Sora,Inter,sans-serif;border:0;border-radius:999px;background:var(--orange);color:var(--ink);min-height:56px;padding:0 40px;cursor:pointer}
+  .rq .go:hover{background:#F07A33}
+  .side{border-left:1px solid var(--line);padding-left:32px}
+  .side h2{font:600 13px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:6px 0 10px}
+  .side ol{list-style:none;margin:0;padding:0;counter-reset:a}
+  .side li{counter-increment:a;display:grid;grid-template-columns:34px 1fr 18px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font:500 16px Sora,Inter,sans-serif;letter-spacing:-.01em;color:var(--muted);transition:color .2s}
+  .side li::before{content:counter(a,decimal-leading-zero);font:600 12px Inter,sans-serif;color:var(--burnt)}
+  .side li::after{content:"";width:12px;height:8px;border-radius:50%;border:1.5px solid var(--line)}
+  .side li.on{color:var(--ink)}
+  .side li.done{color:var(--ink)}.side li.done::after{background:var(--orange);border-color:var(--orange)}
+  .bar{display:none;height:6px;border-radius:9px;background:var(--cream2);overflow:hidden;margin:0 0 22px}
+  .bar i{display:block;height:100%;width:0;background:var(--orange);border-radius:9px;transition:width .25s}
+  .qtop{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px;min-height:40px}
+  .qn{font:600 13px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--burnt)}
+  .bk{font:500 15px Inter,sans-serif;background:none;border:0;color:var(--muted);cursor:pointer;padding:8px 0;min-height:40px}
+  .bk:hover{color:var(--ink)}
+  .q h2{font-size:clamp(26px,3.6vw,38px);line-height:1.12;margin:4px 0 26px;max-width:640px}
+  .opts{display:grid;gap:12px;max-width:640px}
+  .opt{display:flex;align-items:center;gap:16px;text-align:left;font:500 17px Inter,sans-serif;color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:18px;padding:16px 18px;min-height:62px;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+  .opt:hover{border-color:var(--orange)}
+  .opt:active{transform:scale(.99)}
+  .opt b{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font:600 13px Inter,sans-serif;color:var(--muted)}
+  .opt.sel{border-color:var(--orange);background:#FFF4EA}.opt.sel b{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+  .res{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;padding:56px 0 24px;align-items:start}
+  .score{display:flex;align-items:center;gap:24px;margin:10px 0 18px}
+  .ring{flex:none;width:132px;height:132px;position:relative}
+  .ring svg{transform:rotate(-90deg)}
+  .ring span{position:absolute;inset:0;display:grid;place-items:center;font:600 40px Sora,sans-serif;letter-spacing:-.03em}
+  .band-n{font:600 clamp(28px,3.6vw,38px)/1.08 Sora,sans-serif;letter-spacing:-.02em;margin:0 0 8px}
+  .band-p{color:var(--body);font-size:17px;margin:0}
+  .ar h3,.mv3 h3{font:600 13px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:28px 0 10px}
+  .ar ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .ar li{display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:center;font-size:15px;color:var(--body)}
+  .ar .t{height:10px;border-radius:9px;background:var(--cream2);overflow:hidden}
+  .ar .t i{display:block;height:100%;border-radius:9px;background:var(--orange)}
+  .ar .t i.lo{background:#F2B489}.ar .t i.hi{background:var(--burnt)}
+  @media (min-width:901px){.mv3 h3{margin-top:4px}}
+  .mv3 ol{list-style:none;margin:0;padding:0;counter-reset:m;display:grid;gap:12px}
+  .mv3 li{counter-increment:m;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:18px 20px 18px 64px;position:relative;color:var(--body);font-size:16px}
+  .mv3 li::before{content:counter(m);position:absolute;left:20px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font:600 14px Sora,sans-serif;color:var(--ink)}
+  .mv3 li em{display:block;font:600 12px Inter,sans-serif;font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--burnt);margin:0 0 4px}
+  .acts{display:flex;gap:18px;flex-wrap:wrap;margin:18px 0 0}
+  .acts button{font:500 15px Inter,sans-serif;background:none;border:0;color:var(--burnt);cursor:pointer;padding:8px 0;min-height:40px;text-decoration:underline;text-underline-offset:3px}
+  .rcta{background:var(--ink);color:var(--cream);border-radius:28px;padding:40px;margin:32px 0 20px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:start;position:relative;overflow:hidden}
+  .rcta::before{content:"";position:absolute;width:300px;height:196px;top:-110px;right:-90px;border-radius:50%;border:2px solid var(--orange);opacity:.35}
+  .rcta h2{color:var(--cream);font-size:clamp(26px,3.6vw,34px);line-height:1.1;margin:0 0 10px}
+  .rcta p{opacity:.85;margin:0 0 22px}
+  .rcta .row{display:flex;gap:12px;flex-wrap:wrap}
+  .btn.ghost{background:transparent;color:var(--cream);border:1.5px solid rgba(246,239,227,.45)}
+  .pform{background:var(--white);color:var(--ink);border-radius:22px;padding:22px;position:relative}
+  .pform h3{font-size:20px;margin:0 0 4px}
+  .pform>p{color:var(--body);font-size:15px;margin:0 0 14px;opacity:1}
+  .pform label{display:grid;gap:6px;font-size:14px;font-weight:500;margin:0 0 12px}
+  .pform input,.pform select{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--cream);color:var(--ink);min-height:48px;width:100%}
+  .pform input:focus,.pform select:focus{outline:2px solid var(--orange);outline-offset:1px;background:var(--white)}
+  .pform .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .pform button{width:100%;font:600 17px Sora,Inter,sans-serif;border:0;border-radius:999px;background:var(--orange);color:var(--ink);min-height:52px;cursor:pointer}
+  .pform .priv{font-size:13px;color:var(--muted);margin:12px 0 0;line-height:1.5;opacity:1}
+  .pform .priv a{color:var(--muted)}
+  .pform .ok{font:600 17px Sora,sans-serif;margin:8px 0}
+  [hidden]{display:none!important}
+  @media (max-width:900px){.rq{grid-template-columns:1fr;gap:0;padding:28px 0 48px;min-height:0}.side{display:none}.bar{display:block}
+    .res{grid-template-columns:1fr;gap:8px;padding:32px 0 8px}.rcta{grid-template-columns:1fr;padding:30px 22px;gap:24px}}
+  @media (max-width:900px){.rq.intro{padding:48px 0 56px}.rq.intro .side{display:block;border-left:0;padding-left:0;margin-top:40px}}
+  @media (max-width:480px){.ring{width:104px;height:104px}.ring svg{width:104px;height:104px}.ring span{font-size:32px}.ar li{grid-template-columns:96px 1fr;font-size:14px}.pform .row2{grid-template-columns:1fr;gap:0}.opt{font-size:16px;padding:14px 16px}.score{gap:18px}}
+  @media print{header,footer,.rcta,.acts,.bk{display:none!important}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Diagnóstico de IA", "description": "Ocho preguntas, dos minutos: un puntaje de 0 a 100 de preparación para la IA, tus áreas más fuertes y más débiles, y tus próximos tres pasos.", "url": "https://ovelani.com/es/diagnostico-ia.html", "inLanguage": "es", "publisher": {"@type": "Organization", "name": "Ovelani LLC", "url": "https://ovelani.com/"}}</script>
+<script src="/consent.js?v=3" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/es/" aria-label="Inicio de Ovelani">
+      <svg width="42" height="30" viewBox="0 0 200 140" aria-hidden="true"><ellipse cx="100" cy="70" rx="94" ry="62" fill="none" stroke="#E8651A" stroke-width="6" opacity="0.3"/><ellipse cx="100" cy="70" rx="68" ry="45" fill="none" stroke="#E8651A" stroke-width="8" opacity="0.6"/><ellipse cx="100" cy="70" rx="34" ry="22.5" fill="#E8651A"/></svg>
+      <span class="brand">ovelani</span>
+    </a>
+    <nav class="navlinks" aria-label="Principal">
+            <a href="/es/herramientas/">Herramientas</a>
+      <a href="/es/guias/">Guías</a>
+      <a href="/es/#pricing">Precios</a>
+      <a href="/es/app/">App</a>
+      <a href="/tools/" lang="en" hreflang="en">English</a>
+      <a class="btn" href="/es/#contact">Obtén Tu AI Snapshot</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<section class="rq intro" id="intro">
+  <div>
+    <div class="kicker">Diagnóstico de IA</div>
+    <h1>¿Qué Tan Lista Está Tu Empresa para la IA?</h1>
+    <p class="meta">8 preguntas · 2 minutos</p>
+    <button class="go" type="button" id="go">Empezar</button>
+  </div>
+  <aside class="side" aria-label="Qué Mide"><h2>Qué Mide</h2><ol><li>Meta</li><li>Procesos</li><li>Datos</li><li>Uso Actual</li><li>Equipo</li><li>Reglas</li><li>Responsable</li><li>Medición</li></ol></aside>
+</section>
+<section class="rq" id="quiz" hidden>
+  <div>
+    <div class="bar" aria-hidden="true"><i id="barf"></i></div>
+    <div class="qtop"><span class="qn" id="qn"></span><button class="bk" type="button" id="bk">← Atrás</button></div>
+    <div class="q" id="q" aria-live="polite"><h2 id="qt" tabindex="-1"></h2><div class="opts" id="opts"></div></div>
+  </div>
+  <aside class="side" aria-hidden="true"><h2>Qué Mide</h2><ol id="sideol"><li>Meta</li><li>Procesos</li><li>Datos</li><li>Uso Actual</li><li>Equipo</li><li>Reglas</li><li>Responsable</li><li>Medición</li></ol></aside>
+</section>
+<section id="result" hidden>
+  <div class="res">
+    <div>
+      <div class="kicker">Tu Puntaje</div>
+      <div class="score">
+        <div class="ring"><svg width="132" height="132" viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="56" fill="none" stroke="#EADFCB" stroke-width="12"/><circle id="arc" cx="66" cy="66" r="56" fill="none" stroke="#E8651A" stroke-width="12" stroke-linecap="round" stroke-dasharray="351.86" stroke-dashoffset="351.86" style="transition:stroke-dashoffset .8s ease"/></svg><span id="num">0</span></div>
+        <div><p class="band-n" id="bandn"></p></div>
+      </div>
+      <p class="band-p" id="bandp"></p>
+      <div class="ar"><h3>Por Área</h3><ul id="arl"></ul></div>
+    </div>
+    <div class="mv3">
+      <h3>Tus Próximos Tres Pasos</h3>
+      <ol id="mvl"></ol>
+      <div class="acts"><button type="button" id="cp">Copiar Enlace a los Resultados</button><button type="button" id="rt">Repetir</button></div>
+    </div>
+  </div>
+  <div class="rcta">
+    <div>
+      <h2>Revisa Tu Puntaje Con Nosotros</h2>
+      <p>Veinte minutos con Ovelani. Trae tu puntaje y sal con un primer proyecto.</p>
+      <div class="row"><a class="btn" href="/es/#pricing">Ver Planes</a><a class="btn ghost" href="/es/manual-ia.html">Lee El Manual de IA</a></div>
+    </div>
+    <form class="pform" id="pf" action="https://api.web3forms.com/submit" method="POST">
+      <h3>Recibe una Lectura Personal</h3>
+      <p>Tres ideas para tu puntaje, desde hello@ovelani.com en un día hábil.</p>
+      <input type="hidden" name="access_key" value="83f2fdb6-37b2-49b2-8d1e-ed6f833524c8">
+      <input type="hidden" name="subject" value="New Ovelani AI Readiness score (ES)">
+      <input type="hidden" name="from_name" value="Ovelani Website">
+      <input type="hidden" name="request" value="AI Readiness (ES)">
+      <input type="hidden" name="score" id="h_score">
+      <input type="hidden" name="areas" id="h_areas">
+      <input type="hidden" name="results_link" id="h_link">
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="row2">
+        <label>Nombre<input name="name" required autocomplete="given-name"></label>
+        <label>Tamaño de la empresa<select name="company_size"><option>Solo yo</option><option>2–10 personas</option><option>11–50 personas</option><option>51–200 personas</option><option>201–1,000 personas</option><option>Más de 1,000 personas</option></select></label>
+      </div>
+      <label>Correo de trabajo<input type="email" name="email" required autocomplete="email" inputmode="email"></label>
+      <button type="submit">Enviar Mi Puntaje</button>
+      <p class="priv">Una sola nota personal, y responder “stop” la termina. Nunca vendemos tu correo. <a href="/privacy.html">Privacidad</a></p>
+      <p class="ok" id="ok" hidden role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+<footer class="site-foot ofoot">
+<style>
+  .ofoot{border-top:1px solid var(--line,#E0D2BA);padding:44px 0 28px;font-size:14px;color:var(--muted,#6B5F55);background:var(--cream,#F6EFE3)}
+  .ofoot .wrap{display:block!important}
+  .ofoot .fcols{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:28px}
+  .ofoot h4{font:600 13px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink,#1F1A17);margin:0 0 12px}
+  .ofoot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .ofoot a{color:var(--muted,#6B5F55);text-decoration:none}.ofoot a:hover{color:var(--ink,#1F1A17);text-decoration:underline}
+  .ofoot .fbrand{font:600 20px Sora,Inter,sans-serif;letter-spacing:-.03em;color:var(--ink,#1F1A17);display:block;margin:0 0 6px}
+  .ofoot .fbrand:hover{text-decoration:none}
+  .ofoot p{margin:0 0 10px;max-width:260px}
+  .ofoot .fbottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line,#E0D2BA);margin-top:32px;padding-top:18px;font-size:13px}
+  .ofoot .fbottom span a{margin-left:14px}
+  @media (max-width:760px){.ofoot .fcols{grid-template-columns:1fr 1fr}.ofoot .fcols>div:first-child{grid-column:1/-1}}
+</style>
+  <div class="wrap">
+    <div class="fcols">
+      <div><a class="fbrand" href="/es/">ovelani</a><p>IA que trabaja para tu negocio.</p><p>Ovel funciona con Claude, el modelo de IA creado por Anthropic. Ovelani es una empresa independiente.</p><p><a href="mailto:hello@ovelani.com">hello@ovelani.com</a></p></div>
+      <div><h4>Herramientas de IA</h4><ul><li><a href="/es/herramientas/">Todas las Herramientas de IA</a></li><li><a href="/es/pregunta-a-ovel.html">Pregúntale a Ovel</a></li><li><a href="/es/extension-chrome.html">Ovel para Chrome</a></li><li><a href="/es/code/">Ovel Code</a></li><li><a href="/es/workspace/">Espacio de Trabajo Ovel</a></li><li><a href="/es/app/">App de Ovelani</a></li><li><a href="/es/calculadora.html">Calculadora de Ahorro</a></li><li><a href="/es/ejemplos.html">Ovel en Acción</a></li></ul></div><div><h4>Empresa</h4><ul><li><a href="/es/#services">Servicios</a></li><li><a href="/es/#pricing">Precios</a></li><li><a href="/about.html">Nosotros</a></li><li><a href="/about.html#ovel">Conozca a Ovel</a></li><li><a href="/es/prensa.html">Prensa</a></li><li><a href="/es/industrias.html">Industrias</a></li><li><a href="/es/#contact">AI Snapshot</a></li><li><a href="/es/opinion.html">Enviar Opinión</a></li><li><a href="/es/empleos.html">Empleos</a></li><li><a href="/es/referidos.html">Programa de Referidos</a></li></ul></div><div><h4>Recursos</h4><ul><li><a href="/es/guias/">Guías de IA</a></li><li><a href="/es/manual-ia.html">El Manual de IA</a></li><li><a href="/es/diagnostico-ia.html">Diagnóstico de IA</a></li><li><a href="/ai-policy-template.html">Plantilla de Política de IA</a></li><li><a href="/embed/">Herramientas para Tu Sitio</a></li><li><a href="/tools/" lang="en">English</a></li></ul></div>
+    </div>
+    <div class="fbottom"><span>© 2026 Ovelani LLC · <a href="/privacy.html" style="margin:0">Privacidad</a> · <a href="/terms.html" style="margin:0">Términos</a> · <a href="/es/cookies.html" style="margin:0">Cookies</a></span><span><a href="https://www.linkedin.com/company/ovelani/">LinkedIn</a><a href="https://www.instagram.com/ovelani.ai/">Instagram</a><a href="https://www.youtube.com/@ovelaniai">YouTube</a><a href="https://x.com/ovelani_ai">X</a></span></div>
+  </div>
+</footer>
+<script>
+(function(){
+var D={"qs": [["¿Hay un resultado de negocio que quieras mover con IA este trimestre?", ["Todavía no hay una meta", "Algunas ideas, ninguna elegida", "Una meta, sin número", "Una meta con número y fecha"]], ["¿Qué tan escritas están tus tareas repetidas?", ["Viven en la cabeza de la gente", "Algunas notas, dispersas", "La mayoría de las tareas clave tiene pasos", "Escritas, al día y con responsable"]], ["¿Dónde viven los datos clave de tu negocio?", ["Papel, correos y memoria", "Hojas de cálculo en distintos lugares", "Pocos sistemas principales, bastante limpios", "Sistemas ordenados, fáciles de exportar"]], ["¿Cómo usa tu equipo la IA hoy?", ["No la usa", "Algunas personas, por su cuenta", "Algunos prompts o herramientas compartidas", "Parte del trabajo diario, con resultados medidos"]], ["¿Qué piensa tu equipo de la IA?", ["Preocupado o en contra", "Curioso, pero sin tiempo", "Varias personas con ganas de probar", "Capacitado y pidiendo más"]], ["¿Hay reglas sobre qué datos pueden entrar en herramientas de IA?", ["No hay reglas", "Un acuerdo no escrito", "Reglas escritas que pocos conocen", "Una política escrita que todos conocen"]], ["¿Quién es responsable de la IA en tu empresa?", ["Nadie", "Quien tenga tiempo", "Una persona, a tiempo parcial", "Un responsable con tiempo y presupuesto"]], ["Si hicieras un piloto de IA el próximo mes, ¿podrías medir el resultado?", ["No", "Más o menos, a ojo", "Sí, en algunas tareas", "Sí, hoy medimos los números de antes"]]], "areas": ["Meta", "Procesos", "Datos", "Uso Actual", "Equipo", "Reglas", "Responsable", "Medición"], "bands": [["Punto de Partida", "El primer logro es un problema claro y un responsable, antes de cualquier herramienta."], ["Lista para un Piloto", "La base está. Un piloto medido lo convierte en prueba."], ["Lista para Escalar", "Tienes lo que a la mayoría de las empresas le falta. Ahora hazlo la forma estándar de trabajar."]], "moves": [["Elige un resultado para los próximos 90 días, como horas ahorradas en cotizaciones o respuestas más rápidas, y escribe el número.", "Ponle número y fecha a la meta para que el primer piloto tenga una meta final."], ["Escribe los pasos de tus tres tareas más repetidas. Esos pasos se vuelven los primeros briefs para la IA.", "Marca los pasos de redactar, ordenar y resumir en tus tareas escritas. Esos van primero a la IA."], ["Pasa los números que revisas cada semana a una sola hoja de cálculo compartida.", "Limpia un conjunto de datos, como clientes, trabajos o ventas, para que la IA trabaje con hechos."], ["Elige una tarea diaria de escritura, como respuestas o cotizaciones, y hazla con IA durante una semana.", "Convierte los prompts que funcionan en plantillas compartidas, para que el resultado no dependa de una persona."], ["Haz una sesión de 30 minutos donde el equipo resuelva una tarea real con IA, en vivo.", "Dale a tus personas más entusiastas un piloto propio, de principio a fin."], ["Escribe una política de IA de una página: qué datos se quedan fuera y qué herramientas están aprobadas. <a href=\"/es/plantilla-politica-ia.html\">Empieza con nuestra plantilla</a>.", "Agrega la política de IA a la incorporación de personal y ponla donde trabaja el equipo."], ["Nombra a una persona responsable de las decisiones de IA, aunque sean dos horas por semana.", "Dale al responsable de IA un bloque fijo de tiempo cada semana y una pequeña partida de presupuesto."], ["Mide el tiempo de una tarea esta semana, antes de usar IA. Ese número es tu punto de partida.", "Registra el punto de partida de cada tarea que vayas a pilotear, antes de empezar."]], "scale": ["Lleva tu mejor piloto al siguiente equipo, con el mismo punto de partida y responsable.", "Revisa los resultados de la IA cada mes, junto a ingresos y costos.", "Busca un nuevo producto o servicio que la IA haga posible."], "of": "de", "copy": "Copiar Enlace a los Resultados", "copied": "Enlace Copiado"},SENT="Enviado. Busca una nota de hello@ovelani.com.",ERR="No se pudo enviar. Escribe a hello@ovelani.com.";
+var N=D.qs.length,A=[],i=0,$=function(id){return document.getElementById(id)};
+var intro=$('intro'),quiz=$('quiz'),res=$('result'),side=$('sideol').children;
+function show(el){[intro,quiz,res].forEach(function(s){s.hidden=s!==el});window.scrollTo(0,0)}
+function ask(){
+  var q=D.qs[i];$('qn').textContent=(i+1)+' '+D.of+' '+N+' · '+D.areas[i];
+  $('qt').textContent=q[0];$('barf').style.width=(i/N*100)+'%';
+  for(var k=0;k<N;k++)side[k].className=k<i&&A[k]!=null?'done':(k===i?'on':'');
+  var o=$('opts');o.innerHTML='';
+  q[1].forEach(function(txt,v){
+    var b=document.createElement('button');b.type='button';b.className='opt'+(A[i]===v?' sel':'');
+    b.innerHTML='<b>'+String.fromCharCode(65+v)+'</b><span></span>';b.lastChild.textContent=txt;
+    b.onclick=function(){pick(v,b)};o.appendChild(b);
+  });
+  $('bk').style.visibility='visible';
+  try{$('qt').focus({preventScroll:true})}catch(e){}
+}
+var busy=false;
+function pick(v,b){if(busy)return;busy=true;A[i]=v;b.classList.add('sel');
+  setTimeout(function(){busy=false;if(i<N-1){i++;ask()}else done()},220)}
+function code(){return A.join('')}
+function done(){
+  var tot=A.reduce(function(s,v){return s+v},0),sc=Math.round(tot/(N*3)*100);
+  var bi=sc<40?0:sc<70?1:2;
+  $('num').textContent=sc;$('bandn').textContent=D.bands[bi][0];$('bandp').textContent=D.bands[bi][1];
+  var ul=$('arl');ul.innerHTML='';
+  D.areas.forEach(function(a,k){var li=document.createElement('li');li.innerHTML='<span></span><span class="t"><i></i></span>';
+    li.firstChild.textContent=a;var w=li.querySelector('i');w.style.width=Math.max(6,A[k]/3*100)+'%';w.className=A[k]<=1?'lo':(A[k]===3?'hi':'');ul.appendChild(li)});
+  var idx=D.areas.map(function(_,k){return k}).filter(function(k){return A[k]<3}).sort(function(x,y){return A[x]-A[y]||x-y}).slice(0,3);
+  var ol=$('mvl');ol.innerHTML='';
+  idx.forEach(function(k){var li=document.createElement('li');li.innerHTML='<em></em>'+D.moves[k][A[k]<=1?0:1];li.firstChild.textContent=D.areas[k];ol.appendChild(li)});
+  for(var s=0;ol.children.length<3;s++){var li=document.createElement('li');li.textContent=D.scale[s];ol.appendChild(li)}
+  var link=location.origin+location.pathname+'#r='+code();
+  history.replaceState(null,'',location.pathname+'#r='+code());
+  $('h_score').value=sc+'/100 · '+D.bands[bi][0];
+  $('h_areas').value=D.areas.map(function(a,k){return a+' '+A[k]+'/3'}).join(', ');
+  $('h_link').value=link;
+  show(res);
+  requestAnimationFrame(function(){setTimeout(function(){$('arc').style.strokeDashoffset=351.86*(1-sc/100)},60)});
+  if(window.gtag)try{gtag('event','readiness_complete',{score_band:['start','pilot','scale'][bi]})}catch(e){}
+}
+$('go').onclick=function(){i=0;A=[];show(quiz);ask()};
+$('bk').onclick=function(){if(i>0){i--;ask()}else show(intro)};
+$('rt').onclick=function(){history.replaceState(null,'',location.pathname);i=0;A=[];show(quiz);ask()};
+$('cp').onclick=function(){var b=this,u=location.origin+location.pathname+'#r='+code();
+  var ok=function(){b.textContent=D.copied;setTimeout(function(){b.textContent=D.copy},2000)};
+  if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok,function(){prompt('',u)});else prompt('',u)};
+document.addEventListener('keydown',function(e){if(quiz.hidden||e.metaKey||e.ctrlKey||e.altKey)return;
+  var k=e.key.toUpperCase(),v='ABCD'.indexOf(k);if(v<0)v='1234'.indexOf(k);
+  if(v>=0){var b=$('opts').children[v];if(b)pick(v,b)}});
+$('pf').addEventListener('submit',function(e){
+  if(!window.fetch||!window.FormData)return;e.preventDefault();var f=this,btn=f.querySelector('button');btn.disabled=true;
+  fetch(f.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)}).then(function(r){return r.json()}).then(function(j){
+    if(!j.success)throw 0;Array.prototype.forEach.call(f.querySelectorAll('label,.row2,button,.priv,h3,h3+p'),function(n){n.hidden=true});
+    $('ok').textContent=SENT;$('ok').hidden=false;
+    if(window.gtag)try{gtag('event','generate_lead',{form:'readiness'})}catch(e){}
+  }).catch(function(){btn.disabled=false;$('ok').textContent=ERR;$('ok').hidden=false});
+});
+var m=/#r=([0-3]{8})$/.exec(location.hash);
+if(m){A=m[1].split('').map(Number);done()}
+})();
+</script>
+<script src="/ovel-chat.js?v=11" defer></script>
+<script src="/feedback.js?v=1" defer></script><script src="/tap.js?v=2" defer></script>
+</body>
+</html>
