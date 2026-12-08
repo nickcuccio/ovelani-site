@@ -1,0 +1,126 @@
+/* Ovel app: Your Clients. A small pipeline for consultants with next-step dates, overdue alerts,
+   one-tap "next step with Ovel" (opens the right tool, filled in) and a printable invoice.
+   Stored in localStorage "ovel-clients" (synced with the user's account like other ovel- keys). No AI calls here. */
+(function () {
+  var es = (document.documentElement.lang || "").slice(0, 2) === "es";
+  var K = "ovel-clients";
+  var T = es ? {
+    title: "Tus Clientes", add: "Agregar cliente", name: "Cliente", stage: "Etapa", value: "Valor ($ al mes)", next: "Próximo paso", due: "Fecha", email: "Correo (opcional)", notes: "Notas",
+    save: "Guardar", cancel: "Cancelar", edit: "Editar", del: "Borrar", delq: "¿Borrar este cliente?", overdue: "Atrasado", today: "Hoy",
+    empty: "Agrega tus clientes y prospectos. Ovel te dice a quién le toca seguimiento y abre la herramienta correcta para el siguiente paso.",
+    open: "abiertos", pipe: "al mes en juego", due_n: "para hoy o atrasados", csv: "Descargar CSV", inv: "Factura",
+    stages: [["lead", "Prospecto"], ["proposal", "Propuesta enviada"], ["negotiating", "Negociando"], ["active", "Activo"], ["renewal", "Renovación"], ["done", "Terminado"], ["lost", "Perdido"]],
+    step: { lead: ["discovery", "Preparar la llamada de descubrimiento"], proposal: ["followup", "Escribir el seguimiento"], negotiating: ["objection", "Responder la objeción"], active: ["report", "Escribir el reporte de avance"], renewal: ["roi", "Mostrar el retorno para renovar"], done: ["casestudy", "Escribir el caso de éxito"], lost: ["followup", "Escribir un mensaje para retomar"] },
+    fu: "Seguimiento", ctxl: "Cliente", invTitle: "Factura", billTo: "Facturar a", from: "De", item: "Concepto", amt: "Monto", total: "Total", invNo: "Factura n.º", date: "Fecha", dueD: "Vence", print: "Imprimir o guardar PDF", addLine: "Agregar línea", retainer: "Honorarios mensuales", terms: "Pago a 15 días. Gracias por su confianza."
+  } : {
+    title: "Your Clients", add: "Add a client", name: "Client", stage: "Stage", value: "Value ($ a month)", next: "Next step", due: "Due", email: "Email (optional)", notes: "Notes",
+    save: "Save", cancel: "Cancel", edit: "Edit", del: "Delete", delq: "Delete this client?", overdue: "Overdue", today: "Today",
+    empty: "Add your clients and prospects. Ovel shows who needs a follow-up and opens the right tool for the next step.",
+    open: "open", pipe: "a month in play", due_n: "due today or overdue", csv: "Download CSV", inv: "Invoice",
+    stages: [["lead", "Lead"], ["proposal", "Proposal sent"], ["negotiating", "Negotiating"], ["active", "Active"], ["renewal", "Renewal"], ["done", "Done"], ["lost", "Lost"]],
+    step: { lead: ["discovery", "Prep the discovery call"], proposal: ["followup", "Write the follow-up"], negotiating: ["objection", "Answer the objection"], active: ["report", "Write the progress report"], renewal: ["roi", "Show the ROI for renewal"], done: ["casestudy", "Write the case study"], lost: ["followup", "Write a win-back note"] },
+    fu: "Follow-up", ctxl: "Client", invTitle: "Invoice", billTo: "Bill to", from: "From", item: "Item", amt: "Amount", total: "Total", invNo: "Invoice #", date: "Date", dueD: "Due", print: "Print or save PDF", addLine: "Add line", retainer: "Monthly retainer", terms: "Payment due in 15 days. Thank you for your business."
+  };
+  var SN = {}; T.stages.forEach(function (s) { SN[s[0]] = s[1]; });
+  function load() { try { return JSON.parse(localStorage.getItem(K) || "[]") || []; } catch (e) { return []; } }
+  function save(l) { try { localStorage.setItem(K, JSON.stringify(l)); } catch (e) {} if (window.OvelAuth && OvelAuth.push) try { OvelAuth.push(); } catch (e) {} }
+  function esc(x) { return String(x == null ? "" : x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function today() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function money(n) { n = +n || 0; return "$" + n.toLocaleString(es ? "es-US" : "en-US", { maximumFractionDigits: 2 }); }
+  function isOpen(c) { return c.stage !== "done" && c.stage !== "lost"; }
+  function dueState(c) { if (!c.due || !isOpen(c)) return ""; var t = today(); return c.due < t ? "over" : c.due === t ? "today" : ""; }
+  function brief(c) { return T.ctxl + ": " + c.name + ". " + T.stage + ": " + SN[c.stage] + (c.value ? ". " + T.value + ": " + c.value : "") + (c.next ? ". " + T.next + ": " + c.next : "") + (c.notes ? ". " + T.notes + ": " + c.notes : ""); }
+
+  var css = "#clients .cl-sum{color:#6B5F55;font-size:14px;margin:4px 0 10px}#clients .cl-row{border-top:1px solid #E0D2BA;padding:10px 0}#clients .cl-row:first-child{border-top:0}#clients .cl-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}#clients .cl-top b{font-family:Sora,Inter,sans-serif}#clients .cl-meta{font-size:13px;color:#6B5F55}#clients .cl-due{font-size:13px;font-weight:600}#clients .cl-due.over{color:#B3261E}#clients .cl-due.today{color:#B8470C}#clients .cl-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#clients .cl-btns button{font:600 13px Inter,sans-serif;border:1px solid #E0D2BA;background:#FFFDF9;border-radius:999px;padding:6px 12px;cursor:pointer;color:#1F1A17}#clients .cl-btns button.pri{background:#E8651A;border-color:#E8651A}#clients form{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}#clients form .full{grid-column:1/-1}#clients form label{font-size:13px;font-weight:600;display:block}#clients form input,#clients form select,#clients form textarea{width:100%;box-sizing:border-box;font:15px Inter,sans-serif;padding:8px 10px;border:1px solid #E0D2BA;border-radius:10px;background:#fff}#clients .cl-add{font:600 14px Inter,sans-serif;border:0;background:#1F1A17;color:#F6EFE3;border-radius:999px;padding:8px 16px;cursor:pointer}#clients .cl-csv{font:600 13px Inter,sans-serif;background:none;border:0;color:#B8470C;cursor:pointer;margin-left:10px}#clients summary .cl-badge{background:#B3261E;color:#fff;border-radius:999px;font-size:12px;padding:1px 8px;margin-left:8px;vertical-align:2px}@media(max-width:520px){#clients form{grid-template-columns:1fr}}";
+
+  function mount() {
+    var m = document.getElementById("clientsMount"); if (!m || document.getElementById("clients")) return;
+    var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+    var d = document.createElement("details"); d.className = "practice"; d.id = "clients";
+    d.innerHTML = '<summary>' + T.title + '<span class="cl-badge" id="clBadge" hidden></span></summary><div class="cl-sum" id="clSum"></div><div id="clList"></div><div id="clFormWrap"></div><p style="margin:8px 0 0"><button type="button" class="cl-add" id="clAdd">+ ' + T.add + '</button><button type="button" class="cl-csv" id="clCsv">' + T.csv + '</button></p>';
+    m.appendChild(d);
+    document.getElementById("clAdd").addEventListener("click", function () { form(null); });
+    document.getElementById("clCsv").addEventListener("click", csv);
+    draw();
+    if (location.hash === "#clients") { d.open = true; setTimeout(function () { d.scrollIntoView({ block: "start" }); }, 100); }
+  }
+
+  function draw() {
+    var l = load(), box = document.getElementById("clList"); if (!box) return;
+    l.sort(function (a, b) { var ao = isOpen(a) ? 0 : 1, bo = isOpen(b) ? 0 : 1; if (ao !== bo) return ao - bo; return (a.due || "9999") < (b.due || "9999") ? -1 : (a.due || "9999") > (b.due || "9999") ? 1 : 0; });
+    var openN = 0, val = 0, dueN = 0;
+    l.forEach(function (c) { if (isOpen(c)) { openN++; val += +c.value || 0; if (dueState(c)) dueN++; } });
+    document.getElementById("clSum").textContent = l.length ? openN + " " + T.open + " · " + money(val) + " " + T.pipe + " · " + dueN + " " + T.due_n : T.empty;
+    var bd = document.getElementById("clBadge"); bd.hidden = !dueN; bd.textContent = dueN;
+    box.innerHTML = l.map(function (c) {
+      var ds = dueState(c), st = T.step[c.stage] || T.step.lead;
+      return '<div class="cl-row" data-id="' + esc(c.id) + '"><div class="cl-top"><span><b>' + esc(c.name) + '</b> <span class="cl-meta">· ' + esc(SN[c.stage] || "") + (c.value ? " · " + money(c.value) + (es ? "/mes" : "/mo") : "") + '</span></span>' +
+        (c.due && isOpen(c) ? '<span class="cl-due ' + ds + '">' + (ds === "over" ? T.overdue + ": " : ds === "today" ? T.today + ": " : T.due + ": ") + esc(c.due) + '</span>' : "") + '</div>' +
+        (c.next ? '<div class="cl-meta">' + T.next + ": " + esc(c.next) + '</div>' : "") +
+        '<div class="cl-btns"><button type="button" class="pri" data-a="step">' + esc(st[1]) + ' →</button>' + (st[0] !== "followup" ? '<button type="button" data-a="fu">' + T.fu + '</button>' : "") + '<button type="button" data-a="inv">' + T.inv + '</button><button type="button" data-a="edit">' + T.edit + '</button><button type="button" data-a="del">' + T.del + '</button></div></div>';
+    }).join("");
+  }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("#clList button[data-a]"); if (!b) return;
+    var id = b.closest(".cl-row").getAttribute("data-id"), l = load(), c = null, i;
+    for (i = 0; i < l.length; i++) if (l[i].id === id) { c = l[i]; break; }
+    if (!c) return;
+    var a = b.getAttribute("data-a");
+    if (a === "edit") return form(c);
+    if (a === "del") { if (confirm(T.delq)) { l.splice(i, 1); save(l); draw(); } return; }
+    if (a === "inv") return invoice(c);
+    var task = a === "fu" ? "followup" : (T.step[c.stage] || T.step.lead)[0];
+    if (window.OvelOpenTool) OvelOpenTool(task, brief(c), "");
+  });
+
+  function form(c) {
+    var w = document.getElementById("clFormWrap"), x = c || { stage: "lead" };
+    w.innerHTML = '<form id="clForm"><div class="full"><label for="clN">' + T.name + '</label><input id="clN" maxlength="120" required value="' + esc(x.name) + '"></div>' +
+      '<div><label for="clS">' + T.stage + '</label><select id="clS">' + T.stages.map(function (s) { return '<option value="' + s[0] + '"' + (s[0] === x.stage ? " selected" : "") + ">" + s[1] + "</option>"; }).join("") + '</select></div>' +
+      '<div><label for="clV">' + T.value + '</label><input id="clV" type="number" min="0" step="1" value="' + esc(x.value) + '"></div>' +
+      '<div><label for="clX">' + T.next + '</label><input id="clX" maxlength="160" value="' + esc(x.next) + '"></div>' +
+      '<div><label for="clD">' + T.due + '</label><input id="clD" type="date" value="' + esc(x.due) + '"></div>' +
+      '<div class="full"><label for="clE">' + T.email + '</label><input id="clE" type="email" maxlength="160" value="' + esc(x.email) + '"></div>' +
+      '<div class="full"><label for="clT">' + T.notes + '</label><textarea id="clT" rows="2" maxlength="1000">' + esc(x.notes) + '</textarea></div>' +
+      '<div class="full"><button type="submit" class="cl-add">' + T.save + '</button> <button type="button" class="cl-csv" id="clCancel">' + T.cancel + '</button></div></form>';
+    document.getElementById("clN").focus();
+    document.getElementById("clCancel").onclick = function () { w.innerHTML = ""; };
+    document.getElementById("clForm").onsubmit = function (e) {
+      e.preventDefault();
+      var v = { id: x.id || ("c" + Date.now().toString(36)), name: document.getElementById("clN").value.trim(), stage: document.getElementById("clS").value, value: Math.max(0, +document.getElementById("clV").value || 0) || "", next: document.getElementById("clX").value.trim(), due: document.getElementById("clD").value, email: document.getElementById("clE").value.trim(), notes: document.getElementById("clT").value.trim(), lines: x.lines, updated: today() };
+      if (!v.name) return;
+      var l = load(), f = false; for (var i = 0; i < l.length; i++) if (l[i].id === v.id) { l[i] = v; f = true; }
+      if (!f) l.push(v);
+      save(l); w.innerHTML = ""; draw();
+    };
+  }
+
+  function csv() {
+    var l = load(), rows = [[T.name, T.stage, T.value, T.next, T.due, T.email, T.notes]];
+    l.forEach(function (c) { rows.push([c.name, SN[c.stage], c.value, c.next, c.due, c.email, c.notes]); });
+    var s = rows.map(function (r) { return r.map(function (v) { v = String(v == null ? "" : v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }).join(","); }).join("\r\n");
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + s], { type: "text/csv" })); a.download = (es ? "clientes" : "clients") + "-" + today() + ".csv"; document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  function invoice(c) {
+    var me = (window.OvelProfile && OvelProfile.active && OvelProfile.active()) || {};
+    var n = +(localStorage.getItem("ovel-invoice-n") || "0") + 1;
+    var lines = (c.lines && c.lines.length) ? c.lines : [[T.retainer, c.value || 0]];
+    var due = new Date(Date.now() + 15 * 864e5).toISOString().slice(0, 10);
+    var w = window.open("", "_blank"); if (!w) return;
+    var no = "INV-" + new Date().getFullYear() + "-" + ("00" + n).slice(-3);
+    var html = '<!DOCTYPE html><html lang="' + (es ? "es" : "en") + '"><head><meta charset="utf-8"><title>' + T.invTitle + " " + no + '</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:15px/1.5 Inter,system-ui,sans-serif;color:#1F1A17;max-width:760px;margin:32px auto;padding:0 20px}h1{font-size:30px;margin:0 0 4px}table{width:100%;border-collapse:collapse;margin:18px 0}td,th{padding:8px;border-bottom:1px solid #ddd;text-align:left}td.n,th.n{text-align:right;width:140px}input{font:inherit;border:1px solid transparent;width:100%;padding:4px;box-sizing:border-box}input:hover,input:focus{border-color:#ccc}.g{display:grid;grid-template-columns:1fr 1fr;gap:16px}.tools{margin:18px 0}.tools button{font:600 14px Inter,sans-serif;padding:8px 14px;border-radius:999px;border:1px solid #ccc;background:#fff;cursor:pointer;margin-right:6px}.tot{font-size:18px;font-weight:700;text-align:right}@media print{.tools,.x{display:none}input{border:0}}</style></head><body>' +
+      '<div class="tools"><button onclick="window.print()">' + T.print + '</button><button onclick="add()">' + T.addLine + '</button></div>' +
+      '<h1>' + T.invTitle + '</h1><div>' + T.invNo + ' <input style="width:160px" value="' + no + '"> · ' + T.date + ' <input style="width:130px" value="' + today() + '"> · ' + T.dueD + ' <input style="width:130px" value="' + due + '"></div>' +
+      '<div class="g" style="margin-top:18px"><div><b>' + T.from + '</b><input value="' + esc(me.name || "") + '" placeholder="' + T.from + '"><input placeholder="email"></div><div><b>' + T.billTo + '</b><input value="' + esc(c.name) + '"><input value="' + esc(c.email || "") + '" placeholder="email"></div></div>' +
+      '<table><thead><tr><th>' + T.item + '</th><th class="n">' + T.amt + '</th><th class="x"></th></tr></thead><tbody id="b"></tbody></table><div class="tot">' + T.total + ': <span id="t"></span></div><p><input value="' + esc(T.terms) + '"></p>' +
+      '<script>var L=' + JSON.stringify(lines).replace(/</g, "\\u003c") + ';function r(){var b=document.getElementById("b");b.innerHTML="";var s=0;L.forEach(function(x,i){var tr=document.createElement("tr");tr.innerHTML=\'<td><input></td><td class="n"><input type="number" min="0" step="0.01" style="text-align:right"></td><td class="x"><button>×</button></td>\';var a=tr.querySelectorAll("input");a[0].value=x[0];a[1].value=x[1];a[0].oninput=function(){x[0]=this.value};a[1].oninput=function(){x[1]=Math.max(0,+this.value||0);tot()};tr.querySelector("button").onclick=function(){L.splice(i,1);r()};b.appendChild(tr);});tot()}function tot(){var s=0;L.forEach(function(x){s+=+x[1]||0});document.getElementById("t").textContent="$"+s.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}function add(){L.push(["",0]);r()}r();<\/script></body></html>';
+    w.document.open(); w.document.write(html); w.document.close();
+    try { localStorage.setItem("ovel-invoice-n", String(n)); } catch (e) {}
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
+  window.addEventListener("storage", function (e) { if (e.key === K) draw(); });
+  window.addEventListener("hashchange", function () { if (location.hash === "#clients") { var d = document.getElementById("clients"); if (d) { location.hash = "#tools"; d.open = true; setTimeout(function () { d.scrollIntoView({ block: "start" }); }, 150); } } });
+})();
