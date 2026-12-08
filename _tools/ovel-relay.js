@@ -425,6 +425,75 @@ async function listApplications(env, body, headers) {
   items.sort((a, b) => (a.at < b.at ? 1 : -1));
   return json({ items }, 200, headers);
 }
+// Ovel operator for the client site cuccioandco.com: a cron job (no AI calls, no cost) that
+// checks every page in batches and checks that the daily jobs published on time.
+// Cron trigger in the dashboard: */30 * * * *  (Settings > Triggers > Cron Triggers).
+// Free plan allows 50 outbound requests per run, so each run checks OPS_BATCH pages.
+const OPS_SITE = "https://cuccioandco.com";
+const OPS_BATCH = 40;
+function etParts(d) {
+  const f = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", weekday: "short", hour12: false }).formatToParts(d);
+  const o = {}; f.forEach((x) => (o[x.type] = x.value));
+  return { date: o.year + "-" + o.month + "-" + o.day, mins: (parseInt(o.hour, 10) % 24) * 60 + parseInt(o.minute, 10), wd: o.weekday };
+}
+async function opsGet(url, ms) {
+  const t = Date.now();
+  try {
+    const r = await fetch(url, { headers: { "User-Agent": "OvelOperator/1.0 (+https://ovelani.com)" }, redirect: "follow", signal: AbortSignal.timeout(ms || 10000) });
+    const text = r.ok ? await r.text() : "";
+    return { s: r.status, ms: Date.now() - t, text };
+  } catch (e) { return { s: 0, ms: Date.now() - t, text: "" }; }
+}
+async function opsRun(env) {
+  if (!env.LIMITS) return;
+  const now = new Date(), et = etParts(now);
+  let st = {}; try { st = JSON.parse((await env.LIMITS.get("ops:cuccio")) || "{}"); } catch (e) {}
+  st.pages = st.pages || {}; st.offset = st.offset || 0;
+  // 1) Pages, in batches
+  const sm = await opsGet(OPS_SITE + "/sitemap.xml");
+  const urls = [...new Set((sm.text.match(/<loc>([^<]+)<\/loc>/g) || []).map((x) => x.slice(5, -6).trim()))].filter((u) => u.startsWith(OPS_SITE));
+  if (urls.length) {
+    for (const k of Object.keys(st.pages)) if (!urls.includes(k)) delete st.pages[k];
+    if (st.offset >= urls.length) { st.offset = 0; st.sweepDone = now.toISOString(); }
+    const batch = urls.slice(st.offset, st.offset + OPS_BATCH);
+    const res = await Promise.all(batch.map((u) => opsGet(u)));
+    batch.forEach((u, i) => {
+      const r = res[i], flags = [];
+      if (r.s !== 200) flags.push(r.s ? "status " + r.s : "no response");
+      if (r.ms > 4000) flags.push("slow " + (r.ms / 1000).toFixed(1) + "s");
+      if (r.s === 200) {
+        const title = (r.text.match(/<title>([^<]*)<\/title>/i) || [])[1] || "";
+        if (!title.trim()) flags.push("no title");
+        const meta = (r.text.match(/<meta name="description" content="([^"]*)"/i) || [])[1] || "";
+        if (/\bfree\b/i.test(title + " " + meta)) flags.push('"free" in title/description');
+      }
+      st.pages[u] = { s: r.s, ms: r.ms, at: now.toISOString(), f: flags };
+    });
+    st.offset += batch.length; st.total = urls.length;
+  } else st.sitemapError = now.toISOString();
+  // 2) Daily jobs published on time (weekdays, New York time)
+  const weekday = !["Sat", "Sun"].includes(et.wd), jobs = {};
+  const mb = await opsGet(OPS_SITE + "/morning-brief");
+  const mbDate = ((mb.text.match(/"dateModified":\s*"(\d{4}-\d{2}-\d{2})/) || [])[1]) || "";
+  jobs.morning_brief = { last: mbDate, due: "weekdays by 8:30 AM", ok: !weekday || et.mins < 510 || mbDate === et.date };
+  const rc = await opsGet(OPS_SITE + "/market-recap");
+  const rcDate = ((rc.text.match(/id="r(\d{4}-\d{2}-\d{2})"/) || [])[1]) || "";
+  jobs.market_recap = { last: rcDate, due: "weekdays by 6:00 PM (not on market holidays)", ok: !weekday || et.mins < 1080 || rcDate === et.date };
+  try {
+    const g = await fetch("https://api.github.com/repos/nickcuccio/cuccioandco-site/commits?path=live.html&per_page=1", { headers: { "User-Agent": "OvelOperator/1.0", Accept: "application/vnd.github+json" }, signal: AbortSignal.timeout(8000) });
+    const c = g.ok ? (await g.json())[0] : null;
+    const lv = c ? etParts(new Date(c.commit.committer.date)).date : "";
+    jobs.live_now = { last: lv, due: "weekdays after 1:00 PM", ok: !weekday || et.mins < 810 || lv === et.date };
+  } catch (e) {}
+  st.jobs = jobs; st.lastRun = now.toISOString();
+  await env.LIMITS.put("ops:cuccio", JSON.stringify(st));
+}
+async function opsReport(env) {
+  let st = {}; try { st = JSON.parse((await env.LIMITS.get("ops:cuccio")) || "{}"); } catch (e) {}
+  const pages = st.pages || {}, problems = Object.keys(pages).filter((u) => pages[u].f && pages[u].f.length).map((u) => ({ url: u, ...pages[u] }));
+  const ms = Object.values(pages).map((p) => p.ms).filter((x) => x).sort((a, b) => a - b);
+  return { site: OPS_SITE, lastRun: st.lastRun || null, sweepDone: st.sweepDone || null, checked: Object.keys(pages).length, total: st.total || 0, medianMs: ms.length ? ms[Math.floor(ms.length / 2)] : null, problems, jobs: st.jobs || {} };
+}
 
 export default {
   async fetch(request, env) {
@@ -492,6 +561,12 @@ export default {
       const n = Math.min(Math.max(parseInt(body.days || "30", 10) || 30, 1), 120); const out = {};
       for (let i = 0; i < n; i++) { const dd = new Date(Date.now() - i * 864e5).toISOString().slice(0, 10); try { const v = await env.LIMITS.get("stats:" + dd); if (v) out[dd] = JSON.parse(v); } catch (e) {} }
       return json({ days: out }, 200, headers);
+    }
+    if (!isCuccio && body && body.task === "ops") {
+      const su = await readSession(env, body.session);
+      if (!(await isOwner(su))) return json({ error: "forbidden" }, 403, headers);
+      if (body.run) await opsRun(env);
+      return json(await opsReport(env), 200, headers);
     }
     if (!isCuccio && body && body.task === "auth") {
       const idt = String(body.credential || "");
@@ -730,5 +805,8 @@ export default {
     const data = await r.json();
     const text = (data.content || []).filter((c) => c.type === "text").map((c) => c.text).join("\n").trim();
     return json({ text: body.task === "proofread" ? String(text).trim() : clean(text), stop: data.stop_reason || "", site: site ? 1 : 0 }, 200, headers);
+  },
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(opsRun(env));
   },
 };
