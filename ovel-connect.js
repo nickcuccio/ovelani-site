@@ -7,7 +7,7 @@
   var RELAY = "https://ovel.cuccio-nicholas.workers.dev", PREF = "ovel-connect", KI = "ovc-ical", KS = "ovc-slack";
   var T = es ? {
     title: "Conectores", lead: "Conecta Ovel con las herramientas que ya usas. Tus enlaces privados se quedan en este dispositivo.",
-    xl: "Excel y CSV", xlD: "Abre una hoja y pídele a Ovel que la limpie, la ordene, agregue columnas o te explique los números. Descarga el resultado en .xlsx.",
+    xl: "Excel, Google Sheets y CSV", gd: "Abrir de Google Drive", gdSave: "Guardar en Google Drive", gdSaved: "Guardado en tu Drive", gdOpen: "Abrir en Google Sheets", gdErr: "No pudimos conectar con Google Drive. Intenta de nuevo.", gdWait: "Conectando con Google…", xlD: "Abre una hoja y pídele a Ovel que la limpie, la ordene, agregue columnas o te explique los números. Descarga el resultado en .xlsx.",
     open: "Abrir una hoja", rows: "filas", cols: "columnas", sheet: "Hoja", ask: "¿Qué hago con esta hoja?", askPh: "Ej.: agrega una columna Total = Cantidad × Precio, ordena por fecha y marca las facturas vencidas", askB: "Pedirle a Ovel", working: "Ovel está trabajando…",
     dl: "Descargar .xlsx", keep: "Seguir con esta versión", imp: "Importar como clientes", updated: "Hoja actualizada", rowsN: "filas", long: "La hoja es muy larga para una sola respuesta. Prueba con menos filas o pide un resumen.", noTable: "",
     hint: "Si pido un cambio, responde con una línea de lo que cambió y la hoja completa en CSV.",
@@ -18,12 +18,12 @@
     calErr: "No pudimos leer ese calendario. Revisa que sea el enlace privado iCal (.ics).", badCal: "Usa un enlace iCal de Google Calendar, Outlook o iCloud.", prep: "Preparar", agenda: "Agenda", meetT: "Reunión",
     today: "Hoy", tom: "Mañana", allDay: "Todo el día",
     sl: "Slack", slD: "Pega un webhook entrante de Slack para enviar resultados a un canal.", slPh: "https://hooks.slack.com/services/…", badSl: "Usa un enlace que empiece con https://hooks.slack.com/", test: "Probar", testMsg: "Ovel está conectado a este canal.", sent: "Enviado a Slack", slB: "Slack",
-    soon: "Próximamente", soonL: ["Google Drive y Hojas de cálculo", "Microsoft 365 y OneDrive", "HubSpot", "Notion"],
+    soon: "Próximamente", soonL: ["Microsoft 365 y OneDrive", "HubSpot", "Notion"],
     on: "Activado", signin: "Inicia sesión para usar este conector.", limit: "Llegaste al límite de hoy. Intenta mañana.", fail: "Ovel no pudo hacerlo ahora. Intenta en un minuto.", bad: "No pudimos leer ese archivo. Prueba un .xlsx o .csv.",
     clip: "El texto completo está copiado. Pégalo en el correo.", privacy: "Cómo usamos tus datos"
   } : {
     title: "Connectors", lead: "Connect Ovel to the tools you already use. Your private links stay on this device.",
-    xl: "Excel and CSV", xlD: "Open a sheet and ask Ovel to clean it up, sort it, add columns or explain the numbers. Download the result as .xlsx.",
+    xl: "Excel, Google Sheets and CSV", gd: "Open from Google Drive", gdSave: "Save to Google Drive", gdSaved: "Saved to your Drive", gdOpen: "Open in Google Sheets", gdErr: "We couldn't reach Google Drive. Try again.", gdWait: "Connecting to Google…", xlD: "Open a sheet and ask Ovel to clean it up, sort it, add columns or explain the numbers. Download the result as .xlsx.",
     open: "Open a sheet", rows: "rows", cols: "columns", sheet: "Sheet", ask: "What should Ovel do with this sheet?", askPh: "e.g. Add a Total column = Qty x Price, sort by date and flag overdue invoices", askB: "Ask Ovel", working: "Ovel is working…",
     dl: "Download .xlsx", keep: "Keep working on this version", imp: "Import as clients", updated: "Updated sheet", rowsN: "rows", long: "This sheet is too long for one reply. Try fewer rows or ask for a summary.", noTable: "",
     hint: "If I ask for a change, reply with one line on what changed and the full sheet as CSV.",
@@ -34,7 +34,7 @@
     calErr: "We couldn't read that calendar. Check it's the private iCal (.ics) link.", badCal: "Use an iCal link from Google Calendar, Outlook or iCloud.", prep: "Prep", agenda: "Agenda", meetT: "Meeting",
     today: "Today", tom: "Tomorrow", allDay: "All day",
     sl: "Slack", slD: "Paste a Slack incoming webhook to send results to a channel.", slPh: "https://hooks.slack.com/services/…", badSl: "Use a link that starts with https://hooks.slack.com/", test: "Test", testMsg: "Ovel is connected to this channel.", sent: "Sent to Slack", slB: "Slack",
-    soon: "Coming soon", soonL: ["Google Drive and Sheets", "Microsoft 365 and OneDrive", "HubSpot", "Notion"],
+    soon: "Coming soon", soonL: ["Microsoft 365 and OneDrive", "HubSpot", "Notion"],
     on: "On", signin: "Sign in to use this connector.", limit: "You've hit today's limit. Try again tomorrow.", fail: "Ovel couldn't do that right now. Try again in a minute.", bad: "We couldn't read that file. Try an .xlsx or .csv.",
     clip: "The full text is copied. Paste it into the email.", privacy: "How we use your data"
   };
@@ -81,10 +81,11 @@
     box.innerHTML = (book.SheetNames.length > 1 ? '<div class="cx-row"><label for="cxSh" class="cx-m">' + T.sheet + '</label><select id="cxSh">' + book.SheetNames.map(function (n) { return "<option" + (n === sheetName ? " selected" : "") + ">" + esc(n) + "</option>"; }).join("") + "</select></div>" : "") +
       '<div class="cx-m"><b>' + esc(bookName) + "</b> · " + rows.length + " " + T.rows + " · " + w + " " + T.cols + "</div>" + table(rows) +
       '<label class="cx-m" for="cxQ">' + T.ask + '</label><textarea id="cxQ" maxlength="2000" placeholder="' + esc(T.askPh) + '"></textarea>' +
-      '<div class="cx-row"><button type="button" class="cx-b pri" id="cxGo">' + T.askB + '</button><button type="button" class="cx-b" id="cxDl">' + T.dl + "</button>" + (window.OvelClients && OvelClients.importCsv ? '<button type="button" class="cx-b" id="cxImp">' + T.imp + "</button>" : "") + '</div><div id="cxAns" aria-live="polite"></div>';
+      '<div class="cx-row"><button type="button" class="cx-b pri" id="cxGo">' + T.askB + '</button><button type="button" class="cx-b" id="cxDl">' + T.dl + '</button><button type="button" class="cx-b" id="cxGs">' + T.gdSave + "</button>" + (window.OvelClients && OvelClients.importCsv ? '<button type="button" class="cx-b" id="cxImp">' + T.imp + "</button>" : "") + '</div><div id="cxAns" aria-live="polite"></div>';
     var sh = $("cxSh"); if (sh) sh.addEventListener("change", function () { sheetName = sh.value; drawSheet(); });
     $("cxGo").addEventListener("click", askSheet);
     $("cxDl").addEventListener("click", function () { download(); });
+    $("cxGs").addEventListener("click", function () { driveSave(book); });
     if ($("cxImp")) $("cxImp").addEventListener("click", function () { OvelClients.importCsv(window.XLSX.utils.sheet_to_csv(ws(), { blankrows: false })); });
   }
   function download() { var base = bookName.replace(/\.[^.]+$/, "") || "sheet"; window.XLSX.writeFile(book, base + "-ovel.xlsx", { compression: true }); }
@@ -104,14 +105,62 @@
         if (block) {
           var nb = window.XLSX.read(block, { type: "string" }), nw = nb.Sheets[nb.SheetNames[0]], rows = aoa(nw);
           html += '<div class="cx-m"><b>' + T.updated + "</b> · " + rows.length + " " + T.rowsN + (j.stop === "max_tokens" ? ' · <span class="cx-err">' + T.long + "</span>" : "") + "</div>" + table(rows) +
-            '<div class="cx-row"><button type="button" class="cx-b pri" id="cxDl2">' + T.dl + '</button><button type="button" class="cx-b" id="cxKeep">' + T.keep + "</button></div>";
+            '<div class="cx-row"><button type="button" class="cx-b pri" id="cxDl2">' + T.dl + '</button><button type="button" class="cx-b" id="cxGs2">' + T.gdSave + '</button><button type="button" class="cx-b" id="cxKeep">' + T.keep + "</button></div>";
           ans.innerHTML = html;
           var swap = function () { book.Sheets[sheetName] = nw; };
           $("cxDl2").addEventListener("click", function () { var old = book.Sheets[sheetName]; swap(); download(); book.Sheets[sheetName] = old; });
           $("cxKeep").addEventListener("click", function () { swap(); drawSheet(); });
+          $("cxGs2").addEventListener("click", function () { var nb2 = { SheetNames: book.SheetNames.slice(), Sheets: Object.assign({}, book.Sheets) }; nb2.Sheets[sheetName] = nw; driveSave(nb2); });
         } else ans.innerHTML = html || '<p class="cx-m">' + T.fail + "</p>";
       })
       .catch(function (st) { go.disabled = false; ans.innerHTML = '<p class="cx-m cx-err">' + esc(errText(st)) + "</p>"; });
+  }
+
+  // ---------- Google Drive and Sheets (Picker + drive.file: Ovel only sees files the user picks) ----------
+  var GID = "249384028281-eojq9h3n9i3a93olrs3prt8p2kc3r5bb.apps.googleusercontent.com", GKEY = "AIzaSyDjVoxkMC_qli-xa8jcpN8dEpNpLzPUB3E", GAPP = "249384028281";
+  var XMIME = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", GSHEET = "application/vnd.google-apps.spreadsheet", gTok = "", gExp = 0, gLoad = null, gOk = false;
+  function addScript(src, test) { return new Promise(function (ok, no) { if (test()) return ok(); var s = document.createElement("script"); s.src = src; s.async = true; s.onload = function () { test() ? ok() : no(); }; s.onerror = no; document.head.appendChild(s); }); }
+  function gReady() {
+    if (!gLoad) gLoad = Promise.all([
+      addScript("https://accounts.google.com/gsi/client", function () { return !!(window.google && google.accounts && google.accounts.oauth2); }),
+      addScript("https://apis.google.com/js/api.js", function () { return !!window.gapi; }).then(function () { return new Promise(function (ok) { gapi.load("picker", ok); }); })
+    ]).then(function () { gOk = true; }, function (e) { gLoad = null; throw e; });
+    return gLoad;
+  }
+  function gToken() {
+    if (gTok && Date.now() < gExp) return Promise.resolve(gTok);
+    return new Promise(function (ok, no) {
+      var tc = google.accounts.oauth2.initTokenClient({ client_id: GID, scope: "https://www.googleapis.com/auth/drive.file",
+        callback: function (r) { if (!r || r.error || !r.access_token) return no(r); gTok = r.access_token; gExp = Date.now() + (Math.max(120, +r.expires_in || 3600) - 60) * 1000; ok(gTok); },
+        error_callback: no });
+      tc.requestAccessToken({ prompt: gTok ? "" : "consent" });
+    });
+  }
+  function gMsg(t, err) { var m = $("cxGdM"); if (m) { m.className = "cx-m" + (err ? " cx-err" : ""); m.innerHTML = t; } }
+  function drivePick() {
+    if (!gOk) { gMsg(T.gdWait); gReady().then(function () { gMsg(""); }, function () { gMsg(T.gdErr, 1); }); return; }
+    gToken().then(function (tok) {
+      var view = new google.picker.DocsView().setIncludeFolders(true).setMimeTypes([GSHEET, XMIME, "application/vnd.ms-excel", "text/csv"].join(","));
+      new google.picker.PickerBuilder().setOAuthToken(tok).setDeveloperKey(GKEY).setAppId(GAPP).setLocale(es ? "es" : "en").addView(view)
+        .setCallback(function (d) { if (d.action === google.picker.Action.PICKED && d.docs && d.docs[0]) driveLoad(d.docs[0]); }).build().setVisible(true);
+    }, function () { gMsg(T.gdErr, 1); });
+  }
+  function driveLoad(f) {
+    var isG = f.mimeType === GSHEET, url = "https://www.googleapis.com/drive/v3/files/" + encodeURIComponent(f.id) + (isG ? "/export?mimeType=" + encodeURIComponent(XMIME) : "?alt=media");
+    gMsg(T.gdWait);
+    Promise.all([sheets(), fetch(url, { headers: { Authorization: "Bearer " + gTok } }).then(function (r) { if (!r.ok) throw r.status; return r.arrayBuffer(); })])
+      .then(function (a) { if (a[1].byteLength > 5e6) throw "big"; book = a[0].read(a[1], { type: "array" }); bookName = String(f.name || "sheet").replace(/\.(xlsx|xls|csv)$/i, "") + ".xlsx"; sheetName = book.SheetNames[0]; draw(); }, function () { gMsg(T.gdErr, 1); });
+  }
+  function driveSave(wb) {
+    if (!gOk) { gReady(); return gMsg(T.gdWait); }
+    gToken().then(function (tok) {
+      var bytes = window.XLSX.write(wb, { type: "array", bookType: "xlsx", compression: true }), meta = { name: (bookName.replace(/\.[^.]+$/, "") || "Sheet") + " (Ovel)", mimeType: GSHEET };
+      var fd = new FormData(); fd.append("metadata", new Blob([JSON.stringify(meta)], { type: "application/json" })); fd.append("file", new Blob([bytes], { type: XMIME }));
+      gMsg(T.gdWait);
+      return fetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,webViewLink", { method: "POST", headers: { Authorization: "Bearer " + tok }, body: fd })
+        .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
+        .then(function (j) { gMsg(T.gdSaved + (j.webViewLink && /^https:\/\/docs\.google\.com\//.test(j.webViewLink) ? ' · <a href="' + esc(j.webViewLink) + '" target="_blank" rel="noopener">' + T.gdOpen + " ↗</a>" : "")); });
+    }).catch(function () { gMsg(T.gdErr, 1); });
   }
 
   // ---------- Email drafts and Slack on tool results ----------
@@ -245,7 +294,7 @@
   function draw() {
     var d = $("connectors"); if (!d) return; var p = prefs(), on = '<span class="cx-on">' + T.on + "</span>";
     d.innerHTML = "<summary>" + T.title + "</summary>" + '<p class="cx-lead">' + T.lead + ' <a href="/privacy.html#connectors">' + T.privacy + "</a></p>" +
-      '<div class="cx-c"><div class="cx-h"><b>' + T.xl + "</b>" + (book ? on : "") + '</div><p class="cx-d">' + T.xlD + '</p><div class="cx-row"><button type="button" class="cx-b pri" data-x="xl-open">' + T.open + '</button><input type="file" id="cxF" accept=".xlsx,.xlsm,.xls,.csv,.tsv" hidden></div><div id="cxX"></div></div>' +
+      '<div class="cx-c"><div class="cx-h"><b>' + T.xl + "</b>" + (book ? on : "") + '</div><p class="cx-d">' + T.xlD + '</p><div class="cx-row"><button type="button" class="cx-b pri" data-x="xl-open">' + T.open + '</button><button type="button" class="cx-b" data-x="gd-open">' + T.gd + '</button><input type="file" id="cxF" accept=".xlsx,.xlsm,.xls,.csv,.tsv" hidden></div><div id="cxGdM" class="cx-m" aria-live="polite"></div><div id="cxX"></div></div>' +
       '<div class="cx-c"><div class="cx-h"><b>' + T.mail + "</b>" + (p.gmail || p.outlook ? on : "") + '</div><p class="cx-d">' + T.mailD + '</p><label class="cx-t"><input type="checkbox" data-p="gmail"' + (p.gmail ? " checked" : "") + "> " + T.gm + '</label><label class="cx-t"><input type="checkbox" data-p="outlook"' + (p.outlook ? " checked" : "") + "> " + T.ol + "</label></div>" +
       '<div class="cx-c"><div class="cx-h"><b>' + T.cal + "</b>" + (get(KI) ? on : "") + '</div><p class="cx-d">' + T.calD + "</p>" + (get(KI) ? "" : '<p class="cx-m">' + T.calHow + "</p>") + link("cxCal", "cal") + '<div id="cxEv"></div></div>' +
       '<div class="cx-c"><div class="cx-h"><b>' + T.sl + "</b>" + (get(KS) ? on : "") + '</div><p class="cx-d">' + T.slD + "</p>" + link("cxSl", "sl") + '<div id="cxSlM" class="cx-m" aria-live="polite"></div></div>' +
@@ -259,7 +308,7 @@
     var d = document.createElement("details"); d.className = "practice"; d.id = "connectors";
     pr.parentNode.insertBefore(d, pr);
     draw();
-    d.addEventListener("toggle", function () { if (d.open && get(KI) && !events.length) loadCal(); });
+    d.addEventListener("toggle", function () { if (d.open) gReady().catch(function () {}); if (d.open && get(KI) && !events.length) loadCal(); });
     d.addEventListener("change", function (e) {
       var t = e.target;
       if (t.id === "cxF") { var f = t.files && t.files[0]; if (!f) return; readBook(f).then(function (b) { book = b; bookName = f.name; sheetName = b.SheetNames[0]; draw(); }, function () { $("cxX").innerHTML = '<p class="cx-m cx-err">' + T.bad + "</p>"; }); return; }
@@ -276,6 +325,7 @@
       }
       var x = b.getAttribute("data-x");
       if (x === "xl-open") { var fi = $("cxF"); fi.value = ""; fi.click(); }
+      if (x === "gd-open") drivePick();
       if (x === "cal-save") { var v = $("cxCal").value.trim(); if (!calOk(v)) { $("cxEv").innerHTML = '<p class="cx-m cx-err">' + T.badCal + "</p>"; return; } put(KI, v); events = []; draw(); loadCal(); }
       if (x === "cal-rm") { put(KI, ""); events = []; draw(); }
       if (x === "cal-go") { events = []; loadCal(); }
@@ -287,6 +337,7 @@
   }
   window.OvelConnect = {
     sheetCsv: function (file) { return readBook(file).then(function (b) { return window.XLSX.utils.sheet_to_csv(b.Sheets[b.SheetNames[0]], { blankrows: false }); }); },
+    rows: function (file) { return (/\.(csv|tsv|txt)$/i.test(file.name) ? file.text().then(function (t) { return sheets().then(function (X) { return X.read(t, { type: "string", raw: true }); }); }) : readBook(file)).then(function (b) { return window.XLSX.utils.sheet_to_json(b.Sheets[b.SheetNames[0]], { header: 1, raw: false, dateNF: "yyyy-mm-dd", blankrows: false, defval: "" }); }); },
     parseIcs: parseIcs, slack: slack
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
