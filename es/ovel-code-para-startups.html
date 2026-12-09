@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ovel Code para Startups: Lee el Repo, Revisa el PR, Entrega el Arreglo | Ovelani</title>
+<meta name="description" content="Ovel Code para equipos de software: modo desarrollador, conector de GitHub que lee tu repo y abre pull requests, revisión de PR, pruebas, arreglos desde el log de errores y plantillas.">
+<link rel="alternate" hreflang="en" href="https://ovelani.com/ovel-code-for-startups.html">
+<link rel="alternate" hreflang="es" href="https://ovelani.com/es/ovel-code-para-startups.html">
+<link rel="alternate" hreflang="x-default" href="https://ovelani.com/ovel-code-for-startups.html">
+<link rel="canonical" href="https://ovelani.com/es/ovel-code-para-startups.html">
+<meta property="og:site_name" content="Ovelani">
+<meta property="og:locale" content="es_US">
+<meta property="og:title" content="Ovel Code para Startups: Lee el Repo, Revisa el PR, Entrega el Arreglo | Ovelani">
+<meta property="og:description" content="Ovel Code para equipos de software: modo desarrollador, conector de GitHub que lee tu repo y abre pull requests, revisión de PR, pruebas, arreglos desde el log de errores y plantillas.">
+<meta property="og:url" content="https://ovelani.com/es/ovel-code-para-startups.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ovelani.com/brand/ovel-code/pr-es.jpg">
+<meta property="og:image:width" content="1100">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ovelani_ai">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#F6EFE3;--cream2:#EADFCB;--line:#E0D2BA;--orange:#E8651A;--burnt:#B8470C;--ink:#1F1A17;--muted:#6B5F55;--body:#3A322C;--white:#FFFDF9}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.65}
+  h1,h2,h3,.brand{font-family:Sora,Inter,sans-serif;letter-spacing:-0.02em;font-weight:600}
+  a{color:var(--burnt)}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  header{border-bottom:1px solid var(--line)}
+  .nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:12px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+  .logo .brand{font-size:24px;letter-spacing:-0.035em}
+  .btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:600;border-radius:999px;padding:12px 22px;background:var(--orange);color:var(--ink);text-decoration:none;min-height:46px}
+  .btn.dark{background:var(--ink);color:var(--cream)}
+  .kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--burnt)}
+  .kicker::before{content:"";width:16px;height:10px;border-radius:50%;background:var(--orange)}
+  .pg-hero{padding:56px 0 28px;max-width:720px}
+  .pg-hero h1{font-size:clamp(34px,5vw,54px);line-height:1.05;margin:12px 0 14px}
+  .pg-hero p{font-size:19px;color:var(--body);margin:0}
+  .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:24px 0 56px}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:28px;position:relative;overflow:hidden}
+  .card::after{content:none}
+  .card h2,.card h3{font-size:22px;margin:0 0 6px}
+  .card p{color:var(--body);margin:0 0 12px}
+  .card ul{margin:0;padding-left:20px;color:var(--body)}
+  .card li{margin:5px 0}
+  .card .lbl{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+  .card a.more{font-weight:600;text-decoration:none}
+  .band{background:var(--ink);color:var(--cream);border-radius:28px;padding:40px;margin:0 0 64px;position:relative;overflow:hidden;text-align:center}
+  .band::before{content:"";position:absolute;width:300px;height:196px;top:-110px;right:-90px;border-radius:50%;border:2px solid var(--orange);opacity:.35}
+  .band h2{font-size:clamp(26px,4vw,36px);margin:0 0 10px;color:var(--cream)}
+  .band p{margin:0 auto 22px;max-width:560px;opacity:.85}
+  .article{max-width:720px;padding:56px 0 40px}
+  .article h1{font-size:clamp(32px,5vw,48px);line-height:1.08;margin:12px 0 12px}
+  .article .meta{color:var(--muted);margin:0 0 28px;font-size:15px}
+  .article h2{font-size:24px;margin:36px 0 8px}
+  .article p,.article li{color:var(--body);font-size:17px}
+  .article ul,.article ol{padding-left:22px}
+  .article li{margin:8px 0}
+  .tip{background:var(--white);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:16px;padding:16px 20px;margin:22px 0}
+  .tip p{margin:0}
+  @media (max-width:760px){.cards{grid-template-columns:1fr}.band{padding:30px 22px}}
+</style>
+<style>
+  .nav{flex-wrap:wrap}
+  header .wrap.nav{padding:16px 24px;max-width:1140px}
+  .navlinks{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .navlinks a:not(.btn){color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+  .navlinks a:not(.btn):hover{color:var(--burnt)}
+  .site-foot{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--muted)}
+  .site-foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  @media (max-width:760px){.navlinks a:not(.btn){display:none}}
+</style>
+<script src="/ovel.js?v=4" defer></script>
+<style>
+.ind h2{font-size:clamp(22px,3vw,28px);margin:36px 0 10px}
+.ind ul.plain{padding-left:20px;margin:0}.ind ul.plain li{margin:6px 0}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:12px 0}
+.tcard{display:block;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:18px;text-decoration:none;color:var(--ink)}
+.tcard:hover{border-color:var(--orange)}
+.tcard b{display:block;font-family:Sora,Inter,sans-serif;font-size:16px;margin-bottom:4px}
+.tcard span{color:var(--muted);font-size:15px}
+.asks{display:grid;gap:10px;margin:12px 0}
+.asks q{display:block;background:var(--white);border:1px dashed var(--line);border-radius:14px;padding:12px 16px;quotes:none;font-style:italic}
+.cta-box{background:var(--ink);color:var(--cream);border-radius:24px;padding:28px;margin:40px 0 56px}
+.cta-box h2{color:var(--cream);margin-top:0}
+.cta-box a.btn{margin:8px 10px 0 0}
+.cta-box .sec{color:var(--cream)}
+.proof{display:block;background:var(--white);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:18px;padding:18px 20px;margin:36px 0 0;text-decoration:none;color:var(--ink)}.proof:hover{border-color:var(--orange)}.proof b{display:block;font-family:Sora,Inter,sans-serif;font-size:17px;margin-bottom:4px}.proof span{display:block;color:var(--body);font-size:15px}.proof em{display:block;font-style:normal;font-weight:600;color:var(--burnt);margin-top:8px;font-size:15px}
+.cta-box .sec{display:inline-block;margin-top:14px}
+</style><style>
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:8px 0 8px}
+.stats div{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.stats b{display:block;font-family:Sora,Inter,sans-serif;font-size:clamp(28px,4vw,40px);line-height:1.1;color:var(--ink)}
+.stats span{display:block;color:var(--body);font-size:15px;margin-top:4px}
+.stats a,.stats small{display:block;color:var(--muted);font-size:13px;margin-top:6px}
+.dialects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:12px 0}
+.dialect{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.dialect .tag{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--burnt);margin:0 0 8px}
+.dialect p{margin:0;font-size:17px;color:var(--ink)}
+.dialect p+p{margin-top:8px;color:var(--muted);font-size:15px}
+@media (max-width:760px){.stats,.dialects{grid-template-columns:1fr}}
+</style>
+<script src="/consent.js?v=3" defer></script>
+<style>
+.sec h2{font-size:clamp(28px,4vw,40px);margin:8px 0 6px}
+.lp-hero{padding:56px 0 20px;max-width:760px}
+.lp-hero h1{font-size:clamp(34px,5.4vw,58px);line-height:1.04;margin:12px 0 14px}
+.lp-hero p{font-size:19px;color:var(--body);margin:0}
+.lp-cta{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
+.loop{list-style:none;padding:0;margin:28px 0 64px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;counter-reset:lp}
+.loop li{background:var(--white);border:1px solid var(--line);border-radius:999px;padding:12px 10px;text-align:center;font-weight:600;font-size:15px;position:relative}
+.loop li span{display:block;font-weight:500;font-size:12.5px;color:var(--muted);line-height:1.3;margin-top:2px}
+.loop li+li::before{content:"";position:absolute;left:-9px;top:50%;width:8px;height:2px;background:var(--orange)}
+.feat{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:44px;align-items:center;margin:0 0 72px}
+.feat.flip .txt{order:2}
+.feat h2{font-size:clamp(26px,3.6vw,38px);line-height:1.1;margin:8px 0 10px}
+.feat p{color:var(--body);font-size:17px;margin:0 0 10px}
+.feat ul{padding-left:20px;margin:6px 0 0;color:var(--body)}
+.feat li{margin:5px 0}
+.shot{margin:0;background:var(--white);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 18px 40px -24px rgba(31,26,23,.35)}
+.shot img{display:block;width:100%;height:auto}
+.shot.tall{max-height:640px}
+.shot.tall img{object-fit:cover;object-position:top}
+.extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0 64px}
+.extras .card{padding:22px}
+.extras h3{font-size:18px;margin:0 0 4px}
+.extras p{margin:0;font-size:15.5px}
+.note{font-size:14px;color:var(--muted);margin:-40px 0 56px}
+@media (max-width:860px){.feat{grid-template-columns:1fr;gap:20px}.feat.flip .txt{order:0}.extras{grid-template-columns:1fr}.loop{grid-template-columns:repeat(3,minmax(0,1fr))}.loop li:nth-child(4)::before{display:none}}
+@media (max-width:480px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}.loop li:nth-child(odd)::before{display:none}.loop li:nth-child(4)::before{display:block}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Ovel Code", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "url": "https://ovelani.com/es/ovel-code-para-startups.html", "inLanguage": "es", "description": "Ovel Code para equipos de software: modo desarrollador, conector de GitHub que lee tu repo y abre pull requests, revisión de PR, pruebas, arreglos desde el log de errores y plantillas.", "publisher": {"@type": "Organization", "name": "Ovelani", "url": "https://ovelani.com/"}, "audience": {"@type": "BusinessAudience", "name": "Equipos de software y startups"}}</script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/es/" aria-label="Inicio de Ovelani">
+      <svg width="42" height="30" viewBox="0 0 200 140" aria-hidden="true"><ellipse cx="100" cy="70" rx="94" ry="62" fill="none" stroke="#E8651A" stroke-width="6" opacity="0.3"/><ellipse cx="100" cy="70" rx="68" ry="45" fill="none" stroke="#E8651A" stroke-width="8" opacity="0.6"/><ellipse cx="100" cy="70" rx="34" ry="22.5" fill="#E8651A"/></svg>
+      <span class="brand">ovelani</span>
+    </a>
+    <nav class="navlinks" aria-label="Principal">
+            <a href="/es/herramientas/">Herramientas</a>
+      <a href="/es/guias/">Guías</a>
+      <a href="/es/#pricing">Precios</a>
+      <a href="/es/app/">App</a>
+      <a href="/ovel-code-for-startups.html" lang="en" hreflang="en">English</a>
+      <a class="btn" href="/es/#contact">Obtén Tu AI Snapshot</a>
+    </nav>
+  </div>
+</header>
+
+
+<main class="wrap">
+<div class="lp-hero">
+  <span data-ovel="happy" data-size="110" style="display:block;margin:0 0 10px -6px"></span>
+  <div class="kicker">Ovel Code para Startups</div>
+  <h1>Lee el Repo. Revisa el PR. Entrega el Arreglo.</h1>
+  <p>El modo desarrollador responde como un ingeniero senior. Conecta un repo de GitHub, elige los archivos que importan y convierte la respuesta en un pull request.</p>
+  <p class="lp-cta"><a class="btn" href="/es/code/">Abrir Ovel Code</a><a class="btn dark" href="/es/#pricing">Ver Planes</a></p>
+</div>
+<ol class="loop" aria-label="Ovel Code para Startups"><li>Leer<span>Archivos del repo</span></li><li>Revisar<span>PRs y diffs</span></li><li>Probar<span>Pruebas reales</span></li><li>Arreglar<span>Desde el log</span></li><li>Entregar<span>Un pull request</span></li></ol>
+<section class="feat">
+  <div class="txt"><div class="kicker">GitHub</div><h2>Tu Repo, en la Conversación.</h2><p>Pega el enlace del repo, busca en el árbol y marca hasta 25 archivos. Van con cada mensaje, así las respuestas encajan con tu código en vez de adivinar.</p><ul><li>Repos públicos sin configurar nada</li><li>Repos privados con un token de lectura</li><li>Omite node_modules, builds, lockfiles e imágenes</li></ul></div>
+  <figure class="shot"><img src="/brand/ovel-code/gh-es.jpg" width="1100" height="720" alt="Captura de Ovel Code: GitHub" loading="eager"></figure>
+</section>
+<section class="feat flip">
+  <div class="txt"><div class="kicker">Pull Requests</div><h2>De la Respuesta al Pull Request.</h2><p>En modo desarrollador cada archivo llega con su ruta. Un toque crea una rama, sube los archivos y abre un pull request para que tu equipo lo revise.</p><ul><li>Nada se fusiona solo</li><li>Tu token se queda en tu dispositivo</li><li>Funciona en cualquier repo donde tu token pueda escribir</li></ul></div>
+  <figure class="shot"><img src="/brand/ovel-code/pr-es.jpg" width="1100" height="720" alt="Captura de Ovel Code: Pull Requests" loading="lazy"></figure>
+</section>
+<section class="feat">
+  <div class="txt"><div class="kicker">Plantillas</div><h2>El Primer Día, Ya Armado.</h2><p>Página de lanzamiento en Next.js, API en Express, servicio en FastAPI, extensión de Chrome o CI, cada archivo completo con su ruta, listo para subir.</p><ul><li>Con tipos, pruebas y documentación</li><li>Pide cambios en palabras simples</li><li>Súbelo directo a una rama nueva</li></ul></div>
+  <figure class="shot"><img src="/brand/ovel-code/tpl-es.jpg" width="1100" height="720" alt="Captura de Ovel Code: Plantillas" loading="lazy"></figure>
+</section>
+
+<section class="sec">
+  <div class="kicker">También incluye</div>
+  <h2>El Trabajo Diario, Más Rápido.</h2>
+  <div class="extras"><div class="card"><h3>Revisar un PR o Diff</h3><p>Pega el enlace del pull request o un diff. Los hallazgos llegan ordenados: error, seguridad, rendimiento, estilo, cada uno con su corrección.</p></div><div class="card"><h3>Escribir Pruebas</h3><p>Pruebas en tu framework para casos normales, bordes y fallas, con el comando para correrlas.</p></div><div class="card"><h3>Arreglar Desde el Log</h3><p>Pega el stack trace. Primero la causa raíz, luego el arreglo exacto y cómo evitar que vuelva a pasar.</p></div></div>
+</section>
+<p class="note" style="margin:-44px 0 48px">Funciona en español e inglés. Tu token de GitHub se guarda en tu navegador, solo en este dispositivo, y Ovel Code solo ve los archivos que eliges.</p>
+<div class="band">
+  <h2>Entrega Más Rápido Este Sprint.</h2>
+  <p>Elige un plan y dale a tu equipo un compañero senior en cada repo.</p>
+  <p style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:0"><a class="btn" href="/es/#pricing">Ver Planes</a></p>
+</div>
+<p style="margin:-40px 0 56px;text-align:center;font-weight:600"><a href="/es/code/">Abrir Ovel Code →</a></p>
+</main>
+
+<footer class="site-foot ofoot">
+<style>
+  .ofoot{border-top:1px solid var(--line,#E0D2BA);padding:44px 0 28px;font-size:14px;color:var(--muted,#6B5F55);background:var(--cream,#F6EFE3)}
+  .ofoot .wrap{display:block!important}
+  .ofoot .fcols{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:28px}
+  .ofoot h4{font:600 13px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink,#1F1A17);margin:0 0 12px}
+  .ofoot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .ofoot a{color:var(--muted,#6B5F55);text-decoration:none}.ofoot a:hover{color:var(--ink,#1F1A17);text-decoration:underline}
+  .ofoot .fbrand{font:600 20px Sora,Inter,sans-serif;letter-spacing:-.03em;color:var(--ink,#1F1A17);display:block;margin:0 0 6px}
+  .ofoot .fbrand:hover{text-decoration:none}
+  .ofoot p{margin:0 0 10px;max-width:260px}
+  .ofoot .fbottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line,#E0D2BA);margin-top:32px;padding-top:18px;font-size:13px}
+  .ofoot .fbottom span a{margin-left:14px}
+  @media (max-width:760px){.ofoot .fcols{grid-template-columns:1fr 1fr}.ofoot .fcols>div:first-child{grid-column:1/-1}}
+</style>
+  <div class="wrap">
+    <div class="fcols">
+      <div><a class="fbrand" href="/es/">ovelani</a><p>IA que trabaja para tu negocio.</p><p>Ovel funciona con Claude, el modelo de IA creado por Anthropic. Ovelani es una empresa independiente.</p><p><a href="mailto:hello@ovelani.com">hello@ovelani.com</a></p></div>
+      <div><h4>Herramientas de IA</h4><ul><li><a href="/es/herramientas/">Todas las Herramientas de IA</a></li><li><a href="/es/pregunta-a-ovel.html">Pregúntale a Ovel</a></li><li><a href="/es/extension-chrome.html">Ovel para Chrome</a></li><li><a href="/es/code/">Ovel Code</a></li><li><a href="/es/workspace/">Espacio de Trabajo Ovel</a></li><li><a href="/es/app/">App de Ovelani</a></li><li><a href="/es/calculadora.html">Calculadora de Ahorro</a></li><li><a href="/es/ejemplos.html">Ovel en Acción</a></li></ul></div><div><h4>Empresa</h4><ul><li><a href="/es/#services">Servicios</a></li><li><a href="/es/#pricing">Precios</a></li><li><a href="/about.html">Nosotros</a></li><li><a href="/about.html#ovel">Conozca a Ovel</a></li><li><a href="/es/industrias.html">Industrias</a></li><li><a href="/es/#contact">AI Snapshot</a></li><li><a href="/es/opinion.html">Enviar Opinión</a></li><li><a href="/es/empleos.html">Empleos</a></li><li><a href="/es/referidos.html">Programa de Referidos</a></li></ul></div><div><h4>Recursos</h4><ul><li><a href="/es/guias/">Guías de IA</a></li><li><a href="/es/manual-ia.html">El Manual de IA</a></li><li><a href="/es/diagnostico-ia.html">Diagnóstico de IA</a></li><li><a href="/ai-policy-template.html">Plantilla de Política de IA</a></li><li><a href="/embed/">Herramientas para Tu Sitio</a></li><li><a href="/tools/" lang="en">English</a></li></ul></div>
+    </div>
+    <div class="fbottom"><span>© 2026 Ovelani LLC · <a href="/privacy.html" style="margin:0">Privacidad</a> · <a href="/terms.html" style="margin:0">Términos</a> · <a href="/es/cookies.html" style="margin:0">Cookies</a></span><span><a href="https://www.linkedin.com/company/ovelani/">LinkedIn</a><a href="https://www.instagram.com/ovelani.ai/">Instagram</a><a href="https://www.youtube.com/@ovelaniai">YouTube</a><a href="https://x.com/ovelani_ai">X</a></span></div>
+  </div>
+</footer>
+<script src="/ovel-chat.js?v=11" defer></script>
+<script src="/feedback.js?v=1" defer></script><script src="/tap.js?v=2" defer></script>
+</body>
+</html>

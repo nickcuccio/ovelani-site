@@ -100,7 +100,7 @@ button{font:inherit;cursor:pointer}
   <button class="newb" id="newB" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New chat</button>
   <h2>Your chats</h2>
   <nav class="hist" id="hist"></nav>
-  <div class="sfoot" style="flex-direction:column;gap:6px"><span data-ovel-user style="font-size:13px"></span><a href="/code/projects.html" style="font-weight:600">Project ideas →</a><span style="display:flex;gap:12px"><a href="/">Ovelani</a><a href="/es/code/" lang="es" hreflang="es">Español</a></span></div>
+  <div class="sfoot" style="flex-direction:column;gap:6px"><span data-ovel-user style="font-size:13px"></span><a href="/code/projects.html" style="font-weight:600">Project ideas →</a><a href="/ovel-code-for-startups.html" style="font-weight:600">For startups →</a><span style="display:flex;gap:12px"><a href="/">Ovelani</a><a href="/es/code/" lang="es" hreflang="es">Español</a></span></div>
 </aside>
 <div class="scrim" id="scrim"></div>
 <div class="main">
@@ -127,8 +127,8 @@ var EXT={javascript:"js",js:"js",html:"html",css:"css",python:"py",py:"py",sql:"
 function render(md){
   var out="",parts=md.split(/```/);
   parts.forEach(function(p,i){
-    if(i%2){var nl=p.indexOf("\n"),lang=(nl>=0?p.slice(0,nl):"").trim().toLowerCase(),code=nl>=0?p.slice(nl+1):p;code=code.replace(/\n$/,"");
-      out+='<div class="cb"><div class="bar"><span>'+esc(lang||"code")+'</span><span><button type="button" data-act="copy">'+L.copy+'</button><button type="button" data-act="dl" data-ext="'+(EXT[lang]||"txt")+'">'+L.dl+'</button></span></div><pre><code>'+esc(code)+'</code></pre></div>';return;}
+    if(i%2){var nl=p.indexOf("\n"),info=(nl>=0?p.slice(0,nl):"").trim(),lang=info.split(/\s+/)[0].toLowerCase(),fpath=(info.match(/(?:path|file)=(\S+)/)||[])[1]||"",code=nl>=0?p.slice(nl+1):p;code=code.replace(/\n$/,"");
+      out+='<div class="cb"><div class="bar"><span>'+esc(fpath||lang||"code")+'</span><span><button type="button" data-act="copy">'+L.copy+'</button><button type="button" data-act="dl" data-name="'+esc(fpath.split("/").pop())+'" data-ext="'+(EXT[lang]||"txt")+'">'+L.dl+'</button></span></div><pre><code>'+esc(code)+'</code></pre></div>';return;}
     var lines=p.split("\n"),list=null,para=[];
     function flushP(){if(para.length){out+="<p>"+para.map(inline).join("<br>")+"</p>";para=[];}}
     function flushL(){if(list){out+="</"+list+">";list=null;}}
@@ -163,16 +163,16 @@ function ask(q){
   else{chats=[cur].concat(chats.filter(function(c){return c.id!==cur.id}));}
   cur.msgs.push({role:"user",content:shown});save();side();bubble("user",shown);
   var w=bubble("assistant",null);down();$("inp").value="";grow();
-  fp.then(function(files){return fetch(RELAY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task:"chat",mode:"code",messages:cur.msgs.slice(-12),files:files,page:location.pathname,title:"Ovel Code",profile:profile(),session:(window.OvelAuth&&OvelAuth.session())||""})})})
+  fp.then(function(files){return (window.OvelCodeDev?OvelCodeDev.files():Promise.resolve([])).then(function(x){return files.concat(x).slice(0,3)},function(){return files})}).then(function(files){return fetch(RELAY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task:"chat",mode:"code",dev:!!(window.OvelCodeDev&&OvelCodeDev.on()),messages:cur.msgs.slice(-12),files:files,page:location.pathname,title:"Ovel Code",profile:profile(),session:(window.OvelAuth&&OvelAuth.session())||""})})})
    .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
-   .then(function(res){if(res.ok&&res.j.text){cur.msgs.push({role:"assistant",content:res.j.text});save();w.querySelector(".b").innerHTML=render(res.j.text);if(window.OvelMemory)OvelMemory.learn(q,w);}
+   .then(function(res){if(res.ok&&res.j.text){cur.msgs.push({role:"assistant",content:res.j.text});save();w.querySelector(".b").innerHTML=render(res.j.text);if(window.OvelCodeDev)OvelCodeDev.after(w.querySelector(".b"),res.j.text,q);if(window.OvelMemory)OvelMemory.learn(q,w);}
      else{if(res.j&&res.j.error==="signed_out"&&window.OvelAuth){OvelAuth.signOut();return;}cur.msgs.pop();save();w.querySelector(".b").textContent=(res.j&&String(res.j.error||"").indexOf("limit")===0)?L.limit:L.err;}})
    .catch(function(){cur.msgs.pop();save();w.querySelector(".b").textContent=L.err;})
    .then(function(){busy=false;$("sendB").disabled=false;});
 }
 $("col").addEventListener("click",function(e){var b=e.target.closest("button[data-act]");if(!b)return;var code=b.closest(".cb").querySelector("code").textContent;
   if(b.dataset.act==="copy"){if(navigator.clipboard)navigator.clipboard.writeText(code).then(function(){b.textContent=L.copied;setTimeout(function(){b.textContent=L.copy},1500)});}
-  else{var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([code],{type:"text/plain"}));a.download="ovel-code."+b.dataset.ext;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);}});
+  else{var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([code],{type:"text/plain"}));a.download=b.dataset.name||("ovel-code."+b.dataset.ext);document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);}});
 var inp=$("inp");if(window.OvelSpell)OvelSpell.mount(inp,{lang:"en",into:document.querySelector("#form .box")});var AT=window.OvelAttach?OvelAttach.mount(document.querySelector("#form .box"),{before:inp,lang:"en"}):null;function grow(){inp.style.height="auto";inp.style.height=Math.min(200,inp.scrollHeight)+"px"}
 inp.addEventListener("input",grow);
 inp.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();ask(inp.value)}});
@@ -186,6 +186,7 @@ try{var q0=new URLSearchParams(location.search).get("q");if(q0){inp.value=q0.sli
 })();
 </script>
 <script src="/ovel-memory.js" defer></script>
+<script src="/ovel-code-dev.js?v=1" defer></script>
 <script src="/feedback.js?v=1" defer></script><script src="/tap.js?v=2" defer></script>
 </body>
 </html>
