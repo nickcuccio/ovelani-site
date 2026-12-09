@@ -6,7 +6,7 @@ from bs4 import BeautifulSoup
 
 PAGES = sorted(set(
     glob.glob("guides/*.html") + glob.glob("glossary/*.html") + glob.glob("es/guias/*.html") + glob.glob("ai-for-*.html") + glob.glob("reports/*.html") + glob.glob("before-after*.html") + glob.glob("es/antes-y-despues*.html")
-    + ["start-here.html", "consultant-toolkit.html", "consultants.html", "ovel-for-consultants.html", "es/ovel-para-consultores.html", "ovel-code-for-startups.html", "es/ovel-code-para-startups.html", "ai-policy-template.html", 
+    + ["start-here.html", "consultant-toolkit.html", "consultants.html", "ovel-for-consultants.html", "es/ovel-para-consultores.html", "ovel-code-for-startups.html", "es/ovel-code-para-startups.html", "whats-new.html", "es/novedades.html", "ai-policy-template.html", 
        "industries.html", "ask-ovel.html", "ai-readiness.html", "about.html", "ovel-operator.html", "es/ovel-operador.html", "workshop.html", "es/taller-ia.html", "partners.html", "sample-plan.html", "examples.html", "picks.html", "ai-news.html", "challenge.html"]
 ))
 SKIP = {"guides/index.html", "es/guias/index.html", "reports/index.html"}
