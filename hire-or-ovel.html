@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hire or Ovel? The Monthly Math | Ovelani</title>
+<meta name="description" content="What repeat office work costs by the hour, next to an Ovel plan. U.S. wage data from the Bureau of Labor Statistics.">
+<link rel="canonical" href="https://ovelani.com/hire-or-ovel.html">
+<link rel="alternate" hreflang="en" href="https://ovelani.com/hire-or-ovel.html">
+<link rel="alternate" hreflang="es" href="https://ovelani.com/es/contratar-u-ovel.html">
+<link rel="alternate" hreflang="x-default" href="https://ovelani.com/hire-or-ovel.html">
+<meta property="og:site_name" content="Ovelani">
+<meta property="og:title" content="Hire or Ovel? The Monthly Math | Ovelani">
+<meta property="og:description" content="What repeat office work costs by the hour, next to an Ovel plan. U.S. wage data from the Bureau of Labor Statistics.">
+<meta property="og:url" content="https://ovelani.com/hire-or-ovel.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://ovelani.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ovelani_ai">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Hire or Ovel? Calculator", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "url": "https://ovelani.com/hire-or-ovel.html", "inLanguage": "en", "provider": {"@type": "Organization", "name": "Ovelani", "url": "https://ovelani.com/"}}</script>
+<style>
+  :root{--cream:#F6EFE3;--line:#E0D2BA;--orange:#E8651A;--burnt:#B8470C;--ink:#1F1A17;--muted:#6B5F55;--body:#3A322C;--white:#FFFDF9}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6}
+  h1,h2,h3,.brand{font-family:Sora,Inter,sans-serif;letter-spacing:-0.02em;font-weight:600}
+  a{color:var(--burnt)}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+  header{border-bottom:1px solid var(--line)}
+  .nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:12px;flex-wrap:wrap}
+  header .wrap.nav{padding:16px 24px;max-width:1140px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+  .logo .brand{font-size:24px;letter-spacing:-0.035em}
+  .navlinks{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .navlinks a:not(.btn){color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+  .navlinks a:not(.btn):hover{color:var(--burnt)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:600;border-radius:999px;padding:12px 22px;background:var(--orange);color:var(--ink);text-decoration:none;min-height:46px}
+  .btn.big{font-size:18px;padding:16px 30px;min-height:56px}
+  .btn.dark{background:var(--ink);color:var(--cream)}
+  .kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--burnt)}
+  .kicker::before{content:"";width:16px;height:10px;border-radius:50%;background:var(--orange)}
+  @media (max-width:760px){.navlinks a:not(.btn){display:none}}
+    .cta .row .btn{width:100%}
+
+  .hero{padding:64px 0 32px}
+  .hero h1{font-size:clamp(38px,6vw,64px);line-height:1.02;margin:14px 0 16px;max-width:15ch}
+  .hero .lede{font-size:19px;color:var(--body);margin:0;max-width:52ch}
+  .calc{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--white);border:1px solid var(--line);border-radius:28px;overflow:hidden;margin:0 0 64px}
+  .calc .in{padding:30px;display:grid;gap:20px;align-content:start}
+  .calc label{display:block;font:600 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+  .calc select,.calc input[type=number]{width:100%;font:500 17px Inter,sans-serif;color:var(--ink);background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:48px}
+  .calc input[type=range]{width:100%;accent-color:var(--orange);min-height:44px}
+  .hrs{display:flex;justify-content:space-between;align-items:baseline}
+  .hrs b{font:600 28px Sora,sans-serif;letter-spacing:-.03em}
+  .calc label.chk{display:flex;gap:12px;align-items:center;font:500 16px Inter,sans-serif;letter-spacing:0;text-transform:none;margin:0;color:var(--body);min-height:44px;cursor:pointer}
+  .chk input{width:22px;height:22px;accent-color:var(--orange)}
+  .calc .out{background:var(--ink);color:var(--cream);padding:30px;display:grid;gap:18px;align-content:start}
+  .out .k{font:600 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#BFB09B}
+  .out .big{font:600 clamp(48px,7vw,72px)/1 Sora,sans-serif;letter-spacing:-.045em;color:var(--cream)}
+  .out .big small{font-size:.3em;letter-spacing:0;color:#BFB09B;margin-left:6px}
+  .out .vs{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #3A322C;padding-top:16px}
+  .out .vs b{font:600 28px Sora,sans-serif;letter-spacing:-.03em;color:var(--orange)}
+  .out p{margin:0;color:#D9CCB8}
+  .out .btn{justify-self:start}
+  table.roles{width:100%;border-collapse:separate;border-spacing:0;background:var(--white);border:1px solid var(--line);border-radius:24px;overflow:hidden;font-size:16px}
+  .roles th,.roles td{text-align:left;padding:14px 20px;border-bottom:1px solid var(--line)}
+  .roles tr:last-child td{border-bottom:0}
+  .roles th{font:600 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);background:var(--cream)}
+  .roles td.n{font-family:Sora,sans-serif;font-weight:600;text-align:right}
+  .roles th.n{text-align:right}
+  section.part{margin:0 0 64px}
+  section.part>h2{font-size:clamp(26px,3.4vw,34px);margin:10px 0 22px}
+  .src{font-size:14px;color:var(--muted);margin:14px 0 0}
+  .cta{text-align:center;padding:8px 0 88px}
+  .cta h2{font-size:clamp(30px,4.6vw,48px);margin:0 0 26px}
+  .cta .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn.big{font-size:18px;padding:16px 30px;min-height:56px}
+  @media (max-width:760px){.calc{grid-template-columns:1fr}.calc .in,.calc .out{padding:24px}.roles th,.roles td{padding:12px 14px}.roles th:nth-child(4),.roles td:nth-child(4){display:none}.cta .row .btn{width:100%}.hero{padding:40px 0 24px}}
+
+</style>
+<script src="/consent.js?v=3" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/" aria-label="Ovelani home">
+      <svg width="42" height="30" viewBox="0 0 200 140" aria-hidden="true"><ellipse cx="100" cy="70" rx="94" ry="62" fill="none" stroke="#E8651A" stroke-width="6" opacity="0.3"/><ellipse cx="100" cy="70" rx="68" ry="45" fill="none" stroke="#E8651A" stroke-width="8" opacity="0.6"/><ellipse cx="100" cy="70" rx="34" ry="22.5" fill="#E8651A"/></svg>
+      <span class="brand">ovelani</span>
+    </a>
+    <nav class="navlinks" aria-label="Main">
+      <a href="/industries.html">Industries</a>
+      <a href="/tools/">AI Tools</a>
+      <a href="/app/">App</a>
+      <a href="/guides/">Guides</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/about.html">About</a>
+      <a href="/es/contratar-u-ovel.html" lang="es" hreflang="es">Español</a>
+      <a class="btn" href="/#contact">Get Your AI Snapshot</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="kicker">The Math</div>
+    <h1>Hire, or hand it to Ovel?</h1>
+    <p class="lede">Pick the work and the hours. See what it costs each month, next to a plan.</p>
+  </div>
+  <div class="calc" id="calc">
+    <div class="in">
+      <div><label for="role">The work</label><select id="role"><option value="22.86" data-k="admin">Administrative assistant</option><option value="18.27" data-k="reception">Receptionist</option><option value="21.53" data-k="service">Customer service rep</option><option value="24.36" data-k="books">Bookkeeping clerk</option><option value="19.88" data-k="data">Data entry</option><option value="37.87" data-k="marketing">Marketing specialist</option><option value="36.82" data-k="exec">Executive assistant</option></select></div>
+      <div><label for="rate">Hourly pay</label><input id="rate" type="number" min="1" step="0.01" inputmode="decimal"></div>
+      <div><div class="hrs"><label for="hours">Hours a week</label><b id="hoursOut">10</b></div><input id="hours" type="range" min="1" max="40" value="10"></div>
+      <label class="chk"><input id="ben" type="checkbox"> Add payroll taxes and benefits</label>
+    </div>
+    <div class="out" aria-live="polite">
+      <div><div class="k">That work costs</div><div class="big"><span id="cost">$0</span><small>/ month</small></div></div>
+      <div class="vs"><div><div class="k">Plan that fits</div><p id="planName"></p></div><b id="planPrice"></b></div>
+      <p id="diff"></p>
+      <a class="btn big" id="planBtn" href="/#pricing">See Plans</a>
+    </div>
+  </div>
+  <section class="part">
+    <div class="kicker">By role</div>
+    <h2>Ten hours a week, priced.</h2>
+    <table class="roles"><thead><tr><th>Role</th><th class="n">Median pay</th><th class="n">Wages / month</th><th class="n">With benefits</th></tr></thead><tbody><tr><td>Administrative assistant</td><td class="n">$22.86</td><td class="n">$991</td><td class="n">$1,415</td></tr><tr><td>Receptionist</td><td class="n">$18.27</td><td class="n">$792</td><td class="n">$1,131</td></tr><tr><td>Customer service rep</td><td class="n">$21.53</td><td class="n">$933</td><td class="n">$1,333</td></tr><tr><td>Bookkeeping clerk</td><td class="n">$24.36</td><td class="n">$1,056</td><td class="n">$1,508</td></tr><tr><td>Data entry</td><td class="n">$19.88</td><td class="n">$861</td><td class="n">$1,231</td></tr><tr><td>Marketing specialist</td><td class="n">$37.87</td><td class="n">$1,641</td><td class="n">$2,344</td></tr><tr><td>Executive assistant</td><td class="n">$36.82</td><td class="n">$1,596</td><td class="n">$2,279</td></tr></tbody></table>
+    <p class="src">Pay: U.S. national median hourly wage, <a href="https://www.bls.gov/news.release/ocwage.t01.htm">Bureau of Labor Statistics, Occupational Employment and Wages, May 2025</a>. Benefits: wages are 70.0% of what private employers pay per hour worked, <a href="https://www.bls.gov/opub/ted/2026/compensation-costs-for-private-industry-workers-averaged-46-89-per-hour-worked-in-june-2026.htm">BLS Employer Costs for Employee Compensation, June 2026</a>. A month is 52 weeks ÷ 12. Local pay differs: type your own rate above.</p>
+  </section>
+  <section class="part">
+    <div class="kicker">How it splits</div>
+    <h2>Ovel takes the repeat work. People keep the judgment.</h2>
+    <p style="font-size:18px;color:var(--body);max-width:60ch;margin:0">Replies, follow-ups, reports, posts and data cleanup run every week. A person checks anything that goes to a customer, involves money or makes a promise. <a href="/trust.html">How we handle your data →</a></p>
+  </section>
+  <div class="cta">
+    <h2>Put the hours back.</h2>
+    <div class="row"><a class="btn big" href="/#pricing">See Plans</a><a class="btn big dark" href="/ovel-operator.html">Ovel Operator</a></div>
+  </div>
+<script>
+(function(){
+var en=true;
+var P=en?[[3500,'Ovel Operator Company','from $3,500 / month'],[1500,'Ovel Operator Team','$1,500 / month'],[499,'Ovel Operator Starter','$499 / month'],[199,'AI Partner','$199 / month'],[0,'AI Business Plan','$149 one-time']]
+:[[3500,'Ovel Operador Empresa','desde $3,500 / mes'],[1500,'Ovel Operador Equipo','$1,500 / mes'],[499,'Ovel Operador Inicial','$499 / mes'],[199,'Socio de IA','$199 / mes'],[0,'Plan de Negocio con IA','$149 pago único']];
+var $=function(i){return document.getElementById(i)},role=$('role'),rate=$('rate'),hours=$('hours'),ben=$('ben'),sent=0;
+function f(x){return '$'+Math.round(x).toLocaleString('en-US')}
+function calc(){
+  var r=parseFloat(rate.value)||0,h=+hours.value,m=r*h*52/12*(ben.checked?1/0.70:1);
+  $('hoursOut').textContent=h;$('cost').textContent=f(m);
+  var p=P[P.length-1];for(var i=0;i<P.length;i++){if(m>=P[i][0]&&P[i][0]>0){p=P[i];break}}
+  $('planName').textContent=p[1];$('planPrice').textContent=p[2].split(' / ')[0].replace(/^(from|desde) /,'');
+  var d=$('diff');
+  if(p[0]>0){var s=m-p[0];d.textContent=en?(f(s)+' a month under what the hours cost, '+f(s*12)+' a year.'+(p[0]==499?' Plus $299 setup per job.':'')+(p[0]==3500?' Company plans start at $3,500.':'')):(f(s)+' al mes por debajo de lo que cuestan las horas, '+f(s*12)+' al año.'+(p[0]==499?' Más $299 de instalación por trabajo.':'')+(p[0]==3500?' Los planes Empresa empiezan en $3,500.':''))}
+  else d.textContent=en?'Start with a plan: where AI saves you time, in 48 hours.':'Empieza con un plan: dónde la IA te ahorra tiempo, en 48 horas.';
+  if(!sent&&window.gtag){sent=1;try{gtag('event','hire_calc',{role:role.options[role.selectedIndex].dataset.k})}catch(e){}}
+}
+function setRate(){rate.value=role.value;calc()}
+role.addEventListener('change',setRate);[rate,hours,ben].forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc)});
+setRate();sent=0;
+})();
+</script>
+</main>
+
+<footer class="site-foot ofoot">
+<style>
+  .ofoot{border-top:1px solid var(--line,#E0D2BA);padding:44px 0 28px;font-size:14px;color:var(--muted,#6B5F55);background:var(--cream,#F6EFE3)}
+  .ofoot .wrap{display:block!important}
+  .ofoot .fcols{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:28px}
+  .ofoot h4{font:600 13px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink,#1F1A17);margin:0 0 12px}
+  .ofoot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .ofoot a{color:var(--muted,#6B5F55);text-decoration:none}.ofoot a:hover{color:var(--ink,#1F1A17);text-decoration:underline}
+  .ofoot .fbrand{font:600 20px Sora,Inter,sans-serif;letter-spacing:-.03em;color:var(--ink,#1F1A17);display:block;margin:0 0 6px}
+  .ofoot .fbrand:hover{text-decoration:none}
+  .ofoot p{margin:0 0 10px;max-width:260px}
+  .ofoot .fbottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line,#E0D2BA);margin-top:32px;padding-top:18px;font-size:13px}
+  .ofoot .fbottom span a{margin-left:14px}
+  @media (max-width:760px){.ofoot .fcols{grid-template-columns:1fr 1fr}.ofoot .fcols>div:first-child{grid-column:1/-1}}
+</style>
+  <div class="wrap">
+    <div class="fcols">
+      <div><a class="fbrand" href="/">ovelani</a><p><b style="color:var(--burnt,#B8470C);font-weight:600">A circle, stretching further.</b><br>AI that works for your business.</p><p>Ovel runs on Claude, the AI model made by Anthropic. Ovelani is an independent company.</p><p><a href="mailto:hello@ovelani.com">hello@ovelani.com</a></p></div>
+      <div><h4>AI Tools</h4><ul><li><a href="/tools/">All AI Tools</a></li><li><a href="/whats-new.html">What's New</a></li><li><a href="/ask-ovel.html">Ask Ovel: AI Answers</a></li><li><a href="/chrome-extension.html">Ovel for Chrome</a></li><li><a href="/code/">Ovel Code</a></li><li><a href="/workspace/">Ovel Workspace</a></li><li><a href="/app/">Ovelani App</a></li><li><a href="/calculator.html">Savings Calculator</a></li><li><a href="/hire-or-ovel.html">Hire or Ovel?</a></li><li><a href="/examples.html">See Ovel in Action</a></li><li><a href="/embed/">Tools for Your Website</a></li></ul></div><div><h4>Company</h4><ul><li><a href="/#services">Services</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/about.html">About</a></li><li><a href="/about.html#ovel">Meet Ovel</a></li><li><a href="/press.html">Press</a></li><li><a href="/trust.html">Trust and Data</a></li><li><a href="/industries.html">Industries</a></li><li><a href="/consultants.html">For Consultants</a></li><li><a href="/partners.html">Referral Partners</a></li><li><a href="/feedback.html">Send Feedback</a></li><li><a href="/careers.html">Careers</a></li></ul></div><div><h4>Resources</h4><ul><li><a href="/guides/">AI Guides</a></li><li><a href="/picks.html">Ovel's AI Picks</a></li><li><a href="/playbook.html">The AI Playbook</a></li><li><a href="/ai-readiness.html">AI Readiness Check</a></li><li><a href="/ai-policy-template.html">AI Policy Template</a></li><li><a href="/consultant-toolkit.html">Consultant Toolkit</a></li><li><a href="/es/">Español</a></li></ul></div>
+    </div>
+    <div class="fbottom"><span>© 2026 Ovelani LLC · <a href="/privacy.html" style="margin:0">Privacy</a> · <a href="/terms.html" style="margin:0">Terms</a> · <a href="/cookies.html" style="margin:0">Cookies</a></span><span><a href="https://www.linkedin.com/company/ovelani/">LinkedIn</a><a href="https://www.instagram.com/ovelani.ai/">Instagram</a><a href="https://www.youtube.com/@ovelaniai">YouTube</a><a href="https://x.com/ovelani_ai">X</a></span></div>
+  </div>
+</footer>
+<script src="/ovel-chat.js?v=11" defer></script>
+<script src="/feedback.js?v=1" defer></script><script src="/tap.js?v=2" defer></script>
+</body>
+</html>
