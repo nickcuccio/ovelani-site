@@ -7,7 +7,9 @@
   var es = (document.documentElement.lang || "").slice(0, 2) === "es";
   var KD = "ovel-code-dev", KG = "occ-gh", KR = "occ-repo", API = "https://api.github.com";
   var T = es ? {
-    mode: "Modo desarrollador", nf: "archivos", gh: "GitHub", review: "Revisar PR o diff", tests: "Escribir pruebas", fix: "Arreglar un error", tpl: "Plantillas",
+    mode: "Modo desarrollador", nf: "archivos", gh: "GitHub", review: "Revisar PR o diff", tests: "Escribir pruebas", fix: "Arreglar un error", a11y: "Revisar accesibilidad", tpl: "Plantillas",
+    a11yPh: "Pega HTML, JSX, CSS o un componente. Vacío = revisa los archivos elegidos de GitHub.", a11yNeed: "Pega código o elige archivos en GitHub primero.",
+    a11yQ: "Haz una auditoría de accesibilidad WCAG 2.2 nivel AA del código adjunto o pegado abajo. Revisa: texto alternativo, contraste de color (da la proporción y un color que pase 4.5:1 o 3:1), etiquetas de formularios, orden de encabezados, teclado y foco visible, foco no tapado (2.4.11), ARIA mal usado, nombres de botones y enlaces, tamaño de objetivo (2.5.8, 24x24 px), movimiento y animaciones, idioma de la página y mensajes de error. Dame una tabla: criterio WCAG, gravedad (bloquea, grave, menor), elemento y corrección. Luego los archivos corregidos completos con su ruta. No inventes problemas que no estén en el código.",
     repo: "Repositorio", repoPh: "dueño/repo o enlace de GitHub", branch: "Rama (opcional)", load: "Cargar", loading: "Leyendo el repositorio…", filter: "Buscar archivos",
     picked: "archivos elegidos", chars: "caracteres", attachNote: "Los archivos elegidos van con cada mensaje.", clear: "Quitar todos",
     token: "Token de GitHub (opcional)", tokenH: "Solo para repos privados y para abrir pull requests. Se guarda solo en este dispositivo. Crea uno de grano fino con acceso a ese repo: Contents y Pull requests (lectura y escritura).", tokenNew: "Crear token", save: "Guardar", rm: "Quitar", saved: "Token guardado en este dispositivo.",
@@ -23,7 +25,9 @@
       ["Extensión de Chrome (MV3)", "Crea una extensión de Chrome Manifest V3 con panel lateral que resume la página actual. Incluye manifest.json, service worker, panel y estilos. Cada archivo completo con su ruta."],
       ["GitHub Actions para CI", "Escribe un workflow de GitHub Actions para un proyecto Node: instala con caché, lint, pruebas y build en cada pull request, y despliegue en main. Archivo completo con su ruta."]]
   } : {
-    mode: "Builder mode", nf: "files", gh: "GitHub", review: "Review a PR or diff", tests: "Write tests", fix: "Fix an error", tpl: "Templates",
+    mode: "Builder mode", nf: "files", gh: "GitHub", review: "Review a PR or diff", tests: "Write tests", fix: "Fix an error", a11y: "Accessibility check", tpl: "Templates",
+    a11yPh: "Paste HTML, JSX, CSS or a component. Leave empty to check the files you picked from GitHub.", a11yNeed: "Paste code or pick files from GitHub first.",
+    a11yQ: "Do a WCAG 2.2 Level AA accessibility audit of the attached code or the code pasted below. Check: alt text, color contrast (give the ratio and a passing color for 4.5:1 or 3:1), form labels, heading order, keyboard use and visible focus, focus not obscured (2.4.11), ARIA misuse, button and link names, target size (2.5.8, 24x24 px), motion and animation, page language and error messages. Give me a table: WCAG criterion, severity (blocker, serious, minor), element and fix. Then the corrected files in full with their paths. Don't invent issues that aren't in the code.",
     repo: "Repository", repoPh: "owner/repo or GitHub link", branch: "Branch (optional)", load: "Load", loading: "Reading the repo…", filter: "Search files",
     picked: "files picked", chars: "characters", attachNote: "Picked files go with each message.", clear: "Clear all",
     token: "GitHub token (optional)", tokenH: "Only for private repos and opening pull requests. Saved on this device only. Make a fine-grained token for that repo with Contents and Pull requests (read and write).", tokenNew: "Make a token", save: "Save", rm: "Remove", saved: "Token saved on this device.",
@@ -142,7 +146,7 @@
   // ---------- UI ----------
   function panel(which) {
     var p = $("odP"); if (!which || p.getAttribute("data-w") === which && !p.hidden) { p.hidden = true; p.removeAttribute("data-w"); return; }
-    p.hidden = false; p.setAttribute("data-w", which); var x = '<h3><span>{t}</span><button class="b" type="button" data-a="close">' + T.close + "</button></h3>";
+    p.hidden = false; p.setAttribute("data-w", which); p.setAttribute("role", "region"); p.setAttribute("aria-label", T[which] || which); var x = '<h3><span>{t}</span><button class="b" type="button" data-a="close">' + T.close + "</button></h3>";
     if (which === "gh") {
       p.innerHTML = x.replace("{t}", T.gh) + '<label for="odRepo">' + T.repo + '</label><div class="row"><input id="odRepo" placeholder="' + T.repoPh + '" value="' + esc(repo ? repo.owner + "/" + repo.name : get(KR)) + '"><input id="odBr" placeholder="' + T.branch + '" style="max-width:150px" value="' + esc(repo && repo.branch !== repo.def ? repo.branch : "") + '"><button class="b pri" type="button" data-a="load">' + T.load + '</button></div><div class="m" id="odRm">' + (repo ? esc(repo.owner + "/" + repo.name + " · " + repo.branch + " · " + tree.length + " " + T.nf) : "") + '</div>' +
         '<input id="odQ" placeholder="' + T.filter + '"><div class="files" id="odFiles" hidden></div><div class="m" id="odPk"></div>' + (Object.keys(pick).length ? '<button class="b" type="button" data-a="clear">' + T.clear + "</button>" : "") +
@@ -152,6 +156,8 @@
       p.innerHTML = x.replace("{t}", T.review) + '<textarea id="odDiff" placeholder="' + T.prPh + '"></textarea><p><button class="b pri" type="button" data-a="dorev">' + T.review + '</button></p><div class="m" id="odRvM"></div>';
     } else if (which === "fix") {
       p.innerHTML = x.replace("{t}", T.fix) + '<textarea id="odErr" placeholder="TypeError: Cannot read properties of undefined…"></textarea><p><button class="b pri" type="button" data-a="dofix">' + T.fix + "</button></p>";
+    } else if (which === "a11y") {
+      p.innerHTML = x.replace("{t}", T.a11y) + '<textarea id="odA11y" aria-label="' + T.a11y + '" placeholder="' + T.a11yPh + '"></textarea><p><button class="b pri" type="button" data-a="doa11y">' + T.a11y + '</button></p><div class="m" id="odAyM" role="status"></div>';
     } else if (which === "tpl") {
       p.innerHTML = x.replace("{t}", T.tpl) + '<div class="tp">' + T.tpls.map(function (t, i) { return '<button type="button" data-tpl="' + i + '"><b>' + esc(t[0]) + "</b></button>"; }).join("") + "</div>";
     }
@@ -163,7 +169,7 @@
   }
   function bar() {
     var b = $("odBar"); if (!b) return;
-    b.innerHTML = '<button type="button" data-a="mode" class="' + (on() ? "on" : "") + '" aria-pressed="' + on() + '">' + T.mode + '</button><button type="button" data-a="gh">' + T.gh + ' <span class="cnt" id="odCnt"></span></button><button type="button" data-a="review">' + T.review + '</button><button type="button" data-a="tests">' + T.tests + '</button><button type="button" data-a="fix">' + T.fix + '</button><button type="button" data-a="tpl">' + T.tpl + "</button>";
+    b.innerHTML = '<button type="button" data-a="mode" class="' + (on() ? "on" : "") + '" aria-pressed="' + on() + '">' + T.mode + '</button><button type="button" data-a="gh">' + T.gh + ' <span class="cnt" id="odCnt"></span></button><button type="button" data-a="review">' + T.review + '</button><button type="button" data-a="tests">' + T.tests + '</button><button type="button" data-a="fix">' + T.fix + '</button><button type="button" data-a="a11y">' + T.a11y + '</button><button type="button" data-a="tpl">' + T.tpl + "</button>";
     count();
   }
   function mount() {
@@ -176,19 +182,24 @@
       var t = e.target.closest("[data-a],[data-tpl]"); if (!t || !form.contains(t)) return; var a = t.getAttribute("data-a");
       if (t.hasAttribute("data-tpl")) { if (!on()) { put(KD, "1"); bar(); } return send(T.tpls[+t.getAttribute("data-tpl")][1]); }
       if (a === "mode") { put(KD, on() ? "" : "1"); if (window.OvelAuth && OvelAuth.push) try { OvelAuth.push(); } catch (er) {} bar(); }
-      if (a === "gh" || a === "review" || a === "fix" || a === "tpl") panel(a);
+      if (a === "gh" || a === "review" || a === "fix" || a === "a11y" || a === "tpl") panel(a);
       if (a === "close") panel(null);
       if (a === "tests") { if (!on()) { put(KD, "1"); bar(); } var i = $("inp"); i.value = T.testsQ + "\n\n" + (i.value || ""); i.focus(); i.dispatchEvent(new Event("input", { bubbles: true })); }
       if (a === "load") loadRepo();
       if (a === "clear") { pick = {}; panel("gh"); panel("gh"); count(); }
       if (a === "tok") { if (tok()) put(KG, ""); else { var v = $("odTok").value.trim(); if (/^(github_pat_|ghp_|gho_)[A-Za-z0-9_]{20,}$/.test(v)) put(KG, v); } panel(null); panel("gh"); }
       if (a === "dofix") { var er = $("odErr").value.trim(); if (er) { if (!on()) { put(KD, "1"); bar(); } send(T.fixQ + er.slice(0, 5500)); } }
+      if (a === "doa11y") { var cd = $("odA11y").value.trim();
+        if (!cd && !Object.keys(pick).length) { $("odAyM").textContent = T.a11yNeed; return; }
+        if (!on()) { put(KD, "1"); bar(); }
+        if (cd.length > 4000) { extra = [{ kind: "text", name: "a11y-check.txt", text: cd.slice(0, 50000) }]; cd = ""; }
+        send(T.a11yQ + (cd ? "\n\n" + cd : "")); }
       if (a === "dorev") { var dv = $("odDiff").value.trim(); if (!dv) return; $("odRvM").textContent = T.loading;
         prDiff(dv).then(function (d) { if (!on()) { put(KD, "1"); bar(); } extra = [{ kind: "text", name: "change.diff", text: d.slice(0, 50000) }]; send(T.reviewQ); }, function (e2) { $("odRvM").className = "m err"; $("odRvM").textContent = ghMsg(e2); }); }
     });
     form.addEventListener("change", function (e) { var c = e.target; if (c.matches && c.matches("#odFiles input[data-p]")) { if (c.checked) { if (Object.keys(pick).length >= 25) { c.checked = false; return; } pick[c.getAttribute("data-p")] = 1; } else delete pick[c.getAttribute("data-p")]; count(); } });
     form.addEventListener("input", function (e) { if (e.target.id === "odQ") drawFiles(); });
-    form.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.id === "odRepo") { e.preventDefault(); loadRepo(); } }, true);
+    form.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("odP").hidden && $("odP").contains(e.target)) { var w = $("odP").getAttribute("data-w"); panel(null); var o = $("odBar").querySelector('[data-a="' + w + '"]'); if (o) o.focus(); return; } if (e.key === "Enter" && e.target.id === "odRepo") { e.preventDefault(); loadRepo(); } }, true);
   }
   var extra = [];
   window.OvelCodeDev = {
