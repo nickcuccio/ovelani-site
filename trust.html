@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trust and Data: How Ovel Handles Your Work | Ovelani</title>
+<meta name="description" content="Is your work used to train AI? Where do chats live? Who checks the output? Plain answers on how Ovelani handles your data.">
+<link rel="canonical" href="https://ovelani.com/trust.html">
+<link rel="alternate" hreflang="en" href="https://ovelani.com/trust.html">
+<link rel="alternate" hreflang="es" href="https://ovelani.com/es/confianza.html">
+<link rel="alternate" hreflang="x-default" href="https://ovelani.com/trust.html">
+<meta property="og:site_name" content="Ovelani">
+<meta property="og:title" content="Trust and Data: How Ovel Handles Your Work | Ovelani">
+<meta property="og:description" content="Is your work used to train AI? Where do chats live? Who checks the output? Plain answers on how Ovelani handles your data.">
+<meta property="og:url" content="https://ovelani.com/trust.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://ovelani.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ovelani_ai">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Is my work used to train AI?", "acceptedAnswer": {"@type": "Answer", "text": "No. Ovel runs on Claude through Anthropic's commercial API, and Anthropic's Commercial Terms say it may not train models on customer content. Ovelani trains no models on it either."}}, {"@type": "Question", "name": "Where do my chats live?", "acceptedAnswer": {"@type": "Answer", "text": "In your Ovel account, so they follow you across devices. They sync through our server on Cloudflare. Signing out clears them from that device."}}, {"@type": "Question", "name": "What about files I attach?", "acceptedAnswer": {"@type": "Answer", "text": "A file goes to Ovel only to answer that message. It is not stored on our servers."}}, {"@type": "Question", "name": "Do you see my password?", "acceptedAnswer": {"@type": "Answer", "text": "No. Google or Firebase handles sign-in, and we never save your password. For a setup, you invite hello@ovelani.com as a user in your own tools. We never ask for passwords by email."}}, {"@type": "Question", "name": "What can Connectors reach?", "acceptedAnswer": {"@type": "Answer", "text": "Only what you turn on. Google Drive sees just the files you pick. Gmail and Outlook open a draft in your own account, and nothing sends until you press Send. Your calendar link stays on your device."}}, {"@type": "Question", "name": "Who owns the tools you set up?", "acceptedAnswer": {"@type": "Answer", "text": "You do. They run in your accounts, you pay for your own AI tools, and you can remove our access any time."}}, {"@type": "Question", "name": "Healthcare offices?", "acceptedAnswer": {"@type": "Answer", "text": "Admin work only: scheduling, reminders, reviews, billing questions. No patient data."}}, {"@type": "Question", "name": "Cookies and tracking?", "acceptedAnswer": {"@type": "Answer", "text": "Site analytics only, with your consent where the law asks for it. Global Privacy Control is honored. No ad cookies. Cookie Policy."}}]}</script>
+<style>
+  :root{--cream:#F6EFE3;--line:#E0D2BA;--orange:#E8651A;--burnt:#B8470C;--ink:#1F1A17;--muted:#6B5F55;--body:#3A322C;--white:#FFFDF9}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6}
+  h1,h2,h3,.brand{font-family:Sora,Inter,sans-serif;letter-spacing:-0.02em;font-weight:600}
+  a{color:var(--burnt)}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+  header{border-bottom:1px solid var(--line)}
+  .nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:12px;flex-wrap:wrap}
+  header .wrap.nav{padding:16px 24px;max-width:1140px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+  .logo .brand{font-size:24px;letter-spacing:-0.035em}
+  .navlinks{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .navlinks a:not(.btn){color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+  .navlinks a:not(.btn):hover{color:var(--burnt)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:600;border-radius:999px;padding:12px 22px;background:var(--orange);color:var(--ink);text-decoration:none;min-height:46px}
+  .btn.big{font-size:18px;padding:16px 30px;min-height:56px}
+  .btn.dark{background:var(--ink);color:var(--cream)}
+  .kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--burnt)}
+  .kicker::before{content:"";width:16px;height:10px;border-radius:50%;background:var(--orange)}
+  @media (max-width:760px){.navlinks a:not(.btn){display:none}}
+    .cta .row .btn{width:100%}
+
+  .hero{padding:64px 0 32px}
+  .hero h1{font-size:clamp(38px,6vw,64px);line-height:1.02;margin:14px 0 16px;max-width:14ch}
+  .hero .lede{font-size:19px;color:var(--body);margin:0;max-width:54ch}
+  .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:24px;overflow:hidden;margin:0 0 64px}
+  .four div{background:var(--white);padding:24px 20px}
+  .four b{display:block;font:600 22px/1.15 Sora,sans-serif;letter-spacing:-.02em}
+  .four span{display:block;margin-top:8px;font-size:14px;color:var(--muted)}
+  section.part{margin:0 0 64px}
+  section.part>h2{font-size:clamp(26px,3.4vw,34px);margin:10px 0 22px}
+  .qa{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .qa div{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:22px 24px}
+  .qa h3{margin:0 0 8px;font-size:18px}
+  .qa p{margin:0;color:var(--body)}
+  table.prov{width:100%;border-collapse:separate;border-spacing:0;background:var(--white);border:1px solid var(--line);border-radius:24px;overflow:hidden;font-size:16px}
+  .prov th,.prov td{text-align:left;padding:14px 20px;border-bottom:1px solid var(--line);vertical-align:top}
+  .prov tr:last-child td{border-bottom:0}
+  .prov th{font:600 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);background:var(--cream)}
+  .prov td:first-child{font-family:Sora,sans-serif;font-weight:600;width:32%}
+  .ask{background:var(--ink);color:var(--cream);border-radius:24px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin:0 0 64px}
+  .ask h2{margin:0 0 6px;color:var(--cream);font-size:clamp(24px,3vw,30px)}
+  .ask p{margin:0;color:#D9CCB8;max-width:56ch}
+  .cta{text-align:center;padding:8px 0 88px}
+  .cta h2{font-size:clamp(30px,4.6vw,48px);margin:0 0 26px}
+  .cta .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn.big{font-size:18px;padding:16px 30px;min-height:56px}
+  .upd{font-size:14px;color:var(--muted);margin:14px 0 0}
+  @media (max-width:860px){.four{grid-template-columns:1fr 1fr}.qa{grid-template-columns:1fr}}
+  @media (max-width:640px){.four b{font-size:18px}.hero{padding:40px 0 24px}.prov th,.prov td{padding:12px 14px}.prov td:first-child{width:38%}.ask{padding:24px}.ask .btn,.cta .row .btn{width:100%}}
+
+</style>
+<script src="/consent.js?v=3" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/" aria-label="Ovelani home">
+      <svg width="42" height="30" viewBox="0 0 200 140" aria-hidden="true"><ellipse cx="100" cy="70" rx="94" ry="62" fill="none" stroke="#E8651A" stroke-width="6" opacity="0.3"/><ellipse cx="100" cy="70" rx="68" ry="45" fill="none" stroke="#E8651A" stroke-width="8" opacity="0.6"/><ellipse cx="100" cy="70" rx="34" ry="22.5" fill="#E8651A"/></svg>
+      <span class="brand">ovelani</span>
+    </a>
+    <nav class="navlinks" aria-label="Main">
+      <a href="/industries.html">Industries</a>
+      <a href="/tools/">AI Tools</a>
+      <a href="/app/">App</a>
+      <a href="/guides/">Guides</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/about.html">About</a>
+      <a href="/es/confianza.html" lang="es" hreflang="es">Español</a>
+      <a class="btn" href="/#contact">Get Your AI Snapshot</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="kicker">Trust</div>
+    <h1>Your data, plainly.</h1>
+    <p class="lede">What Ovel sees, where it goes, who checks the work and how to delete it all.</p>
+  </div>
+  <div class="four"><div><b>Not used for training</b><span>Your chats, files and drafts</span></div><div><b>Never sold</b><span>Or shared for advertising</span></div><div><b>A person checks</b><span>Anything sent to a customer, about money or a promise</span></div><div><b>Delete with one email</b><span>Your account and everything in it</span></div></div>
+  <section class="part">
+    <div class="kicker">Questions</div>
+    <h2>What buyers ask first.</h2>
+    <div class="qa"><div><h3>Is my work used to train AI?</h3><p>No. Ovel runs on Claude through Anthropic's commercial API, and <a href="https://www.anthropic.com/legal/commercial-terms">Anthropic's Commercial Terms</a> say it may not train models on customer content. Ovelani trains no models on it either.</p></div><div><h3>Where do my chats live?</h3><p>In your Ovel account, so they follow you across devices. They sync through our server on Cloudflare. Signing out clears them from that device.</p></div><div><h3>What about files I attach?</h3><p>A file goes to Ovel only to answer that message. It is not stored on our servers.</p></div><div><h3>Do you see my password?</h3><p>No. Google or Firebase handles sign-in, and we never save your password. For a setup, you invite hello@ovelani.com as a user in your own tools. We never ask for passwords by email.</p></div><div><h3>What can Connectors reach?</h3><p>Only what you turn on. Google Drive sees just the files you pick. Gmail and Outlook open a draft in your own account, and nothing sends until you press Send. Your calendar link stays on your device.</p></div><div><h3>Who owns the tools you set up?</h3><p>You do. They run in your accounts, you pay for your own AI tools, and you can remove our access any time.</p></div><div><h3>Healthcare offices?</h3><p>Admin work only: scheduling, reminders, reviews, billing questions. No patient data.</p></div><div><h3>Cookies and tracking?</h3><p>Site analytics only, with your consent where the law asks for it. Global Privacy Control is honored. No ad cookies. <a href="/cookies.html">Cookie Policy</a>.</p></div></div>
+  </section>
+  <section class="part">
+    <div class="kicker">Providers</div>
+    <h2>Who runs each part.</h2>
+    <table class="prov"><thead><tr><th>Provider</th><th>What it does</th></tr></thead><tbody><tr><td>Anthropic (Claude)</td><td>The AI model behind Ovel</td></tr><tr><td>Cloudflare</td><td>Ovel's servers and saved account data</td></tr><tr><td>Google + Firebase</td><td>Sign-in</td></tr><tr><td>Stripe</td><td>Payments. We never see your full card number.</td></tr><tr><td>Zoho</td><td>Email from hello@ovelani.com</td></tr><tr><td>Web3Forms</td><td>Form delivery</td></tr><tr><td>GitHub Pages</td><td>Website hosting</td></tr><tr><td>Google Analytics</td><td>Site visit counts, with consent</td></tr></tbody></table>
+    <p class="upd">Full detail in our <a href="/privacy.html">Privacy Policy</a>. Updated December 9, 2026.</p>
+  </section>
+  <div class="ask">
+    <div><h2>Have a security questionnaire?</h2><p>Send it over. We answer in writing within one business day.</p></div>
+    <a class="btn big" href="mailto:hello@ovelani.com?subject=Security%20questionnaire">Email hello@ovelani.com</a>
+  </div>
+  <div class="cta">
+    <h2>Ready when you are.</h2>
+    <div class="row"><a class="btn big" href="/#pricing">See Plans</a><a class="btn big dark" href="/hire-or-ovel.html">Hire or Ovel?</a></div>
+  </div>
+</main>
+
+<footer class="site-foot ofoot">
+<style>
+  .ofoot{border-top:1px solid var(--line,#E0D2BA);padding:44px 0 28px;font-size:14px;color:var(--muted,#6B5F55);background:var(--cream,#F6EFE3)}
+  .ofoot .wrap{display:block!important}
+  .ofoot .fcols{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:28px}
+  .ofoot h4{font:600 13px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink,#1F1A17);margin:0 0 12px}
+  .ofoot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .ofoot a{color:var(--muted,#6B5F55);text-decoration:none}.ofoot a:hover{color:var(--ink,#1F1A17);text-decoration:underline}
+  .ofoot .fbrand{font:600 20px Sora,Inter,sans-serif;letter-spacing:-.03em;color:var(--ink,#1F1A17);display:block;margin:0 0 6px}
+  .ofoot .fbrand:hover{text-decoration:none}
+  .ofoot p{margin:0 0 10px;max-width:260px}
+  .ofoot .fbottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line,#E0D2BA);margin-top:32px;padding-top:18px;font-size:13px}
+  .ofoot .fbottom span a{margin-left:14px}
+  @media (max-width:760px){.ofoot .fcols{grid-template-columns:1fr 1fr}.ofoot .fcols>div:first-child{grid-column:1/-1}}
+</style>
+  <div class="wrap">
+    <div class="fcols">
+      <div><a class="fbrand" href="/">ovelani</a><p><b style="color:var(--burnt,#B8470C);font-weight:600">A circle, stretching further.</b><br>AI that works for your business.</p><p>Ovel runs on Claude, the AI model made by Anthropic. Ovelani is an independent company.</p><p><a href="mailto:hello@ovelani.com">hello@ovelani.com</a></p></div>
+      <div><h4>AI Tools</h4><ul><li><a href="/tools/">All AI Tools</a></li><li><a href="/whats-new.html">What's New</a></li><li><a href="/ask-ovel.html">Ask Ovel: AI Answers</a></li><li><a href="/chrome-extension.html">Ovel for Chrome</a></li><li><a href="/code/">Ovel Code</a></li><li><a href="/workspace/">Ovel Workspace</a></li><li><a href="/app/">Ovelani App</a></li><li><a href="/calculator.html">Savings Calculator</a></li><li><a href="/hire-or-ovel.html">Hire or Ovel?</a></li><li><a href="/examples.html">See Ovel in Action</a></li><li><a href="/embed/">Tools for Your Website</a></li></ul></div><div><h4>Company</h4><ul><li><a href="/#services">Services</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/about.html">About</a></li><li><a href="/about.html#ovel">Meet Ovel</a></li><li><a href="/press.html">Press</a></li><li><a href="/trust.html">Trust and Data</a></li><li><a href="/industries.html">Industries</a></li><li><a href="/consultants.html">For Consultants</a></li><li><a href="/partners.html">Referral Partners</a></li><li><a href="/feedback.html">Send Feedback</a></li><li><a href="/careers.html">Careers</a></li></ul></div><div><h4>Resources</h4><ul><li><a href="/guides/">AI Guides</a></li><li><a href="/picks.html">Ovel's AI Picks</a></li><li><a href="/playbook.html">The AI Playbook</a></li><li><a href="/ai-readiness.html">AI Readiness Check</a></li><li><a href="/ai-policy-template.html">AI Policy Template</a></li><li><a href="/consultant-toolkit.html">Consultant Toolkit</a></li><li><a href="/es/">Español</a></li></ul></div>
+    </div>
+    <div class="fbottom"><span>© 2026 Ovelani LLC · <a href="/privacy.html" style="margin:0">Privacy</a> · <a href="/terms.html" style="margin:0">Terms</a> · <a href="/cookies.html" style="margin:0">Cookies</a></span><span><a href="https://www.linkedin.com/company/ovelani/">LinkedIn</a><a href="https://www.instagram.com/ovelani.ai/">Instagram</a><a href="https://www.youtube.com/@ovelaniai">YouTube</a><a href="https://x.com/ovelani_ai">X</a></span></div>
+  </div>
+</footer>
+<script src="/ovel-chat.js?v=11" defer></script>
+<script src="/feedback.js?v=1" defer></script><script src="/tap.js?v=2" defer></script>
+</body>
+</html>
