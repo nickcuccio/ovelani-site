@@ -22,6 +22,8 @@
   th{background:#F1E6D4;font-weight:600}
   td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   .msg{color:#6B5F55}
+  .dkb{font:inherit;font-weight:600;border:1px solid #E0D2BA;background:#E8651A;color:#fff;border-radius:999px;padding:6px 16px;cursor:pointer}
+  .dkb:disabled{opacity:.6}
   .bar{height:8px;background:#E8651A;border-radius:6px;opacity:.8}
 </style>
 </head>
@@ -35,6 +37,25 @@
   <p class="sub" id="opsMsg">Ovel checks every page of cuccioandco.com in batches every 30 minutes, and checks that the Morning Brief, Live Now and Market Recap went up on time. No AI calls, no cost. <button id="opsRun" type="button" style="font:inherit;font-weight:600;border:1px solid #E0D2BA;background:#FFFDF9;border-radius:999px;padding:4px 14px;cursor:pointer">Check now</button></p>
   <table id="opsJobs"><thead><tr><th>Daily job</th><th>Last published</th><th>Due</th><th>Status</th></tr></thead><tbody></tbody></table>
   <table id="opsPages" style="margin-top:14px"><thead><tr><th>Page problem</th><th>What</th><th class="n">Checked</th></tr></thead><tbody></tbody></table>
+  <h2 id="desk">Ovel Runs Cuccio &amp; Co.</h2>
+  <p class="sub" id="dkMsg">Loading…</p>
+  <div class="cards" id="dkCards"></div>
+  <p class="sub" id="dkConn"></p>
+  <div class="card" style="margin:0 0 14px">
+    <label for="dkQ" style="font-weight:600">Ask Ovel about Cuccio</label>
+    <textarea id="dkQ" rows="2" style="width:100%;box-sizing:border-box;margin:6px 0;font:inherit;padding:8px;border:1px solid #E0D2BA;border-radius:10px" placeholder="Leave empty for today's plan"></textarea>
+    <button id="dkAsk" type="button" class="dkb">Ask</button>
+    <div id="dkOut" style="white-space:pre-wrap;margin-top:10px"></div>
+  </div>
+  <div class="card" style="margin:0 0 14px">
+    <label for="dkPath" style="font-weight:600">Change a page on cuccioandco.com</label>
+    <input id="dkPath" style="width:100%;box-sizing:border-box;margin:6px 0;font:inherit;padding:8px;border:1px solid #E0D2BA;border-radius:10px" placeholder="Page link or file, like https://cuccioandco.com/budget-calculator">
+    <textarea id="dkWhat" rows="2" style="width:100%;box-sizing:border-box;margin:0 0 6px;font:inherit;padding:8px;border:1px solid #E0D2BA;border-radius:10px" placeholder="What to change"></textarea>
+    <button id="dkEdit" type="button" class="dkb">Make the change</button>
+    <span class="msg" style="font-size:13px"> Ovel opens a pull request. Nothing goes live until it's merged.</span>
+    <div id="dkEditOut" style="margin-top:10px"></div>
+  </div>
+  <table id="dkPrs"><thead><tr><th>Waiting to merge</th></tr></thead><tbody></tbody></table>
   <h2>What People Use (Last 30 Days)</h2>
   <table id="top"><thead><tr><th>What</th><th class="n">7 days</th><th class="n">30 days</th><th style="width:30%"></th></tr></thead><tbody></tbody></table>
   <h2>By Day</h2>
@@ -86,6 +107,33 @@
       }).catch(function(){b.disabled=false;b.textContent="Check now";});
   }
   ops(false); document.getElementById("opsRun").onclick=function(){ops(true);};
+  function desk(action,extra,cb){
+    var s=window.OvelAuth&&OvelAuth.session(); if(!s){setTimeout(function(){desk(action,extra,cb);},500);return;}
+    var b={task:"cdesk",session:s,action:action}; for(var k in extra)b[k]=extra[k];
+    fetch(RELAY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json();}).then(cb).catch(function(){cb({error:"net",msg:"Couldn't reach Ovel. Try again."});});
+  }
+  function deskShow(o){
+    var m=document.getElementById("dkMsg"); if(o.error){m.textContent=o.error==="forbidden"?"Owner only.":(o.msg||"Couldn't load.");return;}
+    var d=o.desk||{}, c=o.connected||{}, C=document.getElementById("dkCards"); C.innerHTML="";
+    var cards=[];
+    if(d.kit&&!d.kit.error)cards.push([d.kit.subs,"Money Brief subscribers"],[d.kit.new7==null?"?":"+"+d.kit.new7,"New subscribers (7 days)"]);
+    if(d.gumroad&&!d.gumroad.error)cards.push([d.gumroad.sales7,"Gumroad sales (7 days)"],["$"+d.gumroad.rev30.toFixed(2),"Gumroad revenue (30 days)"]);
+    var o2=o.ops||{}; cards.push([(o2.problems||[]).length,"Site problems"]);
+    cards.forEach(function(x){C.appendChild(el("div",'<b>'+esc(x[0])+'</b><span>'+x[1]+'</span>')).className="card";});
+    var miss=[]; if(!c.kit)miss.push("Kit (subscribers)"); if(!c.gumroad)miss.push("Gumroad (sales)"); if(!c.github)miss.push("GitHub (page changes)");
+    var errs=[d.kit&&d.kit.error,d.gumroad&&d.gumroad.error].filter(Boolean);
+    document.getElementById("dkConn").textContent=(miss.length?"Not connected yet: "+miss.join(", ")+". ":"All connected. ")+errs.join(" ");
+    m.textContent="Numbers from "+(d.at?new Date(d.at).toLocaleString():"not yet")+". They refresh every morning.";
+    var pb=document.querySelector("#dkPrs tbody"); pb.innerHTML="";
+    (d.prs||[]).forEach(function(p){pb.appendChild(el("tr",'<td><a style="color:#B8470C" href="'+esc(p.u)+'">#'+p.n+' '+esc(p.t)+'</a></td>'));});
+    if(!(d.prs||[]).length)pb.appendChild(el("tr","<td>Nothing waiting.</td>"));
+  }
+  desk("status",{},deskShow);
+  document.getElementById("dkAsk").onclick=function(){var b=this,out=document.getElementById("dkOut");b.disabled=true;out.textContent="Ovel is looking…";
+    desk("ask",{q:document.getElementById("dkQ").value},function(o){b.disabled=false;out.textContent=o.text||o.msg||"Couldn't answer.";});};
+  document.getElementById("dkEdit").onclick=function(){var b=this,out=document.getElementById("dkEditOut");b.disabled=true;out.textContent="Ovel is editing…";
+    desk("edit",{path:document.getElementById("dkPath").value,instruction:document.getElementById("dkWhat").value},function(o){b.disabled=false;
+      if(o.ok){out.innerHTML='Done: <a style="color:#B8470C" href="'+esc(o.url)+'">pull request #'+o.number+'</a> ('+esc(o.summary)+'). Merge it to publish.';desk("status",{},deskShow);}else out.textContent=o.msg||"Couldn't make the change.";});};
 })();
 </script>
 </body>
