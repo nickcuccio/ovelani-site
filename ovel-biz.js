@@ -125,5 +125,10 @@
     box.addEventListener("keydown", function (e) { if (e.key === "Escape" && cur != null) { e.preventDefault(); grid(); box.querySelector("summary").focus(); } });
   }
   window.OvelBiz = { open: function (id) { mount(); if (!box) return false; var i = -1; T.pb.forEach(function (p, j) { if (p.id === id) i = j; }); if (i < 0) return false; box.open = true; form(i); return true; }, plays: function () { return T.pb.map(function (p) { return p.id; }); }, calc: T.calc };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
+  function deep() {
+    var q = ""; try { q = new URLSearchParams(location.search).get("play") || ""; } catch (e) {}
+    if (q && window.OvelBiz.open(q)) setTimeout(function () { if (box) box.scrollIntoView({ block: "start" }); }, 300);
+  }
+  function boot() { mount(); deep(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();
