@@ -482,7 +482,7 @@ async function opsRun(env) {
   const rcDate = ((rc.text.match(/id="r(\d{4}-\d{2}-\d{2})"/) || [])[1]) || "";
   jobs.market_recap = { last: rcDate, due: "weekdays by 6:00 PM (not on market holidays)", ok: !weekday || et.mins < 1080 || rcDate === et.date };
   try {
-    const g = await fetch("https://api.github.com/repos/nickcuccio/cuccioandco-site/commits?path=live.html&per_page=1", { headers: { "User-Agent": "OvelOperator/1.0", Accept: "application/vnd.github+json" }, signal: AbortSignal.timeout(8000) });
+    const g = await fetch("https://api.github.com/repos/nickcuccio/cuccioandco-site/commits?path=live.html&per_page=1", { headers: { "User-Agent": "OvelOperator/1.0", Accept: "application/vnd.github+json", ...(env.CUCCIO_GH_TOKEN ? { Authorization: "Bearer " + env.CUCCIO_GH_TOKEN } : {}) }, signal: AbortSignal.timeout(8000) });
     const c = g.ok ? (await g.json())[0] : null;
     const lv = c ? etParts(new Date(c.commit.committer.date)).date : "";
     jobs.live_now = { last: lv, due: "weekdays after 1:00 PM", ok: !weekday || et.mins < 810 || lv === et.date };
