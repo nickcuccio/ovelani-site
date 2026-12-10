@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI for Writing SOPs: Turn How You Work Into Steps Anyone Can Follow | Ovelani</title>
+<meta name="description" content="Write standard operating procedures in minutes with AI: talk through the task, get numbered steps, a checklist and common mistakes, and see which steps AI can take over.">
+<link rel="alternate" hreflang="en" href="https://ovelani.com/guides/ai-for-writing-sops.html">
+<link rel="alternate" hreflang="es" href="https://ovelani.com/es/guias/ia-para-escribir-procedimientos.html">
+<link rel="alternate" hreflang="x-default" href="https://ovelani.com/guides/ai-for-writing-sops.html">
+<link rel="canonical" href="https://ovelani.com/guides/ai-for-writing-sops.html">
+<meta property="og:site_name" content="Ovelani">
+<meta property="og:title" content="AI for Writing SOPs: Turn How You Work Into Steps Anyone Can Follow | Ovelani">
+<meta property="og:description" content="Write standard operating procedures in minutes with AI: talk through the task, get numbered steps, a checklist and common mistakes, and see which steps AI can take over.">
+<meta property="og:url" content="https://ovelani.com/guides/ai-for-writing-sops.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://ovelani.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ovelani_ai">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#F6EFE3;--cream2:#EADFCB;--line:#E0D2BA;--orange:#E8651A;--burnt:#B8470C;--ink:#1F1A17;--muted:#6B5F55;--body:#3A322C;--white:#FFFDF9}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.65}
+  h1,h2,h3,.brand{font-family:Sora,Inter,sans-serif;letter-spacing:-0.02em;font-weight:600}
+  a{color:var(--burnt)}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  header{border-bottom:1px solid var(--line)}
+  .nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:12px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+  .logo .brand{font-size:24px;letter-spacing:-0.035em}
+  .btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:600;border-radius:999px;padding:12px 22px;background:var(--orange);color:var(--ink);text-decoration:none;min-height:46px}
+  .btn.dark{background:var(--ink);color:var(--cream)}
+  .kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--burnt)}
+  .kicker::before{content:"";width:16px;height:10px;border-radius:50%;background:var(--orange)}
+  .pg-hero{padding:56px 0 28px;max-width:720px}
+  .pg-hero h1{font-size:clamp(34px,5vw,54px);line-height:1.05;margin:12px 0 14px}
+  .pg-hero p{font-size:19px;color:var(--body);margin:0}
+  .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:24px 0 56px}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:28px;position:relative;overflow:hidden}
+  .card::after{content:none}
+  .card h2,.card h3{font-size:22px;margin:0 0 6px}
+  .card p{color:var(--body);margin:0 0 12px}
+  .card ul{margin:0;padding-left:20px;color:var(--body)}
+  .card li{margin:5px 0}
+  .card .lbl{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+  .card a.more{font-weight:600;text-decoration:none}
+  .band{background:var(--ink);color:var(--cream);border-radius:28px;padding:40px;margin:0 0 64px;position:relative;overflow:hidden;text-align:center}
+  .band::before{content:"";position:absolute;width:300px;height:196px;top:-110px;right:-90px;border-radius:50%;border:2px solid var(--orange);opacity:.35}
+  .band h2{font-size:clamp(26px,4vw,36px);margin:0 0 10px;color:var(--cream)}
+  .band p{margin:0 auto 22px;max-width:560px;opacity:.85}
+  .article{max-width:720px;padding:56px 0 40px}
+  .article h1{font-size:clamp(32px,5vw,48px);line-height:1.08;margin:12px 0 12px}
+  .article .meta{color:var(--muted);margin:0 0 28px;font-size:15px}
+  .article h2{font-size:24px;margin:36px 0 8px}
+  .article p,.article li{color:var(--body);font-size:17px}
+  .article ul,.article ol{padding-left:22px}
+  .article li{margin:8px 0}
+  .tip{background:var(--white);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:16px;padding:16px 20px;margin:22px 0}
+  .tip p{margin:0}
+  @media (max-width:760px){.cards{grid-template-columns:1fr}.band{padding:30px 22px}}
+</style>
+<style>
+  .nav{flex-wrap:wrap}
+  header .wrap.nav{padding:16px 24px;max-width:1140px}
+  .navlinks{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .navlinks a:not(.btn){color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+  .navlinks a:not(.btn):hover{color:var(--burnt)}
+  .site-foot{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--muted)}
+  .site-foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  @media (max-width:760px){.navlinks a:not(.btn){display:none}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "AI for Writing SOPs: Turn How You Work Into Steps Anyone Can Follow", "description": "Write standard operating procedures in minutes with AI: talk through the task, get numbered steps, a checklist and common mistakes, and see which steps AI can take over.", "inLanguage": "en", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "image": "https://ovelani.com/og.png", "author": {"@type": "Organization", "name": "Ovelani", "url": "https://ovelani.com/"}, "publisher": {"@type": "Organization", "name": "Ovelani LLC", "url": "https://ovelani.com/"}, "mainEntityOfPage": "https://ovelani.com/guides/ai-for-writing-sops.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What should an SOP include?", "acceptedAnswer": {"@type": "Answer", "text": "A goal, an owner, the tools needed, numbered steps, a final checklist and common mistakes."}}, {"@type": "Question", "name": "Can AI write an SOP for me?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Describe the task in your own words and AI turns it into numbered steps with a checklist. Have someone follow it once to test it."}}, {"@type": "Question", "name": "How often should SOPs be updated?", "acceptedAnswer": {"@type": "Answer", "text": "Review them every quarter, and right away when a tool, price or process changes."}}]}]}</script>
+<script src="/consent.js?v=3" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/" aria-label="Ovelani home">
+      <svg width="42" height="30" viewBox="0 0 200 140" aria-hidden="true"><ellipse cx="100" cy="70" rx="94" ry="62" fill="none" stroke="#E8651A" stroke-width="6" opacity="0.3"/><ellipse cx="100" cy="70" rx="68" ry="45" fill="none" stroke="#E8651A" stroke-width="8" opacity="0.6"/><ellipse cx="100" cy="70" rx="34" ry="22.5" fill="#E8651A"/></svg>
+      <span class="brand">ovelani</span>
+    </a>
+    <nav class="navlinks" aria-label="Main">
+      <a href="/industries.html">Industries</a>
+      <a href="/tools/">AI Tools</a>
+      <a href="/app/">App</a>
+      <a href="/guides/">Guides</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/about.html">About</a>
+      <a href="/es/" lang="es" hreflang="es">Español</a>
+      <a class="btn" href="/#contact">Get Your AI Snapshot</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<article class="article">
+  <div class="kicker"><a href="/guides/" style="color:inherit;text-decoration:none">Guides</a></div>
+  <h1>AI for Writing SOPs: Turn How You Work Into Steps Anyone Can Follow</h1>
+  <p class="meta">By Ovelani · Updated December 10, 2026</p>
+<p>Every business runs on routines that live in one person's head: opening the shop, onboarding a client, closing the month. When that person is out, things slip. A standard operating procedure (SOP) writes the routine down so anyone can do it the same way. Most owners never write them because it takes too long. AI cuts that to minutes.</p>
+<h2>What a Good SOP Has</h2>
+<ul>
+<li><b>Goal:</b> one line on what done looks like.</li>
+<li><b>Owner:</b> who does it, and who covers when they are out.</li>
+<li><b>Tools:</b> the apps, logins and files needed (never the passwords themselves).</li>
+<li><b>Numbered steps:</b> one action per step, in order.</li>
+<li><b>Final checklist:</b> how to confirm it was done right.</li>
+<li><b>Common mistakes:</b> what goes wrong and how to avoid it.</li>
+</ul>
+<h2>Talk It Through, Let AI Write It</h2>
+<p>Don't start with a blank page. Describe the task the way you would to a new hire, out of order is fine, or record yourself doing it and paste the notes. AI sorts it into clean steps, fills the structure above and points out gaps, like a step that has no owner.</p>
+<h2>Find the Steps AI Can Take Over</h2>
+<p>Once a routine is on paper, the repeat work stands out: copying data between apps, sending the same reminder, writing the same summary. Ask AI to mark the steps a tool or automation could do. Keep a person on judgment calls, money and anything a customer signs.</p>
+<h2>Keep SOPs Alive</h2>
+<ol>
+<li><b>Start with the 3 routines</b> that hurt most when someone is out.</li>
+<li><b>Test each SOP</b> by having someone else follow it once, and fix what confused them.</li>
+<li><b>Keep them in one shared place</b> everyone can find.</li>
+<li><b>Review every quarter,</b> or whenever a tool or price changes.</li>
+</ol>
+<h2>What to Ask AI</h2>
+<p>A prompt that works: "Turn this into a standard operating procedure: goal, who does it, tools, numbered steps, a final checklist and common mistakes. Mark the steps AI or an automation could do. Here is how we do it today: ..." Then read it as the newest person on your team would.</p>
+<h2>Questions</h2>
+<h3>What should an SOP include?</h3>
+<p>A goal, an owner, the tools needed, numbered steps, a final checklist and common mistakes.</p>
+<h3>Can AI write an SOP for me?</h3>
+<p>Yes. Describe the task in your own words and AI turns it into numbered steps with a checklist. Have someone follow it once to test it.</p>
+<h3>How often should SOPs be updated?</h3>
+<p>Review them every quarter, and right away when a tool, price or process changes.</p>
+<div class="tip"><p><b>Try it in Ovel:</b> open <a href="/app/?play=sop#tools">Run the Business &gt; Write an SOP</a> in the Ovel app. Name the task, describe how it's done in your own words, and Ovel writes the full SOP with the AI-ready steps marked.</p></div>
+<p class="meta">Leave customer names, account numbers and passwords out of anything you paste into AI.</p>
+<p class="meta">More: <a href="/guides/ai-for-cash-flow.html">AI for cash flow</a> · <a href="/guides/first-automations-for-small-business.html">first automations</a> · <a href="/guides/">all guides</a></p>
+</article>
+<div class="band">
+  <h2>Run the Business With Ovel</h2>
+  <p>Price checks, cash plans, SOPs, hiring and hard calls, with the math done first. Pick a plan to start.</p>
+  <a class="btn" href="/#pricing">See Plans</a>
+</div>
+</main>
+
+<footer class="site-foot ofoot">
+<style>
+  .ofoot{border-top:1px solid var(--line,#E0D2BA);padding:44px 0 28px;font-size:14px;color:var(--muted,#6B5F55);background:var(--cream,#F6EFE3)}
+  .ofoot .wrap{display:block!important}
+  .ofoot .fcols{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:28px}
+  .ofoot h4{font:600 13px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink,#1F1A17);margin:0 0 12px}
+  .ofoot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .ofoot a{color:var(--muted,#6B5F55);text-decoration:none}.ofoot a:hover{color:var(--ink,#1F1A17);text-decoration:underline}
+  .ofoot .fbrand{font:600 20px Sora,Inter,sans-serif;letter-spacing:-.03em;color:var(--ink,#1F1A17);display:block;margin:0 0 6px}
+  .ofoot .fbrand:hover{text-decoration:none}
+  .ofoot p{margin:0 0 10px;max-width:260px}
+  .ofoot .fbottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line,#E0D2BA);margin-top:32px;padding-top:18px;font-size:13px}
+  .ofoot .fbottom span a{margin-left:14px}
+  @media (max-width:760px){.ofoot .fcols{grid-template-columns:1fr 1fr}.ofoot .fcols>div:first-child{grid-column:1/-1}}
+</style>
+  <div class="wrap">
+    <div class="fcols">
+      <div><a class="fbrand" href="/">ovelani</a><p><b style="color:var(--burnt,#B8470C);font-weight:600">A circle, stretching further.</b><br>AI that works for your business.</p><p>Ovel runs on Claude, the AI model made by Anthropic. Ovelani is an independent company.</p><p><a href="mailto:hello@ovelani.com">hello@ovelani.com</a></p></div>
+      <div><h4>AI Tools</h4><ul><li><a href="/tools/">All AI Tools</a></li><li><a href="/whats-new.html">What's New</a></li><li><a href="/ask-ovel.html">Ask Ovel: AI Answers</a></li><li><a href="/chrome-extension.html">Ovel for Chrome</a></li><li><a href="/code/">Ovel Code</a></li><li><a href="/workspace/">Ovel Workspace</a></li><li><a href="/app/">Ovelani App</a></li><li><a href="/calculator.html">Savings Calculator</a></li><li><a href="/hire-or-ovel.html">Hire or Ovel?</a></li><li><a href="/examples.html">See Ovel in Action</a></li><li><a href="/embed/">Tools for Your Website</a></li></ul></div><div><h4>Company</h4><ul><li><a href="/#services">Services</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/about.html">About</a></li><li><a href="/about.html#ovel">Meet Ovel</a></li><li><a href="/press.html">Press</a></li><li><a href="/trust.html">Trust and Data</a></li><li><a href="/industries.html">Industries</a></li><li><a href="/consultants.html">For Consultants</a></li><li><a href="/partners.html">Referral Partners</a></li><li><a href="/feedback.html">Send Feedback</a></li><li><a href="/careers.html">Careers</a></li></ul></div><div><h4>Resources</h4><ul><li><a href="/guides/">AI Guides</a></li><li><a href="/picks.html">Ovel's AI Picks</a></li><li><a href="/playbook.html">The AI Playbook</a></li><li><a href="/ai-readiness.html">AI Readiness Check</a></li><li><a href="/ai-policy-template.html">AI Policy Template</a></li><li><a href="/consultant-toolkit.html">Consultant Toolkit</a></li><li><a href="/es/">Español</a></li></ul></div>
+    </div>
+    <div class="fbottom"><span>© 2026 Ovelani LLC · <a href="/privacy.html" style="margin:0">Privacy</a> · <a href="/terms.html" style="margin:0">Terms</a> · <a href="/cookies.html" style="margin:0">Cookies</a></span><span><a href="https://www.linkedin.com/company/ovelani/">LinkedIn</a><a href="https://www.instagram.com/ovelani.ai/">Instagram</a><a href="https://www.youtube.com/@ovelaniai">YouTube</a><a href="https://x.com/ovelani_ai">X</a></span></div>
+  </div>
+</footer>
+<script src="/ovel-chat.js?v=11" defer></script>
+<script src="/feedback.js?v=1" defer></script><script src="/tap.js?v=2" defer></script>
+</body>
+</html>
