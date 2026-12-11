@@ -143,7 +143,7 @@
       }).join("") + '</div>';
     }).join("") + '</div>';
   }
-  function moveTo(id, sg) { var l = load(); for (var i = 0; i < l.length; i++) if (l[i].id === id && SN[sg]) { l[i].stage = sg; l[i].updated = today(); save(l); break; } draw(); }
+  function moveTo(id, sg) { var l = load(); for (var i = 0; i < l.length; i++) if (l[i].id === id && SN[sg]) { if (sg === "active" && l[i].stage !== "active" && window.OvelHuman) OvelHuman.cheer(es ? "¡Cliente ganado!" : "Client won!"); l[i].stage = sg; l[i].updated = today(); save(l); break; } draw(); }
   document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("#clients .cl-view button"); if (!b) return; try { localStorage.setItem(VK, b.getAttribute("data-view")); } catch (x) {} draw(); });
   document.addEventListener("dragstart", function (e) { var c = e.target.closest && e.target.closest(".cl-card"); if (c) { dragId = c.getAttribute("data-id"); if (e.dataTransfer) { try { e.dataTransfer.setData("text/plain", dragId); e.dataTransfer.effectAllowed = "move"; } catch (x) {} } } });
   document.addEventListener("dragover", function (e) { var col = e.target.closest && e.target.closest(".cl-col"); if (col) { e.preventDefault(); col.classList.add("drop"); } });
@@ -294,7 +294,7 @@
       return;
     }
     var vno = b.getAttribute("data-v"), vi = -1; (l[i].invs || []).forEach(function (v, k) { if (v.no === vno) vi = k; });
-    if (a === "ipaid" && vi >= 0) { l[i].invs[vi].paid = today(); save(l); return draw(); }
+    if (a === "ipaid" && vi >= 0) { l[i].invs[vi].paid = today(); save(l); if (window.OvelHuman) OvelHuman.cheer(es ? "¡Pagado! Buen trabajo." : "Paid! Nice work."); return draw(); }
     if (a === "idel" && vi >= 0) { if (confirm(T.delInv)) { l[i].invs.splice(vi, 1); save(l); draw(); } return; }
     if (a === "iremind" && vi >= 0) {
       var v = l[i].invs[vi], days = v.due ? Math.round((new Date(today()) - new Date(v.due)) / 864e5) : 0, pl = payLink();
