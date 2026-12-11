@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA para Despachos Contables y de Impuestos | Ovelani</title>
+<meta name="description" content="Recordatorios de documentos, listas para la temporada de impuestos, respuestas de estado, recordatorios de fechas y cobros para despachos contables y de impuestos, en español e inglés. Los contadores toman cada decisión fiscal.">
+<link rel="alternate" hreflang="en" href="https://ovelani.com/ai-for-accounting-firms.html">
+<link rel="alternate" hreflang="es" href="https://ovelani.com/es/ia-para-despachos-contables.html">
+<link rel="alternate" hreflang="x-default" href="https://ovelani.com/ai-for-accounting-firms.html">
+<link rel="canonical" href="https://ovelani.com/es/ia-para-despachos-contables.html">
+<meta property="og:site_name" content="Ovelani">
+<meta property="og:title" content="IA para Despachos Contables y de Impuestos | Ovelani">
+<meta property="og:description" content="Recordatorios de documentos, listas para la temporada de impuestos, respuestas de estado, recordatorios de fechas y cobros para despachos contables y de impuestos, en español e inglés. Los contadores toman cada decisión fiscal.">
+<meta property="og:url" content="https://ovelani.com/es/ia-para-despachos-contables.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ovelani.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ovelani_ai">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#F6EFE3;--cream2:#EADFCB;--line:#E0D2BA;--orange:#E8651A;--burnt:#B8470C;--ink:#1F1A17;--muted:#6B5F55;--body:#3A322C;--white:#FFFDF9}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.65}
+  h1,h2,h3,.brand{font-family:Sora,Inter,sans-serif;letter-spacing:-0.02em;font-weight:600}
+  a{color:var(--burnt)}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  header{border-bottom:1px solid var(--line)}
+  .nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:12px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+  .logo .brand{font-size:24px;letter-spacing:-0.035em}
+  .btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:600;border-radius:999px;padding:12px 22px;background:var(--orange);color:var(--ink);text-decoration:none;min-height:46px}
+  .btn.dark{background:var(--ink);color:var(--cream)}
+  .kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--burnt)}
+  .kicker::before{content:"";width:16px;height:10px;border-radius:50%;background:var(--orange)}
+  .pg-hero{padding:56px 0 28px;max-width:720px}
+  .pg-hero h1{font-size:clamp(34px,5vw,54px);line-height:1.05;margin:12px 0 14px}
+  .pg-hero p{font-size:19px;color:var(--body);margin:0}
+  .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:24px 0 56px}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:28px;position:relative;overflow:hidden}
+  .card::after{content:none}
+  .card h2,.card h3{font-size:22px;margin:0 0 6px}
+  .card p{color:var(--body);margin:0 0 12px}
+  .card ul{margin:0;padding-left:20px;color:var(--body)}
+  .card li{margin:5px 0}
+  .card .lbl{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+  .card a.more{font-weight:600;text-decoration:none}
+  .band{background:var(--ink);color:var(--cream);border-radius:28px;padding:40px;margin:0 0 64px;position:relative;overflow:hidden;text-align:center}
+  .band::before{content:"";position:absolute;width:300px;height:196px;top:-110px;right:-90px;border-radius:50%;border:2px solid var(--orange);opacity:.35}
+  .band h2{font-size:clamp(26px,4vw,36px);margin:0 0 10px;color:var(--cream)}
+  .band p{margin:0 auto 22px;max-width:560px;opacity:.85}
+  .article{max-width:720px;padding:56px 0 40px}
+  .article h1{font-size:clamp(32px,5vw,48px);line-height:1.08;margin:12px 0 12px}
+  .article .meta{color:var(--muted);margin:0 0 28px;font-size:15px}
+  .article h2{font-size:24px;margin:36px 0 8px}
+  .article p,.article li{color:var(--body);font-size:17px}
+  .article ul,.article ol{padding-left:22px}
+  .article li{margin:8px 0}
+  .tip{background:var(--white);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:16px;padding:16px 20px;margin:22px 0}
+  .tip p{margin:0}
+  @media (max-width:760px){.cards{grid-template-columns:1fr}.band{padding:30px 22px}}
+</style>
+<style>
+  .nav{flex-wrap:wrap}
+  header .wrap.nav{padding:16px 24px;max-width:1140px}
+  .navlinks{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .navlinks a:not(.btn){color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+  .navlinks a:not(.btn):hover{color:var(--burnt)}
+  .site-foot{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--muted)}
+  .site-foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  @media (max-width:760px){.navlinks a:not(.btn){display:none}}
+</style>
+<script src="/ovel.js?v=4" defer></script>
+<style>
+.ind h2{font-size:clamp(22px,3vw,28px);margin:36px 0 10px}
+.ind ul.plain{padding-left:20px;margin:0}.ind ul.plain li{margin:6px 0}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:12px 0}
+.tcard{display:block;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:18px;text-decoration:none;color:var(--ink)}
+.tcard:hover{border-color:var(--orange)}
+.tcard b{display:block;font-family:Sora,Inter,sans-serif;font-size:16px;margin-bottom:4px}
+.tcard span{color:var(--muted);font-size:15px}
+.asks{display:grid;gap:10px;margin:12px 0}
+.asks q{display:block;background:var(--white);border:1px dashed var(--line);border-radius:14px;padding:12px 16px;quotes:none;font-style:italic}
+.cta-box{background:var(--ink);color:var(--cream);border-radius:24px;padding:28px;margin:40px 0 56px}
+.cta-box h2{color:var(--cream);margin-top:0}
+.cta-box a.btn{margin:8px 10px 0 0}
+.cta-box .sec{color:var(--cream)}
+.proof{display:block;background:var(--white);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:18px;padding:18px 20px;margin:36px 0 0;text-decoration:none;color:var(--ink)}.proof:hover{border-color:var(--orange)}.proof b{display:block;font-family:Sora,Inter,sans-serif;font-size:17px;margin-bottom:4px}.proof span{display:block;color:var(--body);font-size:15px}.proof em{display:block;font-style:normal;font-weight:600;color:var(--burnt);margin-top:8px;font-size:15px}
+.cta-box .sec{display:inline-block;margin-top:14px}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Ovel da consejo fiscal?", "acceptedAnswer": {"@type": "Answer", "text": "No. Ovel se encarga del trabajo de oficina: recordatorios, listas, respuestas de estado, cartas y publicaciones. Los contadores toman cada decisión fiscal."}}, {"@type": "Question", "name": "¿Y los datos de los clientes?", "acceptedAnswer": {"@type": "Answer", "text": "No entran en Ovel. Las configuraciones usan plantillas con espacios en blanco, y las declaraciones, números de Seguro Social y datos bancarios se quedan en tu software de impuestos y tu portal."}}, {"@type": "Question", "name": "¿Funciona en español?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Ovel escribe recordatorios, listas y respuestas en español y en inglés, para que cada cliente lo lea en su idioma."}}, {"@type": "Question", "name": "¿Funciona para cualquier tamaño?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Una oficina de impuestos de una persona o un despacho con cincuenta contadores, las configuraciones son las mismas."}}, {"@type": "Question", "name": "¿Cómo empiezo?", "acceptedAnswer": {"@type": "Answer", "text": "Elige un plan. El Plan de Negocio con IA ($149) analiza tu despacho. La Configuración de IA ($299 por configuración) construye una de las cinco de arriba. Socio de IA ($199 al mes) las maneja todas."}}]}</script>
+<script src="/consent.js?v=3" defer></script>
+<style>
+.setups{display:grid;gap:16px;margin:14px 0}
+.setup{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:22px 24px}
+.setup h3{font-size:19px;margin:0 0 4px}.setup>p{margin:0 0 12px;color:var(--body)}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ex div{border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.5}
+.ex .in{background:var(--cream);border:1px solid var(--line)}
+.ex .out{background:#FFF4EA;border:1px solid #F2C7A5}
+.ex b{display:block;font:600 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.math{width:100%;border-collapse:collapse;background:var(--white);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:12px 0}
+.math td,.math th{padding:11px 16px;border-top:1px solid var(--cream2);text-align:left;font-size:16px}
+.math th{background:var(--cream2);font:600 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.math td.n,.math th.n{text-align:right;white-space:nowrap}
+.math tr.tot td{font-weight:700}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.vs div{border-radius:20px;padding:20px 22px;border:1px solid var(--line);background:var(--white)}
+.vs div.us{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.vs big{display:block;font:700 34px Sora,Inter,sans-serif;letter-spacing:-.02em;margin:4px 0}
+.vs small{display:block;opacity:.8;font-size:14px}
+.src{font-size:14px;color:var(--muted)}
+@media (max-width:760px){.ex,.vs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/es/" aria-label="Inicio de Ovelani">
+      <svg width="42" height="30" viewBox="0 0 200 140" aria-hidden="true"><ellipse cx="100" cy="70" rx="94" ry="62" fill="none" stroke="#E8651A" stroke-width="6" opacity="0.3"/><ellipse cx="100" cy="70" rx="68" ry="45" fill="none" stroke="#E8651A" stroke-width="8" opacity="0.6"/><ellipse cx="100" cy="70" rx="34" ry="22.5" fill="#E8651A"/></svg>
+      <span class="brand">ovelani</span>
+    </a>
+    <nav class="navlinks" aria-label="Principal">
+            <a href="/es/herramientas/">Herramientas</a>
+      <a href="/es/guias/">Guías</a>
+      <a href="/es/#pricing">Precios</a>
+      <a href="/es/app/">App</a>
+      <a href="/tools/" lang="en" hreflang="en">English</a>
+      <a class="btn" href="/es/#contact">Obtén Tu AI Snapshot</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap ind"><div class="pg-hero"><div class="kicker"><a href="/es/industrias.html" style="color:inherit;text-decoration:none">Industrias</a></div><h1>IA para Despachos Contables y de Impuestos.</h1><p>La temporada de impuestos se gana o se pierde en el papeleo. Ovel pide los documentos que faltan, contesta preguntas de estado y manda recordatorios, en español y en inglés. Tus contadores toman cada decisión fiscal.</p><p class="hero-cta"><a class="btn" href="/es/#pricing">Ver Planes</a> <a href="/es/app/" style="margin-left:12px;font-weight:600">Abrir Ovel →</a></p></div><h2>Dónde Se Va el Tiempo</h2><ul class="plain"><li>De enero a abril, media semana se va en pedir W-2, 1099 y recibos que faltan.</li><li>Cada cliente necesita la misma lista de documentos, explicada una vez más.</li><li>“¿Ya está lista mi declaración?” llega por teléfono, texto y correo todo el día.</li><li>Los recordatorios de fechas y pagos estimados salen tarde, o no salen.</li><li>Los clientes que hablan español necesitan respuestas en español, y no todos en la oficina lo hablan.</li></ul><h2>Cinco Configuraciones Hechas para el Despacho</h2><p>Cada una usa tus listas, tus honorarios y tu forma de hablar. Un contador o tu equipo aprueba antes de que salga algo. Los datos de los clientes no entran en Ovel: las plantillas llevan espacios en blanco, y las declaraciones, números de Seguro Social y datos bancarios se quedan en tu software de impuestos y tu portal.</p><div class="setups"><div class="setup"><h3>Pedir Documentos que Faltan</h3><p>Recordatorios que dicen exactamente qué falta, por etapas, para que el equipo no tenga que perseguirlos a mano.</p><div class="ex"><div class="in"><b>Llega</b>“El cliente mandó el W-2 pero no el 1099-NEC ni los recibos de guardería.”</div><div class="out"><b>Ovel redacta</b>Un recordatorio corto y amable que nombra lo que falta, explica cómo subirlo a tu portal y da tu fecha límite. Luego una segunda y una última versión, en español e inglés, con espacios para [Nombre del cliente] y [Fecha límite].</div></div></div><div class="setup"><h3>Listas para la Temporada</h3><p>Qué traer según el tipo de cliente, en español e inglés sencillos.</p><div class="ex"><div class="in"><b>Llega</b>“Lista para un cliente nuevo con una propiedad en alquiler.”</div><div class="out"><b>Ovel redacta</b>Una lista de una página: identificación, la declaración del año pasado, W-2 y 1099, rentas cobradas, intereses de hipoteca, impuesto a la propiedad, reparaciones y las fechas en que los necesitas. Un contador la revisa una vez y queda como plantilla.</div></div></div><div class="setup"><h3>Respuestas de “¿Ya Está Mi Declaración?”</h3><p>Plantillas con espacios en blanco para cada estado, para que la respuesta tome segundos.</p><div class="ex"><div class="in"><b>Llega</b>“Plantilla: la declaración está lista, falta la firma del cliente.”</div><div class="out"><b>Ovel redacta</b>Un aviso claro con espacios para [Nombre del cliente], [Año fiscal] y [Siguiente paso], más la línea del enlace de firma electrónica, en español e inglés. El equipo llena los espacios en sus propios sistemas, no en Ovel.</div></div></div><div class="setup"><h3>Recordatorios de Fechas y Cartas de Compromiso</h3><p>Recordatorios de temporada que salen a tiempo, y primeros borradores de tus cartas.</p><div class="ex"><div class="in"><b>Llega</b>“Recordatorio del pago estimado de enero y de nuestra fecha límite de documentos en abril.”</div><div class="out"><b>Ovel redacta</b>Dos recordatorios con espacios para [Monto] y [Fecha] que cada cliente llena desde tu software, y un primer borrador de tu carta de compromiso con tu propia plantilla, para que la revise un contador.</div></div></div><div class="setup"><h3>Cobros y Reseñas</h3><p>Recordatorios amables de facturas y respuestas a reseñas que nunca comparten datos de un cliente.</p><div class="ex"><div class="in"><b>Llega</b>“Tres recordatorios por honorarios de preparación sin pagar. Firmes pero amables.”</div><div class="out"><b>Ovel redacta</b>Tres recordatorios que suben de tono paso a paso, con espacios para [N.º de factura] y [Monto] y tu línea de enlace de pago. Las respuestas a reseñas agradecen sin confirmar quién es cliente.</div></div></div></div><h2 id="math">Los Números</h2><p>Estimaciones de partida para un despacho con movimiento en temporada de impuestos. Cámbialas por las tuyas abajo.</p><table class="math"><tr><th>Tarea</th><th class="n">Horas a la semana</th></tr><tr><td>Pedir documentos que faltan</td><td class="n">3</td></tr><tr><td>Listas y documentos de admisión</td><td class="n">2</td></tr><tr><td>Respuestas de “¿ya está mi declaración?”</td><td class="n">3</td></tr><tr><td>Recordatorios de fechas y cartas de compromiso</td><td class="n">2</td></tr><tr><td>Cobros y respuestas a reseñas</td><td class="n">2</td></tr><tr class="tot"><td>Total</td><td class="n">12</td></tr></table><div class="vs"><div><span>Esas horas a sueldo de auxiliar contable</span><big>$1,267</big><small>al mes a $24.36 la hora, antes de impuestos de nómina</small></div><div class="us"><span>Socio de IA</span><big>$199</big><small>al mes, todo lo de arriba configurado y administrado. Cada configuración cuesta $299 una vez.</small></div></div><p class="src">Sueldo: Oficina de Estadísticas Laborales de EE. UU. (BLS), mediana nacional de mayo de 2025 para auxiliares de contabilidad y auditoría ($24.36 la hora, vía O*NET). Mes = horas × 52 ÷ 12. Las horas son estimaciones, no una promesa. Revisa cualquier puesto en la calculadora <a href="/es/contratar-u-ovel.html">¿Contratar u Ovel?</a>.</p><div class="roi" data-rate="24.36" data-rows='[["Pedir documentos que faltan", 3], ["Listas y documentos de admisión", 2], ["Respuestas de “¿ya está mi declaración?”", 3], ["Recordatorios de fechas y cartas de compromiso", 2], ["Cobros y respuestas a reseñas", 2]]'></div><h2>Lo Que Queda en Tus Manos</h2><ul class="plain"><li>Los contadores toman cada decisión fiscal. Ovel no da consejo fiscal, no prepara declaraciones y nunca calcula cuánto debe alguien.</li><li>Los datos de los clientes no entran en Ovel. Nada de números de Seguro Social, declaraciones ni datos bancarios. Las plantillas llevan espacios en blanco y los archivos se quedan en tu software y tu portal.</li><li>Tú apruebas cada recordatorio, respuesta y carta antes de que salga.</li><li>Ovel nunca inventa honorarios ni fechas. Usa tu lista de honorarios y tu calendario.</li><li>Pensado según la Publicación 4557 del IRS y la Regla de Salvaguardas de la FTC: los datos de los contribuyentes se quedan en tus propios sistemas seguros. Tu despacho decide cómo se aplican.</li></ul><h2>Pruébalo Ya</h2><div class="tgrid"><a class="tcard" href="/es/guias/ia-para-contabilidad.html"><b>IA para Contabilidad</b><span>Qué herramientas ayudan y dónde siguen decidiendo las personas.</span></a><a class="tcard" href="/es/plantilla-politica-ia.html"><b>Plantilla de Política de IA</b><span>Escribe las reglas de IA de tu despacho en una página.</span></a><a class="tcard" href="/es/confianza.html"><b>Confianza y Datos</b><span>Lo que Ovel guarda y lo que nunca necesita.</span></a><a class="tcard" href="/es/ia-para-despachos-legales-y-contables.html"><b>Despachos Legales y Contables</b><span>La página general para despachos que hacen las dos cosas.</span></a></div><h2>Preguntas Frecuentes</h2><details style="border-top:1px solid var(--line);padding:12px 0"><summary style="font-weight:600;cursor:pointer">¿Ovel da consejo fiscal?</summary><p style="margin:8px 0 0">No. Ovel se encarga del trabajo de oficina: recordatorios, listas, respuestas de estado, cartas y publicaciones. Los contadores toman cada decisión fiscal.</p></details><details style="border-top:1px solid var(--line);padding:12px 0"><summary style="font-weight:600;cursor:pointer">¿Y los datos de los clientes?</summary><p style="margin:8px 0 0">No entran en Ovel. Las configuraciones usan plantillas con espacios en blanco, y las declaraciones, números de Seguro Social y datos bancarios se quedan en tu software de impuestos y tu portal.</p></details><details style="border-top:1px solid var(--line);padding:12px 0"><summary style="font-weight:600;cursor:pointer">¿Funciona en español?</summary><p style="margin:8px 0 0">Sí. Ovel escribe recordatorios, listas y respuestas en español y en inglés, para que cada cliente lo lea en su idioma.</p></details><details style="border-top:1px solid var(--line);padding:12px 0"><summary style="font-weight:600;cursor:pointer">¿Funciona para cualquier tamaño?</summary><p style="margin:8px 0 0">Sí. Una oficina de impuestos de una persona o un despacho con cincuenta contadores, las configuraciones son las mismas.</p></details><details style="border-top:1px solid var(--line);padding:12px 0"><summary style="font-weight:600;cursor:pointer">¿Cómo empiezo?</summary><p style="margin:8px 0 0">Elige un plan. El Plan de Negocio con IA ($149) analiza tu despacho. La Configuración de IA ($299 por configuración) construye una de las cinco de arriba. Socio de IA ($199 al mes) las maneja todas.</p></details><div class="cta-box"><h2>Empieza Pidiendo los Documentos que Faltan.</h2><p>La mayoría de los despachos empieza por ahí, antes de que llegue lo más fuerte de la temporada. Elige un plan y Ovel se encarga del resto.</p><a class="btn" href="/es/#pricing">Ver Planes</a> <a class="sec" href="/es/contratar-u-ovel.html">O haz las cuentas en ¿Contratar u Ovel? →</a></div><p style="margin:-30px 0 48px"><a href="/ai-for-accounting-firms.html" lang="en" hreflang="en">English</a></p></main>
+
+<footer class="site-foot ofoot">
+<style>
+  .ofoot{border-top:1px solid var(--line,#E0D2BA);padding:44px 0 28px;font-size:14px;color:var(--muted,#6B5F55);background:var(--cream,#F6EFE3)}
+  .ofoot .wrap{display:block!important}
+  .ofoot .fcols{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:28px}
+  .ofoot h4{font:600 13px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink,#1F1A17);margin:0 0 12px}
+  .ofoot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .ofoot a{color:var(--muted,#6B5F55);text-decoration:none}.ofoot a:hover{color:var(--ink,#1F1A17);text-decoration:underline}
+  .ofoot .fbrand{font:600 20px Sora,Inter,sans-serif;letter-spacing:-.03em;color:var(--ink,#1F1A17);display:block;margin:0 0 6px}
+  .ofoot .fbrand:hover{text-decoration:none}
+  .ofoot p{margin:0 0 10px;max-width:260px}
+  .ofoot .fbottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line,#E0D2BA);margin-top:32px;padding-top:18px;font-size:13px}
+  .ofoot .fbottom span a{margin-left:14px}
+  @media (max-width:760px){.ofoot .fcols{grid-template-columns:1fr 1fr}.ofoot .fcols>div:first-child{grid-column:1/-1}}
+</style>
+  <div class="wrap">
+    <div class="fcols">
+      <div><a class="fbrand" href="/es/">ovelani</a><p><b style="color:var(--burnt,#B8470C);font-weight:600">Un círculo que se estira más allá.</b><br>IA que trabaja para tu negocio.</p><p>Ovel funciona con Claude, el modelo de IA creado por Anthropic. Ovelani es una empresa independiente.</p><p><a href="mailto:hello@ovelani.com">hello@ovelani.com</a></p></div>
+      <div><h4>Herramientas de IA</h4><ul><li><a href="/es/herramientas/">Todas las Herramientas de IA</a></li><li><a href="/es/novedades.html">Novedades</a></li><li><a href="/es/pregunta-a-ovel.html">Pregúntale a Ovel</a></li><li><a href="/es/extension-chrome.html">Ovel para Chrome</a></li><li><a href="/es/code/">Ovel Code</a></li><li><a href="/es/workspace/">Espacio de Trabajo Ovel</a></li><li><a href="/es/app/">App de Ovelani</a></li><li><a href="/es/calculadora.html">Calculadora de Ahorro</a></li><li><a href="/es/contratar-u-ovel.html">¿Contratar u Ovel?</a></li><li><a href="/es/ejemplos.html">Ovel en Acción</a></li></ul></div><div><h4>Empresa</h4><ul><li><a href="/es/#services">Servicios</a></li><li><a href="/es/#pricing">Precios</a></li><li><a href="/about.html">Nosotros</a></li><li><a href="/about.html#ovel">Conozca a Ovel</a></li><li><a href="/es/prensa.html">Prensa</a></li><li><a href="/es/confianza.html">Confianza y Datos</a></li><li><a href="/es/industrias.html">Industrias</a></li><li><a href="/es/#contact">AI Snapshot</a></li><li><a href="/es/opinion.html">Enviar Opinión</a></li><li><a href="/es/empleos.html">Empleos</a></li><li><a href="/es/referidos.html">Programa de Referidos</a></li></ul></div><div><h4>Recursos</h4><ul><li><a href="/es/guias/">Guías de IA</a></li><li><a href="/es/manual-ia.html">El Manual de IA</a></li><li><a href="/es/diagnostico-ia.html">Diagnóstico de IA</a></li><li><a href="/ai-policy-template.html">Plantilla de Política de IA</a></li><li><a href="/embed/">Herramientas para Tu Sitio</a></li><li><a href="/tools/" lang="en">English</a></li></ul></div>
+    </div>
+    <div class="fbottom"><span>© 2026 Ovelani LLC · <a href="/privacy.html" style="margin:0">Privacidad</a> · <a href="/terms.html" style="margin:0">Términos</a> · <a href="/es/cookies.html" style="margin:0">Cookies</a></span><span><a href="https://www.linkedin.com/company/ovelani/">LinkedIn</a><a href="https://www.instagram.com/ovelani.ai/">Instagram</a><a href="https://www.youtube.com/@ovelaniai">YouTube</a><a href="https://x.com/ovelani_ai">X</a></span></div>
+  </div>
+</footer>
+<script src="/roi.js?v=2" defer></script>
+<script src="/ovel-chat.js?v=11" defer></script>
+<script src="/feedback.js?v=1" defer></script><script src="/tap.js?v=2" defer></script>
+</body>
+</html>
