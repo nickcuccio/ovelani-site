@@ -204,6 +204,37 @@ function ovelBiz() {
   });
   if (location.hash === "#ask-ovel") setTimeout(open, 300);
   function close() { panel.classList.remove("on"); btn.style.display = ""; btn.focus(); }
+  // Move the Ask Ovel button: press and slide it anywhere on screen (mouse or finger); a plain click still opens the chat.
+  // It stays on screen and keeps its spot while you browse (this visit only).
+  (function () {
+    var css = document.createElement("style");
+    css.textContent = ".ovc-btn{touch-action:none;-webkit-user-select:none;user-select:none}.ovc-btn.ovc-drag{cursor:grabbing;transition:none;opacity:.88;box-shadow:0 14px 34px rgba(31,26,23,.3)}";
+    document.head.appendChild(css);
+    var d = null, moved = false, KEY = "ovc-pos";
+    function place(x, y) {
+      var w = btn.offsetWidth, h = btn.offsetHeight, m = 8;
+      x = Math.max(m, Math.min(innerWidth - w - m, x)); y = Math.max(m, Math.min(innerHeight - h - m, y));
+      btn.style.left = x + "px"; btn.style.top = y + "px"; btn.style.right = "auto"; btn.style.bottom = "auto";
+      return [x, y];
+    }
+    try { var sp = JSON.parse(sessionStorage.getItem(KEY) || "null"); if (sp) setTimeout(function () { place(sp[0] * innerWidth, sp[1] * innerHeight); }, 0); } catch (e) {}
+    btn.addEventListener("pointerdown", function (e) {
+      if (e.button) return; e.preventDefault(); var r = btn.getBoundingClientRect();
+      d = { x0: e.clientX, y0: e.clientY, ox: e.clientX - r.left, oy: e.clientY - r.top, on: false, id: e.pointerId }; moved = false;
+    });
+    document.addEventListener("pointermove", function (e) {
+      if (!d) return;
+      if (!d.on) { if (Math.hypot(e.clientX - d.x0, e.clientY - d.y0) < 7) return; d.on = true; moved = true; btn.classList.add("ovc-drag"); try { btn.setPointerCapture(d.id); } catch (er) {} }
+      place(e.clientX - d.ox, e.clientY - d.oy);
+    });
+    function end() {
+      if (!d) return; var was = d.on; d = null; btn.classList.remove("ovc-drag");
+      if (was) { var r = btn.getBoundingClientRect(); try { sessionStorage.setItem(KEY, JSON.stringify([r.left / innerWidth, r.top / innerHeight])); } catch (e) {} }
+    }
+    document.addEventListener("pointerup", end); document.addEventListener("pointercancel", end);
+    btn.addEventListener("click", function (e) { if (moved) { moved = false; e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+    addEventListener("resize", function () { if (btn.style.left) { var r = btn.getBoundingClientRect(); place(r.left, r.top); } });
+  })();
   btn.addEventListener("click", open);
   panel.querySelector(".ovc-x").addEventListener("click", close);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && panel.classList.contains("on")) close(); });
