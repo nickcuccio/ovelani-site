@@ -14,3 +14,14 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none;bor
 
 /* Dec 12 round 7: brand-color text highlight */
 ::selection{background:#E8651A;color:#FFFDF9}
+
+/* Page-to-page view transitions (Dec 12, 2026): pages cross-fade with a small lift; the top bar and the Ask Ovel button stay put.
+   Browsers without cross-document view transitions just load pages as before. */
+@view-transition{navigation:auto}
+body>header{view-transition-name:ov-head}
+.ovc-btn{view-transition-name:ov-ask}
+::view-transition-old(root){animation:ovVtOut .2s ease-in both}
+::view-transition-new(root){animation:ovVtIn .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ovVtOut{to{opacity:0;transform:translateY(-6px)}}
+@keyframes ovVtIn{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
