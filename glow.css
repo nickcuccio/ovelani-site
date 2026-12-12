@@ -10,3 +10,4 @@
 .btn:not(.dark){box-shadow:0 10px 26px -10px rgba(232,101,26,.65)}
 a:focus-visible,button:focus-visible{outline:3px solid #E8651A;outline-offset:3px}
 input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none;border-color:#E8651A!important;box-shadow:0 0 0 4px rgba(232,101,26,.18)!important}
+.askbox textarea:focus-visible,.askbox input:focus-visible{border-color:transparent!important;box-shadow:none!important}
