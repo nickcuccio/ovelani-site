@@ -1,5 +1,5 @@
 /* Ovel notices you (Dec 12, 2026): his eyes follow the mouse (and glance at each tap on phones), he watches you type and nods along,
-   drift back to his usual look-around after 3s idle, he gives a happy hop when clicked, waves when you scroll back to the top, and dozes off after 25s idle.
+   drift back to his usual look-around after 3s idle, he gives a happy hop when clicked, waves when you scroll back to the top, dozes off after 25s idle, smiles at plan buttons, and spins if you type "ovel".
    Loaded after ovel.js. Off when reduced motion is set. */
 (function () {
   var st = document.createElement('style');
@@ -108,6 +108,35 @@
   }
   ['pointermove', 'pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) { addEventListener(ev, wake, { passive: true }); });
   wake();
+
+  // Happy eyes: hover or focus a plan button and Ovel squints with a big smile.
+  st.textContent += '.ov-happy .ov-eyes{animation:none!important}.ov-happy .ov-eye{animation:none!important;transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(.38) translateY(-2px)!important;transition:transform .18s ease}' +
+    '.ovc-face ellipse[rx="4.5"]{transform-box:fill-box;transform-origin:50% 100%;transition:transform .18s ease}.ovc-face.ov-happy ellipse[rx="4.5"]{transform:scaleY(.38) translateY(-2px)}' +
+    '@keyframes ovcHop{0%,100%{translate:0 0}35%{translate:0 -10px}60%{translate:0 0}80%{translate:0 -3px}}.ovc-btn:has(.ov-happy){animation:ovcHop .7s cubic-bezier(.3,.7,.3,1)}.ovc-btn:has(.ov-happy) .ovc-face{transform:scale(1.15);transition:transform .2s}' +
+    '@keyframes ovSpin{0%{transform:rotate(0) scale(1)}50%{transform:rotate(200deg) scale(1.12)}100%{transform:rotate(360deg) scale(1)}}.ov-spin{transform-box:fill-box;transform-origin:50% 50%;animation:ovSpin .9s cubic-bezier(.5,0,.3,1)}' +
+    '@keyframes ovBit{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}' +
+    '.ov-bit{position:fixed;width:12px;height:8px;border-radius:50%;pointer-events:none;z-index:70;animation:ovBit 1.1s cubic-bezier(.2,.7,.3,1) forwards}';
+  var PLAN = 'a[href*="buy.stripe.com"],a[href*="#pricing"],a[href$="/pricing"],a[href*="/es/#pricing"]';
+  function happy(on) { visibleFaces().concat([].slice.call(document.querySelectorAll('.ovc-face'))).forEach(function (svg) { svg.classList.toggle('ov-happy', on); }); }
+  ['pointerover', 'focusin'].forEach(function (ev) { document.addEventListener(ev, function (e) { if (e.target.closest && e.target.closest(PLAN)) happy(true); }, true); });
+  ['pointerout', 'focusout'].forEach(function (ev) { document.addEventListener(ev, function (e) { if (e.target.closest && e.target.closest(PLAN)) happy(false); }, true); });
+  // Secret: type "ovel" anywhere outside a text box and Ovel spins with a burst of tiny ovals.
+  var keys = '';
+  document.addEventListener('keydown', function (e) {
+    var t = e.target; if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return;
+    keys = (keys + (e.key || '')).toLowerCase().slice(-4);
+    if (keys !== 'ovel') return; keys = '';
+    var faces = visibleFaces(); if (!faces.length) return;
+    faces.forEach(function (svg) { var core = svg.querySelector('.core, .ovel') || svg; core.classList.remove('ov-spin'); void core.getBoundingClientRect(); core.classList.add('ov-spin'); setTimeout(function () { core.classList.remove('ov-spin'); }, 950); });
+    var r = faces[0].getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, C = ['#E8651A', '#F4A261', '#1F1A17', '#FFD3B0'];
+    for (var i = 0; i < 26; i++) {
+      var b = document.createElement('i'), a = Math.random() * 6.283, d = 70 + Math.random() * 130;
+      b.className = 'ov-bit'; b.setAttribute('aria-hidden', 'true');
+      b.style.left = cx + 'px'; b.style.top = cy + 'px'; b.style.background = C[i % 4];
+      b.style.setProperty('--x', Math.cos(a) * d + 'px'); b.style.setProperty('--y', Math.sin(a) * d + 'px'); b.style.setProperty('--r', (Math.random() * 540 - 270) + 'deg');
+      document.body.appendChild(b); setTimeout(function (x) { x.remove(); }.bind(null, b), 1200);
+    }
+  });
   document.addEventListener('pointermove', track, { passive: true });
   document.addEventListener('pointerdown', track, { passive: true }); // phones: eyes glance at each tap
 })();
