@@ -1,5 +1,5 @@
 /* Ovel notices you (Dec 12, 2026): his eyes follow the mouse (and glance at each tap on phones), he watches you type and nods along,
-   drift back to his usual look-around after 3s idle, he gives a happy hop when clicked, waves when you scroll back to the top, dozes off after 25s idle, smiles at plan buttons, spins if you type "ovel", stretches when you press and hold him, can be dragged around, winks on double-click, can be thrown (bounces off edges), gets dizzy when shaken, and click ripples spread from empty spots.
+   drift back to his usual look-around after 3s idle, he gives a happy hop when clicked, waves when you scroll back to the top, dozes off after 25s idle, smiles at plan buttons, spins if you type "ovel", stretches when you press and hold him, blushes when petted, peeks up at the bottom of a page, can be dragged around, winks on double-click, can be thrown (bounces off edges), gets dizzy when shaken, and click ripples spread from empty spots.
    Loaded after ovel.js. Off when reduced motion is set. */
 (function () {
   var st = document.createElement('style');
@@ -264,6 +264,61 @@
       setTimeout(function () { r.remove(); }, 1400);
     });
   });
+  // Pet him: rub the pointer back and forth over Ovel (no click) and he blushes, with a few little hearts.
+  st.textContent += '.ov-cheek{opacity:0;transition:opacity .35s}.ov-blush .ov-cheek{opacity:.75}.ov-blush .ov-eye{transform-box:fill-box;transform-origin:50% 50%;transform:scaleY(.35)!important;transition:transform .2s}' +
+    '@keyframes ovHeart{0%{opacity:0;transform:translate(-50%,0) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),-70px) scale(1.1)}}' +
+    '.ov-heart{position:fixed;z-index:60;pointer-events:none;color:#E8651A;font:700 18px/1 system-ui,sans-serif;animation:ovHeart 1.4s ease-out forwards}';
+  var pet = { svg: null, x: 0, dir: 0, flips: [] };
+  function blush(svg) {
+    if (svg.classList.contains('ov-blush')) return;
+    var core = svg.querySelector('.core, .ovel') || svg, eyesEls = svg.querySelectorAll('.ov-eye'), NS = 'http://www.w3.org/2000/svg';
+    if (!svg.querySelector('.ov-cheek') && eyesEls.length === 2) {
+      var e0 = eyesEls[0], e1 = eyesEls[1], x0 = +e0.getAttribute('cx'), x1 = +e1.getAttribute('cx'), cy = +e0.getAttribute('cy'), ry = +e0.getAttribute('ry') || 6, gap = (x1 - x0) * .32;
+      [[x0 - gap, 1], [x1 + gap, 1]].forEach(function (c) {
+        var el = document.createElementNS(NS, 'ellipse'); el.setAttribute('class', 'ov-cheek'); el.setAttribute('cx', c[0]); el.setAttribute('cy', cy + ry * 1.25);
+        el.setAttribute('rx', ry * .9); el.setAttribute('ry', ry * .55); el.setAttribute('fill', '#FF8FA3'); (e0.parentNode.parentNode || core).insertBefore(el, e0.parentNode);
+      });
+    }
+    void svg.getBoundingClientRect(); svg.classList.add('ov-blush');
+    var r = svg.getBoundingClientRect();
+    for (var i = 0; i < 3; i++) (function (i) { setTimeout(function () {
+      var h = document.createElement('span'); h.className = 'ov-heart'; h.textContent = '♥'; h.setAttribute('aria-hidden', 'true');
+      h.style.left = (r.left + r.width * (.3 + .2 * i)) + 'px'; h.style.top = (r.top + r.height * .15) + 'px'; h.style.setProperty('--dx', ((i - 1) * 18) + 'px');
+      document.body.appendChild(h); setTimeout(function () { h.remove(); }, 1500);
+    }, i * 220); })(i);
+    setTimeout(function () { svg.classList.remove('ov-blush'); }, 2200);
+  }
+  document.addEventListener('pointermove', function (e) {
+    if (e.buttons || e.pointerType === 'touch' || window.__ovDragging) return;
+    var svg = e.target.closest && e.target.closest('svg'); if (!svg || !svg.querySelector('.ov-eyes')) { pet.svg = null; return; }
+    if (pet.svg !== svg) { pet = { svg: svg, x: e.clientX, dir: 0, flips: [] }; return; }
+    var dx = e.clientX - pet.x; if (Math.abs(dx) < 6) return; pet.x = e.clientX;
+    var d = dx > 0 ? 1 : -1, now = Date.now();
+    if (pet.dir && d !== pet.dir) { pet.flips.push(now); pet.flips = pet.flips.filter(function (t) { return now - t < 1600; }); if (pet.flips.length >= 4) { pet.flips = []; blush(svg); } }
+    pet.dir = d;
+  }, { passive: true });
+  // Reach the bottom of a page and Ovel peeks up from the bottom-left corner to say hi, then ducks back down.
+  st.textContent += '#ovPeek{position:fixed;left:22px;bottom:0;width:100px;z-index:55;transform:translateY(105%);transition:transform .55s cubic-bezier(.3,1.5,.5,1);cursor:pointer;line-height:0}' +
+    '#ovPeek.up{transform:translateY(24%)}#ovPeek svg{width:100%;height:auto;display:block}#ovPeek .ov-pulse,#ovPeek ellipse[opacity]{display:none}' +
+    '@media (max-width:760px){#ovPeek{width:64px;left:14px}}';
+  var peek = null, armed = true, peekT = 0;
+  function showPeek() {
+    if (!window.Ovel || !Ovel.render) return;
+    if (!peek) {
+      peek = document.createElement('div'); peek.id = 'ovPeek'; peek.setAttribute('aria-hidden', 'true'); Ovel.render(peek, 'listening'); peek.removeAttribute('role');
+      peek.addEventListener('click', function () { clearTimeout(peekT); peekT = setTimeout(hidePeek, 1400); });
+      document.body.appendChild(peek); void peek.offsetWidth;
+    }
+    var bar = document.querySelector('.obar'); peek.style.bottom = (bar && bar.offsetHeight && getComputedStyle(bar).display !== 'none') ? bar.offsetHeight + 'px' : '0';
+    peek.classList.add('up'); clearTimeout(peekT); peekT = setTimeout(hidePeek, 2800);
+  }
+  function hidePeek() { if (peek) peek.classList.remove('up'); }
+  addEventListener('scroll', function () {
+    var left = document.documentElement.scrollHeight - innerHeight - scrollY;
+    if (document.documentElement.scrollHeight < innerHeight * 1.6) return; // short pages: skip
+    if (armed && left < 40) { armed = false; showPeek(); }
+    else if (!armed && left > innerHeight * .8) armed = true;
+  }, { passive: true });
   document.addEventListener('pointermove', track, { passive: true });
   document.addEventListener('pointerdown', track, { passive: true }); // phones: eyes glance at each tap
 })();
