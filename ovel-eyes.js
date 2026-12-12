@@ -1,5 +1,5 @@
 /* Ovel notices you (Dec 12, 2026): his eyes follow the mouse (and glance at each tap on phones), he watches you type and nods along,
-   drift back to his usual look-around after 3s idle, he gives a happy hop when clicked, waves when you scroll back to the top, dozes off after 25s idle, smiles at plan buttons, spins if you type "ovel", and stretches when you press and hold him.
+   drift back to his usual look-around after 3s idle, he gives a happy hop when clicked, waves when you scroll back to the top, dozes off after 25s idle, smiles at plan buttons, spins if you type "ovel", stretches when you press and hold him, can be dragged around, winks on double-click, and click ripples spread from empty spots.
    Loaded after ovel.js. Off when reduced motion is set. */
 (function () {
   var st = document.createElement('style');
@@ -14,7 +14,7 @@
     if (!t) return;
     var core = t.querySelector('.core, .ovel');
     if (!core || !t.querySelector('.ov-eyes')) return;
-    if (window.__ovStretched) { window.__ovStretched = false; return; } // a long press already did the stretch
+    if (window.__ovStretched) { window.__ovStretched = false; e.preventDefault(); e.stopPropagation(); return; } // after a stretch or a drag, don't also open the chat
     core.classList.remove('ov-hop'); void core.getBBox; core.getBoundingClientRect();
     core.classList.add('ov-hop');
     setTimeout(function () { core.classList.remove('ov-hop'); }, 750);
@@ -141,24 +141,40 @@
 
   // A circle, stretching further: press and hold Ovel and he stretches wide like a rubber band; let go and he boings back.
   st.textContent += '@keyframes ovBoing{0%{scale:var(--sx) var(--sy)}30%{scale:.86 1.12}50%{scale:1.07 .95}70%{scale:.97 1.03}100%{scale:1 1}}' +
-    '.ov-boing{animation:ovBoing .7s cubic-bezier(.3,.7,.3,1)}.ov-stretchy{cursor:grab;touch-action:manipulation}';
+    '.ov-boing{animation:ovBoing .7s cubic-bezier(.3,.7,.3,1)}.ov-stretchy{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}.ov-dragging{cursor:grabbing;position:relative;z-index:60;filter:drop-shadow(0 18px 22px rgba(31,26,23,.22))}';
   document.querySelectorAll('.ov-eyes').forEach(function (g) { var v = g.ownerSVGElement; if (v && v.getBoundingClientRect().width > 60) v.classList.add('ov-stretchy'); });
   var hold = null;
+  document.addEventListener('dragstart', function (e) { if (e.target.closest && e.target.closest('.ov-stretchy')) e.preventDefault(); }, true);
   document.addEventListener('pointerdown', function (e) {
     var svg = e.target.closest && e.target.closest('svg'); if (!svg || !svg.querySelector('.ov-eyes')) return;
     if (svg.getBoundingClientRect().width < 60) return; // not the tiny chat-button face
+    if (e.button) return; e.preventDefault(); // stops the browser's own drag/select so he can be moved
     var t0 = performance.now(); svg.classList.remove('ov-boing'); svg.style.transformOrigin = '50% 50%';
-    hold = { svg: svg, raf: 0, sx: 1, sy: 1, t0: t0 };
+    hold = { svg: svg, raf: 0, sx: 1, sy: 1, t0: t0, x0: e.clientX, y0: e.clientY, tx: +(svg.dataset.tx || 0), ty: +(svg.dataset.ty || 0), drag: false };
     (function grow(now) {
-      if (!hold) return;
+      if (!hold || hold.drag) return;
       var k = Math.min(Math.max(now - t0 - 120, 0) / 1100, 1), e2 = 1 - Math.pow(1 - k, 2);
       hold.sx = 1 + .6 * e2; hold.sy = 1 - .2 * e2;
       svg.style.scale = hold.sx.toFixed(3) + ' ' + hold.sy.toFixed(3); // scale composes with any running float animation
       hold.raf = requestAnimationFrame(grow);
     })(t0);
   });
+  // Move him: press and slide (instead of holding still) and Ovel follows your finger or mouse. He stays where you drop him.
+  document.addEventListener('pointermove', function (e) {
+    if (!hold) return;
+    var dx = e.clientX - hold.x0, dy = e.clientY - hold.y0;
+    if (!hold.drag) {
+      if (Math.hypot(dx, dy) < 7) return;
+      hold.drag = true; cancelAnimationFrame(hold.raf); hold.sx = 1.08; hold.sy = .94;
+      hold.svg.style.scale = '1.08 .94'; hold.svg.classList.add('ov-dragging');
+    }
+    var tx = hold.tx + dx, ty = hold.ty + dy;
+    hold.svg.style.translate = tx.toFixed(1) + 'px ' + ty.toFixed(1) + 'px';
+    hold.svg.dataset.ntx = tx; hold.svg.dataset.nty = ty;
+  }, { passive: true, capture: true });
   function letGo() {
     if (!hold) return; var h = hold; hold = null; cancelAnimationFrame(h.raf);
+    if (h.drag) { h.svg.dataset.tx = h.svg.dataset.ntx; h.svg.dataset.ty = h.svg.dataset.nty; h.svg.classList.remove('ov-dragging'); window.__ovStretched = true; }
     if (performance.now() - h.t0 > 260) window.__ovStretched = true;
     h.svg.style.setProperty('--sx', h.sx); h.svg.style.setProperty('--sy', h.sy); h.svg.style.scale = '';
     void h.svg.getBoundingClientRect(); h.svg.classList.add('ov-boing');
@@ -166,6 +182,29 @@
     setTimeout(function () { window.__ovStretched = false; }, 400);
   }
   ['pointerup', 'pointercancel', 'blur'].forEach(function (ev) { addEventListener(ev, letGo); });
+
+  // Double-click (or double-tap) Ovel and he winks.
+  st.textContent += '.ov-wink{animation:none!important;transform-box:fill-box;transform-origin:50% 50%;transform:scaleY(.12)!important;transition:transform .08s}';
+  document.addEventListener('dblclick', function (e) {
+    var svg = e.target.closest && e.target.closest('svg'); if (!svg || !svg.querySelector('.ov-eyes')) return;
+    var eyes = svg.querySelectorAll('.ov-eye'); var eye = eyes[eyes.length - 1]; if (!eye) return;
+    eye.classList.add('ov-wink'); setTimeout(function () { eye.classList.remove('ov-wink'); }, 380);
+  }, true);
+  // Click the empty part of a section with Ovel in it and an oval ripple spreads out from that spot.
+  st.textContent += '@keyframes ovRip{0%{opacity:.9;transform:translate(-50%,-50%) scale(.2)}100%{opacity:0;transform:translate(-50%,-50%) scale(9)}}' +
+    '.ov-rip{position:fixed;width:44px;height:28px;border:2px solid #E8651A;border-radius:50%;pointer-events:none;z-index:5;animation:ovRip 1.1s cubic-bezier(.2,.6,.3,1) forwards}' +
+    '.ov-rip.b{animation-delay:.14s;opacity:0;border-color:rgba(232,101,26,.5)}';
+  document.addEventListener('click', function (e) {
+    var t = e.target; if (!t.closest || t.closest('a,button,input,textarea,select,label,svg,video,iframe,img,[role],form,nav,.askbox')) return;
+    if ((t.textContent || '').trim() && t.children.length === 0) return; // clicked on words
+    if (String(window.getSelection && getSelection())) return;
+    var sec = t.closest('section,header,main'); if (!sec || !sec.querySelector('.ov-eyes')) return;
+    ['a', 'b'].forEach(function (k) {
+      var r = document.createElement('span'); r.className = 'ov-rip' + (k === 'b' ? ' b' : ''); r.setAttribute('aria-hidden', 'true');
+      r.style.left = e.clientX + 'px'; r.style.top = e.clientY + 'px'; document.body.appendChild(r);
+      setTimeout(function () { r.remove(); }, 1400);
+    });
+  });
   document.addEventListener('pointermove', track, { passive: true });
   document.addEventListener('pointerdown', track, { passive: true }); // phones: eyes glance at each tap
 })();
