@@ -1,4 +1,4 @@
-/* Ovel notices you (Dec 12, 2026): his eyes follow the mouse (and glance at each tap on phones),
+/* Ovel notices you (Dec 12, 2026): his eyes follow the mouse (and glance at each tap on phones), he watches you type and nods along,
    drift back to his usual look-around after 3s idle, and he gives a happy hop when clicked.
    Loaded after ovel.js. Off when reduced motion is set. */
 (function () {
@@ -44,6 +44,19 @@
       eyes().forEach(function (g) { g.style.transition = 'transform .5s ease'; g.style.transform = ''; setTimeout(function () { g.style.animation = ''; }, 500); });
     }, 3000);
   }
+  // Ovel reads along: when you type in any box, his eyes go to it and he gives a tiny nod per keystroke.
+  st.textContent += '@keyframes ovNod{0%,100%{transform:translateY(0)}50%{transform:translateY(4%)}}.ov-nod{transform-box:fill-box;animation:ovNod .22s ease-out}';
+  var nodT = 0;
+  document.addEventListener('input', function (e) {
+    var f = e.target; if (!f || !/^(INPUT|TEXTAREA)$/.test(f.tagName) || f.type === 'password') return;
+    var r = f.getBoundingClientRect();
+    track({ clientX: r.left + Math.min(r.width * 0.25 + (f.value || '').length * 7, r.width - 10), clientY: r.top + r.height / 2 });
+    if (Date.now() - nodT < 180) return; nodT = Date.now();
+    document.querySelectorAll('.ov-eyes').forEach(function (g) {
+      var core = g.ownerSVGElement && g.ownerSVGElement.querySelector('.core, .ovel'); if (!core) return;
+      core.classList.remove('ov-nod'); void core.getBoundingClientRect(); core.classList.add('ov-nod');
+    });
+  }, true);
   document.addEventListener('pointermove', track, { passive: true });
   document.addEventListener('pointerdown', track, { passive: true }); // phones: eyes glance at each tap
 })();
