@@ -29,7 +29,10 @@
     var c = g(CK); if (typeof c === "string" && c.trim()) return c.trim().slice(0, 30);
     var u = window.OvelAuth && OvelAuth.user ? OvelAuth.user() : null;
     var n = u && u.name ? String(u.name).trim().split(/\s+/)[0] : "";
-    return /@|\d/.test(n) ? "" : n.slice(0, 30);
+    var loc = u && u.email ? String(u.email).split("@")[0].toLowerCase() : "";
+    // Email sign-ins fill the name with the part before the @ (e.g. "hello"): never greet with that.
+    if (!n || /@|\d|[._]/.test(n) || n.toLowerCase() === loc || /^(hello|hi|info|admin|contact|support|team|office|sales|mail|me|owner|billing|accounts?|hola|ventas|oficina)$/i.test(n)) return "";
+    return n.slice(0, 30);
   }
   function lastChat() {
     var lang = es ? "es" : "en", base = "ovel-app-past-" + lang;
