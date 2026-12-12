@@ -1,5 +1,5 @@
 /* Ovel notices you (Dec 12, 2026): his eyes follow the mouse (and glance at each tap on phones), he watches you type and nods along,
-   drift back to his usual look-around after 3s idle, and he gives a happy hop when clicked.
+   drift back to his usual look-around after 3s idle, he gives a happy hop when clicked, waves when you scroll back to the top, and dozes off after 25s idle.
    Loaded after ovel.js. Off when reduced motion is set. */
 (function () {
   var st = document.createElement('style');
@@ -57,6 +57,57 @@
       core.classList.remove('ov-nod'); void core.getBoundingClientRect(); core.classList.add('ov-nod');
     });
   }, true);
+
+  // Hello again: scroll far down, come back to the top, and Ovel gives a little wiggle wave.
+  st.textContent += '@keyframes ovWave{0%,100%{transform:rotate(0)}20%{transform:rotate(-9deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(4deg)}}.ov-wave{transform-box:fill-box;transform-origin:50% 90%;animation:ovWave .9s ease-in-out}' +
+    // Dozing: after 25s with no input his eyes close to sleepy slits and a small z floats up; any input wakes him.
+    '.ov-doze .ov-eyes{animation:none!important;transform:none!important}.ov-doze .ov-eye{animation:none!important;transform-box:fill-box;transform-origin:50% 50%;transform:scaleY(.16)!important;transition:transform .6s ease}' +
+    '.ov-eye{transition:transform .15s ease}' +
+    '@keyframes ovZ{0%{opacity:0;transform:translate(0,0) scale(.6)}25%{opacity:1}100%{opacity:0;transform:translate(14px,-26px) scale(1.1)}}' +
+    '.ov-z{position:fixed;pointer-events:none;font:800 22px/1 system-ui,sans-serif;color:#E8651A;z-index:60;animation:ovZ 2.4s ease-out forwards}';
+  var deep = false;
+  addEventListener('scroll', function () {
+    var y = scrollY;
+    if (y > 900) deep = true;
+    else if (y < 60 && deep) {
+      deep = false;
+      document.querySelectorAll('.ov-eyes').forEach(function (g) {
+        var svg = g.ownerSVGElement; if (!svg) return;
+        var r = svg.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+        var core = svg.querySelector('.core, .ovel') || svg;
+        core.classList.remove('ov-wave'); void core.getBoundingClientRect(); core.classList.add('ov-wave');
+        setTimeout(function () { core.classList.remove('ov-wave'); }, 950);
+      });
+    }
+  }, { passive: true });
+  var dozeT = 0, zT = 0;
+  function visibleFaces() {
+    var out = [];
+    document.querySelectorAll('.ov-eyes').forEach(function (g) {
+      var svg = g.ownerSVGElement; if (!svg) return;
+      var r = svg.getBoundingClientRect(); if (r.width > 30 && r.bottom > 0 && r.top < innerHeight) out.push(svg);
+    });
+    return out;
+  }
+  function puffZ() {
+    visibleFaces().slice(0, 1).forEach(function (svg) {
+      var r = svg.getBoundingClientRect(), z = document.createElement('span');
+      z.className = 'ov-z'; z.textContent = 'z'; z.setAttribute('aria-hidden', 'true');
+      z.style.left = (r.right - r.width * 0.2) + 'px'; z.style.top = (r.top + r.height * 0.15) + 'px';
+      document.body.appendChild(z); setTimeout(function () { z.remove(); }, 2500);
+    });
+  }
+  function wake() {
+    clearTimeout(dozeT); clearInterval(zT); zT = 0;
+    document.querySelectorAll('.ov-doze').forEach(function (s) { s.classList.remove('ov-doze'); });
+    dozeT = setTimeout(function () {
+      if (document.hidden) return wake();
+      visibleFaces().forEach(function (svg) { svg.classList.add('ov-doze'); });
+      puffZ(); zT = setInterval(puffZ, 2600);
+    }, 25000);
+  }
+  ['pointermove', 'pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) { addEventListener(ev, wake, { passive: true }); });
+  wake();
   document.addEventListener('pointermove', track, { passive: true });
   document.addEventListener('pointerdown', track, { passive: true }); // phones: eyes glance at each tap
 })();
