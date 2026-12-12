@@ -1,0 +1,12 @@
+/* Ovelani site-wide polish (Dec 12, 2026): rings stretching from each page hero, calmer labels, sharper headlines. Layouts unchanged.
+   Loaded on every page next to consent.js. Homepage keeps its own <style id="glow2">. */
+.kicker{text-transform:none!important;letter-spacing:0!important;font-size:15px!important;font-weight:600}
+.pg-hero{position:relative;isolation:isolate}
+.pg-hero h1{letter-spacing:-.035em;line-height:1;font-size:clamp(40px,5.4vw,68px)}
+.pg-hero::after{content:"";position:absolute;z-index:-1;pointer-events:none;left:118%;top:46%;width:1100px;height:740px;transform:translate(-50%,-50%);background:repeating-radial-gradient(ellipse 50% 50% at 50% 50%,transparent 0 46px,rgba(232,101,26,.14) 47px 48px,transparent 49px 94px);-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 10%,transparent 70%)}
+.pg-hero::before{content:"";position:absolute;z-index:-1;pointer-events:none;left:118%;top:46%;width:96px;height:64px;transform:translate(-50%,-50%);border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='72 51.5 56 37'%3E%3Cellipse cx='100' cy='70' rx='28' ry='18.5' fill='%23E8651A'/%3E%3Cellipse cx='92' cy='67.2' rx='3.2' ry='4.2' fill='%231F1A17'/%3E%3Cellipse cx='108' cy='67.2' rx='3.2' ry='4.2' fill='%231F1A17'/%3E%3Cpath d='M93 76.3 Q100 81.9 107 76.3' fill='none' stroke='%231F1A17' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;box-shadow:0 0 0 16px rgba(232,101,26,.12),0 20px 44px rgba(232,101,26,.35)}
+@media (prefers-reduced-motion:no-preference){.pg-hero::after{animation:ovReach 2.2s cubic-bezier(.2,.7,.2,1) both}@keyframes ovReach{from{opacity:0;transform:translate(-50%,-50%) scale(.5)}}}
+@media (max-width:1199px){.pg-hero::after,.pg-hero::before{display:none}}
+.btn:not(.dark){box-shadow:0 10px 26px -10px rgba(232,101,26,.65)}
+a:focus-visible,button:focus-visible{outline:3px solid #E8651A;outline-offset:3px}
+input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none;border-color:#E8651A!important;box-shadow:0 0 0 4px rgba(232,101,26,.18)!important}
