@@ -198,6 +198,35 @@ function ovelBiz() {
     setTimeout(function () { input.focus(); }, 50);
   }
   window.OvelChat = { open: open, ask: function (q) { open(); setTimeout(function () { ask(q); }, 60); } };
+  // Select any text on the page and an "Ask Ovel" pill pops up above it; tap it and Ovel explains that bit (normal sign-in rules apply).
+  (function () {
+    var es = /^es/.test(document.documentElement.lang || ""), pill = document.createElement("button"), picked = "";
+    pill.type = "button"; pill.className = "ovc-sel"; pill.innerHTML = '<span class="ovc-sel-o" aria-hidden="true"></span>' + (es ? "Pregúntale a Ovel" : "Ask Ovel");
+    var css = document.createElement("style");
+    css.textContent = ".ovc-sel{position:fixed;z-index:9989;display:none;align-items:center;gap:7px;padding:8px 14px 8px 10px;border:0;border-radius:999px;background:#1F1A17;color:#FFFDF9;font:600 13.5px/1 Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 28px -8px rgba(31,26,23,.5);translate:-50% 0;opacity:1;scale:1;transition:opacity .16s,scale .16s,display .16s allow-discrete}" +
+      ".ovc-sel.on{display:inline-flex}@starting-style{.ovc-sel.on{opacity:0;scale:.85}}.ovc-sel:hover{background:#E8651A}.ovc-sel:focus-visible{outline:3px solid #E8651A;outline-offset:2px}" +
+      ".ovc-sel-o{width:18px;height:12px;border-radius:50%;background:#E8651A;box-shadow:0 0 0 2px rgba(232,101,26,.35)}.ovc-sel:hover .ovc-sel-o{background:#FFFDF9}" +
+      ".ovc-sel::after{content:'';position:absolute;left:50%;bottom:-5px;width:10px;height:10px;background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:2px}" +
+      "@media print{.ovc-sel{display:none!important}}";
+    document.head.appendChild(css); document.body.appendChild(pill);
+    function hide() { pill.classList.remove("on"); }
+    function check() {
+      var s = window.getSelection && getSelection(); if (!s || s.isCollapsed || !s.rangeCount) return hide();
+      var t = String(s).replace(/\s+/g, " ").trim(), r = s.getRangeAt(0), el = r.commonAncestorContainer; if (el.nodeType !== 1) el = el.parentElement;
+      if (t.length < 3 || t.length > 400 || !el || el.closest("input,textarea,[contenteditable],.ovc-panel,.ovc-sel,nav,header,footer,form")) return hide();
+      var b = r.getBoundingClientRect(); if (!b.width) return hide();
+      picked = t; pill.style.left = Math.max(70, Math.min(innerWidth - 70, b.left + b.width / 2)) + "px";
+      var y = b.top - 46; pill.style.top = (y < 8 ? b.bottom + 12 : y) + "px"; pill.classList.add("on");
+    }
+    var tm = 0;
+    document.addEventListener("selectionchange", function () { clearTimeout(tm); tm = setTimeout(check, 220); });
+    addEventListener("scroll", hide, { passive: true }); addEventListener("resize", hide);
+    pill.addEventListener("pointerdown", function (e) { e.preventDefault(); }); // keep the selection while clicking
+    pill.addEventListener("click", function () {
+      hide(); var q = (es ? "Explícame esto en palabras simples: “" : "Explain this in simple terms: “") + picked.slice(0, 400) + "”";
+      if (getSelection) getSelection().removeAllRanges(); window.OvelChat.ask(q);
+    });
+  })();
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest('a[href$="#ask-ovel"]');
     if (a) { e.preventDefault(); open(); }
