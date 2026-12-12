@@ -1,5 +1,5 @@
 /* Ovel notices you (Dec 12, 2026): his eyes follow the mouse (and glance at each tap on phones), he watches you type and nods along,
-   drift back to his usual look-around after 3s idle, he gives a happy hop when clicked, waves when you scroll back to the top, dozes off after 25s idle, smiles at plan buttons, spins if you type "ovel", stretches when you press and hold him, can be dragged around, winks on double-click, and click ripples spread from empty spots.
+   drift back to his usual look-around after 3s idle, he gives a happy hop when clicked, waves when you scroll back to the top, dozes off after 25s idle, smiles at plan buttons, spins if you type "ovel", stretches when you press and hold him, can be dragged around, winks on double-click, can be thrown (bounces off edges), gets dizzy when shaken, and click ripples spread from empty spots.
    Loaded after ovel.js. Off when reduced motion is set. */
 (function () {
   var st = document.createElement('style');
@@ -172,6 +172,12 @@
     var tx = hold.tx + dx, ty = hold.ty + dy;
     hold.svg.style.translate = tx.toFixed(1) + 'px ' + ty.toFixed(1) + 'px';
     hold.svg.dataset.ntx = tx; hold.svg.dataset.nty = ty;
+    // remember the last moves so a quick release can throw him, and count fast back-and-forth shakes
+    var now = performance.now(), tr = hold.trail || (hold.trail = []);
+    tr.push([now, e.clientX, e.clientY]); while (tr.length > 2 && now - tr[0][0] > 90) tr.shift();
+    var dirx = Math.sign(e.clientX - (hold.lx == null ? e.clientX : hold.lx)); hold.lx = e.clientX;
+    if (dirx && hold.dir && dirx !== hold.dir) { (hold.flips = hold.flips || []).push(now); hold.flips = hold.flips.filter(function (t) { return now - t < 900; }); if (hold.flips.length >= 5) { dizzy(hold.svg); hold.flips = []; } }
+    if (dirx) hold.dir = dirx;
   }, { passive: true, capture: true });
   function capt(svg, hide) { // the "Meet Ovel." words under him leave while he's away, and come back when he's dropped home
     var box = svg.closest('.mark-wrap') || svg.parentElement, cap = box && box.querySelector('.mark-cap');
@@ -186,6 +192,10 @@
     if (!hold) return; var h = hold; hold = null; cancelAnimationFrame(h.raf);
     if (h.drag && Math.hypot(+h.svg.dataset.ntx, +h.svg.dataset.nty) < 50) { h.svg.dataset.ntx = h.svg.dataset.nty = 0; h.svg.style.translate = ''; capt(h.svg, false); } // dropped back home: snap in, words return
     if (h.drag) { h.svg.dataset.tx = h.svg.dataset.ntx; h.svg.dataset.ty = h.svg.dataset.nty; h.svg.classList.remove('ov-dragging'); document.documentElement.classList.remove('ov-nosel'); window.__ovStretched = true; }
+    if (h.drag && h.trail && h.trail.length > 1) { // a quick flick throws him
+      var a = h.trail[0], z = h.trail[h.trail.length - 1], dt = Math.max(z[0] - a[0], 8);
+      if (performance.now() - z[0] < 60) fling(h.svg, (z[1] - a[1]) / dt, (z[2] - a[2]) / dt);
+    }
     if (performance.now() - h.t0 > 260) window.__ovStretched = true;
     h.svg.style.setProperty('--sx', h.sx); h.svg.style.setProperty('--sy', h.sy); h.svg.style.scale = '';
     void h.svg.getBoundingClientRect(); h.svg.classList.add('ov-boing');
@@ -194,6 +204,44 @@
   }
   ['pointerup', 'pointercancel', 'blur'].forEach(function (ev) { addEventListener(ev, letGo); });
 
+
+  // Throw: he keeps flying, bounces off the screen edges and slides to a stop.
+  function fling(svg, vx, vy) {
+    var sp = Math.hypot(vx, vy); if (sp < 0.6) return;
+    var cap = 3.2; if (sp > cap) { vx *= cap / sp; vy *= cap / sp; }
+    var tx = +svg.dataset.tx || 0, ty = +svg.dataset.ty || 0, last = performance.now(), core = svg.querySelector('.core, .ovel') || svg;
+    capt(svg, true);
+    (function step(now) {
+      var dt = Math.min(now - last, 32); last = now;
+      tx += vx * dt; ty += vy * dt;
+      svg.style.translate = tx.toFixed(1) + 'px ' + ty.toFixed(1) + 'px';
+      var r = core.getBoundingClientRect(), W = document.documentElement.clientWidth, H = innerHeight;
+      if (r.left < 0 && vx < 0) { vx = -vx * .72; tx -= r.left; squish(svg, '.8 1.12'); }
+      if (r.right > W && vx > 0) { vx = -vx * .72; tx -= r.right - W; squish(svg, '.8 1.12'); }
+      if (r.top < 0 && vy < 0) { vy = -vy * .72; ty -= r.top; squish(svg, '1.12 .8'); }
+      if (r.bottom > H && vy > 0) { vy = -vy * .72; ty -= r.bottom - H; squish(svg, '1.12 .8'); }
+      var f = Math.pow(.9965, dt); vx *= f; vy *= f;
+      svg.dataset.tx = svg.dataset.ntx = tx; svg.dataset.ty = svg.dataset.nty = ty;
+      if (Math.hypot(vx, vy) > .03 && !hold) requestAnimationFrame(step);
+    })(last);
+  }
+  function squish(svg, sc) { svg.classList.remove('ov-boing'); svg.style.scale = sc; setTimeout(function () { svg.style.scale = ''; svg.style.setProperty('--sx', sc.split(' ')[0]); svg.style.setProperty('--sy', sc.split(' ')[1]); void svg.getBoundingClientRect(); svg.classList.add('ov-boing'); setTimeout(function () { svg.classList.remove('ov-boing'); }, 720); }, 70); }
+  // Shake him hard and he gets dizzy for a moment.
+  st.textContent += '@keyframes ovDizzy{0%{transform:rotate(0) scale(1,.75)}100%{transform:rotate(360deg) scale(1,.75)}}.ov-dizzy .ov-eye{animation:ovDizzy .45s linear infinite!important;transform-box:fill-box;transform-origin:50% 50%}' +
+    '@keyframes ovWob{0%,100%{rotate:0deg}25%{rotate:-7deg}75%{rotate:7deg}}.ov-dizzy .core,.ov-dizzy .ovel{transform-box:fill-box;transform-origin:50% 50%;animation:ovWob .5s ease-in-out 3}';
+  st.textContent += '.ov-dizzy .ov-eye{opacity:0}@keyframes ovSpinEye{to{transform:rotate(360deg)}}.ov-spiral{transform-box:fill-box;transform-origin:50% 50%;animation:ovSpinEye .6s linear infinite;fill:none;stroke-linecap:round}';
+  function dizzy(svg) {
+    if (svg.classList.contains('ov-dizzy')) return; svg.classList.add('ov-dizzy');
+    var NS = 'http://www.w3.org/2000/svg', g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'ov-spirals');
+    [].forEach.call(svg.querySelectorAll('.ov-eye'), function (eye) { // swap each eye for a little spinning spiral
+      var cx = +eye.getAttribute('cx'), cy = +eye.getAttribute('cy'), R = (+eye.getAttribute('ry') || 4) * 1.15, pts = [];
+      for (var a = 0; a <= 6 * Math.PI; a += .3) { var r = R * a / (6 * Math.PI); pts.push((cx + r * Math.cos(a)).toFixed(2) + ',' + (cy + r * Math.sin(a)).toFixed(2)); }
+      var pl = document.createElementNS(NS, 'polyline'); pl.setAttribute('points', pts.join(' ')); pl.setAttribute('class', 'ov-spiral');
+      pl.setAttribute('stroke', eye.getAttribute('fill') || '#1F1A17'); pl.setAttribute('stroke-width', (R / 4).toFixed(2)); g.appendChild(pl);
+    });
+    var core = svg.querySelector('.core, .ovel') || svg; core.appendChild(g);
+    setTimeout(function () { svg.classList.remove('ov-dizzy'); g.remove(); }, 1700);
+  }
   // Double-click (or double-tap) Ovel and he winks.
   st.textContent += '.ov-wink{animation:none!important;transform-box:fill-box;transform-origin:50% 50%;transform:scaleY(.12)!important;transition:transform .08s}';
   document.addEventListener('dblclick', function (e) {
