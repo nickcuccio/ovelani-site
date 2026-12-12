@@ -141,7 +141,7 @@
 
   // A circle, stretching further: press and hold Ovel and he stretches wide like a rubber band; let go and he boings back.
   st.textContent += '@keyframes ovBoing{0%{scale:var(--sx) var(--sy)}30%{scale:.86 1.12}50%{scale:1.07 .95}70%{scale:.97 1.03}100%{scale:1 1}}' +
-    '.ov-boing{animation:ovBoing .7s cubic-bezier(.3,.7,.3,1)}.ov-stretchy{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}.ov-dragging{cursor:grabbing}.ov-below{position:relative;z-index:1}.ov-above{position:relative;z-index:3}.ov-above,.ov-above *{pointer-events:none}.ov-above a,.ov-above button,.ov-above input,.ov-above textarea,.ov-above select,.ov-above label{pointer-events:auto}html.ov-nosel,html.ov-nosel *{-webkit-user-select:none!important;user-select:none!important}';
+    '.ov-boing{animation:ovBoing .7s cubic-bezier(.3,.7,.3,1)}.ov-stretchy{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}.ov-dragging{cursor:grabbing}.ov-below{position:relative;z-index:1}.ov-capgone{opacity:0!important;transform:translateY(6px);transition:opacity .25s,transform .25s}.mark-cap{transition:opacity .35s,transform .35s}.ov-above{position:relative;z-index:3}.ov-above,.ov-above *{pointer-events:none}.ov-above a,.ov-above button,.ov-above input,.ov-above textarea,.ov-above select,.ov-above label{pointer-events:auto}html.ov-nosel,html.ov-nosel *{-webkit-user-select:none!important;user-select:none!important}';
   document.querySelectorAll('.ov-eyes').forEach(function (g) { var v = g.ownerSVGElement; if (v && v.getBoundingClientRect().width > 60) v.classList.add('ov-stretchy'); });
   var hold = null;
   document.addEventListener('dragstart', function (e) { if (e.target.closest && e.target.closest('.ov-stretchy')) e.preventDefault(); }, true);
@@ -166,13 +166,17 @@
     if (!hold.drag) {
       if (Math.hypot(dx, dy) < 7) return;
       hold.drag = true; cancelAnimationFrame(hold.raf); hold.sx = 1.08; hold.sy = .94;
-      hold.svg.style.scale = '1.08 .94'; hold.svg.classList.add('ov-dragging'); lift(hold.svg); // the words stay on top, so dragging him never hides them
+      hold.svg.style.scale = '1.08 .94'; hold.svg.classList.add('ov-dragging'); lift(hold.svg); capt(hold.svg, true); // the words stay on top, so dragging him never hides them
       var sel = window.getSelection && getSelection(); if (sel && sel.removeAllRanges) sel.removeAllRanges(); document.documentElement.classList.add('ov-nosel');
     }
     var tx = hold.tx + dx, ty = hold.ty + dy;
     hold.svg.style.translate = tx.toFixed(1) + 'px ' + ty.toFixed(1) + 'px';
     hold.svg.dataset.ntx = tx; hold.svg.dataset.nty = ty;
   }, { passive: true, capture: true });
+  function capt(svg, hide) { // the "Meet Ovel." words under him leave while he's away, and come back when he's dropped home
+    var box = svg.closest('.mark-wrap') || svg.parentElement, cap = box && box.querySelector('.mark-cap');
+    if (cap) cap.classList.toggle('ov-capgone', hide);
+  }
   function lift(svg) { // put every neighbouring column (headline, text, buttons) above Ovel's column
     var box = svg.closest('.mark-wrap') || svg.parentElement, row = box.parentElement; if (!row || box.classList.contains('ov-below')) return;
     box.classList.add('ov-below');
@@ -180,6 +184,7 @@
   }
   function letGo() {
     if (!hold) return; var h = hold; hold = null; cancelAnimationFrame(h.raf);
+    if (h.drag && Math.hypot(+h.svg.dataset.ntx, +h.svg.dataset.nty) < 50) { h.svg.dataset.ntx = h.svg.dataset.nty = 0; h.svg.style.translate = ''; capt(h.svg, false); } // dropped back home: snap in, words return
     if (h.drag) { h.svg.dataset.tx = h.svg.dataset.ntx; h.svg.dataset.ty = h.svg.dataset.nty; h.svg.classList.remove('ov-dragging'); document.documentElement.classList.remove('ov-nosel'); window.__ovStretched = true; }
     if (performance.now() - h.t0 > 260) window.__ovStretched = true;
     h.svg.style.setProperty('--sx', h.sx); h.svg.style.setProperty('--sy', h.sy); h.svg.style.scale = '';
