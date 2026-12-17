@@ -266,6 +266,7 @@ a.card.svc{display:block;color:inherit;text-decoration:none;cursor:pointer}a.car
 .hero .cta.askbox .btn.orange{flex:none;min-height:56px;padding:0 28px;font-size:18px;font-weight:700;border-radius:18px;box-shadow:0 8px 22px rgba(232,101,26,.32)}
 .hero p.asknext{margin:14px 0 0 6px;font-size:15px;color:#6B5F55}
 .hero p.asknext a{color:#1F1A17;font-weight:600;text-decoration:none;border-bottom:1px solid #C9B79C;white-space:nowrap}.hero p.asknext a.callpill{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;margin:0 12px 10px 0;border:1.5px solid #E8651A;border-radius:999px;color:#C2510F;font-weight:700;border-bottom:1.5px solid #E8651A}.hero p.asknext a.callpill:hover{background:#E8651A;color:#fff}
+.hero p.buyrow{margin:0 0 14px}.hero p.buyrow a.callpill{background:#E8651A;color:#fff;border-color:#E8651A;margin:0}.hero p.buyrow a.callpill:hover{background:#B8470C;border-color:#B8470C}
 @media(max-width:700px){.hero .cta.askbox{flex-direction:column!important;align-items:stretch!important;padding:14px;border-radius:22px}.hero .cta.askbox textarea{min-height:56px;padding:4px 4px}.hero .cta.askbox .btn.orange{width:100%}}
 </style>
 <link rel="stylesheet" href="/glow.css?v=6"><script src="/consent.js?v=3" defer></script>
@@ -313,15 +314,16 @@ a.card.svc{display:block;color:inherit;text-decoration:none;cursor:pointer}a.car
 <main id="top">
   <div class="wrap hero">
     <div>
-      <div class="kicker">Consultoría de IA</div>
-      <h1>Lo Que la IA Puede Quitarte de Encima.</h1>
-      <p>Encontramos dónde encaja la IA, lo planeamos y lo instalamos. Planes desde $149, sin contratos.</p>
+      <div class="kicker">Consultoría de IA Independiente</div>
+      <h1>Olvida a las Grandes Firmas. Pon la IA a Trabajar para Ti.</h1>
+      <p>Las grandes consultoras cobran precios de gran consultora. Nosotros somos una firma pequeña e independiente: trabajas con Nick, el fundador, y Ovel hace el trabajo pesado. Tu plan de IA en 48 horas, $149 pago único. Sin contratos.</p>
+      <p class="asknext buyrow"><a class="callpill" href="https://buy.stripe.com/28E00k3Bp8Wt1fQb3n9IQ00" rel="noopener">Quiero Mi Plan de IA, $149</a></p>
       <form class="cta askbox" id="heroAsk" action="/es/app/" method="get" role="search">
         <label for="heroQ" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Pregúntele a Ovel sobre su negocio…</label>
         <textarea id="heroQ" rows="1" maxlength="2000" placeholder="¿Qué te quita más tiempo? Cuéntale a Ovel…"></textarea>
         <button class="btn orange" type="submit">Preguntar →</button>
       </form>
-      <p class="asknext"><a href="#pricing">Ver Planes</a> · <a href="/es/app/">Abrir la app de Ovel</a></p>
+      <p class="asknext"><a href="#pricing">Ver Todos los Planes</a> · <a href="/es/app/">Abrir la app de Ovel</a></p>
       <script>(function(){var f=document.getElementById('heroAsk'),q=document.getElementById('heroQ');
 q.addEventListener('input',function(){q.style.height='auto';q.style.height=Math.min(q.scrollHeight,180)+'px'});
 q.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();f.requestSubmit?f.requestSubmit():f.submit()}});
@@ -476,6 +478,7 @@ f.addEventListener('submit',function(e){var v=q.value.trim();if(!v){e.preventDef
           <a class="btn" href="https://buy.stripe.com/9B614o7RF2y52jUefz9IQ02" rel="noopener">Ser Socio</a>
         </div>
       </div>
+      <style>.whysmall{max-width:880px;margin:30px auto 0;border:1.5px solid #E8651A;border-radius:18px;background:#FFFDF9;padding:20px 24px}.whysmall h3{margin:0 0 10px;font-family:Sora,Inter,sans-serif;color:#1F1A17}.whysmall ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.whysmall li{font-size:15px;line-height:1.45;color:#3A322C}.whysmall li b{display:block;color:#1F1A17;margin-bottom:2px}.whysmall p{margin:12px 0 0;font-weight:600;color:#B8470C}@media(max-width:700px){.whysmall ul{grid-template-columns:1fr}}</style><div class="whysmall"><h3>¿Por Qué una Firma Pequeña y No una Grande?</h3><ul><li><b>Trabajas con el fundador.</b>No con un equipo junior. Nick es dueño de tu plan y contesta tus correos él mismo.</li><li><b>Precios fijos.</b>Sin cobro por hora, sin facturas sorpresa. Ves el precio antes de pagar.</li><li><b>Sin ataduras.</b>Sin contratos. Los planes mensuales se cancelan cuando quieras.</li></ul><p>Un negocio pequeño con sueños grandes. Tu dinero va a una firma independiente, no a los accionistas de una gran firma.</p></div>
       <div class="ent">
         <div>
           <h3>¿Equipo Más Grande? Construyamos Algo a Medida.</h3>
@@ -669,12 +672,13 @@ t.addEventListener('input',function(){t.style.height='auto';t.style.height=Math.
 </script>
 <script src="/feedback.js?v=2" defer></script><script src="/tap.js?v=2" defer></script>
 <div class="osheet" id="osheet" aria-label="Menu"></div>
-<div class="obar"><a class="o1" href="/es/app/">Abrir Ovel</a><button type="button" class="o2" id="obMenu" aria-expanded="false" aria-controls="osheet">☰ Menú</button><button type="button" class="o2" id="obAsk">Pregúntele</button></div>
+<div class="obar"><a class="o1" href="https://buy.stripe.com/28E00k3Bp8Wt1fQb3n9IQ00" rel="noopener">Mi Plan, $149</a><button type="button" class="o2" id="obMenu" aria-expanded="false" aria-controls="osheet">☰ Menú</button><button type="button" class="o2" id="obAsk">Pregúntele</button></div>
 <script>(function(){var sh=document.getElementById('osheet'),mb=document.getElementById('obMenu');document.querySelectorAll('nav.links a').forEach(function(a){var c=a.cloneNode(true);c.removeAttribute('class');c.removeAttribute('style');sh.appendChild(c)});
 function set(o){document.body.classList.toggle('osheet-open',o);mb.setAttribute('aria-expanded',o)}
 mb.onclick=function(){set(mb.getAttribute('aria-expanded')!=='true')};sh.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});document.addEventListener('click',function(e){if(document.body.classList.contains('osheet-open')&&!e.target.closest('#osheet,#obMenu'))set(false)});
 document.getElementById('obAsk').onclick=function(){var b=document.querySelector('.ovc-btn');if(b)b.click()};
 var t=document.querySelector('.hero .cta');if(t&&'IntersectionObserver'in window)new IntersectionObserver(function(e){document.body.classList.toggle('past-hero',!e[0].isIntersecting&&e[0].boundingClientRect.top<0)}).observe(t);})();</script>
 <script src="/ovel-demo.js?v=2" defer></script>
+<script src="/buybar.js" defer></script>
 </body>
 </html>
