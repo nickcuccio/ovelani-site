@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Startups Write Better Job Descriptions With AI | Ovelani</title>
+<meta name="description" content="A practical way for startups and growing teams to write clear, honest job descriptions with AI that attract the right candidates and filter out the wrong ones.">
+<link rel="canonical" href="https://ovelani.com/guides/how-startups-write-job-descriptions-with-ai.html">
+<meta property="og:site_name" content="Ovelani">
+<meta property="og:title" content="How Startups Write Better Job Descriptions With AI | Ovelani">
+<meta property="og:description" content="A practical way for startups and growing teams to write clear, honest job descriptions with AI that attract the right candidates and filter out the wrong ones.">
+<meta property="og:url" content="https://ovelani.com/guides/how-startups-write-job-descriptions-with-ai.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://ovelani.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ovelani_ai">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#F6EFE3;--cream2:#EADFCB;--line:#E0D2BA;--orange:#E8651A;--burnt:#B8470C;--ink:#1F1A17;--muted:#6B5F55;--body:#3A322C;--white:#FFFDF9}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.65}
+  h1,h2,h3,.brand{font-family:Sora,Inter,sans-serif;letter-spacing:-0.02em;font-weight:600}
+  a{color:var(--burnt)}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  header{border-bottom:1px solid var(--line)}
+  .nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:12px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+  .logo .brand{font-size:24px;letter-spacing:-0.035em}
+  .btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:600;border-radius:999px;padding:12px 22px;background:var(--orange);color:var(--ink);text-decoration:none;min-height:46px}
+  .btn.dark{background:var(--ink);color:var(--cream)}
+  .kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--burnt)}
+  .kicker::before{content:"";width:16px;height:10px;border-radius:50%;background:var(--orange)}
+  .pg-hero{padding:56px 0 28px;max-width:720px}
+  .pg-hero h1{font-size:clamp(34px,5vw,54px);line-height:1.05;margin:12px 0 14px}
+  .pg-hero p{font-size:19px;color:var(--body);margin:0}
+  .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:24px 0 56px}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:28px;position:relative;overflow:hidden}
+  .card::after{content:none}
+  .card h2,.card h3{font-size:22px;margin:0 0 6px}
+  .card p{color:var(--body);margin:0 0 12px}
+  .card ul{margin:0;padding-left:20px;color:var(--body)}
+  .card li{margin:5px 0}
+  .card .lbl{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+  .card a.more{font-weight:600;text-decoration:none}
+  .band{background:var(--ink);color:var(--cream);border-radius:28px;padding:40px;margin:0 0 64px;position:relative;overflow:hidden;text-align:center}
+  .band::before{content:"";position:absolute;width:300px;height:196px;top:-110px;right:-90px;border-radius:50%;border:2px solid var(--orange);opacity:.35}
+  .band h2{font-size:clamp(26px,4vw,36px);margin:0 0 10px;color:var(--cream)}
+  .band p{margin:0 auto 22px;max-width:560px;opacity:.85}
+  .article{max-width:720px;padding:56px 0 40px}
+  .article h1{font-size:clamp(32px,5vw,48px);line-height:1.08;margin:12px 0 12px}
+  .article .meta{color:var(--muted);margin:0 0 28px;font-size:15px}
+  .article h2{font-size:24px;margin:36px 0 8px}
+  .article p,.article li{color:var(--body);font-size:17px}
+  .article ul,.article ol{padding-left:22px}
+  .article li{margin:8px 0}
+  .tip{background:var(--white);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:16px;padding:16px 20px;margin:22px 0}
+  .tip p{margin:0}
+  @media (max-width:760px){.cards{grid-template-columns:1fr}.band{padding:30px 22px}}
+</style>
+<style>
+  .nav{flex-wrap:wrap}
+  header .wrap.nav{padding:16px 24px;max-width:1140px}
+  .navlinks{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .navlinks a:not(.btn){color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+  .navlinks a:not(.btn):hover{color:var(--burnt)}
+  .site-foot{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--muted)}
+  .site-foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  @media (max-width:760px){.navlinks a:not(.btn){display:none}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How Startups Write Better Job Descriptions With AI", "description": "A practical way for startups and growing teams to write clear, honest job descriptions with AI that attract the right candidates and filter out the wrong ones.", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "image": "https://ovelani.com/og.png", "author": {"@type": "Organization", "name": "Ovelani", "url": "https://ovelani.com/"}, "publisher": {"@type": "Organization", "name": "Ovelani LLC", "url": "https://ovelani.com/"}, "mainEntityOfPage": "https://ovelani.com/guides/how-startups-write-job-descriptions-with-ai.html"}</script>
+<link rel="stylesheet" href="/glow.css?v=6"><script src="/consent.js?v=3" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/" aria-label="Ovelani home">
+      <svg width="42" height="30" viewBox="0 0 200 140" aria-hidden="true"><ellipse cx="100" cy="70" rx="94" ry="62" fill="none" stroke="#E8651A" stroke-width="6" opacity="0.3"/><ellipse cx="100" cy="70" rx="68" ry="45" fill="none" stroke="#E8651A" stroke-width="8" opacity="0.6"/><ellipse cx="100" cy="70" rx="34" ry="22.5" fill="#E8651A"/></svg>
+      <span class="brand">ovelani</span>
+    </a>
+    <nav class="navlinks" aria-label="Main">
+      <a href="/industries.html">Industries</a>
+      <a href="/tools/">AI Tools</a>
+      <a href="/app/">App</a>
+      <a href="/guides/">Guides</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/about.html">About</a>
+      <a href="/es/" lang="es" hreflang="es">Español</a>
+      <a class="btn" href="/#contact">Get Your AI Snapshot</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<article class="article">
+  <div class="kicker"><a href="/guides/" style="color:inherit;text-decoration:none">Guides</a></div>
+  <h1>How Startups Write Better Job Descriptions With AI</h1>
+  <p class="meta">By Ovelani · December 21, 2026</p>
+<p>At a startup, every early hire changes the company. Yet the job description usually gets written in twenty rushed minutes by a founder copying a big company's posting. The result is a vague list of buzzwords that attracts lots of applicants and very few right ones. AI can fix most of that, as long as you give it the right inputs and stay in charge of the final draft.</p>
+<h2>Why Most Startup Job Descriptions Miss</h2>
+<p>The common problems are easy to spot once you look for them:</p>
+<ul>
+<li><b>The role is undefined.</b> "Wear many hats" tells a candidate nothing about what they will actually do on Monday.</li>
+<li><b>The requirements are a wish list.</b> Ten "must-haves" scare off strong people who meet seven, and invite people who stretch the truth.</li>
+<li><b>It sounds like everyone else.</b> "Fast-paced," "rockstar" and "passionate" appear in thousands of postings and say nothing about your team.</li>
+<li><b>The hard parts are hidden.</b> Ambiguity, on-call duty or a small budget come out in the interview, and good candidates drop out late.</li>
+</ul>
+<p>AI won't magically know your company. But it is very good at turning clear notes into clear writing, and at pointing out what is missing.</p>
+<h2>Step 1: Write the Outcomes Before the Description</h2>
+<p>Before you open any AI tool, answer three questions in plain notes:</p>
+<ol>
+<li>What should this person have done in their first 90 days?</li>
+<li>What will they own a year from now?</li>
+<li>What does a normal week look like: which meetings, which tools, who do they work with?</li>
+</ol>
+<p>These notes are the most valuable input you can give AI. A job description built on real outcomes reads completely differently from one built on a job title. If you are not sure what the first 90 days should look like, the <a href="/tools/ai-90-day-plan-generator.html">90-Day Plan Generator</a> can help you sketch it first.</p>
+<h2>Step 2: Separate Must-Haves From Nice-to-Haves</h2>
+<p>List every skill you think the role needs, then be strict: which ones would make you reject an otherwise great candidate? Keep those few as requirements and move the rest to "nice to have." Ask the AI to challenge your list too. A prompt like "Which of these requirements could a strong candidate learn in their first two months?" often trims a bloated list fast.</p>
+<h2>Step 3: Let AI Draft, With Context</h2>
+<p>Now give the AI everything at once: your outcomes, the trimmed requirements, your stage and team size, salary range if you share it, location or remote policy, and two or three sentences about what makes working with you different. Ask for a draft with a short intro, "What You'll Do," "What You'll Bring," "Nice to Have" and "How We Work."</p>
+<p>Ovel's <a href="/tools/ai-job-description-writer.html">AI Job Description Writer</a> is built for exactly this. Paste in your notes (or speak them with voice input, in English or Spanish) and get a structured first draft in seconds that you can edit.</p>
+<div class="tip"><p><b>Tip:</b> ask the AI to ask you five questions before it writes. The questions it asks usually point to the details your notes left out.</p></div>
+<h2>Step 4: Edit for Honesty and Inclusion</h2>
+<p>Read the draft as a candidate would. Then ask the AI to review it for three things:</p>
+<ul>
+<li><b>Clichés and filler.</b> Replace every vague phrase with something specific to your team.</li>
+<li><b>Exclusive language.</b> Phrases like "young and hungry" or unnecessary degree requirements quietly narrow your pool.</li>
+<li><b>Honest trade-offs.</b> Name the hard parts plainly. "We're five people, so priorities change often" filters for people who will enjoy that.</li>
+</ul>
+<p>You make the final call on every line. AI can suggest, but you know the role and the team.</p>
+<h2>Step 5: Reuse the Work Across the Hiring Process</h2>
+<p>A good job description isn't only a posting. The same outcomes and requirements become your interview questions, your scorecard and the new hire's onboarding plan. Ask AI to turn the final description into five structured interview questions tied to the must-haves, and keep everyone on the hiring team scoring against the same list. After each interview, <a href="/tools/meeting-notes-to-action-items.html">Meeting Notes to Action Items</a> can turn your notes into clear next steps.</p>
+<h2>What It Adds Up To</h2>
+<p>With this process, a job description goes from a rushed copy-paste to a clear picture of the role in well under an hour. You attract fewer, better candidates, and the people who apply already know what they are signing up for. For startups making their first ten or fifty hires, that saves weeks of interviews and helps avoid the costly mistake of a wrong hire.</p>
+<p>Want to see how much time AI could save across your hiring, onboarding and operations? Try the <a href="/calculator.html">AI Savings Calculator</a>, use Ovel's AI tools every day in the <a href="/app/">Ovelani App</a>, or <a href="/#contact">get your AI Snapshot</a> from Ovel, written instantly. If you would like Ovelani to set up AI across your hiring workflow, see <a href="/#pricing">our plans</a>.</p>
+</article>
+<div class="band">
+  <h2>See Where AI Fits Your Business.</h2>
+  <p>Tell us how your business runs and Ovel, Ovelani's AI, will write you three specific ways AI can save you time or bring in more customers. In about 20 seconds.</p>
+  <a class="btn" href="/#contact">Get Your AI Snapshot</a>
+</div>
+</main>
+
+<footer class="site-foot ofoot">
+<style>
+  .ofoot{border-top:1px solid var(--line,#E0D2BA);padding:44px 0 28px;font-size:14px;color:var(--muted,#6B5F55);background:var(--cream,#F6EFE3)}
+  .ofoot .wrap{display:block!important}
+  .ofoot .fcols{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:28px}
+  .ofoot h4{font:600 13px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink,#1F1A17);margin:0 0 12px}
+  .ofoot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .ofoot a{color:var(--muted,#6B5F55);text-decoration:none}.ofoot a:hover{color:var(--ink,#1F1A17);text-decoration:underline}
+  .ofoot .fbrand{font:600 20px Sora,Inter,sans-serif;letter-spacing:-.03em;color:var(--ink,#1F1A17);display:block;margin:0 0 6px}
+  .ofoot .fbrand:hover{text-decoration:none}
+  .ofoot p{margin:0 0 10px;max-width:260px}
+  .ofoot .fbottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line,#E0D2BA);margin-top:32px;padding-top:18px;font-size:13px}
+  .ofoot .fbottom span a{margin-left:14px}
+  @media (max-width:760px){.ofoot .fcols{grid-template-columns:1fr 1fr}.ofoot .fcols>div:first-child{grid-column:1/-1}}
+</style>
+  <div class="wrap">
+    <div class="fcols">
+      <div><a class="fbrand" href="/">ovelani</a><p><b style="color:var(--burnt,#B8470C);font-weight:600">A circle, stretching further.</b><br>AI that works for your business.</p><p>Ovel runs on Claude, the AI model made by Anthropic. Ovelani is an independent company.</p><p><a href="mailto:hello@ovelani.com">hello@ovelani.com</a></p></div>
+      <div><h4>AI Tools</h4><ul><li><a href="/tools/">All AI Tools</a></li><li><a href="/whats-new.html">What's New</a></li><li><a href="/ask-ovel.html">Ask Ovel: AI Answers</a></li><li><a href="/chrome-extension.html">Ovel for Chrome</a></li><li><a href="/code/">Ovel Code</a></li><li><a href="/workspace/">Ovel Workspace</a></li><li><a href="/app/">Ovelani App</a></li><li><a href="/calculator.html">Savings Calculator</a></li><li><a href="/hire-or-ovel.html">Hire or Ovel?</a></li><li><a href="/examples.html">See Ovel in Action</a></li><li><a href="/embed/">Tools for Your Website</a></li></ul></div><div><h4>Company</h4><ul><li><a href="/#services">Services</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/about.html">About</a></li><li><a href="/about.html#ovel">Meet Ovel</a></li><li><a href="/founder.html">Meet Nick, Our Founder</a></li><li><a href="/press.html">Press</a></li><li><a href="/trust.html">Trust and Data</a></li><li><a href="/industries.html">Industries</a></li>
+<li><a href="/ai-for-small-business.html">Small Businesses</a></li><li><a href="/consultants.html">For Consultants</a></li><li><a href="/partners.html">Referral Partners</a></li><li><a href="/feedback.html">Send Feedback</a></li><li><a href="/careers.html">Careers</a></li></ul></div><div><h4>Resources</h4><ul><li><a href="/guides/">AI Guides</a></li><li><a href="/picks.html">Ovel's AI Picks</a></li><li><a href="/playbook.html">The AI Playbook</a></li><li><a href="/ai-readiness.html">AI Readiness Check</a></li><li><a href="/ai-policy-template.html">AI Policy Template</a></li><li><a href="/consultant-toolkit.html">Consultant Toolkit</a></li><li><a href="/es/">Español</a></li></ul></div>
+    </div>
+    <div class="fbottom"><span>© 2026 Ovelani LLC · <a href="/privacy.html" style="margin:0">Privacy</a> · <a href="/terms.html" style="margin:0">Terms</a> · <a href="/cookies.html" style="margin:0">Cookies</a></span><span><a href="https://www.linkedin.com/company/ovelani/">LinkedIn</a><a href="https://www.instagram.com/ovelani.ai/">Instagram</a><a href="https://www.youtube.com/@ovelaniai">YouTube</a><a href="https://x.com/ovelani_ai">X</a></span></div>
+  </div>
+</footer>
+<script src="/ovel-chat.js?v=13" defer></script>
+<script src="/feedback.js?v=1" defer></script><script src="/tap.js?v=2" defer></script>
+</body>
+</html>
