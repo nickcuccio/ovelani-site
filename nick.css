@@ -1,5 +1,5 @@
 /* Nick in the oval (Dec 25, 2026): his photo rises out of Ovelani's orange oval, with Ovel beside him.
-   Used on the homepage and founder page, English and Spanish. */
+   Used on the homepage, founder page and industry pages, English and Spanish. */
 .duo{position:relative;width:100%;max-width:560px;justify-self:center;margin:0 auto}
 .duo .nick-oval{display:block;width:100%;height:auto;overflow:visible}
 .duo .mark-wrap{position:absolute;right:-1%;top:58%;width:33%;max-width:none;margin:0;z-index:2}
@@ -14,3 +14,32 @@
 /* Founder page */
 .who .nick-oval{flex:none;width:250px;height:auto;overflow:visible}
 @media(max-width:640px){.who .nick-oval{width:220px}}
+
+/* Industry pages: Nick and Ovel beside the headline, so a reader arriving from one of our emails sees who wrote it */
+.pg-hero.with-nick{max-width:none;display:grid;gap:36px}
+.pg-hero.with-nick::before{display:none}
+.with-nick .hero-cta{margin-top:24px}
+.hero-nick{display:grid;grid-template-columns:132px minmax(0,1fr);gap:18px;align-items:center}
+.hero-nick .nick-oval{display:block;width:100%;height:auto;overflow:visible}
+.pg-hero .hero-nick p{margin:0;font-size:16px;line-height:1.5;color:#3A322C}
+.hero-nick b{display:block;font:600 18px/1.3 Sora,Inter,sans-serif;letter-spacing:-.02em;color:#1F1A17;margin-bottom:4px}
+.hero-nick a{font-weight:600;white-space:nowrap}
+@media(min-width:900px){
+ .pg-hero.with-nick{grid-template-columns:minmax(0,1fr) 320px;gap:56px;align-items:center}
+ .hero-nick{grid-template-columns:1fr;gap:20px}
+ .pg-hero.with-nick::after{left:calc(100% - 160px);top:38%}
+}
+@media(max-width:899px){
+ .pg-hero.with-nick{padding-top:26px;gap:24px}
+ .hero-nick{order:-1}
+}
+@media(max-width:640px){
+ .hero-nick{grid-template-columns:116px minmax(0,1fr);gap:14px}
+ .pg-hero .hero-nick p{font-size:14.5px;line-height:1.4}
+ .hero-nick b{font-size:16px}
+ .pg-hero .hero-text>p:not(.hero-cta){font-size:17px}
+ /* The Feedback tab sat on top of the headline; the footer still links to it */
+ body:has(.with-nick) .fbw-btn{display:none}
+ /* Long closing links ran past the edge on 360px phones */
+ .ind .cta-box a.sec{white-space:normal!important}
+}
