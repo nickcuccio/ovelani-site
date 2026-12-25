@@ -1,0 +1,107 @@
+/* Homepage layout (Dec 25, 2026), English and Spanish: Nick up front, one main button, fewer boxes.
+   Loads after the page's own <style> blocks. */
+.wrap.hero{grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:56px;padding-top:44px;padding-bottom:72px}
+.wrap.hero .duo{max-width:none;width:calc(100% + 36px)}
+.wrap.hero::before{left:76%;top:38%}
+.hero h1{font-size:clamp(40px,5vw,66px);line-height:1;margin:0 0 22px}
+.hero h1 span{display:block}
+.hero .lede{font-size:20px;line-height:1.55;max-width:470px;margin:0 0 30px}
+.hero .terms{font-size:16px;margin:20px 0 0;color:#6B5F55}
+.hero .cta{gap:14px}
+.hero .cta .btn.orange{min-height:64px;padding:0 34px;font-size:20px;white-space:nowrap}
+.hero .cta .btn.ghost{min-height:64px;padding:0 26px;font-size:17px;box-shadow:none;white-space:nowrap}
+
+.sec-head h2,.h2{font-family:Sora,Inter,sans-serif;font-weight:600;font-size:clamp(32px,4.2vw,50px);line-height:1.06;letter-spacing:-.03em;margin:0 0 16px}
+:lang(es) .hero .cta .btn.orange{padding:0 24px;font-size:18px}
+:lang(es) .hero .cta .btn.ghost{padding:0 20px;font-size:16px}
+
+/* Nick's note */
+#note{padding:88px 0}
+#note .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}
+#note .h2{font-size:clamp(28px,3.2vw,38px);line-height:1.14;margin:0}
+#note p{font-size:20px;line-height:1.6;margin:0 0 20px;max-width:62ch;color:#3A322C}
+#note p.sign{margin:30px 0 0;font-size:17px;line-height:1.5}
+#note p.sign b{display:block;font:600 24px Sora,Inter,sans-serif;letter-spacing:-.02em;color:#1F1A17}
+#note a{font-weight:600}
+
+/* Ovel at work */
+#ovel-demo{padding:88px 0 80px}
+#ovel-demo .sec-head{margin-bottom:28px}
+.ovask{display:flex;align-items:flex-end;gap:10px;max-width:720px;margin:0 0 36px;padding:10px 10px 10px 22px;background:#FFFDF9;border:1.5px solid #C9B79C;border-radius:24px;box-shadow:none}
+.ovask:focus-within{border-color:#E8651A;box-shadow:0 0 0 4px rgba(232,101,26,.18)}
+.ovask textarea{flex:1;min-width:0;min-height:30px;max-height:180px;border:0!important;background:transparent;resize:none;outline:none!important;box-shadow:none!important;padding:12px 0;font:400 18px/1.45 Inter,system-ui,sans-serif;color:#1F1A17}
+.ovask textarea::placeholder{color:#75695E}
+.ovask .btn{flex:none;min-height:52px;border-radius:16px;box-shadow:none}
+#ovel-demo .oloop-win{max-width:none;margin:0}
+#ovel-demo .oloop-win iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+#ovel-demo .oloop-cap{max-width:none;margin-top:16px;align-items:center;font-size:15px}
+.oloop-cap button{font:700 16px Inter,system-ui,sans-serif;color:#B8470C;background:none;border:0;padding:10px 0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+
+/* Services: an open list on computers, swipe cards on phones */
+@media(min-width:701px){
+ #services .grid3{gap:0 40px}
+ #services .card.svc,#services .card.svc:hover{background:none;border:0;border-top:1.5px solid #1F1A17;border-radius:0;padding:22px 0 40px;box-shadow:none;transform:none;overflow:visible}
+ #services .card.svc::after,#services .card.svc .ico{display:none}
+ #services .card.svc h3{margin:0 0 8px;font-size:21px}
+ #services .card.svc:hover{border-top-color:#E8651A}
+}
+
+/* How it works, next to a page from a real sample plan */
+#how .how-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:72px;align-items:center}
+#how .steps{grid-template-columns:1fr;gap:28px}
+#how .step{padding:0 0 0 72px;min-height:48px}
+#how .step::before{width:52px;height:36px;top:2px}
+#how .step h3{font-size:21px}
+.plan-peek{display:block;text-decoration:none;color:#1F1A17}
+.plan-peek .sheet{display:block;height:520px;overflow:hidden;border:1px solid #E0D2BA;border-bottom:0;border-radius:22px 22px 0 0;background:#FFFDF9;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.plan-peek img{display:block;width:100%;height:auto}
+.plan-peek b{display:block;margin-top:8px;font-weight:600;font-size:17px;color:#B8470C;text-decoration:underline;text-underline-offset:4px}
+.approach{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;margin-top:104px}
+.approach .sec-head{margin:0}
+.approach dl{display:grid;grid-template-columns:1fr 1fr;gap:32px 40px;margin:0}
+.approach dt{font:600 19px/1.3 Sora,Inter,sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+.approach dd{margin:0;color:#3A322C}
+
+/* Pricing: who you're hiring */
+#pricing .plan .amt{margin-bottom:20px}
+#pricing .plan .amt{font-size:60px;white-space:nowrap}
+#pricing .plan .amt small{font-size:16px;letter-spacing:0;margin-left:5px}
+#pricing .whysmall{max-width:none;margin:72px 0 0;border:0;border-radius:32px;background:#F6EFE3;padding:40px 44px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:48px;align-items:center}
+#pricing .whysmall .nick-oval{display:block;width:100%;height:auto;overflow:visible}
+#pricing .whysmall h3{font-size:clamp(24px,2.6vw,32px);line-height:1.12;margin:0 0 18px}
+#pricing .whysmall ul{gap:24px}
+#pricing .whysmall li{font-size:16px;line-height:1.5}
+#pricing .whysmall li b{font:600 17px Sora,Inter,sans-serif;letter-spacing:-.01em;margin-bottom:4px}
+#pricing .whysmall p{margin:20px 0 0;color:#3A322C;font-weight:500;max-width:68ch}
+section.alt .ent{background:none;border:0;border-radius:0;padding:36px 0 0;margin-top:0}
+
+#calculator-promo .mc h2{margin-bottom:28px}
+#try-ovel .h2{margin-bottom:0}
+
+@media(max-width:900px){
+ .wrap.hero,#note .wrap,#how .how-grid,.approach{grid-template-columns:minmax(0,1fr)}
+ #note .wrap{gap:26px}
+ #how .how-grid{gap:44px}
+ .approach{gap:28px;margin-top:72px}
+ .wrap.hero .duo{width:100%;max-width:480px;justify-self:start}
+ .plan-peek .sheet{height:400px}
+ #pricing .whysmall{grid-template-columns:1fr;gap:26px;padding:34px 26px}
+ #pricing .whysmall .nick-oval{max-width:220px}
+}
+@media(max-width:700px){
+ .wrap.hero{padding:16px 24px 48px;gap:18px}
+ body:not(.past-hero) .fbw-btn{display:none}
+ .wrap.hero::before{display:none}
+ .wrap.hero .duo{order:-1;width:230px;justify-self:center}
+ .duo-names{display:none}
+ .hero h1{font-size:clamp(35px,9.9vw,44px);margin-bottom:14px}
+ .hero h1:lang(es){font-size:clamp(31px,8.7vw,40px)}
+ .hero .lede{font-size:18px;margin-bottom:18px}
+ #note,#ovel-demo{padding:60px 0}
+ #note p{font-size:18px}
+ .ovask{flex-direction:column;align-items:stretch;padding:12px 14px 14px}
+ .ovask .btn{width:100%}
+ .ovask textarea{min-height:76px}
+ .approach dl{grid-template-columns:1fr;gap:22px}
+ #pricing .whysmall ul{gap:16px}
+}
