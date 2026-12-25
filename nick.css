@@ -1,0 +1,16 @@
+/* Nick in the oval (Dec 25, 2026): his photo rises out of Ovelani's orange oval, with Ovel beside him.
+   Used on the homepage and founder page, English and Spanish. */
+.duo{position:relative;width:100%;max-width:560px;justify-self:center;margin:0 auto}
+.duo .nick-oval{display:block;width:100%;height:auto;overflow:visible}
+.duo .mark-wrap{position:absolute;right:-1%;top:58%;width:33%;max-width:none;margin:0;z-index:2}
+.duo .mark{display:block;width:100%;filter:none}
+.duo .mark .disc{fill:#F6EFE3}
+.duo .mark .ripple{display:none}
+.duo-names{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:26px 0 0;padding:0}
+.duo-names p{margin:0;font-size:15px;line-height:1.45;color:#3A322C;max-width:none}
+.duo-names b{display:block;font:600 19px/1.3 Sora,Inter,sans-serif;letter-spacing:-.02em;color:#1F1A17}
+.duo-names a{color:inherit;text-decoration-color:#E8651A;text-underline-offset:3px}
+
+/* Founder page */
+.who .nick-oval{flex:none;width:250px;height:auto;overflow:visible}
+@media(max-width:640px){.who .nick-oval{width:220px}}

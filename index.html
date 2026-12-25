@@ -17,7 +17,7 @@
 <meta property="og:title" content="Ovelani | AI Consulting and Tools for Business">
 <meta property="og:description" content="Find where AI saves your business time and money, then let Ovelani set it up. Try Ovel&#x27;s AI tools, get your AI Snapshot in 20 seconds. No contracts.">
 <meta property="og:site_name" content="Ovelani">
-<meta property="og:image" content="https://ovelani.com/og.png">
+<meta property="og:image" content="https://ovelani.com/og-nick.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -287,6 +287,8 @@ a.card.svc{display:block;color:inherit;text-decoration:none;cursor:pointer}a.car
 .wrap.hero::before{animation:ovReach 2.4s cubic-bezier(.2,.7,.2,1) both,ovFurther linear both;animation-timeline:auto,scroll(root);animation-range:normal,0px 700px}
 @keyframes ovFurther{to{scale:1.7 1.35;opacity:.35}}}}
 </style>
+<link rel="preload" as="image" href="/brand/nick-cutout.webp" type="image/webp">
+<link rel="stylesheet" href="/nick.css?v=1"><link rel="stylesheet" href="/home.css?v=1">
 </head>
 <body>
 <header>
@@ -314,72 +316,57 @@ a.card.svc{display:block;color:inherit;text-decoration:none;cursor:pointer}a.car
 <main id="top">
   <div class="wrap hero">
     <div>
-      <div class="kicker">Independent AI Consulting</div>
-      <h1>Skip the Big Firms. Get AI Working for You.</h1>
-      <p>Big consulting firms charge big-firm prices. We're a small, independent firm: you work with Nick, the founder, and Ovel does the busywork. Your AI plan in 48 hours, $149 one-time. No contracts.</p>
-      <p class="asknext buyrow"><a class="callpill" href="https://buy.stripe.com/28E00k3Bp8Wt1fQb3n9IQ00" rel="noopener">Get My AI Plan, $149</a></p>
-      <form class="cta askbox" id="heroAsk" action="/app/" method="get" role="search">
-        <label for="heroQ" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Ask Ovel about your business…</label>
-        <textarea id="heroQ" rows="1" maxlength="2000" placeholder="What eats most of your week? Tell Ovel…"></textarea>
-        <button class="btn orange" type="submit">Ask Ovel →</button>
-      </form>
-      <p class="asknext"><a href="#pricing">See All Plans</a> · <a href="/app/">Open the Ovel app</a></p>
-      <script>(function(){var f=document.getElementById('heroAsk'),q=document.getElementById('heroQ');
-q.addEventListener('input',function(){q.style.height='auto';q.style.height=Math.min(q.scrollHeight,180)+'px'});
-q.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();f.requestSubmit?f.requestSubmit():f.submit()}});
-f.addEventListener('submit',function(e){var v=q.value.trim();if(!v){e.preventDefault();location.href=f.getAttribute('action');return}if(window.OvelChat&&OvelChat.ask){e.preventDefault();OvelChat.ask(v);q.value='';q.style.height='auto'}});})();</script>
+      <h1><span>Skip the Big Firms.</span> <span>Get AI Working for You.</span></h1>
+      <p class="lede">You work with Nick, the founder. Ovel, our AI, does the busywork.</p>
+      <div class="cta"><a class="btn orange" href="https://buy.stripe.com/28E00k3Bp8Wt1fQb3n9IQ00" rel="noopener">Get My AI Plan, $149</a><a class="btn ghost" href="/sample-plan.html">See a Sample Plan</a></div>
+      <p class="terms">Your written plan is ready in 48 hours. You pay once. No contracts.</p>
     </div>
-    <div class="mark-wrap"><a class="mark-link" href="#ask-ovel" aria-label="Chat with Ovel">
+    <div class="duo">
+      <svg class="nick-oval" viewBox="0 0 600 456" role="img" aria-label="Nick Cuccio, founder of Ovelani"><defs><clipPath id="nkh"><path d="M64-60H536V231A236 170 0 0 1 64 231Z"/></clipPath></defs><ellipse cx="300" cy="231" rx="272" ry="196" fill="none" stroke="#E8651A" stroke-width="3" opacity=".55"/><ellipse cx="300" cy="231" rx="312" ry="225" fill="none" stroke="#E8651A" stroke-width="2" opacity=".28"/><ellipse cx="300" cy="231" rx="236" ry="170" fill="#E8651A"/><image href="/brand/nick-cutout.webp" x="110" y="-40" width="400" height="542.6" clip-path="url(#nkh)"/></svg>
+      <div class="mark-wrap"><a class="mark-link" href="#ask-ovel" aria-label="Chat with Ovel">
     <svg class="mark" viewBox="0 0 200 140" role="img" aria-label="Ovel, Ovelani's AI: a smiling orange oval with rings expanding outward">
-      <g class="ripples" aria-hidden="true">
-        <ellipse class="ripple" cx="100" cy="70" rx="28" ry="18.5"/>
-        <ellipse class="ripple r2" cx="100" cy="70" rx="28" ry="18.5"/>
-        <ellipse class="ripple r3" cx="100" cy="70" rx="28" ry="18.5"/>
-      </g>
-      <ellipse class="ring a" cx="100" cy="70" rx="96" ry="64" fill="none" stroke="#E8651A" stroke-width="1.6" opacity="0.28"/>
+      <ellipse class="disc" cx="100" cy="70" rx="96" ry="64"/><ellipse class="ring a" cx="100" cy="70" rx="96" ry="64" fill="none" stroke="#E8651A" stroke-width="1.6" opacity="0.28"/>
       <ellipse class="ring b" cx="100" cy="70" rx="74" ry="49" fill="none" stroke="#E8651A" stroke-width="2.2" opacity="0.5"/>
       <ellipse class="ring c" cx="100" cy="70" rx="52" ry="34.5" fill="none" stroke="#E8651A" stroke-width="3" opacity="0.8"/>
       <g class="core ovel"><ellipse cx="100" cy="70" rx="28" ry="18.5" fill="#E8651A"/><g class="ov-eyes"><ellipse class="ov-eye" cx="92" cy="67.2" rx="3.2" ry="4.2" fill="#1F1A17"/><ellipse class="ov-eye" cx="108" cy="67.2" rx="3.2" ry="4.2" fill="#1F1A17"/></g><path d="M93 76.3 Q100 81.9 107 76.3" fill="none" stroke="#1F1A17" stroke-width="2" stroke-linecap="round"/></g>
       <path id="orbit" d="M4,70 a96,64 0 1,0 192,0 a96,64 0 1,0 -192,0" fill="none"/>
       <circle class="sat" r="4.5" fill="#E8651A"><animateMotion dur="14s" repeatCount="indefinite"><mpath href="#orbit"/></animateMotion></circle>
-    </svg><span class="mark-hint"><i></i>Chat with Ovel now →</span></a><p class="mark-cap"><b>Meet Ovel.</b><span class="mark-sub">A circle, stretching further.</span></p>
+    </svg></a></div>
+      <div class="duo-names"><p><b><a href="/founder.html">Nick Cuccio</a></b>Founder. Owns your plan and answers your emails.</p><p class="mark-cap-static"><b>Ovel</b>Our AI. Sorts, drafts, follows up and checks the numbers.</p></div>
     </div>
   </div>
 
-<!--OVEL-LOOP--><section class="oloop" aria-label="Ovel sorts an inbox and drafts the replies"><div class="wrap"><figure class="oloop-win"><div class="oloop-bar"><i></i><i></i><i></i><span>ovelani.com/app</span></div><video class="oloop-v" muted loop playsinline preload="metadata" poster="/brand/ovel-loop.jpg" width="960" height="540" aria-label="Ovel sorts an inbox and drafts the replies"><source src="/brand/ovel-loop.mp4" type="video/mp4"></video></figure><p class="oloop-cap"><span>Ovel at work · sample inbox, real Ovel answers</span><a href="#ovel-demo">Watch the full demo →</a></p><div class="ofind"><span class="ofind-l">Find us on</span><a href="https://chromewebstore.google.com/detail/ovel-by-ovelani/fnclhijjclnigplkmliphlfcckhdpjmf" rel="noopener" target="_blank">Chrome Web Store</a><a href="https://www.youtube.com/@ovelaniai" rel="noopener" target="_blank">YouTube</a><a href="https://www.linkedin.com/company/ovelani/" rel="noopener" target="_blank">LinkedIn</a><a href="https://x.com/ovelani_ai" rel="noopener" target="_blank">X</a><a href="https://bsky.app/profile/ovelani.bsky.social" rel="noopener" target="_blank">Bluesky</a></div></div>
-<style>.oloop{padding:8px 0 36px}.oloop-win{margin:0 auto;max-width:880px;border-radius:16px;overflow:hidden;background:var(--white);border:1px solid var(--line);box-shadow:0 24px 60px -24px rgba(184,71,12,.35),0 2px 6px rgba(31,26,23,.06)}.oloop-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);background:#FBF6EE}.oloop-bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}.oloop-bar i:first-child{background:var(--orange)}.oloop-bar span{margin-left:10px;font:500 12px/1 Inter,system-ui,sans-serif;color:var(--muted)}.oloop-v{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--cream)}.oloop-cap{max-width:880px;margin:12px auto 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:500 14px/1.4 Inter,system-ui,sans-serif;color:var(--muted)}.oloop-cap a{color:var(--burnt);font-weight:700;text-decoration:none}.ofind{max-width:880px;margin:26px auto 0;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 26px}.ofind-l{font:800 11px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}.ofind a{font:700 16px/1.6 Inter,system-ui,sans-serif;color:var(--body);opacity:.75;text-decoration:none}.ofind a:hover{color:var(--orange);opacity:1}@media (max-width:600px){.oloop{padding:0 0 28px}.oloop-win{border-radius:12px}.ofind{gap:2px 14px}.ofind-l{width:100%;text-align:center}.ofind a{font-size:14px}}</style>
-<script>(function(){var v=document.querySelector('.oloop-v');if(!v)return;var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm){v.controls=true;return}if('IntersectionObserver'in window){new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){var p=v.play();p&&p.catch&&p.catch(function(){})}else v.pause()})},{threshold:.25}).observe(v)}else{v.autoplay=true;v.play()}})();</script></section><!--/OVEL-LOOP-->
-  <section id="where-ovel">
-    <div class="wrap" style="text-align:center">
-      <a class="venn-link" href="/app/" aria-label="Open Ovel"><svg class="venn" viewBox="0 0 320 200" role="img" aria-label="Venn diagram: Business on the left, Consulting on the right, and Ovel in the middle where they overlap">
-      <g fill="none" stroke="#E8651A" stroke-width="2.2" stroke-linejoin="round">
-      <ellipse cx="112" cy="100" rx="98" ry="80" fill="#E8651A" fill-opacity=".07"/>
-      <ellipse cx="208" cy="100" rx="98" ry="80" fill="#E8651A" fill-opacity=".13"/>
-      <ellipse cx="160" cy="100" rx="52" ry="70" fill="#F5D9C3"/>
-      </g>
-      <text x="58" y="105" text-anchor="middle" style="font:600 14px Sora,Inter,sans-serif;fill:#1F1A17">Business</text>
-      <text x="262" y="105" text-anchor="middle" style="font:600 14px Sora,Inter,sans-serif;fill:#1F1A17">Consulting</text>
-      <g class="vcore"><ellipse cx="160" cy="92" rx="26" ry="17.5" fill="#E8651A"/><g class="ov-eyes"><ellipse class="ov-eye" cx="152.5" cy="89.4" rx="3" ry="4" fill="#1F1A17"/><ellipse class="ov-eye" cx="167.5" cy="89.4" rx="3" ry="4" fill="#1F1A17"/></g><path d="M153.5 97.8 Q160 103 166.5 97.8" fill="none" stroke="#1F1A17" stroke-width="2" stroke-linecap="round"/></g>
-      <text x="160" y="131" text-anchor="middle" style="font:700 14px Sora,Inter,sans-serif;fill:#C24E0E">Ovel</text>
-    </svg></a>
-      <p style="margin:14px 0 0"><a class="btn orange" href="/app/">Chat with Ovel →</a></p>
+  <section class="alt" id="note">
+    <div class="wrap">
+      <h2 class="h2">If You Got an Email From Ovelani, I'm the Person Behind It.</h2>
+      <div>
+        <p>Here's how it works. You tell me the job that eats your week. Ovel does the busywork. I decide what goes in your plan, and I answer for the results.</p>
+<p>I run my own company this way. In one week, Ovel put 118 changes live on the website of Cuccio &amp; Co., the money media brand I also founded. <a href="/case-study-cuccio.html">See every number</a>, including the ones that aren't good yet.</p>
+<p>Questions? Write to <a href="mailto:hello@ovelani.com">hello@ovelani.com</a>. I write back, usually the same day.</p>
+        <p class="sign"><b>Nick Cuccio</b>Founder of Ovelani, New Jersey</p>
+      </div>
     </div>
   </section>
 
-  <section id="ovel-demo" style="padding:0"><div data-ovel-demo></div></section>
-  <section id="try-ovel">
-    <div class="wrap" style="text-align:center">
-      <div class="kicker">Products</div>
-      <h2 style="font-size:clamp(26px,3.6vw,38px);margin:10px 0 8px">Ovel's Tools</h2>
-      <div class="pgrid"><a class="pcard" href="/app/"><span class="pic"><svg width="40" height="28" viewBox="0 0 200 140" aria-hidden="true"><ellipse cx="100" cy="70" rx="94" ry="62" fill="none" stroke="#E8651A" stroke-width="6" opacity=".3"/><ellipse cx="100" cy="70" rx="66" ry="44" fill="none" stroke="#E8651A" stroke-width="8" opacity=".6"/><ellipse cx="100" cy="70" rx="38" ry="25" fill="#E8651A"/><ellipse cx="89" cy="66" rx="5" ry="6.5" fill="#1F1A17"/><ellipse cx="111" cy="66" rx="5" ry="6.5" fill="#1F1A17"/><path d="M89 79 Q100 88 111 79" fill="none" stroke="#1F1A17" stroke-width="4" stroke-linecap="round"/></svg></span><b>Ovel</b><span>Ask anything or have Ovel do the work: emails, proposals, posts, plans and website reviews. Keep a separate account for each business or client.</span><em>Open Ovel →</em></a><a class="pcard" href="/code/"><span class="pic"><svg width="40" height="28" viewBox="0 0 200 140" aria-hidden="true"><g fill="none" stroke="#E8651A" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M118 102 C120 114 121 124 117 134"/><path d="M136 101 C140 112 156 116 168 110 C176 106 175 98 168 95"/><path d="M142 106 C150 109 160 108 166 104"/><path d="M30 72 C22 40 52 12 96 12 C142 10 180 30 180 64 C180 86 168 96 150 96 C140 104 128 104 120 102 C108 112 84 114 70 108 C50 104 34 94 30 72 Z"/><path d="M58 86 C76 77 96 81 110 75 C120 71 127 70 134 73"/><path d="M104 14 C97 28 110 39 102 51 C97 59 104 65 99 73"/><path d="M42 48 C52 39 63 42 70 33"/><path d="M34 70 C46 62 59 66 69 57 C76 51 85 53 87 44"/><path d="M124 22 C120 34 132 43 146 37 C154 33 162 38 165 46"/><path d="M118 57 C131 50 145 58 159 53 C167 51 173 55 176 61"/><path d="M76 99 C90 92 104 98 118 92"/></g></svg></span><b>Ovel Code</b><span>A coding assistant for consultants. Describe what a client needs and get working formulas, scripts, website snippets and automations with plain steps.</span><em>Open Ovel Code →</em></a><a class="pcard" href="/workspace/"><span class="pic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#E8651A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M9 9v11"/></svg></span><b>Ovel Workspace</b><span>Keep clients, notes and drafts in one place, and turn meeting notes into proposals, follow-ups and reports.</span><em>Open Workspace →</em></a></div>
-      <p style="margin:22px 0 0"><a href="/tools/" style="font-weight:600">See all AI tools →</a></p>
-    </div>
-  </section>
+<!--OVEL-LOOP--><section class="oloop" id="ovel-demo"><div class="wrap">
+      <div class="sec-head"><h2>Watch Ovel Clear an Inbox</h2><p>Six emails sorted, every reply drafted, one of them in Spanish. Then hand him one of yours.</p></div>
+      <form class="ovask" id="heroAsk" action="/app/" method="get" role="search">
+        <label for="heroQ" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Ask Ovel about your business…</label>
+        <textarea id="heroQ" rows="1" maxlength="2000" placeholder="What eats most of your week? Tell Ovel…"></textarea>
+        <button class="btn orange" type="submit">Ask Ovel</button>
+      </form>
+      <script>(function(){var f=document.getElementById('heroAsk'),q=document.getElementById('heroQ');
+q.addEventListener('input',function(){q.style.height='auto';q.style.height=Math.min(q.scrollHeight,180)+'px'});
+q.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();f.requestSubmit?f.requestSubmit():f.submit()}});
+f.addEventListener('submit',function(e){var v=q.value.trim();if(!v){e.preventDefault();location.href=f.getAttribute('action');return}if(window.OvelChat&&OvelChat.ask){e.preventDefault();OvelChat.ask(v);q.value='';q.style.height='auto'}});})();</script>
+      <figure class="oloop-win"><div class="oloop-bar"><i></i><i></i><i></i><span>ovelani.com/app</span></div><video class="oloop-v" muted loop playsinline preload="metadata" poster="/brand/ovel-loop.jpg" width="960" height="540" aria-label="Ovel sorts an inbox and drafts the replies"><source src="/brand/ovel-loop.mp4" type="video/mp4"></video></figure><div class="oloop-cap"><span>Sample inbox, real Ovel answers. Ovel is also on the <a href="https://chromewebstore.google.com/detail/ovel-by-ovelani/fnclhijjclnigplkmliphlfcckhdpjmf" rel="noopener" target="_blank">Chrome Web Store</a>.</span><button type="button" id="fullDemo">Watch the full demo (1 minute)</button></div></div>
+<style>.oloop{padding:8px 0 36px}.oloop-win{margin:0 auto;max-width:880px;border-radius:16px;overflow:hidden;background:var(--white);border:1px solid var(--line);box-shadow:0 24px 60px -24px rgba(184,71,12,.35),0 2px 6px rgba(31,26,23,.06)}.oloop-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);background:#FBF6EE}.oloop-bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}.oloop-bar i:first-child{background:var(--orange)}.oloop-bar span{margin-left:10px;font:500 12px/1 Inter,system-ui,sans-serif;color:var(--muted)}.oloop-v{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--cream)}.oloop-cap{max-width:880px;margin:12px auto 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:500 14px/1.4 Inter,system-ui,sans-serif;color:var(--muted)}.oloop-cap a{color:var(--burnt);font-weight:700;text-decoration:none}@media (max-width:600px){.oloop{padding:0 0 28px}.oloop-win{border-radius:12px}}</style>
+<script>(function(){var v=document.querySelector('.oloop-v');if(!v)return;var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm){v.controls=true;return}if('IntersectionObserver'in window){new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){var p=v.play();p&&p.catch&&p.catch(function(){})}else v.pause()})},{threshold:.25}).observe(v)}else{v.autoplay=true;v.play()}})();</script>
+<script>document.getElementById('fullDemo').onclick=function(){var v=document.querySelector('.oloop-v'),f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/yJYXP6AbEYw?autoplay=1&rel=0';f.title='Ovel demo video';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;v.pause();v.replaceWith(f);this.remove();f.focus()};</script></section><!--/OVEL-LOOP-->
 
   <section class="alt" id="services">
     <div class="wrap">
       <div class="sec-head">
-        <div class="kicker">Services</div>
         <h2>What We Do</h2>
         <p>Strategy, setup, training and ongoing support. We find the right tools, build them and make them stick.</p>
       </div>
@@ -401,28 +388,27 @@ f.addEventListener('submit',function(e){var v=q.value.trim();if(!v){e.preventDef
 
   <section id="how">
     <div class="wrap">
-      <div class="sec-head">
-        <div class="kicker">How It Works</div>
+      <div class="how-grid">
+        <div>
+        <div class="sec-head">
         <h2>How It Works</h2>
         <p>Start with a short form or an email. Your pick.</p>
       </div>
-      <div class="steps">
+        <div class="steps">
         <div class="step"><h3>Tell Us About Your Business</h3><p>Fill out a short form: what you do, what eats your time and what you want to grow.</p></div>
         <div class="step"><h3>Get Your AI Plan</h3><p>Within 48 hours you get a written plan showing where AI fits and what it's worth to you. <a href="/sample-plan.html">See a sample.</a></p></div>
         <div class="step"><h3>We Set It Up</h3><p>Pick what you want. We configure the tools and connect them to what you already use.</p></div>
         <div class="step"><h3>Keep Expanding</h3><p>Monthly check-ins by email keep everything tuned and find the next opportunity.</p></div>
       </div>
-      <aside class="nick-strip" style="display:flex;gap:16px;align-items:center;background:#FFFDF9;border:1px solid #E0D2BA;border-radius:18px;padding:16px 18px;margin:28px auto;max-width:760px;text-align:left"><img src="/brand/nick-cuccio.jpg" alt="Nicholas Cuccio, founder of Ovelani" width="64" height="64" loading="lazy" style="width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none"><p style="margin:0;font-size:16px;line-height:1.5;color:#1F1A17"><b>You work with Nick, the founder.</b> Ovel does the busywork. Nick owns your plan and your results, and answers your emails himself. <a href="/founder.html" style="font-weight:600;white-space:nowrap">Meet Nick →</a></p></aside>
-      <div class="sec-head" style="margin-top:56px">
-        <div class="kicker">Approach</div>
+        </div>
+        <a class="plan-peek" href="/sample-plan.html"><span class="sheet"><img src="/brand/sample-plan-page.webp" alt="First page of a sample AI Business Plan for a hair salon" width="900" height="1116" loading="lazy"></span><b>Read the full sample plan</b></a>
+      </div>
+      <div class="approach">
+        <div class="sec-head">
         <h2>Our Approach</h2>
         <p>A <a href="https://www.fastcompany.com/91540343/why-95-of-ai-pilots-fail" target="_blank" rel="noopener">2025 MIT study</a> found 95% of company AI pilots showed no measurable return. The cause is usually how the project is run, not the technology. So we run it differently.</p>
       </div>
-      <div class="steps">
-        <div class="step"><h3>One Task First</h3><p>We start with one job that eats real time, not a big rollout. Small wins spread.</p></div>
-        <div class="step"><h3>Measured Before and After</h3><p>We write down how long it takes today, so you can see exactly what changed.</p></div>
-        <div class="step"><h3>One Owner, Clear Scope</h3><p>Every plan says who owns it, what's included and what isn't. No surprises.</p></div>
-        <div class="step"><h3>Your Team Knows How</h3><p>Short, plain how-tos for the people using it, so it keeps working after setup.</p></div>
+        <dl><div><dt>One Task First</dt><dd>We start with one job that eats real time, not a big rollout. Small wins spread.</dd></div><div><dt>Measured Before and After</dt><dd>We write down how long it takes today, so you can see exactly what changed.</dd></div><div><dt>One Owner, Clear Scope</dt><dd>Every plan says who owns it, what's included and what isn't. No surprises.</dd></div><div><dt>Your Team Knows How</dt><dd>Short, plain how-tos for the people using it, so it keeps working after setup.</dd></div></dl>
       </div>
     </div>
   </section>
@@ -430,8 +416,6 @@ f.addEventListener('submit',function(e){var v=q.value.trim();if(!v){e.preventDef
   <section class="alt" id="pricing">
     <div class="wrap">
       <div class="sec-head">
-        <div class="kicker">Pricing</div>
-      <aside class="nick-strip" style="display:flex;gap:16px;align-items:center;background:#FFFDF9;border:1px solid #E0D2BA;border-radius:18px;padding:16px 18px;margin:28px auto;max-width:760px;text-align:left"><img src="/brand/nick-cuccio.jpg" alt="Nicholas Cuccio, founder of Ovelani" width="64" height="64" loading="lazy" style="width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none"><p style="margin:0;font-size:16px;line-height:1.5;color:#1F1A17"><b>You work with Nick, the founder.</b> Ovel does the busywork. Nick owns your plan and your results, and answers your emails himself. <a href="/founder.html" style="font-weight:600;white-space:nowrap">Meet Nick →</a></p></aside>
         <h2>Plans and Pricing</h2>
         <p><b>You can use AI yourself. We make sure it actually does the work.</b> Setup, hookups to your email and sheets, and upkeep, all done for you.</p>
         <p>Start with a plan, add setups when you're ready. Cancel anytime. See our <a href="/terms.html">refund policy</a>.</p>
@@ -478,7 +462,7 @@ f.addEventListener('submit',function(e){var v=q.value.trim();if(!v){e.preventDef
           <a class="btn" href="https://buy.stripe.com/9B614o7RF2y52jUefz9IQ02" rel="noopener">Become a Partner</a>
         </div>
       </div>
-      <style>.whysmall{max-width:880px;margin:30px auto 0;border:1.5px solid #E8651A;border-radius:18px;background:#FFFDF9;padding:20px 24px}.whysmall h3{margin:0 0 10px;font-family:Sora,Inter,sans-serif;color:#1F1A17}.whysmall ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.whysmall li{font-size:15px;line-height:1.45;color:#3A322C}.whysmall li b{display:block;color:#1F1A17;margin-bottom:2px}.whysmall p{margin:12px 0 0;font-weight:600;color:#B8470C}@media(max-width:700px){.whysmall ul{grid-template-columns:1fr}}</style><div class="whysmall"><h3>Why Hire a Small Firm Over a Big One?</h3><ul><li><b>You get the founder.</b>Not a junior team. Nick owns your plan and answers your emails himself.</li><li><b>Flat prices.</b>No hourly billing, no surprise invoices. You see the price before you pay.</li><li><b>No lock-in.</b>No contracts. Monthly plans cancel anytime.</li></ul><p>A small business with big dreams. Your money goes to an independent firm, not a big firm's shareholders. Let's work together to get back at big business.</p></div>
+      <style>.whysmall{max-width:880px;margin:30px auto 0;border:1.5px solid #E8651A;border-radius:18px;background:#FFFDF9;padding:20px 24px}.whysmall h3{margin:0 0 10px;font-family:Sora,Inter,sans-serif;color:#1F1A17}.whysmall ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.whysmall li{font-size:15px;line-height:1.45;color:#3A322C}.whysmall li b{display:block;color:#1F1A17;margin-bottom:2px}.whysmall p{margin:12px 0 0;font-weight:600;color:#B8470C}@media(max-width:700px){.whysmall ul{grid-template-columns:1fr}}</style><div class="whysmall"><svg class="nick-oval" viewBox="56 0 488 406" role="img" aria-label="Nick Cuccio, founder of Ovelani"><defs><clipPath id="nks"><path d="M64-60H536V231A236 170 0 0 1 64 231Z"/></clipPath></defs><ellipse cx="300" cy="231" rx="236" ry="170" fill="#E8651A"/><image href="/brand/nick-cutout.webp" x="110" y="-40" width="400" height="542.6" clip-path="url(#nks)"/></svg><div><h3>Why Hire a Small Firm Over a Big One?</h3><ul><li><b>You get the founder.</b>Not a junior team. Nick owns your plan and answers your emails himself.</li><li><b>Flat prices.</b>No hourly billing, no surprise invoices. You see the price before you pay.</li><li><b>No lock-in.</b>No contracts. Monthly plans cancel anytime.</li></ul><p>A small business with big dreams. Your money goes to an independent firm, not a big firm's shareholders. Let's work together to get back at big business.</p></div></div>
       <div class="ent">
         <div>
           <h3>Bigger Team? Let's Build Something Custom.</h3>
@@ -494,7 +478,6 @@ f.addEventListener('submit',function(e){var v=q.value.trim();if(!v){e.preventDef
   <section id="who">
     <div class="wrap">
       <div class="sec-head">
-        <div class="kicker">Clients</div>
         <h2>Who We Work With</h2>
         <p>From a one-chair barbershop to a company with hundreds of people, the work is the same: find where time and money leak, and put AI on it.</p>
       </div>
@@ -556,10 +539,28 @@ f.addEventListener('submit',function(e){var v=q.value.trim();if(!v){e.preventDef
     </script>
   </section>
 
+  <section id="try-ovel">
+    <div class="wrap" style="text-align:center">
+      <h2 class="h2">Ovel's Tools</h2>
+      <div id="where-ovel" style="padding:0"><a class="venn-link" href="/app/" aria-label="Open Ovel"><svg class="venn" viewBox="0 0 320 200" role="img" aria-label="Venn diagram: Business on the left, Consulting on the right, and Ovel in the middle where they overlap">
+      <g fill="none" stroke="#E8651A" stroke-width="2.2" stroke-linejoin="round">
+      <ellipse cx="112" cy="100" rx="98" ry="80" fill="#E8651A" fill-opacity=".07"/>
+      <ellipse cx="208" cy="100" rx="98" ry="80" fill="#E8651A" fill-opacity=".13"/>
+      <ellipse cx="160" cy="100" rx="52" ry="70" fill="#F5D9C3"/>
+      </g>
+      <text x="58" y="105" text-anchor="middle" style="font:600 14px Sora,Inter,sans-serif;fill:#1F1A17">Business</text>
+      <text x="262" y="105" text-anchor="middle" style="font:600 14px Sora,Inter,sans-serif;fill:#1F1A17">Consulting</text>
+      <g class="vcore"><ellipse cx="160" cy="92" rx="26" ry="17.5" fill="#E8651A"/><g class="ov-eyes"><ellipse class="ov-eye" cx="152.5" cy="89.4" rx="3" ry="4" fill="#1F1A17"/><ellipse class="ov-eye" cx="167.5" cy="89.4" rx="3" ry="4" fill="#1F1A17"/></g><path d="M153.5 97.8 Q160 103 166.5 97.8" fill="none" stroke="#1F1A17" stroke-width="2" stroke-linecap="round"/></g>
+      <text x="160" y="131" text-anchor="middle" style="font:700 14px Sora,Inter,sans-serif;fill:#C24E0E">Ovel</text>
+    </svg></a></div>
+      <div class="pgrid"><a class="pcard" href="/app/"><span class="pic"><svg width="40" height="28" viewBox="0 0 200 140" aria-hidden="true"><ellipse cx="100" cy="70" rx="94" ry="62" fill="none" stroke="#E8651A" stroke-width="6" opacity=".3"/><ellipse cx="100" cy="70" rx="66" ry="44" fill="none" stroke="#E8651A" stroke-width="8" opacity=".6"/><ellipse cx="100" cy="70" rx="38" ry="25" fill="#E8651A"/><ellipse cx="89" cy="66" rx="5" ry="6.5" fill="#1F1A17"/><ellipse cx="111" cy="66" rx="5" ry="6.5" fill="#1F1A17"/><path d="M89 79 Q100 88 111 79" fill="none" stroke="#1F1A17" stroke-width="4" stroke-linecap="round"/></svg></span><b>Ovel</b><span>Ask anything or have Ovel do the work: emails, proposals, posts, plans and website reviews. Keep a separate account for each business or client.</span><em>Open Ovel →</em></a><a class="pcard" href="/code/"><span class="pic"><svg width="40" height="28" viewBox="0 0 200 140" aria-hidden="true"><g fill="none" stroke="#E8651A" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M118 102 C120 114 121 124 117 134"/><path d="M136 101 C140 112 156 116 168 110 C176 106 175 98 168 95"/><path d="M142 106 C150 109 160 108 166 104"/><path d="M30 72 C22 40 52 12 96 12 C142 10 180 30 180 64 C180 86 168 96 150 96 C140 104 128 104 120 102 C108 112 84 114 70 108 C50 104 34 94 30 72 Z"/><path d="M58 86 C76 77 96 81 110 75 C120 71 127 70 134 73"/><path d="M104 14 C97 28 110 39 102 51 C97 59 104 65 99 73"/><path d="M42 48 C52 39 63 42 70 33"/><path d="M34 70 C46 62 59 66 69 57 C76 51 85 53 87 44"/><path d="M124 22 C120 34 132 43 146 37 C154 33 162 38 165 46"/><path d="M118 57 C131 50 145 58 159 53 C167 51 173 55 176 61"/><path d="M76 99 C90 92 104 98 118 92"/></g></svg></span><b>Ovel Code</b><span>A coding assistant for consultants. Describe what a client needs and get working formulas, scripts, website snippets and automations with plain steps.</span><em>Open Ovel Code →</em></a><a class="pcard" href="/workspace/"><span class="pic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#E8651A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M9 9v11"/></svg></span><b>Ovel Workspace</b><span>Keep clients, notes and drafts in one place, and turn meeting notes into proposals, follow-ups and reports.</span><em>Open Workspace →</em></a></div>
+      <p style="margin:22px 0 0"><a href="/tools/" style="font-weight:600">See all AI tools →</a></p>
+    </div>
+  </section>
+
   <section id="faq">
     <div class="wrap">
       <div class="sec-head">
-        <div class="kicker">FAQ</div>
         <h2>Common Questions</h2>
       </div>
       <div class="faqs">
@@ -580,7 +581,6 @@ f.addEventListener('submit',function(e){var v=q.value.trim();if(!v){e.preventDef
     <div class="wrap contact">
       <div class="sec-head">
         <span data-ovel="listening" data-size="110" style="display:block;margin:0 0 8px -6px"></span>
-        <div class="kicker">Contact</div>
         <h2>Get in Touch</h2>
         <p>Tell us about your business and Ovel, Ovelani's AI, will write you three specific ways AI can save you time or make you money. Right here, in about 20 seconds.</p>
         <p style="margin-top:18px"><a class="btn dark" style="border:1.5px solid #E8651A" href="/#pricing">See Plans</a></p>
@@ -677,7 +677,6 @@ function set(o){document.body.classList.toggle('osheet-open',o);mb.setAttribute(
 mb.onclick=function(){set(mb.getAttribute('aria-expanded')!=='true')};sh.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});document.addEventListener('click',function(e){if(document.body.classList.contains('osheet-open')&&!e.target.closest('#osheet,#obMenu'))set(false)});
 document.getElementById('obAsk').onclick=function(){var b=document.querySelector('.ovc-btn');if(b)b.click()};
 var t=document.querySelector('.hero .cta');if(t&&'IntersectionObserver'in window)new IntersectionObserver(function(e){document.body.classList.toggle('past-hero',!e[0].isIntersecting&&e[0].boundingClientRect.top<0)}).observe(t);})();</script>
-<script src="/ovel-demo.js?v=2" defer></script>
 <script src="/buybar.js" defer></script>
 </body>
 </html>
