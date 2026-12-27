@@ -4,7 +4,7 @@ const fs=require('node:fs'), path=require('node:path'), assert=require('node:ass
 (async()=>{
  const browser=await chromium.launch({headless:true});
  try {
-  for(const [file,locale,width] of [["index.html","en",1280],["es/index.html","es",320],["calculator.html","en",375],["app/index.html","en",375],["code/index.html","en",375]]){
+  for(const [file,locale,width] of [["index.html","en",1280],["es/index.html","es",320],["calculator.html","en",375],["app/index.html","en",375],["code/index.html","en",375],["es/code/index.html","es",375]]){
    const page=await browser.newPage({viewport:{width,height:720},reducedMotion:'reduce'});
    try {
     await page.route('**/*',async route=>{
