@@ -183,14 +183,41 @@ Plain text only, no markdown symbols like ** or #; bullets as "- ". 450-700 word
 
 function cors(origin) {
   return {
-    "Access-Control-Allow-Origin": ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0],
+    ...(ALLOWED_ORIGINS.includes(origin) ? { "Access-Control-Allow-Origin": origin } : {}),
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "no-referrer",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
     "Access-Control-Expose-Headers": "X-Ovel-Stream",
     "Vary": "Origin",
   };
 }
-const json = (obj, status, headers) => new Response(JSON.stringify(obj), { status, headers: { ...headers, "Content-Type": "application/json" } });
+const json = (obj, status, headers) => new Response(JSON.stringify(obj), { status, headers: { ...headers, "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } });
+
+// Cap the actual streamed bytes, not just a potentially missing Content-Length.
+async function readJSON(request, maxBytes) {
+  if (!/^application\/json(?:\s*;|$)/i.test(request.headers.get("content-type") || "")) return { error: "bad_json", status: 415 };
+  const declared = Number(request.headers.get("content-length") || 0);
+  if (declared > maxBytes) return { error: "too_big", status: 413 };
+  if (!request.body) return { error: "bad_json", status: 400 };
+  const reader = request.body.getReader(), decoder = new TextDecoder("utf-8", { fatal: true });
+  let bytes = 0, raw = "";
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      bytes += value.byteLength;
+      if (bytes > maxBytes) { await reader.cancel(); return { error: "too_big", status: 413 }; }
+      raw += decoder.decode(value, { stream: true });
+    }
+    raw += decoder.decode();
+    const body = JSON.parse(raw);
+    if (!body || typeof body !== "object" || Array.isArray(body)) return { error: "bad_json", status: 400 };
+    return { body };
+  } catch { try { await reader.cancel(); } catch {} return { error: "bad_json", status: 400 }; }
+  finally { reader.releaseLock(); }
+}
 
 const clean = (t) => t.replace(/\*\*([^*\n]+)\*\*/g, "$1").replace(/^#{1,6}\s+/gm, "").replace(/^\s*\*\s+/gm, "- ").trim();
 
@@ -319,11 +346,23 @@ async function readSite(raw) {
     let u = String(raw || "").trim();
     if (!u || u === "(none)") return "";
     if (!/^https?:\/\//i.test(u)) u = "https://" + u;
-    const url = new URL(u);
-    const h = url.hostname.toLowerCase();
-    if (!/^https?:$/.test(url.protocol) || url.username || url.password || (url.port && !["80", "443"].includes(url.port))) return "";
-    if (!h.includes(".") || /^[\d.]+$/.test(h) || h.includes(":") || /(^|\.)(localhost|local|internal|lan|home|arpa)$/.test(h) || /linkedin\.com$/.test(h)) return "";
-    const r = await fetch(url.toString(), { headers: { "User-Agent": "OvelBot/1.0 (+https://ovelani.com)", "Accept": "text/html" }, redirect: "follow", signal: AbortSignal.timeout(6000), cf: { cacheTtl: 3600 } });
+    let url = new URL(u), r;
+    const publicURL = (v) => {
+      const h = v.hostname.toLowerCase().replace(/\.$/, "");
+      return /^https?:$/.test(v.protocol) && !v.username && !v.password && !v.port &&
+        h.includes(".") && !/^[\d.]+$/.test(h) && !h.includes(":") &&
+        !/(^|\.)(localhost|local|internal|lan|home|arpa|onion|test|invalid)$/.test(h) && !/(^|\.)linkedin\.com$/.test(h);
+    };
+    const signal = AbortSignal.timeout(6000);
+    for (let hop = 0; hop < 4; hop++) {
+      if (!publicURL(url)) return "";
+      r = await fetch(url.toString(), { headers: { "User-Agent": "OvelBot/1.0 (+https://ovelani.com)", "Accept": "text/html" }, redirect: "manual", signal, cf: { cacheTtl: 3600 } });
+      if (![301,302,303,307,308].includes(r.status)) break;
+      const location = r.headers.get("location");
+      if (r.body) await r.body.cancel();
+      if (!location || hop === 3) return "";
+      url = new URL(location, url);
+    }
     if (!r.ok || !/text\/html/i.test(r.headers.get("content-type") || "")) return "";
     const reader = r.body.getReader(); const dec = new TextDecoder(); let html = "";
     while (html.length < 400000) { const { done, value } = await reader.read(); if (done) break; html += dec.decode(value, { stream: true }); }
@@ -707,8 +746,9 @@ export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
     const headers = cors(origin);
-    if (request.method === "OPTIONS") return new Response(null, { headers });
-    if (request.method === "GET" && new URL(request.url).pathname === "/stats") return stats(env);
+    if (request.method === "OPTIONS") return new Response(null, { status: ALLOWED_ORIGINS.includes(origin) ? 204 : 403, headers });
+    // Owner statistics are served only through the authenticated POST task below.
+    if (request.method === "GET" && new URL(request.url).pathname === "/stats") return json({ error: "forbidden" }, 403, headers);
     if (request.method === "GET" && new URL(request.url).pathname === "/selfcheck") return selfcheckLast(env);
     if (request.method === "GET" && /^\/share\/[A-Za-z0-9_-]{10,40}$/.test(new URL(request.url).pathname)) {
       const sh = { "content-type": "application/json", "cache-control": "no-store", "Access-Control-Allow-Origin": "https://ovelani.com", "X-Robots-Tag": "noindex" };
@@ -720,8 +760,10 @@ export default {
     if (!ALLOWED_ORIGINS.includes(origin)) return json({ error: "forbidden" }, 403, headers);
     if (!env.ANTHROPIC_API_KEY) return json({ error: "not_configured" }, 503, headers);
 
-    let body;
-    try { body = await request.json(); } catch { return json({ error: "bad_json" }, 400, headers); }
+    // Allow up to three supported attachments on Ovel; Cuccio never uploads attachments.
+    const parsed = await readJSON(request, (CUCCIO_ORIGINS.includes(origin) ? 1 : 20) * 1024 * 1024);
+    if (parsed.error) return json({ error: parsed.error }, parsed.status, headers);
+    const body = parsed.body;
     const day = new Date().toISOString().slice(0, 10);
     const ip = request.headers.get("CF-Connecting-IP") || "unknown";
 

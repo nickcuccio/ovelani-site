@@ -114,7 +114,8 @@
     reset.setAttribute("data-reset","");
     close.addEventListener("click", function () { dialog.close(); });
     actions.append(reset,close);
-    if (!IS_OVEL) { var more=element("a","",t.more);more.href="/accessibility";actions.appendChild(more); }
+    var more=element("a","",IS_OVEL ? (language()==="es" ? "Ayuda de accesibilidad" : "Accessibility help") : t.more);
+    more.href=IS_OVEL ? (language()==="es" ? "/es/confianza.html#accessibility" : "/trust.html#accessibility") : "/accessibility"; actions.appendChild(more);
     dialog.appendChild(actions);
   }
   function open(from) {
