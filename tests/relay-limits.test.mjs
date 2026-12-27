@@ -77,3 +77,29 @@ test('the Start 2027 offer leaves the Cuccio helper after December 31', async ()
     assert.equal(/Start 2027 Bundle/.test(ai[0].system[0].text), has, iso);
   }
 });
+
+test('unknown origins cannot preflight or POST; owner statistics cannot be read by GET', async () => {
+  const w = await load(), e = env(kv());
+  const origin = 'https://outside.example';
+  let r = await w.fetch(new Request('https://relay.test/', {method:'OPTIONS',headers:{Origin:origin}}),e);
+  assert.equal(r.status,403); assert.equal(r.headers.get('access-control-allow-origin'),null);
+  r = await w.fetch(new Request('https://relay.test/', {method:'OPTIONS',headers:{Origin:'https://cuccioandco.com'}}),e);
+  assert.equal(r.status,204); assert.equal(r.headers.get('access-control-allow-origin'),'https://cuccioandco.com');
+  r=await w.fetch(new Request('https://relay.test/stats'),e);
+  assert.equal(r.status,403); assert.equal(r.headers.get('cache-control'),'no-store');
+  assert.equal(ai.length,0);
+});
+test('malformed, non-JSON and oversized requests are rejected before any paid call', async () => {
+  const w=await load(), e=env(kv());
+  const post=(body,type='application/json',extra={})=>w.fetch(new Request('https://relay.test/',{method:'POST',headers:{Origin:'https://cuccioandco.com','Content-Type':type,...extra},body}),e);
+  for(const bad of ['null','[]','{"broken"']) assert.equal((await post(bad)).status,400);
+  assert.equal((await post('{}','text/plain')).status,415);
+  assert.equal((await post('{}','application/json',{'Content-Length':'1048577'})).status,413);
+  assert.equal((await post(JSON.stringify({task:'chat',message:'x'.repeat(1048576)}))).status,413);
+  assert.equal(ai.length,0);
+});
+test('relay responses with successful chat are not cacheable', async () => {
+  const w=await load(), res=await chat(w,env(kv()));
+  assert.equal(res.status,200); assert.equal(res.headers.get('cache-control'),'no-store');
+  assert.equal(res.headers.get('x-content-type-options'),'nosniff');
+});

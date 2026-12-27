@@ -1,0 +1,32 @@
+name: Accessibility browser checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /ovel-a11y.js
+            /index.html
+            /es/index.html
+            /calculator.html
+            /app/index.html
+            /code/index.html
+            /es/code/index.html
+            /tests/accessibility-browser.cjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --ignore-scripts playwright@1.62.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/accessibility-browser.cjs

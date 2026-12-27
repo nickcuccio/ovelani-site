@@ -42,7 +42,10 @@
     return out;
   }
   function snapshot() { var d = {}; syncKeys().forEach(function (k) { d[k] = localStorage.getItem(k); }); return d; }
-  function clearLocal() { syncKeys().forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} }); }
+  function clearLocal() {
+    // Calendar links and Slack webhooks intentionally never sync; they must still be removed on sign-out/account switch.
+    syncKeys().concat(["ovc-ical", "ovc-slack", "ovelauth-email"]).forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+  }
   function post(body) {
     return fetch(RELAY, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); });
