@@ -24,7 +24,7 @@ function ovelBiz() {
     hi: "¡Hola! Soy Ovel, la IA de Ovelani. Pregúntame lo que quieras o pídeme que haga el trabajo: una propuesta, un correo, publicaciones, la respuesta a una reseña o una revisión de tu sitio web (pega el enlace).",
     chips: ["Revisa mi sitio web", "Escribe una propuesta", "Responde a una reseña", "¿Cómo me ayuda la IA?"],
     snap: "Pide tu Snapshot", snapHref: "/es/#contact", buy: "Pagar de forma segura",
-    err: "Ahora no puedo responder. Pide tu Snapshot o escribe a hello@ovelani.com.",
+    busy: "Ovel está tomando un respiro. Intenta de nuevo en unos minutos.", err: "Ahora no puedo responder. Pide tu Snapshot o escribe a hello@ovelani.com.",
     limit: "Llegaste al límite de mensajes de hoy. Pide tu Snapshot y te respondemos por correo.",
     close: "Cerrar chat", note: "Ovel es una IA y puede equivocarse.",
     lead: "¿Quieres que te contactemos? Deja tu correo y te escribimos con ideas para tu negocio.", name: "Tu nombre", email: "Tu correo", leadBtn: "Que Me Contacten", later: "Ahora no",
@@ -38,7 +38,7 @@ function ovelBiz() {
     hi: "Hi! I'm Ovel, Ovelani's AI. Ask me anything, or have me do the work: a proposal, an email, social posts, a review reply or a review of your website (paste the link).",
     chips: ["Review my website", "Write a proposal", "Reply to a review", "How can AI help my business?"],
     snap: "Get My Snapshot", snapHref: "/#contact", buy: "Buy securely",
-    err: "I can't answer right now. Get your Snapshot or email hello@ovelani.com.",
+    busy: "Ovel is catching its breath. Please try again in a few minutes.", err: "I can't answer right now. Get your Snapshot or email hello@ovelani.com.",
     limit: "You've hit today's message limit. Get your Snapshot and we'll reply by email.",
     close: "Close chat", note: "Ovel is an AI and can make mistakes.",
     lead: "Want us to follow up? Leave your email and we'll send ideas for your business.", name: "Your name", email: "Your email", leadBtn: "Email Me", later: "Not now",
@@ -201,7 +201,7 @@ function ovelBiz() {
           var nu = msgs.filter(function (m) { return m.role === "user"; }).length;
           if (nu >= 2 || /@|email|correo|contact|price|cost|precio|cuesta|start|empez|sign up|hire|contratar/i.test(q)) leadCard();
         }
-        else { msgs.pop(); store(); if (res.j && res.j.error === "signed_out") { wait.remove(); gate(); } else wait.innerHTML = linkify(res.j && res.j.error === "limit_user" ? T.limit : T.err); }
+        else { msgs.pop(); store(); if (res.j && res.j.error === "signed_out") { wait.remove(); gate(); } else wait.innerHTML = linkify(res.j && res.j.error === "limit_user" ? T.limit : res.j && res.j.error === "busy" ? T.busy : T.err); }
       })
       .catch(function () { msgs.pop(); store(); wait.innerHTML = linkify(T.err); })
       .then(function () { busy = false; log.scrollTop = log.scrollHeight; input.focus(); });

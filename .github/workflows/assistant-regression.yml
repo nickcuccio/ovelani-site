@@ -19,8 +19,9 @@ jobs:
             /ovel-chat.js
             /app/index.html
             /es/app/index.html
-            /tests/assistant-regression.test.cjs
+            /_tools/ovel-relay.js
+            /tests/
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/assistant-regression.test.cjs
+      - run: node --test tests/*.test.*js
