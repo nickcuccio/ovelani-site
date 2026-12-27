@@ -59,7 +59,15 @@
       }
       if (f.hasAttribute("aria-label") || f.hasAttribute("aria-labelledby") || f.title || (f.labels && f.labels.length)) return;
       if (f.matches("input[type=submit],input[type=reset],input[type=button],input[type=image],input[type=checkbox],input[type=radio]")) return;
-      var name = f.getAttribute("placeholder");
+      // A label wrapping an output before its actual input can accidentally label the output.
+      var name = "";
+      var wrap = f.closest("label");
+      if (wrap && wrap.querySelectorAll("input:not([type=hidden]),select,textarea").length === 1) {
+        var copy = wrap.cloneNode(true);
+        copy.querySelectorAll("input,select,textarea,output,button,svg").forEach(function (n) { n.remove(); });
+        name = copy.textContent.trim();
+      }
+      if (!name) name = f.getAttribute("placeholder");
       if (!name && f.closest("td,th") && f.closest("table")) {
         var cell = f.closest("td,th"), row = cell.parentElement, table = f.closest("table");
         var header = table.querySelector("thead th:nth-child(" + (Array.prototype.indexOf.call(row.children,cell) + 1) + ")");
