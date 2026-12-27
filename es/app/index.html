@@ -714,7 +714,7 @@
   if(location.hash==="#business"){showForm(active());sheet.classList.add("on");try{history.replaceState(null,"",location.pathname)}catch(e){}}
 })();
 </script>
-<script src="/ovel-chat.js?v=13" defer></script>
+<script src="/ovel-chat.js?v=14" defer></script>
 <script src="/ovel-voice.js?v=3" defer></script>
 <script src="/ovel-speak.js?v=2" defer></script>
 <script src="/ovel-clients.js?v=15" defer></script>
@@ -730,10 +730,28 @@
   function $(i){return document.getElementById(i);}
   function esc(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
   function tidy(s){return s.replace(/\*\*([^*\n]+)\*\*/g,"$1").replace(/^#{1,6}\s+/gm,"").replace(/^\s*\*\s+/gm,"- ");}
-  function linkify(s){return esc(s).replace(/(https?:\/\/[^\s)<]+)|(^|\s)(\/[a-z0-9\-\/.#]*[a-z0-9\/#])/gi,function(m,full,lead,path){
-    if(path) return lead+'<a href="'+path+'">'+path+'</a>';
-    if(/^https:\/\/buy\.stripe\.com\//.test(full)) return '<a class="buy" href="'+full+'" rel="noopener">'+(C.lang==="es"?"Pagar de forma segura →":"Buy securely →")+'</a>';
-    return /^https:\/\/(www\.)?ovelani\.com/.test(full)?'<a href="'+full+'">'+full+'</a>':full;});}
+  function linkify(s) {
+    var text = String(s == null ? "" : s), out = "", end = 0, m;
+    var tokens = /(https?:\/\/[^\s)<>"']+)|(^|[\s(])(\/[a-z0-9\-\/.#]*[a-z0-9\/#])/gi;
+    function html(v) { return String(v).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+    while ((m = tokens.exec(text))) {
+      out += html(text.slice(end, m.index));
+      if (m[3] && !m[3].startsWith("//")) {
+        out += html(m[2]) + '<a href="' + html(m[3]) + '">' + html(m[3]) + '</a>';
+      } else if (m[1]) {
+        var u = null;
+        try { u = new URL(m[1]); } catch (e) {}
+        var trusted = u && u.protocol === "https:" && !u.username && !u.password && !u.port;
+        if (trusted && u.hostname === "buy.stripe.com") {
+          out += '<a class="buy" href="' + html(u.href) + '" rel="noopener">' + html(C.lang === "es" ? "Pagar de forma segura" : "Buy securely") + ' →</a>';
+        } else if (trusted && (u.hostname === "ovelani.com" || u.hostname === "www.ovelani.com")) {
+          out += '<a href="' + html(u.href) + '">' + html(m[1]) + '</a>';
+        } else { out += html(m[0]); }
+      } else { out += html(m[0]); }
+      end = tokens.lastIndex;
+    }
+    return out + html(text.slice(end));
+  }
   function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v));}catch(e){return null;}}
 
   /* ----- Ovel chat ----- */
