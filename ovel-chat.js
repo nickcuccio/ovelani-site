@@ -108,11 +108,26 @@ function ovelBiz() {
 
   function esc(s) { var d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
   function linkify(s) {
-    return esc(s).replace(/(https?:\/\/[^\s)]+|(?:^|\s)(\/[a-z0-9\-\/.#]*[a-z0-9\/#]))/gi, function (m, full, path) {
-      if (path) { var lead = m.slice(0, m.indexOf(path)); return lead + '<a href="' + path + '">' + path + "</a>"; }
-      if (/^https:\/\/buy\.stripe\.com\//.test(full)) return '<a class="ovc-buy" href="' + full + '" rel="noopener">' + (T.buy || "Buy securely") + " →</a>";
-      return /^https:\/\/(www\.)?ovelani\.com/.test(full) ? '<a href="' + full + '">' + full + "</a>" : full;
-    });
+    var text = String(s == null ? "" : s), out = "", end = 0, m;
+    var tokens = /(https?:\/\/[^\s)<>"']+)|(^|[\s(])(\/[a-z0-9\-\/.#]*[a-z0-9\/#])/gi;
+    function html(v) { return String(v).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+    while ((m = tokens.exec(text))) {
+      out += html(text.slice(end, m.index));
+      if (m[3] && !m[3].startsWith("//")) {
+        out += html(m[2]) + '<a href="' + html(m[3]) + '">' + html(m[3]) + '</a>';
+      } else if (m[1]) {
+        var u = null;
+        try { u = new URL(m[1]); } catch (e) {}
+        var trusted = u && u.protocol === "https:" && !u.username && !u.password && !u.port;
+        if (trusted && u.hostname === "buy.stripe.com") {
+          out += '<a class="ovc-buy" href="' + html(u.href) + '" rel="noopener">' + html(T.buy || "Buy securely") + ' →</a>';
+        } else if (trusted && (u.hostname === "ovelani.com" || u.hostname === "www.ovelani.com")) {
+          out += '<a href="' + html(u.href) + '">' + html(m[1]) + '</a>';
+        } else { out += html(m[0]); }
+      } else { out += html(m[0]); }
+      end = tokens.lastIndex;
+    }
+    return out + html(text.slice(end));
   }
   function addCopy(d, text) {
     if (!text || text.length < 350) return;
