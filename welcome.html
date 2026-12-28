@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Welcome | Ovelani</title>
-<meta name="description" content="Your Ovelani purchase is complete.">
+<meta name="description" content="Next steps for your Ovelani service.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://ovelani.com/welcome.html">
 <meta property="og:site_name" content="Ovelani">
 <meta property="og:title" content="Welcome | Ovelani">
-<meta property="og:description" content="Your Ovelani purchase is complete.">
+<meta property="og:description" content="Next steps for your Ovelani service.">
 <meta property="og:url" content="https://ovelani.com/welcome.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ovelani.com/og.png">
@@ -118,10 +118,10 @@
 <main class="wrap">
   <div class="wl">
     <span data-ovel="happy" data-size="130" style="display:block;margin:0 auto 6px"></span>
-    <div class="kicker">Payment Received</div>
+    <div class="kicker">Getting Started</div>
     <h1>Welcome to Ovelani. Let’s Get to Work.</h1>
     <p id="planname" hidden><span class="plan"></span></p><aside class="nick-strip" style="display:flex;gap:16px;align-items:center;background:#FFFDF9;border:1px solid #E0D2BA;border-radius:18px;padding:16px 18px;margin:28px auto;max-width:760px;text-align:left"><img src="/brand/nick-cuccio.jpg" alt="Nicholas Cuccio, founder of Ovelani" width="64" height="64" loading="lazy" style="width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none"><p style="margin:0;font-size:16px;line-height:1.5;color:#1F1A17"><b>You work with Nick, the founder.</b> Ovel does the busywork. Nick owns your plan and your results, and answers your emails himself. <a href="/founder.html" style="font-weight:600;white-space:nowrap">Meet Nick →</a></p></aside>
-    <p>Your receipt from Stripe is on its way to your inbox. Three steps and we start.</p>
+    <p>If you completed payment, Stripe will send your receipt by email. Three steps and we start.</p>
   </div>
   <ol class="steps">
     <li>
@@ -168,21 +168,19 @@
 /* Ovelani buyer welcome page. Stripe payment links send buyers here after paying:
    /welcome.html?plan=plan|setup|partner&session_id={CHECKOUT_SESSION_ID}
    After the intake form (/get-started.html) the buyer comes back as /welcome.html?sent=1&for=<plan>.
-   Sends one GA4 "purchase" per checkout (consent.js decides what GA may store), then drops the query from the address bar. */
+   A public welcome URL cannot verify a payment. Record only a welcome-page visit, then drop the query from the address bar. */
 (function(){
   var P={"plan": {"name": "AI Business Plan", "value": 149, "next": "Your AI Business Plan lands in your inbox within 48 hours of your form: where AI saves time and money, the tools and costs, and a 90-day plan."}, "setup": {"name": "AI Setup", "value": 299, "next": "We reply within one business day with the build plan. We build it, connect it to your tools, then test and tune it until it’s right."}, "partner": {"name": "AI Partner", "value": 199, "next": "Once your details are in, we set up and manage your AI, send a monthly report with improvements, and answer questions by email. Cancel anytime."}}, ok="Got it. We'll reply from hello@ovelani.com within one business day.", err="That didn’t send. Email hello@ovelani.com instead.", subj="New Ovelani client onboarding";
-  var q=new URLSearchParams(location.search), key=(q.get("plan")||"").toLowerCase(), p=P[key], sid=(q.get("session_id")||"").slice(0,80);
+  var q=new URLSearchParams(location.search), key=(q.get("plan")||"").toLowerCase(), p=Object.prototype.hasOwnProperty.call(P,key)?P[key]:null;
   try{var k=new URLSearchParams();q.forEach(function(v,n){if(/^utm_/.test(n))k.set(n,v)});history.replaceState(null,"",location.pathname+(k.toString()?"?"+k:""))}catch(e){}
   if(p){var pn=document.getElementById("planname");pn.firstChild.textContent=p.name;pn.hidden=false;document.getElementById("nexttext").textContent=p.next;}
   document.addEventListener("DOMContentLoaded",function(){
     if(!p||!window.gtag)return;
-    var id=sid&&sid.indexOf("{")<0?sid:"ov-"+key+"-"+new Date().toISOString().slice(0,10), mark="ovel-bought-"+id;
-    try{if(localStorage.getItem(mark))return;localStorage.setItem(mark,"1")}catch(e){}
-    gtag("event","purchase",{transaction_id:id,currency:"USD",value:p.value,affiliation:"Stripe",items:[{item_id:key,item_name:{plan:"AI Business Plan",setup:"AI Setup",partner:"AI Partner"}[key],item_brand:"Ovelani",price:p.value,quantity:1}]});
+    gtag("event","checkout_welcome_view",{merchant:"stripe",offer:key,lang:document.documentElement.lang});
   });
   var a=document.getElementById("intake");
   if(key&&p)a.href="/get-started.html?paid="+key;
-  if(q.get("sent")){var fr=(q.get("for")||"").toLowerCase();if(P[fr]){document.getElementById("nexttext").textContent=P[fr].next;}
+  if(q.get("sent")){var fr=(q.get("for")||"").toLowerCase();if(Object.prototype.hasOwnProperty.call(P,fr)){document.getElementById("nexttext").textContent=P[fr].next;}
     a.style.display="none";var m=document.getElementById("onbmsg");m.hidden=false;}
 })();
 </script>
