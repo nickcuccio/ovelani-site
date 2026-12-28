@@ -111,7 +111,14 @@
       if (host === "calendly.com" || /\.calendly\.com$/.test(host) || (host === location.hostname && /^\/(book|es\/reservar)(\.html)?$/.test(bp))) {
         gtag("event", "booking_link_click", { page_path: path });
       } else if (host === "buy.stripe.com" || host === "checkout.stripe.com") {
-        gtag("event", "checkout_link_click", { page_path: path });
+        // Label the offer, not the checkout URL; a click is not a payment.
+        var offers = {
+          "/28E00k3Bp8Wt1fQb3n9IQ00": "ai_plan",
+          "/00wcN61thegN1fQb3n9IQ01": "setup",
+          "/9B614o7RF2y52jUefz9IQ02": "partner_monthly"
+        };
+        var offer = host === "buy.stripe.com" && Object.prototype.hasOwnProperty.call(offers, bp) ? offers[bp] : "other";
+        gtag("event", "checkout_link_click", { merchant: "stripe", offer: offer, page_path: path, lang: lang() });
       }
     });
     if (!skip && saved !== "granted" && saved !== "denied" && !gpc) show();
