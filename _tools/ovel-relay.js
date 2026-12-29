@@ -231,8 +231,22 @@ async function hmacKey(env) {
   const raw = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("ovel-session-v1:" + env.ANTHROPIC_API_KEY));
   return crypto.subtle.importKey("raw", raw, { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
 }
+const SESSION_MS = 1000 * 60 * 60 * 24 * 30;
+// A changed password ends every session started before the change. Firebase tells us when it changed at the next
+// password or email-link sign-in; readSession then turns away older sessions (KV can take about a minute to spread).
+async function endOlderSessions(env, sub, changedAt) {
+  const at = Math.floor(Number(changedAt) || 0);
+  if (!env.LIMITS || at <= Date.now() - SESSION_MS) return; // sessions that old have run out already
+  const k = "pwat:" + sub;
+  for (let i = 0; i < 2; i++) {
+    try {
+      if (at > (Number(await env.LIMITS.get(k)) || 0)) await env.LIMITS.put(k, String(at), { expirationTtl: 60 * 60 * 24 * 31 });
+      return;
+    } catch (e) { if (i) console.error("password cutoff not saved"); } // tried again at the next sign-in
+  }
+}
 async function makeSession(env, user) {
-  const payload = b64uStr(JSON.stringify({ ...user, exp: Date.now() + 1000 * 60 * 60 * 24 * 30 }));
+  const payload = b64uStr(JSON.stringify({ ...user, exp: Date.now() + SESSION_MS }));
   const sig = await crypto.subtle.sign("HMAC", await hmacKey(env), new TextEncoder().encode(payload));
   return payload + "." + b64u(sig);
 }
@@ -298,7 +312,10 @@ async function readSession(env, token) {
     const expect = b64u(await crypto.subtle.sign("HMAC", await hmacKey(env), new TextEncoder().encode(payload)));
     if (expect !== sig) return null;
     const u = JSON.parse(fromB64u(payload));
-    return u && u.sub && u.exp > Date.now() ? u : null;
+    if (!u || !u.sub || !(u.exp > Date.now())) return null;
+    // If storage is down, don't sign people out: saved data and AI calls need storage anyway.
+    let cutoff = 0; try { cutoff = env.LIMITS ? Number(await env.LIMITS.get("pwat:" + u.sub)) || 0 : 0; } catch (e) {}
+    return u.exp - SESSION_MS < cutoff ? null : u;
   } catch (e) { return null; }
 }
 async function bump(env, key, cap) {
@@ -877,6 +894,7 @@ export default {
         return json({ error: "verify_email" }, 403, headers);
       }
       const user = { sub: "e:" + email, email, name: email.split("@")[0], picture: "" };
+      await endOlderSessions(env, user.sub, u0.passwordUpdatedAt);
       if (env.LIMITS) { try { const k = "user:" + user.sub; if (!(await env.LIMITS.get(k))) await env.LIMITS.put(k, JSON.stringify({ email, joined: new Date().toISOString(), via: "password" })); } catch (e) {} }
       await track(env, day, ["signin"]); return json({ session: await makeSession(env, user), user: { name: user.name, email, picture: "" } }, 200, headers);
     }
@@ -890,6 +908,14 @@ export default {
       const t = await r.json().catch(() => ({}));
       if (!r.ok || !t.localId || String(t.email || "").toLowerCase() !== email) return json({ error: "bad_link" }, 401, headers);
       const user = { sub: "e:" + email, email, name: email.split("@")[0], picture: "" };
+      if (t.idToken) {
+        try {
+          const lr = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=" + env.FIREBASE_API_KEY, {
+            method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ idToken: t.idToken })
+          });
+          await endOlderSessions(env, user.sub, (((await lr.json()).users || [])[0] || {}).passwordUpdatedAt);
+        } catch (e) {}
+      }
       if (env.LIMITS) { try { const k = "user:" + user.sub; if (!(await env.LIMITS.get(k))) await env.LIMITS.put(k, JSON.stringify({ email, joined: new Date().toISOString(), via: "email" })); } catch (e) {} }
       await track(env, day, ["signin"]); return json({ session: await makeSession(env, user), user: { name: user.name, email: user.email, picture: "" } }, 200, headers);
     }
