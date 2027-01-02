@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>State of AI for Business, December 2026 | Ovelani</title>
+<meta name="description" content="The month in AI for business: new models, agents in everyday software, price changes, new laws, sourced survey numbers and 3 practical moves for January 2027.">
+<link rel="canonical" href="https://ovelani.com/reports/state-of-ai-2026-12.html">
+<meta property="og:site_name" content="Ovelani">
+<meta property="og:title" content="State of AI for Business, December 2026 | Ovelani">
+<meta property="og:description" content="The month in AI for business: new models, agents in everyday software, price changes, new laws, sourced survey numbers and 3 practical moves for January 2027.">
+<meta property="og:url" content="https://ovelani.com/reports/state-of-ai-2026-12.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://ovelani.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ovelani_ai">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#F6EFE3;--cream2:#EADFCB;--line:#E0D2BA;--orange:#E8651A;--burnt:#B8470C;--ink:#1F1A17;--muted:#6B5F55;--body:#3A322C;--white:#FFFDF9}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.65}
+  h1,h2,h3,.brand{font-family:Sora,Inter,sans-serif;letter-spacing:-0.02em;font-weight:600}
+  a{color:var(--burnt)}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  header{border-bottom:1px solid var(--line)}
+  .nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:12px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+  .logo .brand{font-size:24px;letter-spacing:-0.035em}
+  .btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:600;border-radius:999px;padding:12px 22px;background:var(--orange);color:var(--ink);text-decoration:none;min-height:46px}
+  .btn.dark{background:var(--ink);color:var(--cream)}
+  .kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--burnt)}
+  .kicker::before{content:"";width:16px;height:10px;border-radius:50%;background:var(--orange)}
+  .pg-hero{padding:56px 0 28px;max-width:720px}
+  .pg-hero h1{font-size:clamp(34px,5vw,54px);line-height:1.05;margin:12px 0 14px}
+  .pg-hero p{font-size:19px;color:var(--body);margin:0}
+  .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:24px 0 56px}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:28px;position:relative;overflow:hidden}
+  .card::after{content:none}
+  .card h2,.card h3{font-size:22px;margin:0 0 6px}
+  .card p{color:var(--body);margin:0 0 12px}
+  .card ul{margin:0;padding-left:20px;color:var(--body)}
+  .card li{margin:5px 0}
+  .card .lbl{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+  .card a.more{font-weight:600;text-decoration:none}
+  .band{background:var(--ink);color:var(--cream);border-radius:28px;padding:40px;margin:0 0 64px;position:relative;overflow:hidden;text-align:center}
+  .band::before{content:"";position:absolute;width:300px;height:196px;top:-110px;right:-90px;border-radius:50%;border:2px solid var(--orange);opacity:.35}
+  .band h2{font-size:clamp(26px,4vw,36px);margin:0 0 10px;color:var(--cream)}
+  .band p{margin:0 auto 22px;max-width:560px;opacity:.85}
+  .article{max-width:720px;padding:56px 0 40px}
+  .article h1{font-size:clamp(32px,5vw,48px);line-height:1.08;margin:12px 0 12px}
+  .article .meta{color:var(--muted);margin:0 0 28px;font-size:15px}
+  .article h2{font-size:24px;margin:36px 0 8px}
+  .article p,.article li{color:var(--body);font-size:17px}
+  .article ul,.article ol{padding-left:22px}
+  .article li{margin:8px 0}
+  .tip{background:var(--white);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:16px;padding:16px 20px;margin:22px 0}
+  .tip p{margin:0}
+  @media (max-width:760px){.cards{grid-template-columns:1fr}.band{padding:30px 22px}}
+</style>
+<style>
+  .nav{flex-wrap:wrap}
+  header .wrap.nav{padding:16px 24px;max-width:1140px}
+  .navlinks{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .navlinks a:not(.btn){color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+  .navlinks a:not(.btn):hover{color:var(--burnt)}
+  .site-foot{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--muted)}
+  .site-foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  @media (max-width:760px){.navlinks a:not(.btn){display:none}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "State of AI for Business, December 2026", "description": "The month in AI for business: new models, agents in everyday software, price changes, new laws, sourced survey numbers and 3 practical moves for January 2027.", "datePublished": "2027-01-02", "dateModified": "2027-01-02", "image": "https://ovelani.com/og.png", "author": {"@type": "Organization", "name": "Ovelani", "url": "https://ovelani.com/"}, "publisher": {"@type": "Organization", "name": "Ovelani LLC", "url": "https://ovelani.com/"}, "mainEntityOfPage": "https://ovelani.com/reports/state-of-ai-2026-12.html"}</script>
+<link rel="stylesheet" href="/glow.css?v=6"><script src="/consent.js?v=3" defer></script>
+<script src="/ovel-a11y.js?v=2" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/" aria-label="Ovelani home">
+      <svg width="42" height="30" viewBox="0 0 200 140" aria-hidden="true"><ellipse cx="100" cy="70" rx="94" ry="62" fill="none" stroke="#E8651A" stroke-width="6" opacity="0.3"/><ellipse cx="100" cy="70" rx="68" ry="45" fill="none" stroke="#E8651A" stroke-width="8" opacity="0.6"/><ellipse cx="100" cy="70" rx="34" ry="22.5" fill="#E8651A"/></svg>
+      <span class="brand">ovelani</span>
+    </a>
+    <nav class="navlinks" aria-label="Main">
+      <a href="/industries.html">Industries</a>
+      <a href="/tools/">AI Tools</a>
+      <a href="/app/">App</a>
+      <a href="/guides/">Guides</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/about.html">About</a>
+      <a href="/es/" lang="es" hreflang="es">Español</a>
+      <a class="btn" href="/#contact">Get Your AI Snapshot</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<article class="article">
+  <div class="kicker"><a href="/reports/" style="color:inherit;text-decoration:none">Reports</a></div>
+  <h1>State of AI for Business, December 2026</h1>
+  <p class="meta">By Ovelani · January 2, 2027</p>
+<div class="tip">
+<h2 style="margin-top:0">Key Takeaways</h2>
+<ul>
+<li>About 1 in 4 U.S. businesses with employees now uses AI, up from about 1 in 6 a year earlier.</li>
+<li>AI agents moved into everyday office software, with the riskier settings left for admins to turn on.</li>
+<li>New models from OpenAI and Anthropic kept the same prices. Some Google prices doubled when launch discounts ended.</li>
+<li>Colorado's AI decision law and new California employer rules began January 1.</li>
+</ul>
+</div>
+<p class="meta">Cite this report: Ovelani, State of AI for Business, December 2026, ovelani.com/reports/state-of-ai-2026-12.html</p>
+
+<h2>The Biggest Developments</h2>
+<h3>1. Agents Arrived in Everyday Office Software</h3>
+<p>An AI agent carries out a job with several steps instead of answering one question. On December 9, Google began a phased global rollout of its <a href="https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent" rel="noopener">Gemini agent for business</a>, which works across Gmail, Docs, Slack, Microsoft 365 and Salesforce. It then opened the agent to <a href="https://workspaceupdates.googleblog.com/2026/12/bringing-gemini-agent-and-new-admin-controls-to-Google-Workspace-Business-plans.html" rel="noopener">Google Workspace Business plans</a>. New self-serve customers get it switched on as the rollout reaches them. Existing ones stay off until an admin opts in.</p>
+<p>So the first decision belongs to whoever runs your admin console: which people get an agent, and which files it can open.</p>
+
+<h3>2. New Models, and Steady Prices at OpenAI and Anthropic</h3>
+<p>OpenAI released <a href="https://openai.com/index/introducing-gpt-6-3-astra/" rel="noopener">GPT-6.3 Astra</a> on December 11. It understands audio and video directly and can keep working on long tasks. On December 21, Anthropic released <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" rel="noopener">Claude Opus 5.6 and Claude Sonnet 5.6</a>. Both companies kept the prices developers pay the same as the versions before. Google added <a href="https://workspaceupdates.googleblog.com/2026/12/introducing-gemini-helium-in-google-workspace.html" rel="noopener">Gemini Helium</a> on December 18, aimed at high-volume work. (Ovel runs on Claude, which Anthropic makes.)</p>
+<p>Each company published test results that favor its own models. A better guide is your own work: run the same 5 real tasks through each tool and compare.</p>
+
+<h3>3. Launch Discounts Ended at Google</h3>
+<p>Google's developer prices for Gemini 4 Carbon and Argon <a href="https://thenextweb.com/news/gemini-api-prices-double-carbon-argon-flash" rel="noopener">doubled in December</a> as temporary 50% discounts ran out. Gemini 3.8 Flash and 3.6 Flash were set to double on January 1. These are prices for companies building on the models, not for a normal Gemini subscription, but they can reach you through the software you buy.</p>
+
+<h3>4. OpenAI Retired Custom GPTs</h3>
+<p>December 11 was OpenAI's standard <a href="https://help.openai.com/articles/20001519" rel="noopener">retirement date for custom GPTs</a>, the saved assistants many teams built inside ChatGPT. FedRAMP workspaces and Enterprise workspaces with an approved extension have until February 28. The assistants can be moved to the newer plugin format, but custom actions, the parts that connect to other systems, have to be rebuilt. Teams that kept their instructions in a separate file have the easier move.</p>
+
+<h3>5. Four States Sued the Largest AI Labs</h3>
+<p>On December 16, the attorneys general of Rhode Island, New Mexico, Kentucky and New Hampshire <a href="https://www.axios.com/2026/12/16/state-lawsuit-openai-anthropic-ai" rel="noopener">filed a federal lawsuit</a> against OpenAI, Anthropic, Google, Meta, SpaceX and others. They want training and release of new <a href="https://riag.ri.gov/press-releases/attorney-general-neronha-bipartisan-coalition-sue-ai-companies-seeking-independent" rel="noopener">high-risk models</a> paused until independent checks show they are reasonably safe. The states say they aren't trying to restrict the commercial AI people commonly use. Anthropic said it supports strong government oversight but disagrees with the claims. OpenAI said safety systems need to keep pace with what AI can do. We found no ruling as of publication.</p>
+
+<h2>The Numbers</h2>
+<ul>
+<li><b>24.7%</b> of U.S. businesses with employees used AI in the 2 weeks before they were asked, in the survey period ending December 13. A year earlier it was 17.3%. Among firms with 250 or more employees it was 48.1%. Farms aren't counted. Source: <a href="https://www.census.gov/hfp/btos/data" rel="noopener">U.S. Census Bureau survey data</a>, via a <a href="https://www.leandiscoverygroup.com/post/business-ai-adoption-census-data" rel="noopener">summary by Lean Discovery Group</a>.</li>
+<li><b>53%</b> of workers in 8 countries use AI at work at least 2 to 3 times a month, up from 44% in 2025. Among those who use AI, 55% say they haven't had enough training. Source: <a href="https://hiringlab.indeed.com/2026/12/22/ai-use-is-spreading-so-are-expectations-and-concerns/" rel="noopener">Indeed Hiring Lab</a>, 82,762 people surveyed in spring 2026.</li>
+<li><b>35%</b> of employees have seen their work redesigned around AI, even though 95% use it on the job. And 58% say checking an AI agent's work takes more effort than doing it themselves. Source: <a href="https://www.ey.com/en_gl/newsroom/2026/12/ey-study-finds-ai-is-everywhere-but-value-is-lost-where-work-hasnt-been-redesigned" rel="noopener">EY</a>, 21,500 employees in more than 70 countries, surveyed in August and September.</li>
+</ul>
+<p>These surveys ask different people different questions, so the percentages can't be compared with each other. The Census counts businesses. The other two count workers.</p>
+
+<h2>New Rules and Laws</h2>
+<ul>
+<li><b>Colorado.</b> A <a href="https://leg.colorado.gov/bills/sb26-189" rel="noopener">rewritten AI law</a> took effect January 1. It covers automated tools used in major decisions about people, such as hiring and pay. Businesses must tell people when such a tool is involved, explain its role within 30 days of a decision that goes against them, and offer a human review on request. Detailed rules follow January 14, and the attorney general's office says it <a href="https://ogletree.com/insights-resources/blog-posts/colorado-ai-rules-take-effect-january-14-2027-amid-ag-concerns/" rel="noopener">won't enforce the law for the first 3 months</a>.</li>
+<li><b>California.</b> Since January 1, mass layoff notices must <a href="https://www.cooley.com/news/insight/2026/2026-12-10-californias-ai-regime-what-employers-need-to-know-about-new-developments" rel="noopener">say when AI or automation is a substantial cause</a>. Businesses covered by the state's privacy law also have new duties when automated tools make significant decisions about applicants and staff. A separate law on automated discipline and firing starts July 1.</li>
+<li><b>European Union.</b> A grace period ended December 2, so generative AI systems already on the market must <a href="https://captaincompliance.com/education/eu-ai-act-after-december-2026-enforceable-now-vs-late-2027/" rel="noopener">mark their output in a machine-readable way</a>. That duty falls on the companies that provide the systems. Rules for high-risk uses such as recruitment were pushed back to December 2, 2027.</li>
+</ul>
+
+<h2>3 Practical Moves for January</h2>
+<ol>
+<li><b>List every AI tool that touches a decision about a person.</b> Include resume screeners, scheduling software and performance scores. Note who owns each one and whether you have applicants or staff in Colorado or California. The <a href="/ai-policy-template.html">AI Use Policy Template</a> gives you a place to keep it.</li>
+<li><b>Redesign one workflow from start to finish.</b> Pick a job that happens every week. Decide which steps AI does, which step a person checks, and what gets dropped. Time it before and after, checking included. Our guide on <a href="/guides/how-to-measure-ai-roi.html">measuring AI ROI</a> has the steps.</li>
+<li><b>Make yourself easy to move.</b> Save your best prompts and instructions in your own files, write down what you pay for each tool, and test one backup for the tool you'd miss most.</li>
+</ol>
+<p class="meta">General information, not legal advice. For the weekly version, see <a href="/ai-news.html">AI News for Business</a>.</p>
+</article>
+<div class="band">
+  <h2>See Where AI Fits Your Business.</h2>
+  <p>Pick the plan that fits, and put Ovel to work.</p>
+  <a class="btn" href="/#pricing">See Plans</a>
+</div>
+</main>
+
+<footer class="site-foot ofoot">
+<style>
+  .ofoot{border-top:1px solid var(--line,#E0D2BA);padding:44px 0 28px;font-size:14px;color:var(--muted,#6B5F55);background:var(--cream,#F6EFE3)}
+  .ofoot .wrap{display:block!important}
+  .ofoot .fcols{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:28px}
+  .ofoot h4{font:600 13px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink,#1F1A17);margin:0 0 12px}
+  .ofoot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .ofoot a{color:var(--muted,#6B5F55);text-decoration:none}.ofoot a:hover{color:var(--ink,#1F1A17);text-decoration:underline}
+  .ofoot .fbrand{font:600 20px Sora,Inter,sans-serif;letter-spacing:-.03em;color:var(--ink,#1F1A17);display:block;margin:0 0 6px}
+  .ofoot .fbrand:hover{text-decoration:none}
+  .ofoot p{margin:0 0 10px;max-width:260px}
+  .ofoot .fbottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line,#E0D2BA);margin-top:32px;padding-top:18px;font-size:13px}
+  .ofoot .fbottom span a{margin-left:14px}
+  @media (max-width:760px){.ofoot .fcols{grid-template-columns:1fr 1fr}.ofoot .fcols>div:first-child{grid-column:1/-1}}
+</style>
+  <div class="wrap">
+    <div class="fcols">
+      <div><a class="fbrand" href="/">ovelani</a><p><b style="color:var(--burnt,#B8470C);font-weight:600">A circle, stretching further.</b><br>AI that works for your business.</p><p>Ovel runs on Claude, the AI model made by Anthropic. Ovelani is an independent company.</p><p><a href="mailto:hello@ovelani.com">hello@ovelani.com</a></p></div>
+      <div><h4>AI Tools</h4><ul><li><a href="/tools/">All AI Tools</a></li><li><a href="/whats-new.html">What's New</a></li><li><a href="/ask-ovel.html">Ask Ovel: AI Answers</a></li><li><a href="/chrome-extension.html">Ovel for Chrome</a></li><li><a href="/code/">Ovel Code</a></li><li><a href="/workspace/">Ovel Workspace</a></li><li><a href="/app/">Ovelani App</a></li><li><a href="/calculator.html">Savings Calculator</a></li><li><a href="/hire-or-ovel.html">Hire or Ovel?</a></li><li><a href="/examples.html">See Ovel in Action</a></li><li><a href="/embed/">Tools for Your Website</a></li></ul></div><div><h4>Company</h4><ul><li><a href="/#services">Services</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/about.html">About</a></li><li><a href="/about.html#ovel">Meet Ovel</a></li><li><a href="/founder.html">Meet Nick, Our Founder</a></li><li><a href="/press.html">Press</a></li><li><a href="/trust.html">Trust and Data</a></li><li><a href="/industries.html">Industries</a></li>
+<li><a href="/ai-for-small-business.html">Small Businesses</a></li><li><a href="/consultants.html">For Consultants</a></li><li><a href="/partners.html">Referral Partners</a></li><li><a href="/feedback.html">Send Feedback</a></li><li><a href="/careers.html">Careers</a></li></ul></div><div><h4>Resources</h4><ul><li><a href="/guides/">AI Guides</a></li><li><a href="/picks.html">Ovel's AI Picks</a></li><li><a href="/ai-news.html">AI News for Business</a></li><li><a href="/playbook.html">The AI Playbook</a></li><li><a href="/ai-readiness.html">AI Readiness Check</a></li><li><a href="/ai-policy-template.html">AI Policy Template</a></li><li><a href="/consultant-toolkit.html">Consultant Toolkit</a></li><li><a href="/es/">Español</a></li></ul></div>
+    </div>
+    <div class="fbottom"><span>© 2027 Ovelani LLC · <a href="/privacy.html" style="margin:0">Privacy</a> · <a href="/terms.html" style="margin:0">Terms</a> · <a href="/cookies.html" style="margin:0">Cookies</a></span><span><a href="https://www.linkedin.com/company/ovelani/">LinkedIn</a><a href="https://www.instagram.com/ovelani.ai/">Instagram</a><a href="https://www.youtube.com/@ovelaniai">YouTube</a><a href="https://x.com/ovelani_ai">X</a></span></div>
+  </div>
+</footer>
+<script src="/ovel-chat.js?v=14" defer></script>
+<script src="/feedback.js?v=1" defer></script><script src="/tap.js?v=2" defer></script>
+</body>
+</html>
